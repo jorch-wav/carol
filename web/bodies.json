@@ -627,6 +627,24 @@
       "min": 0.0,
       "section": "LUNGS",
       "unit": ""
+    },
+    {
+      "bodies": [
+        "songbird",
+        "kingfisher",
+        "parrot",
+        "dove"
+      ],
+      "default": 0.0,
+      "help": "The LFO's wave: SINE, TRIANGLE, SAW UP, SAW DOWN, SQUARE, RANDOM (a new level each cycle) or DRAWN (your own shape, drawn in the MOTION view).",
+      "index": 36,
+      "key": "lfo_shape",
+      "label": "LFO SHAPE",
+      "log": false,
+      "max": 6.0,
+      "min": 0.0,
+      "section": "LFO",
+      "unit": ""
     }
   ]
 }
