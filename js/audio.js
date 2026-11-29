@@ -5,7 +5,7 @@ import { FX, wavBlob } from './fx.js';
 export function decodeCall(c) {
   return { f: Float32Array.from(c.f), p: Float32Array.from(c.p, (v) => v / 1000), n: Float32Array.from(c.n, (v) => v / 100), g: Float32Array.from(c.g || [], (v) => v / 1000), m: Float32Array.from(c.m || [], (v) => v / 1000), c: Float32Array.from(c.c || [], (v) => v / 1000), hop: c.hop, ref_hz: c.ref_hz };
 }
-export const PLAYER_KEYS = ['mode', 'volume', 'speed', 'sweep', 'attack', 'release', 'glide', 'vmode', 'lfo_rate', 'vibrato', 'tremolo'];
+export const PLAYER_KEYS = ['mode', 'volume', 'speed', 'sweep', 'attack', 'release', 'glide', 'vmode', 'lfo_rate', 'vibrato', 'tremolo', 'lfo_shape'];
 export const BODY_INDEX = { songbird: 0, kingfisher: 1, parrot: 2, dove: 3 };
 
 export class CarolAudio {
@@ -81,6 +81,8 @@ export class CarolAudio {
   setParams(vals, s = 0) { const v = []; for (const [k, x] of Object.entries(vals)) if (this.index[k] !== undefined) v.push([this.index[k], x]); this.send({ t: 'params', v, s }); }
   /** Place an extra slot left (-1) to right (+1), optionally at an AudioContext time. Slot 0 stays centred. */
   setPan(s, v, at) { if (s > 0) this.send(at === undefined ? { t: 'pan', s, v } : { t: 'pan', s, v, at }); }
+  /** The DRAWN LFO shape (one cycle, values -1..1) for the bird on screen. */
+  setLfoTable(v) { this.send({ t: 'lfotab', v: Array.from(v), s: 0 }); }
   freeSlot(s) { if (s > 0) this.send({ t: 'free', s }); }
   setParam(key, v) { const i = this.index[key]; if (i !== undefined) this.send({ t: 'param', i, v }); }
   noteOn(id, call, note, vel = 0.9, at, s = 0, tag) { this.send({ t: 'on', id, call, note, vel, at, s, tag }); }

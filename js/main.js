@@ -18,15 +18,15 @@ import { SettingsUI, loadSettings, saveSettings } from './settings.js';
 import { Tour } from './tour.js';
 import { FX_PARAMS, saveFile } from './fx.js';
 import { Scene } from './scene.js';
-import { Motion } from './motion.js';
+import { Motion, sineTable, LFO_N } from './motion.js';
 import { XYPad } from './xy.js';
 import { icon, applyIcons } from './icons.js';
 
 const SECTIONS = ['LUNGS', 'SYRINX', 'WINDPIPE', 'THROAT', 'TONGUE', 'BEAK', 'PLAY', 'SHAPE', 'LFO', 'FX'];
 // player controls: not part of the bird, so no amber "real bird" dot
-const STEPPED = { mode: ['ONE', 'GATE', 'LOOP', 'SUSTAIN'], vmode: ['POLY', 'MONO', 'LEGATO'] };
+const STEPPED = { mode: ['ONE', 'GATE', 'LOOP', 'SUSTAIN'], vmode: ['POLY', 'MONO', 'LEGATO'], lfo_shape: ['SINE', 'TRI', 'SAW UP', 'SAW DN', 'SQUARE', 'RANDOM', 'DRAWN'] };
 // Order for hardware knob pages and the Korg K1-K8.
-const HW_ORDER = ['pressure', 'tension', 'mass', 'trachea', 'oec', 'tongue_h', 'beak', 'turb', 'breath', 'echo', 'oec_track', 'tongue_p', 'beak_track', 'two', 'two_int', 'split', 'coupling', 'oec_depth', 'mouth_q', 'pulse', 'speed', 'sweep', 'mode', 'volume', 'sac', 'sac_q', 'closure', 'mouth', 'attack', 'release', 'glide', 'vmode', 'lfo_rate', 'vibrato', 'tremolo', 'fx_cut', 'fx_res', 'fx_dtime', 'fx_fb', 'fx_dmix', 'fx_rsize', 'fx_rmix'];
+const HW_ORDER = ['pressure', 'tension', 'mass', 'trachea', 'oec', 'tongue_h', 'beak', 'turb', 'breath', 'echo', 'oec_track', 'tongue_p', 'beak_track', 'two', 'two_int', 'split', 'coupling', 'oec_depth', 'mouth_q', 'pulse', 'speed', 'sweep', 'mode', 'volume', 'sac', 'sac_q', 'closure', 'mouth', 'attack', 'release', 'glide', 'vmode', 'lfo_rate', 'vibrato', 'tremolo', 'lfo_shape', 'fx_cut', 'fx_res', 'fx_dtime', 'fx_fb', 'fx_dmix', 'fx_rsize', 'fx_rmix'];
 const ls = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 const $ = (id) => document.getElementById(id);
 
@@ -36,6 +36,10 @@ class App {
     // the built-in effects are knobs too (handled in the page, not the engine)
     for (const p of FX_PARAMS) this.defs.params.push({ ...p, bodies: this.defs.bodies.slice() });
     this.audio = new CarolAudio(this.defs);
+    // the DRAWN LFO shape: kept between visits, sent to the engine now and whenever it changes
+    const lt = ls.get('carol-lfo-table', null);
+    this.lfoTable = Array.isArray(lt) && lt.length === LFO_N ? lt : sineTable();
+    this.audio.setLfoTable(this.lfoTable);
     this.values = {}; this.knobs = {}; this.held = new Map(); this.latched = new Map(); this.nextId = 1;
     this.settings = loadSettings();
     // the player sections start folded (tap a title to open), so the bird's own knobs stay big
@@ -332,6 +336,7 @@ class App {
     box.style.setProperty('--knob', clamp(best.k) + 'px');
     secs.forEach((s, i) => { if (counts[i]) s.querySelector('.grid').style.gridTemplateRows = `repeat(${Math.min(best.rows, counts[i])}, auto)`; });
   }
+  setLfoTable(t) { this.lfoTable = t; ls.set('carol-lfo-table', t.map((x) => +x.toFixed(3))); this.audio.setLfoTable(t); }
   setValue(key, v, user) {
     this.values[key] = v;
     if (key.startsWith('fx_')) this.audio.setFx(key, v);
