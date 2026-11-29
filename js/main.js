@@ -18,6 +18,7 @@ import { SettingsUI, loadSettings, saveSettings } from './settings.js';
 import { Tour } from './tour.js';
 import { FX_PARAMS, saveFile } from './fx.js';
 import { Scene } from './scene.js';
+import { Motion } from './motion.js';
 import { XYPad } from './xy.js';
 import { icon, applyIcons } from './icons.js';
 
@@ -49,6 +50,7 @@ class App {
     this.v3 = new View3D($('view3d'));
     this.sono = new Sono($('sono'));
     this.wave = new Wave($('wave'));
+    this.motion = new Motion($('motion'), this);
     this.playbar = new PlayBar(this);
     this.presets = new Presets(this);
     this.learn = new Learn(this);
@@ -703,6 +705,7 @@ class App {
     if (v === '3d') this.v3.hintAt = performance.now();
     $('sono').classList.toggle('on', v === 'sono');
     $('wave').classList.toggle('on', v === 'wave');
+    $('motion').classList.toggle('on', v === 'motion');
     this.audio.scopeOn(v === 'wave');
     $('plate').classList.toggle('on', v === 'plate');
     this.resize();
@@ -732,7 +735,7 @@ class App {
     const seg = $('viewSeg'), phone = innerWidth <= 900;
     if (phone && seg.parentElement.id !== 'view') $('view').appendChild(seg);
     else if (!phone && seg.parentElement.id === 'view') document.querySelector('.top-buttons').insertBefore(seg, $('learnBtn'));
-    this.v2.resize(); this.v3.resize(); this.sono.resize(); this.wave.resize(); this.fitKnobs();
+    this.v2.resize(); this.v3.resize(); this.sono.resize(); this.wave.resize(); this.motion.resize(); this.fitKnobs();
   }
   toast(t) {
     const el = $('toast'); el.textContent = t; el.hidden = false;
@@ -750,6 +753,7 @@ class App {
       if (this.bird && !document.hidden && (this._lk = !this._lk)) this.liveKnobs(this.audio.tele);
       if (!this.bird || this.view === 'plate' || document.hidden) return;
       if (this.view === 'sono') { this.sono.draw(this.audio.analyser, this.audio.tele, dt); return; }
+      if (this.view === 'motion') { this.motion.draw(this.audio.tele); return; }
       if (this.view === 'wave') { this.wave.draw(this.audio.scope, this.audio.tele, { closure: this.values.closure }); return; }
       const cc = this.currentCall();
       this.model = compute(this.bird.body, this.morphLook(now), this.values, this.audio.tele, now / 1000, { refHz: cc && cc.ref_hz });

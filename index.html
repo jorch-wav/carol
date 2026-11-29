@@ -33,7 +33,7 @@
       <div class="top-buttons">
         <button class="rocker" id="resetBtn" title="Return every knob to the fitted bird"><span class="long">RESET TO BIRD</span><span class="short" data-icon="reset"></span></button>
         <div class="seg" id="viewSeg">
-          <button data-view="2d" class="on">2D</button><button data-view="3d">3D</button><button data-view="sono">SONO</button><button data-view="wave">WAVE</button><button data-view="plate">PLATE</button>
+          <button data-view="2d" class="on">2D</button><button data-view="3d">3D</button><button data-view="sono">SONO</button><button data-view="wave">WAVE</button><button data-view="motion" title="How the call moves each organ over time, and the LFO">MOTION</button><button data-view="plate">PLATE</button>
         </div>
         <button class="rocker learn" id="learnBtn" title="About this bird">LEARN</button>
         <button class="rocker gear" id="setBtn" title="Settings: MIDI, tempo, tuning, sharing" aria-label="Settings" data-icon="gear"></button>
@@ -47,6 +47,7 @@
         <canvas id="view3d"></canvas>
         <canvas id="sono"></canvas>
         <canvas id="wave"></canvas>
+        <canvas id="motion"></canvas>
         <figure id="plate"><img id="plateImg" alt=""><figcaption id="plateCap"></figcaption>
           <div class="pl-badge" id="plBadge" hidden></div>
         </figure>
@@ -113,7 +114,7 @@
   <div class="ll-sheet">
     <div class="ll-head">
       <div class="ll-tabs" id="llTabs">
-        <button data-tab="overview" class="on">OVERVIEW</button><button data-tab="deep">DEEP DIVE</button><button data-tab="anatomy">ANATOMY</button><button data-tab="voice">HOW CAROL SINGS IT</button><button data-tab="sources">SOURCES</button>
+        <button data-tab="overview" class="on">OVERVIEW</button><button data-tab="deep">DEEP DIVE</button><button data-tab="anatomy">ANATOMY</button><button data-tab="voice">HOW CAROL MADE IT</button><button data-tab="sources">SOURCES</button>
       </div>
       <button class="x" data-close data-icon="close" aria-label="Close"></button>
     </div>
