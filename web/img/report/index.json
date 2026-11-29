@@ -1,0 +1,126 @@
+{
+ "bellminer": {
+  "calls": 10,
+  "fmax": 10000.0
+ },
+ "blackcockatoo": {
+  "calls": 10,
+  "fmax": 6500.0
+ },
+ "boobook": {
+  "calls": 10,
+  "fmax": 9000.0
+ },
+ "butcherbird": {
+  "calls": 10,
+  "fmax": 12000.0
+ },
+ "cardinal": {
+  "calls": 9,
+  "fmax": 12000.0
+ },
+ "cockatoo": {
+  "calls": 10,
+  "fmax": 9500.0
+ },
+ "curlew": {
+  "calls": 10,
+  "fmax": 10500.0
+ },
+ "currawong": {
+  "calls": 10,
+  "fmax": 9000.0
+ },
+ "duskyrobin": {
+  "calls": 10,
+  "fmax": 12000.0
+ },
+ "fairywren": {
+  "calls": 10,
+  "fmax": 12000.0
+ },
+ "frogmouth": {
+  "calls": 10,
+  "fmax": 2500.0
+ },
+ "galah": {
+  "calls": 10,
+  "fmax": 12000.0
+ },
+ "gangang": {
+  "calls": 10,
+  "fmax": 7500.0
+ },
+ "greenrosella": {
+  "calls": 10,
+  "fmax": 12000.0
+ },
+ "helmeted": {
+  "calls": 10,
+  "fmax": 12000.0
+ },
+ "kookaburra": {
+  "calls": 10,
+  "fmax": 10000.0
+ },
+ "lorikeet": {
+  "calls": 10,
+  "fmax": 12000.0
+ },
+ "lyrebird": {
+  "calls": 10,
+  "fmax": 12000.0
+ },
+ "magpie": {
+  "calls": 10,
+  "fmax": 7500.0
+ },
+ "pigeon": {
+  "calls": 10,
+  "fmax": 2500.0
+ },
+ "quetzal": {
+  "calls": 10,
+  "fmax": 10500.0
+ },
+ "raven": {
+  "calls": 10,
+  "fmax": 5500.0
+ },
+ "robin": {
+  "calls": 10,
+  "fmax": 12000.0
+ },
+ "rosella": {
+  "calls": 10,
+  "fmax": 12000.0
+ },
+ "shrikethrush": {
+  "calls": 10,
+  "fmax": 12000.0
+ },
+ "tui": {
+  "calls": 10,
+  "fmax": 11000.0
+ },
+ "wagtail": {
+  "calls": 10,
+  "fmax": 12000.0
+ },
+ "wattlebird": {
+  "calls": 10,
+  "fmax": 12000.0
+ },
+ "whipbird": {
+  "calls": 10,
+  "fmax": 12000.0
+ },
+ "whistler": {
+  "calls": 10,
+  "fmax": 12000.0
+ },
+ "yellowwattlebird": {
+  "calls": 10,
+  "fmax": 10000.0
+ }
+}
