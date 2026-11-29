@@ -35,10 +35,32 @@ export function lfoAt(shape, cyc, table) {
   }
 }
 
+/** The stretch SUSTAIN rocks through while a key is held (same rule as the engine's sustain_loop). */
+const loopCache = new WeakMap();
+function sustainLoop(call) {
+  if (loopCache.has(call)) return loopCache.get(call);
+  const p = call.p, n = p.length;
+  let r;
+  if (n < 4) r = [0, Math.max(1, n) - 1];
+  else {
+    const peak = Math.max(1e-6, ...p);
+    let best = [0, 0], cur = null;
+    for (let i = 0; i <= n; i++) {
+      const loud = i < n && p[i] >= 0.4 * peak;
+      if (loud && cur === null) cur = i;
+      else if (!loud && cur !== null) { if (i - cur > best[1] - best[0]) best = [cur, i]; cur = null; }
+    }
+    const [a, b] = best, len = b - a;
+    r = len < 3 ? [a, Math.max(b, a + 1) - 1] : [a + len * 0.2, a + len * 0.8];
+  }
+  loopCache.set(call, r);
+  return r;
+}
+
 export class Motion {
   constructor(canvas, app) {
     this.cv = canvas; this.ctx = canvas.getContext('2d'); this.app = app;
-    this.sel = null; this.drag = null; this.hits = []; this.noteT = 0; this.lastPos = 0; this.lastOn = false;
+    this.sel = null; this.drag = null; this.hits = []; this.noteT = 0; this.lastPos = 0; this.lastOn = false; this.trail = []; this.shown = null; this.shownT = 0;
     canvas.addEventListener('pointerdown', (e) => this.down(e));
     canvas.addEventListener('pointermove', (e) => this.drag && this.move(e));
     const up = () => { this.drag = null; };
@@ -123,7 +145,11 @@ export class Motion {
     if (W < 2) return;
     ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
     this.hits = [];
-    const call = app.currentCall(); if (!call) return;
+    // follow the call that is actually sounding (RANDOM keys, pads, MIDI), and keep it up a moment after it ends
+    const nowS = performance.now() / 1000, active = tele[0] > 0.5;
+    if (active) { this.shown = Math.round(tele[13]); this.shownT = nowS; }
+    const ci = this.shown !== null && nowS - this.shownT < 2.5 && app.bird.calls[this.shown] ? this.shown : app.callIdx;
+    const call = app.bird && app.bird.calls[ci]; if (!call) return;
     const font = (px, w = 700) => `${w} ${Math.round(px * d)}px CarolLabel, sans-serif`;
     const small = W / d < 700, top = (small ? 54 : 10) * d, bot = (small ? 52 : 10) * d;
     const v = app.values, all = LANES.filter((l) => !l.need || app.knobs[l.need]);
@@ -131,7 +157,10 @@ export class Motion {
     // short panels (phones): a picked lane gets the room to itself (the LFO: the two lanes it moves)
     const compact = (H - top - bot) / d < 330;
     const lanes = compact && this.sel ? all.filter((l) => this.sel !== 'lfo' && l.id === this.sel) : all;   // phones: the LFO editor gets the panel
-    const playing = tele[0] > 0.5 && Math.round(tele[13]) === app.callIdx, pos = playing ? tele[14] : null;
+    const playing = active && Math.round(tele[13]) === ci, pos = playing ? tele[14] : null;
+    const sustain = Math.round(v.mode ?? 3) === 3, held = app.held.size > 0;
+    if (playing) this.trail.push([pos, nowS]);
+    this.trail = this.trail.filter((t) => nowS - t[1] < 0.9);
     // the LFO restarts with each note: follow its phase from the moment the voice started (or looped back)
     const now = performance.now() / 1000;
     if (playing && (!this.lastOn || tele[14] < this.lastPos - 0.2)) this.noteT = now;
@@ -151,7 +180,7 @@ export class Motion {
     ctx.font = font(11); ctx.fillStyle = C.dim;
     ctx.fillText(`${call.name.toUpperCase()}  ·  ${dur.toFixed(2)} s`, padX, y + headH / 2);
     ctx.textAlign = 'right';
-    ctx.fillText(this.sel ? (compact ? 'TAP THE LANE AGAIN FOR ALL' : 'DRAG A SLIDER · TAP LANE TO CLOSE') : playing ? 'PLAYING' : 'TAP A LANE TO TWEAK IT', x1, y + headH / 2);
+    ctx.fillText(this.sel ? (compact ? 'TAP THE LANE AGAIN FOR ALL' : 'DRAG A SLIDER · TAP LANE TO CLOSE') : playing && sustain && held ? 'HELD: ROCKING THROUGH THE SHADED PART' : playing ? 'PLAYING' : 'TAP A LANE TO TWEAK IT', x1, y + headH / 2);
     ctx.textAlign = 'left';
     y += headH;
     // the LFO: closed, a strip of its wave at the call's time scale; picked, ONE cycle, big, that you can draw on
@@ -189,7 +218,9 @@ export class Motion {
       const Y = (a) => { const q = ((l.log ? Math.log2(Math.max(20, a)) : a) - lo) / (hi - lo || 1); return y + laneH - 3 * d - Math.min(1, Math.max(0, q)) * (laneH - 6 * d); };
       const cur = playing ? arr[Math.min(n - 1, Math.round(pos * (n - 1)))] : null;
       const read = (a) => l.id === 'pitch' || l.id === 'throat' ? (a >= 1000 ? (a / 1000).toFixed(2) + ' kHz' : Math.round(a) + ' Hz') : a.toFixed(2);
-      this.lane(ctx, l.name, cur !== null ? read(cur) : l.organ, l.col, padX, y, labW, laneH, d, font, sel);
+      // readouts: the engine's live value where it reports one (so a key's pitch shows, not the call's own)
+      const liveV = { pitch: tele[3], throat: tele[9], beak: tele[8], tongue: tele[16], close: tele[17] }[l.id];
+      this.lane(ctx, l.name, cur !== null ? read(liveV > 0 ? liveV : cur) : l.organ, l.col, padX, y, labW, laneH, d, font, sel);
       this.hits.push({ lane: l.id, x: 0, y, w: W, h: laneH });
       // the curve, filled underneath (only where the bird is singing)
       ctx.beginPath();
@@ -208,7 +239,18 @@ export class Motion {
     ctx.fillStyle = C.dim; ctx.font = font(9, 600); ctx.textBaseline = 'top';
     const step = dur > 4 ? 1 : dur > 1.6 ? 0.5 : 0.25;
     for (let t = step; t < dur - step * 0.3; t += step) { const xx = x0 + pw * t / dur; ctx.fillStyle = C.faint; ctx.fillRect(xx, yTop, d, yBot - yTop); }
-    if (playing) { ctx.fillStyle = 'rgba(242,169,59,.8)'; ctx.fillRect(x0 + pw * pos - d, yTop, 2 * d, yBot - yTop); }
+    // SUSTAIN: the stretch a held key rocks back and forth through
+    if (sustain && yBot > yTop) {
+      const [la, lb] = sustainLoop(call), xa = x0 + pw * la / (n - 1), xb = x0 + pw * lb / (n - 1);
+      ctx.fillStyle = playing && held ? 'rgba(242,169,59,.12)' : 'rgba(242,169,59,.05)'; ctx.fillRect(xa, yTop, xb - xa, yBot - yTop);
+      ctx.fillStyle = 'rgba(242,169,59,.35)'; ctx.fillRect(xa, yTop, d, yBot - yTop); ctx.fillRect(xb - d, yTop, d, yBot - yTop);
+      ctx.font = font(8, 700); ctx.fillStyle = 'rgba(242,169,59,.7)'; ctx.textBaseline = 'top'; ctx.textAlign = 'center';
+      if (xb - xa > 60 * d) ctx.fillText('HOLD', (xa + xb) / 2, yTop + 2 * d);
+      ctx.textAlign = 'left';
+    }
+    // the playhead, with a short fading trail (a held key rocks it back and forth)
+    for (const [tp, tt] of this.trail) { ctx.fillStyle = `rgba(242,169,59,${0.25 * (1 - (nowS - tt) / 0.9)})`; ctx.fillRect(x0 + pw * tp - d, yTop, 2 * d, yBot - yTop); }
+    if (playing) { ctx.fillStyle = 'rgba(242,169,59,.9)'; ctx.fillRect(x0 + pw * pos - d, yTop, 2 * d, yBot - yTop); }
     // the picked lane's knobs, as sliders
     if (selLane || this.sel === 'lfo') {
       const keys = this.sel === 'lfo' ? LFO_KNOBS.filter((k) => app.knobs[k]) : ctlKeys;
