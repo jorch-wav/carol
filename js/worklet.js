@@ -13,7 +13,7 @@ class CarolProcessor extends AudioWorkletProcessor {
   instance() {
     const w = new WebAssembly.Instance(this.module, { env: { carol_progress() {} } }).exports;
     w.carol_init(sampleRate);
-    return { w, active: true };
+    return { w, active: true, pan: 0 };
   }
   slot(s) {
     s = s || 0;
@@ -34,6 +34,7 @@ class CarolProcessor extends AudioWorkletProcessor {
     if (m.t === 'scope') { this.scopeOn = m.on; return; }
     if (m.t === 'unqueue') { this.queue = this.queue.filter((q) => q.tag !== m.tag); return; }
     if (m.t === 'free') { if (m.s > 0 && this.slots[m.s]) this.slots[m.s] = null; return; }
+    if (m.t === 'pan') { const sl = this.slots[m.s || 0]; if (sl) sl.pan = Math.max(-1, Math.min(1, m.v)); return; }
     // only loading a bird ('body') creates a slot; anything else for a missing slot is dropped
     if (m.t !== 'body' && m.s > 0 && !this.slots[m.s]) return;
     const sl = this.slot(m.s), w = sl.w;
@@ -62,16 +63,19 @@ class CarolProcessor extends AudioWorkletProcessor {
     // events due before the end of this block
     const end = currentTime + n / sampleRate;
     while (this.queue.length && this.queue[0].at < end) this.msg(this.queue.shift());
-    const mix = out[0];
-    mix.fill(0);
+    const L = out[0], R = out[1] || out[0];
+    L.fill(0); if (R !== L) R.fill(0);
     for (let s = 0; s < this.slots.length; s++) {
       const sl = this.slots[s]; if (!sl) continue;
       const w = sl.w;
       const p = w.carol_process(n);
       const buf = new Float32Array(w.memory.buffer, p, n);
-      for (let i = 0; i < n; i++) mix[i] += buf[i];
+      if (R === L) { for (let i = 0; i < n; i++) L[i] += buf[i]; continue; }
+      // balance: the centre stays at full level on both sides (slot 0, the bird on screen, is never panned)
+      const gl = Math.min(1, 1 - sl.pan), gr = Math.min(1, 1 + sl.pan);
+      for (let i = 0; i < n; i++) { L[i] += buf[i] * gl; R[i] += buf[i] * gr; }
     }
-    for (let c = 1; c < out.length; c++) out[c].set(mix);
+    for (let c = 2; c < out.length; c++) out[c].set(L);
     if (++this.n % 6 === 0) {
       const w0 = this.slots[0].w, t = w0.carol_telemetry();
       this.port.postMessage(new Float32Array(w0.memory.buffer, t, 20).slice());

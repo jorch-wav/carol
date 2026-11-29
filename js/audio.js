@@ -79,6 +79,8 @@ export class CarolAudio {
   }
   /** Apply knob values (key -> value) to a slot. */
   setParams(vals, s = 0) { const v = []; for (const [k, x] of Object.entries(vals)) if (this.index[k] !== undefined) v.push([this.index[k], x]); this.send({ t: 'params', v, s }); }
+  /** Place an extra slot left (-1) to right (+1), optionally at an AudioContext time. Slot 0 stays centred. */
+  setPan(s, v, at) { if (s > 0) this.send(at === undefined ? { t: 'pan', s, v } : { t: 'pan', s, v, at }); }
   freeSlot(s) { if (s > 0) this.send({ t: 'free', s }); }
   setParam(key, v) { const i = this.index[key]; if (i !== undefined) this.send({ t: 'param', i, v }); }
   noteOn(id, call, note, vel = 0.9, at, s = 0, tag) { this.send({ t: 'on', id, call, note, vel, at, s, tag }); }
