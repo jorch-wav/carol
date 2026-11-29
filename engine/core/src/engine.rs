@@ -60,7 +60,10 @@ pub const P_LFO_RATE: usize = 32;
 pub const P_VIBRATO: usize = 33;
 pub const P_TREMOLO: usize = 34;
 pub const P_HARSH: usize = 35;
-pub const NPARAM: usize = 36;
+pub const P_LFO_SHAPE: usize = 36;
+pub const NPARAM: usize = 37;
+/// Points in the drawn (CUSTOM) LFO shape.
+pub const LFO_TAB: usize = 32;
 
 pub static PARAMS: [ParamDef; NPARAM] = [
     p!("pressure", "AIR PRESSURE", "LUNGS", 0.4, 1.6, 1.0, "x", false, ALL, "How hard the air sacs squeeze. More pressure: louder, and the labia swing wider."),
@@ -100,6 +103,7 @@ pub static PARAMS: [ParamDef; NPARAM] = [
     p!("vibrato", "VIBRATO", "LFO", 0.0, 100.0, 0.0, "c", false, ALL, "Wobbles the pitch, in cents (100 = a semitone)."),
     p!("tremolo", "TREMOLO", "LFO", 0.0, 1.0, 0.0, "", false, ALL, "Wobbles the air pressure, so the loudness and tone pulse together, the way a bird's breathing would."),
     p!("harsh", "HARSHNESS", "LUNGS", 0.0, 1.0, 0.0, "", false, ALL, "Irregular, partly chaotic vibration of the labia: alternate cycles stronger and weaker (period doubling), wobbling cycle lengths and noisy bursts, as in screeches, caws and creaks. 0 = a clean oscillation."),
+    p!("lfo_shape", "LFO SHAPE", "LFO", 0.0, 6.0, 0.0, "", false, ALL, "The LFO's wave: SINE, TRIANGLE, SAW UP, SAW DOWN, SQUARE, RANDOM (a new level each cycle) or DRAWN (your own shape, drawn in the MOTION view)."),
 ];
 
 pub fn body_has(body: u8, i: usize) -> bool { PARAMS[i].bodies & (1 << body) != 0 }
@@ -124,7 +128,7 @@ struct Side { osc: Osc, dc: OnePole, last: f64, gate: f64, prev_r: f64, sub: f64
 #[derive(Clone)]
 struct Voice {
     on: bool, id: i32, call: usize, pos: f64, ratio: f64, vel: f64, age: u64,
-    held: bool, rel: f64, env: f64, target: f64, lfo: f64, dir: f64,
+    held: bool, rel: f64, env: f64, target: f64, lfo: f64, dir: f64, lfo_sh: f64, lfo_s: f64, t_lfo: f64,
     side: [Side; 2],
     tr: Delay, tr_lp: OnePole,
     oec: Biquad, sac: Biquad, f1: Biquad, f2: Biquad, beak: Biquad, rad: OnePole,
@@ -138,7 +142,7 @@ impl Voice {
     fn new(fsi: f64) -> Voice {
         let side = Side { osc: Osc { x: 1.4, y: 0.0 }, dc: OnePole::default(), last: 0.0, gate: 0.0, prev_r: 0.0, sub: 0.0 };
         let mut v = Voice {
-            on: false, id: -1, call: 0, pos: 0.0, ratio: 1.0, vel: 1.0, age: 0, held: false, rel: 0.0, env: 0.0, target: 1.0, lfo: 0.0, dir: 1.0,
+            on: false, id: -1, call: 0, pos: 0.0, ratio: 1.0, vel: 1.0, age: 0, held: false, rel: 0.0, env: 0.0, target: 1.0, lfo: 0.0, dir: 1.0, lfo_sh: 0.0, lfo_s: 0.0, t_lfo: 0.0,
             side: [side.clone(), side],
             tr: Delay::new((0.5 * fsi / 343.0 * 2.0 + 16.0) as usize), tr_lp: OnePole::default(),
             oec: Biquad::default(), sac: Biquad::default(), f1: Biquad::default(), f2: Biquad::default(), beak: Biquad::default(), rad: OnePole::default(),
@@ -161,6 +165,8 @@ pub struct Engine {
     pub fit_tension: f64, pub fit_pressure: f64,
     /// the bird's own knob settings (snapshot at load): knob moves away from these are emphasised
     pub fit_params: [f64; NPARAM],
+    /// The DRAWN LFO shape, -1..1, one cycle.
+    pub lfo_table: [f64; LFO_TAB],
     /// per call: the stretch SUSTAIN rocks through (frame indices)
     loops: Vec<(f64, f64)>,
     /// oscilloscope of the loudest voice, at the output rate: [labia x, labia y, syrinx, windpipe, heard] x SCOPE_N
@@ -205,7 +211,7 @@ impl Engine {
         let mut params = [0.0; NPARAM];
         for (i, d) in PARAMS.iter().enumerate() { params[i] = d.default; }
         Engine {
-            fs, fsi, body: SONGBIRD, params, fit_tension: 0.3, fit_pressure: 1.0, fit_params: params, loops: Vec::new(), scope: vec![0.0; 5 * SCOPE_N], scope_pos: 0, scope_v: 0, scope_tick: 0, calls: Vec::new(), table,
+            fs, fsi, body: SONGBIRD, params, fit_tension: 0.3, fit_pressure: 1.0, fit_params: params, lfo_table: core::array::from_fn(|i| (2.0 * core::f64::consts::PI * i as f64 / LFO_TAB as f64).sin()), loops: Vec::new(), scope: vec![0.0; 5 * SCOPE_N], scope_pos: 0, scope_v: 0, scope_tick: 0, calls: Vec::new(), table,
             voices: (0..NVOICE).map(|_| Voice::new(fsi)).collect(),
             noise: Noise(0x1234567), dec: Decim2::new(), age: 0, os_buf: Vec::new(), last_note: -1.0,
         }
@@ -266,7 +272,7 @@ impl Engine {
         let fresh = !v.on;
         if fresh { *v = Voice::new(fsi); }
         v.on = true; v.id = id; v.call = call; v.pos = 0.0; v.ratio = from; v.target = ratio; v.vel = vel.clamp(0.0, 1.0);
-        v.age = self.age; v.held = true; v.rel = 0.0; v.lfo = 0.0;
+        v.age = self.age; v.held = true; v.rel = 0.0; v.lfo = 0.0; v.lfo_sh = 0.0; v.lfo_s = 0.0;
         if !fresh { v.env = v.env.min(0.3); }
     }
     pub fn note_off(&mut self, id: i32) {
@@ -290,7 +296,7 @@ impl Engine {
             out[0] = 1.0; out[1] = v.t_p as f32; out[2] = v.t_b as f32; out[3] = v.t_f as f32;
             out[4] = v.t_w[0] as f32; out[5] = v.t_w[1] as f32; out[6] = v.t_x[0] as f32; out[7] = v.t_x[1] as f32;
             out[8] = v.t_beak as f32; out[9] = v.t_oec as f32; out[10] = v.t_f1 as f32; out[11] = v.t_f2 as f32;
-            out[16] = v.t_tongue as f32; out[17] = v.t_close as f32;
+            out[16] = v.t_tongue as f32; out[17] = v.t_close as f32; out[18] = v.t_lfo as f32; out[19] = v.lfo as f32;
             out[12] = v.t_lvl as f32; out[13] = v.call as f32; out[14] = (v.pos / len) as f32;
         }
     }
@@ -346,6 +352,9 @@ impl Engine {
         let lfo_step = p[P_LFO_RATE] / fsi;
         let vib = p[P_VIBRATO] / 1200.0;
         let trem = p[P_TREMOLO];
+        let lshape = p[P_LFO_SHAPE].round() as i32;
+        let ltab = self.lfo_table;
+        let lsm = 1.0 - (-1.0 / (0.004 * fsi)).exp();   // non-sine shapes: corners rounded over ~4 ms (no clicks)
         let watch = vi == self.scope_v;
         let mut sc = std::mem::take(&mut self.scope);
         let (mut sp, mut stick) = (self.scope_pos, self.scope_tick);
@@ -382,8 +391,22 @@ impl Engine {
             if v.rel > 0.0 { v.env -= relr; if v.env <= 0.0 { v.on = false; v.env = 0.0; break; } }
             else if v.env < 1.0 { v.env = (v.env + att).min(1.0); }
             v.ratio += (v.target - v.ratio) * gcoef;
-            v.lfo += lfo_step; if v.lfo >= 1.0 { v.lfo -= 1.0; }
-            let lfo = (2.0 * core::f64::consts::PI * v.lfo).sin();
+            v.lfo += lfo_step;
+            let wrapped = if v.lfo >= 1.0 { v.lfo -= 1.0; true } else { false };
+            let lfo = if lshape == 0 { (2.0 * core::f64::consts::PI * v.lfo).sin() } else {
+                let ph = v.lfo;
+                let raw = match lshape {
+                    1 => if ph < 0.25 { 4.0 * ph } else if ph < 0.75 { 2.0 - 4.0 * ph } else { 4.0 * ph - 4.0 },
+                    2 => { let q = ph + 0.5; 2.0 * (q - q.floor()) - 1.0 }
+                    3 => { let q = ph + 0.5; 1.0 - 2.0 * (q - q.floor()) }
+                    4 => if ph < 0.5 { 1.0 } else { -1.0 },
+                    5 => { if wrapped || v.lfo_sh == 0.0 { v.lfo_sh = noise.next().clamp(-1.0, 1.0); if v.lfo_sh == 0.0 { v.lfo_sh = 1e-6; } } v.lfo_sh }
+                    _ => { let x = ph * LFO_TAB as f64; let i0 = (x as usize) % LFO_TAB; let fr = x - x.floor(); lerp(ltab[i0], ltab[(i0 + 1) % LFO_TAB], fr) }
+                };
+                v.lfo_s += (raw - v.lfo_s) * lsm;
+                v.lfo_s
+            };
+            v.t_lfo = lfo;
 
             let f0 = ref_hz * (f_raw / ref_hz).powf(p[P_SWEEP]) * v.ratio * mass * if vib > 0.0 { 2f64.powf(vib * lfo) } else { 1.0 };
             let pp = pr.powf(pulse_pow) * (0.85 + 0.15 * v.vel) * (1.0 - trem * 0.5 * (1.0 - lfo));

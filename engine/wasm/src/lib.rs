@@ -49,6 +49,14 @@ fn eng() -> &'static mut Engine { unsafe { ENGINE.as_mut().expect("init first") 
         eng().set_call(i, c);
     }
 }
+/// The DRAWN LFO shape from scratch buffer 0 (n points, -1..1, one cycle), resampled to LFO_TAB points.
+#[no_mangle] pub extern "C" fn carol_set_lfo_table(n: usize) {
+    unsafe {
+        if n == 0 { return; }
+        let src = &SCRATCH[0][..n]; let e = eng();
+        for i in 0..LFO_TAB { let x = i as f64 * n as f64 / LFO_TAB as f64; let i0 = x as usize % n; let fr = x - x.floor(); e.lfo_table[i] = (src[i0] as f64 * (1.0 - fr) + src[(i0 + 1) % n] as f64 * fr).clamp(-1.0, 1.0); }
+    }
+}
 #[no_mangle] pub extern "C" fn carol_note_on(id: i32, call: u32, note: f64, vel: f64) { eng().note_on(id, call as usize, note, vel); }
 #[no_mangle] pub extern "C" fn carol_note_off(id: i32) { eng().note_off(id); }
 #[no_mangle] pub extern "C" fn carol_all_off() { eng().all_off(); }
