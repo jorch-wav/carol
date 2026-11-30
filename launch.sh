@@ -9,7 +9,7 @@ PORT=5321
 NAME=Carol; NODE=Carol; KEYS=Carol-Keys
 PROFILE=/home/audioview/.config/carol-chromium
 PIDFILE=/tmp/carol.pid; LOG=/tmp/carol
-URL="http://127.0.0.1:$PORT/carol/?midi=$KEYS&latency=balanced&fps=30"
+URL="http://127.0.0.1:$PORT/carol/?midi=$KEYS&latency=balanced&fps=30&device=pi"
 
 running=$(pgrep -o -f -- "^/usr/lib/chromium/chromium .*--user-data-dir=$PROFILE( |$)")
 if [ -n "$running" ] || { [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null; }; then
