@@ -27,6 +27,10 @@
   "calls": 10,
   "fmax": 12000.0
  },
+ "caracara": {
+  "calls": 10,
+  "fmax": 12000.0
+ },
  "cardinal": {
   "calls": 9,
   "fmax": 12000.0
@@ -70,6 +74,10 @@
  "gangang": {
   "calls": 10,
   "fmax": 7500.0
+ },
+ "goldeneagle": {
+  "calls": 10,
+  "fmax": 12000.0
  },
  "greenrosella": {
   "calls": 10,

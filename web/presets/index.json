@@ -16,14 +16,14 @@
   },
   {
    "name": "Nearctic",
-   "count": 11,
+   "count": 12,
    "cover": "incadove",
    "region": "North America",
    "about": "Native to North America. Plate by John James Audubon, The Birds of America."
   },
   {
    "name": "Neotropics",
-   "count": 4,
+   "count": 5,
    "cover": "quetzal",
    "region": "Central and South America",
    "about": "Native to Central and South America. Plate by John Gould, A Monograph of the Trogonidae."
@@ -2622,6 +2622,65 @@
    ]
   },
   {
+   "id": "goldeneagle",
+   "name": "Golden eagle",
+   "sci": "Aquila chrysaetos",
+   "authority": "(Linnaeus, 1758)",
+   "order": "Accipitriformes",
+   "family": "Accipitridae",
+   "body": "kingfisher",
+   "tags": {
+    "features": [
+     "Mexico's national bird",
+     "eagle on the Mexican flag",
+     "thin yelping voice",
+     "soaring raptor"
+    ],
+    "region": [
+     "North America",
+     "Mexico",
+     "Europe",
+     "Asia",
+     "North Africa"
+    ]
+   },
+   "collection": "Nearctic",
+   "family_name": "Hawks and eagles",
+   "tax": [
+    13,
+    7
+   ],
+   "image": "img/goldeneagle.jpg",
+   "thumb": "img/thumb/goldeneagle.webp",
+   "image_caption": "John James Audubon, The Birds of America, vol. II, pl. 181: Aquila chrysaetos (Golden Eagle)",
+   "match": 81.1,
+   "areas": [
+    "US",
+    "CA",
+    "MX",
+    "EU",
+    "NAF",
+    "WAS",
+    "EAS"
+   ],
+   "introduced": [],
+   "endemic": false,
+   "range": "Western North America south to central Mexico; Europe, North Africa and Asia",
+   "voice": "open",
+   "sound": [
+    "wail"
+   ],
+   "famous": false,
+   "plates": [
+    {
+     "image": "img/goldeneagle.jpg",
+     "caption": "John James Audubon, The Birds of America, vol. II, pl. 181: Aquila chrysaetos (Golden Eagle)",
+     "artist": "John James Audubon",
+     "year": "1833"
+    }
+   ]
+  },
+  {
    "id": "hawk",
    "name": "Red-tailed hawk",
    "sci": "Buteo jamaicensis",
@@ -3143,6 +3202,62 @@
      "caption": "John Gould and Elizabeth Gould, John Gould, A Monograph of the Trogonidae, or Family of Trogons, 1st ed., vol. single volume (1st edition), pl. 21: Trogon resplendens (Resplendent Trogon)",
      "artist": "John Gould and Elizabeth Gould",
      "year": "1835"
+    }
+   ]
+  },
+  {
+   "id": "caracara",
+   "name": "Crested caracara",
+   "sci": "Caracara plancus",
+   "authority": "(J. F. Miller, 1777)",
+   "order": "Falconiformes",
+   "family": "Falconidae",
+   "body": "kingfisher",
+   "tags": {
+    "features": [
+     "head-thrown-back rattle",
+     "scavenging falcon",
+     "Mexico's other eagle",
+     "walks on the ground"
+    ],
+    "region": [
+     "Mexico",
+     "Central America",
+     "South America",
+     "North America"
+    ]
+   },
+   "collection": "Neotropics",
+   "family_name": "Falcons and caracaras",
+   "tax": [
+    19,
+    11
+   ],
+   "image": "img/caracara.jpg",
+   "thumb": "img/thumb/caracara.webp",
+   "image_caption": "John James Audubon, The Birds of America, vol. II, pl. 161: Polyborus vulgaris (Brasilian Caracara Eagle)",
+   "match": 85.9,
+   "areas": [
+    "US",
+    "MX",
+    "CAM",
+    "SAM"
+   ],
+   "introduced": [],
+   "endemic": false,
+   "range": "Southern USA and Mexico through Central America and Cuba to Tierra del Fuego and the Falklands",
+   "voice": "open",
+   "sound": [
+    "chatter",
+    "scream"
+   ],
+   "famous": false,
+   "plates": [
+    {
+     "image": "img/caracara.jpg",
+     "caption": "John James Audubon, The Birds of America, vol. II, pl. 161: Polyborus vulgaris (Brasilian Caracara Eagle)",
+     "artist": "John James Audubon",
+     "year": "1833"
     }
    ]
   },
