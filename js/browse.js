@@ -21,6 +21,7 @@ export const ORDERS = {
   Strigiformes: ['Owls', 'Low hoots that carry at night; pairs often answer each other.'],
   Trogoniformes: ['Trogons and quetzals', 'Soft whistles and cackles from the forest canopy.'],
   Coraciiformes: ['Kingfishers and kin', 'Loud, simple calls; the kookaburra\'s laugh is a family chorus.'],
+  Falconiformes: ['Falcons and caracaras', 'Sharp, rapid calls; the caracara throws its head right back to rattle.'],
   Psittaciformes: ['Parrots', 'Parrots keep learning calls all their lives and shape them with a thick, mobile tongue, a little like we do.'],
   Passeriformes: ['Perching birds', 'Over half of all birds. Songbirds learn their songs and steer each side of the syrinx with its own muscles; suboscines (cotingas, tyrant flycatchers) are born knowing theirs.'],
 };
@@ -38,6 +39,7 @@ export const FAMILY_VOICE = {
   Strigidae: 'Hoots, often as duets.',
   Trogonidae: 'Whistled series and soft cackles.',
   Alcedinidae: 'Loud rattles and laughs.',
+  Falconidae: 'Rapid kekking and rattling calls.',
   Cacatuidae: 'Harsh screeches; some voices turn noisy and chaotic.',
   Psittacidae: 'Loud squawks and chatter.',
   Psittaculidae: 'Whistles, chatter and warbles.',

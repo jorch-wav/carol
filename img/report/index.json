@@ -55,6 +55,10 @@
   "calls": 10,
   "fmax": 12000.0
  },
+ "fisheagle": {
+  "calls": 10,
+  "fmax": 12000.0
+ },
  "frogmouth": {
   "calls": 10,
   "fmax": 2500.0
@@ -74,6 +78,10 @@
  "gull": {
   "calls": 10,
   "fmax": 12000.0
+ },
+ "hadada": {
+  "calls": 10,
+  "fmax": 6000.0
  },
  "hawk": {
   "calls": 10,
@@ -146,6 +154,10 @@
  "tui": {
   "calls": 10,
   "fmax": 11000.0
+ },
+ "uguisu": {
+  "calls": 10,
+  "fmax": 11500.0
  },
  "wagtail": {
   "calls": 10,
