@@ -91,6 +91,18 @@
   "calls": 10,
   "fmax": 12000.0
  },
+ "housefinch": {
+  "calls": 10,
+  "fmax": 12000.0
+ },
+ "incadove": {
+  "calls": 10,
+  "fmax": 3500.0
+ },
+ "kingbird": {
+  "calls": 10,
+  "fmax": 12000.0
+ },
  "kookaburra": {
   "calls": 10,
   "fmax": 10000.0
@@ -115,6 +127,10 @@
   "calls": 10,
   "fmax": 12000.0
  },
+ "monkparakeet": {
+  "calls": 10,
+  "fmax": 10000.0
+ },
  "nightingale": {
   "calls": 10,
   "fmax": 12000.0
@@ -135,6 +151,10 @@
   "calls": 10,
   "fmax": 5500.0
  },
+ "rbrobin": {
+  "calls": 10,
+  "fmax": 11000.0
+ },
  "robin": {
   "calls": 10,
   "fmax": 12000.0
@@ -150,6 +170,10 @@
  "tawnyowl": {
   "calls": 10,
   "fmax": 4000.0
+ },
+ "thrasher": {
+  "calls": 10,
+  "fmax": 12000.0
  },
  "tui": {
   "calls": 10,
@@ -179,9 +203,17 @@
   "calls": 10,
   "fmax": 12000.0
  },
+ "wwdove": {
+  "calls": 10,
+  "fmax": 5000.0
+ },
  "yellowwattlebird": {
   "calls": 10,
   "fmax": 10000.0
+ },
+ "zanate": {
+  "calls": 10,
+  "fmax": 12000.0
  },
  "zebrafinch": {
   "calls": 10,

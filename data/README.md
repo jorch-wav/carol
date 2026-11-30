@@ -559,3 +559,301 @@ Fowler, Andras Schmidt). No ND, BY-SA or CC0 clips. Plate public domain (1799).
 - **Local names:** Wikipedia lists nkwazi (Chewa), hungwe (Shona), inkwazi (isiZulu), visarend (Afrikaans) and others;
   not added to info.json (secondary source only).
 - Facts paraphrased from Wikipedia (CC BY-SA), Levaillant (1799) and the IOC list.
+
+## Mexico City birds and the Mexican eagles (added 2026-11-30)
+
+Same process and licence rules as batch 2 (entries in `../tools/birds/`). Recordings from central Mexico where
+good quality-A clips exist.
+
+### Great-tailed grackle / zanate (added 2026-11-30, Mexico City batch)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| zanate | 9 | 398613, 679958, 394304, 618612, 573253 (song); 872205 (clacks + long rising whistle); 872204 ('clack' calls); 872203 (harsh creaking calls); 383781 (begging) | Louis Agassiz Fuertes, colour frontispiece in *Bird-Lore* vol. XXIV no. 4 (July-August 1922), facing p. 189, "Boat-tailed Grackle, male/female; Great-tailed Grackle, male/female" (figs. 3-4 are this species), AMNH Library copy, IA `birdlore24nati` leaf n211 |
+
+All xeno-canto, Mexico, quality A, CC BY-NC-SA 4.0 (recordists Manuel Grosselet, Alán Palacios). Eight clips are from
+the Valley of Mexico (Mexico City: Lomas de Bezares, Parque Yecahuitzol in Tláhuac, Parque Ecológico de Xochimilco;
+Estado de México: Parque Espejo de los Lirios, Cuautitlán Izcalli), at 2,200-2,500 m; XC573253 is from Sinaloa. ND,
+CC BY-SA and CC0 were not used. Plate public domain (published 1922 in the USA; Fuertes died 1927). No extra plate.
+Fit band 700-9000 Hz, songbird body (0).
+
+- **Call types weren't checked by listening.** Grouping is from the recordists' labels (most say only "call, song")
+  plus our spectrograms. The sex is given only for XC398613, XC679958, XC573253 (male). The Xochimilco clips
+  (872203-872205) are labelled "uncertain" sex.
+- **Female chatter is missing.** The only female-group clip (XC809474, Tabasco, 20+ females) has steady tones at ~8
+  and ~10 kHz and was dropped, so the preset is mostly male song and calls. No alarm-call clip either: XC265056 is a
+  bird in the hand at a banding station and was not used.
+- **Dropped after download:** XC682582 (song under dense ticking of other birds/insects), XC398611 (clacks over house
+  sparrow chatter), XC181100 (Morelia; clacks in a high noise floor, the type is covered by XC872204), XC623270
+  (Chiapas; steady insect tone at ~4.7 kHz), XC678643 (busy: other grackles, collared dove and house sparrows),
+  XC376266 (roost din, many birds). Their mp3/html stay in `raw/`.
+- **XC872203** has a high broadband noise floor; the calls stand well above it. XC618612 lists a black-chinned sparrow
+  in the background, XC398613 an Audubon's warbler and house sparrow (both faint in the spectrogram).
+- Measured: clacks broadband ~2-8 kHz; rising whistles f0 ~0.8 -> 2 kHz with harmonics to 10-11 kHz; creaking calls
+  f0 ~0.9-1 kHz; tonal song notes ~3.5 kHz; most song energy ~2.3-3.7 kHz.
+- **Plate:** the plate shows the boat-tailed grackle too (figs. 1-2), then treated as the same species
+  (*Megaquiscalus major*); it is credited as such. `bhl_url` empty (BHL blocks scripted access).
+- **Anatomy** is group-level (songbird); no grackle syrinx study was found. Kok (1971, *Condor*) on its vocal
+  behaviour is cited by title only (full text not reachable).
+- Facts paraphrased from Wikipedia (English and Spanish, CC BY-SA), Wehtje (2003), Johnson et al. (2000), Logan
+  (2016), GBIF and the IOC list. Spanish names (zanate, chanate, clarinero) from Spanish Wikipedia.
+
+### House finch (added 2026-11-30, Mexico City batch)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| housefinch | 9 | 1029636 (dawn song), 466481, 428722, 319439 (song); 417550 (song + 'cheep' calls); 306937 ('cheep' calls); 314416 (calls of a female-plumaged bird); 383780, 481875 (begging calls; 383780 also calls and song of a young male) | George G. White in J. Cassin, *Illustrations of the Birds of California, Texas, Oregon, British and Russian America* (1853-56), pl. 13, *Carpodacus familiaris* "The American House Finch", male and female (Univ. of Pittsburgh copy, IA `illustrationsofb00cass` leaf 0154); extra plate in `plates/`: Audubon, *The Birds of America* (Havell) pl. 424, fig. 2 "Crimson-necked Bull-finch, *Pyrrhula frontalis*" (Univ. of Pittsburgh scan via Commons) |
+
+All xeno-canto, central Mexico, quality A, CC BY-NC-SA 4.0, all by Manuel Grosselet: Mexico City (Lomas de Bezares,
+Miguel Hidalgo; 6 clips), Estado de México (Nabor Carrillo, Malinalco) and Tlaxcala de Xicohténcatl, at 1,700-2,500 m.
+ND, CC BY-SA and CC0 were not used. Both plates public domain (White died 1898, Bowen 1856; Audubon 1851, Havell 1878).
+Fit band 1500-8000 Hz, songbird body (0).
+
+- **One recordist.** Every clip is Manuel Grosselet's (he has recorded this species in central Mexico far more than
+  anyone else on xeno-canto); four of them come from the same street in Lomas de Bezares, so some may be the same birds.
+- **Call types weren't checked by listening.** Grouping is from the recordist's labels plus our spectrograms.
+  XC314416 is "female-like bird, may be young?" per the recordist. XC383780 is a young male begging while also
+  calling and singing.
+- **Dropped after download:** XC530765 (song in a high noise floor), XC423359 (Xochimilco; steady band at ~8 kHz),
+  XC459051 (3.5 s call in noise), XC555504 (Oaxaca; dense flock chatter), XC376760 (chipping sparrow trills in the
+  background). Their mp3/html stay in `raw/`.
+- **Background:** XC428722 lists a lesser goldfinch, XC314416 and XC306937 a house sparrow (faint in the spectrograms).
+- Measured: song notes ~2.5-5 kHz (median ~3.5 kHz) with fast sweeps to 8-10 kHz; 'cheep' calls f0 ~2.5-3.5 kHz with
+  partials to ~10 kHz; begging notes ~3-4 kHz.
+- **Plate name:** Cassin's *Carpodacus familiaris* McCall 1852 is a synonym of the house finch; Cassin thought it
+  distinct from Say's *frontalis*, which is the same species. Audubon's *Pyrrhula frontalis* (pl. 424) is the same
+  bird; that plate shows six other species too. `bhl_url` empty (BHL blocks scripted access).
+- **Anatomy** is group-level (songbird); no house-finch syrinx study was found. Badyaev et al. (2008) is cited by title
+  and general finding (abstract not available).
+- Facts paraphrased from Wikipedia (English and Spanish, CC BY-SA), Mennill et al. (2006), Bermúdez-Cuamatzin et al.
+  (2011), Ju et al. (2019), GBIF and the IOC list.
+
+### Inca dove (added 2026-11-30)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| incadove | 10 | 307227 (Mexico City), 1092842, 1031176, 1032123, 623956, 317560 ('no-hope' coo song); 1196438, 940509 (excited 'growl' song); 440842, 621372 (soft 'pup' calls, with song) | D. G. Elliot, *The New and Heretofore Unfigured Species of the Birds of North America* vol. II (1866-69), pl. XXXVII, *Scardafella inca*, "Drawn from Nature by D. G. Elliot", "Bowen & Co. lith. & col. Philada." (IA `newheretoforeun2elli` leaf 41) |
+
+All xeno-canto, quality A, CC BY-NC-SA 4.0 (recordists Manuel Grosselet, Richard E. Webster). Mexico: Mexico City
+(Cantera Oriental, UNAM campus, 2300 m), Oaxaca (2 sites), Veracruz, Colima, Sonora; plus Portal, Arizona (2) and
+Santa Ana NWR, Texas. ND, CC BY-SA and CC0 were not used. Plate public domain (Elliot died 1915).
+
+- **Central Mexico is thin.** Only one quality-A clip comes from central Mexico (XC307227, Mexico City); others from
+  CDMX/Estado de México (Xochimilco, FES Zaragoza, Tlalpizahuac) are quality B and short, so were not used.
+- **Growl song and 'pup' calls come from the north.** No Mexican quality-A clip of them exists except XC440842
+  (Álamos, Sonora: 112 s, soft pups, six background species, best after 1:39). XC1196438 and XC940509 (US) fill in.
+- **Dropped after download:** XC623366 (clean coos but an insect chorus fills 1-2.5 kHz) and XC940508 (noisy, house
+  sparrows, overlapping birds).
+- **Non-vocal sound:** XC621372 ends with the wing rattle of the departing bird; it is not a voice and the model can
+  only roughly match it.
+- **Call types weren't checked by listening.** Grouping from the recordists' labels plus our spectrograms.
+- Measured: coo notes are arched, nearly pure tones at ~0.75-0.95 kHz (pitch differs between birds), 2nd harmonic
+  30-50 dB down; 'pup' notes ~0.35-0.6 kHz. Fit band 300-1600 Hz, dove body (closed-mouth cooer, like the pigeon).
+- **Anatomy:** no Inca-dove-specific syrinx or neck-sac study exists; the closed-beak model comes from pigeons and
+  ring doves (Goller & Larsen 1997; Riede et al. 2016) plus the near-pure tone of the recordings. Johnston (1960), the
+  classic behaviour study, could not be read (no open copy reachable) and is cited as a reference only.
+- Facts paraphrased from Wikipedia (EN, ES; CC BY-SA), the Audubon field guide, Elliot's text and the Riede et al.
+  abstract. Cornell's All About Birds refused scripted access.
+
+### Rufous-backed robin / thrush (added 2026-11-30, Mexico City batch)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| rbrobin | 10 | 314225, 575697, 649586, 419033 (song, Mexico City); 317537 (song, Colima); 802544 (song, Oaxaca coast); 779499, 910222 (plaintive whistle calls); 755630 (alarm calls near fledglings); 448316 (flight call 'ssi') | J. G. Keulemans in Godman & Salvin, *Biologia Centrali-Americana*, Aves vol. IV (plates, 1879-1904), Tab. 3, fig. 1 "Turdus flavirostris" (fig. 2 black catbird), "M. & N. Hanhart imp." (Smithsonian copy, IA `mobotbca_03_04_00` page n18) |
+
+All xeno-canto, Mexico, quality A, CC BY-NC-SA 4.0 (recordists Manuel Grosselet 8, Eric Hough, Richard E. Webster).
+Mexico City (Lomas de Bezares, Coyoacán, Álvaro Obregón, Magdalena Contreras; 2,200-2,600 m), Oaxaca (San Pablo Etla,
+Santa Cruz Huatulco), Colima city and Álamos (Sonora). ND, CC BY-SA and CC0 were not used. Plate public domain
+(Keulemans died 1912). No extra plate. Fit band 1200-8500 Hz, songbird body (0). Endemic to Mexico: AREAS = MX only,
+ENDEMIC.add('rbrobin').
+
+- **Mexico City birds are probably not native.** Wikipedia (and Carbó-Ramírez et al. 2015 for Pachuca) treat the
+  highland city populations as outside the original range, probably from escaped cage birds. Five of the ten clips are
+  from Mexico City, as asked; four are from the native range (Colima, Oaxaca coast, Sonora). San Pablo Etla is near
+  Oaxaca City, which also has a probably introduced population.
+- **Call types weren't checked by listening.** Grouping is from the recordists' labels plus our spectrograms. The
+  hard 'chuk' call isn't clearly in any clip (only busy multi-species Sonora clips list it). XC448316 (flight call) is
+  2 s, extracted by the recordist from a longer recording; the bird was not seen.
+- **Look-alike background:** XC575697 and XC910222 list a blue mockingbird in the background, a good singer; the
+  spectrograms show no obvious second voice, but check by ear.
+- **Dropped after download:** XC417184 (song under other birds), XC327514 (Morelos; steady insect tones at ~5 and
+  ~8 kHz), XC317534 (faint; high sweeps of another bird), XC713001 (one whistle in noise), XC906446 (busy background),
+  XC645565 (quality B, faint ticks), XC592980 (quality B; its XC page failed to download), XC448277 (six background
+  species), XC552291 (echo from buildings, per the recordist; XC910222 covers the whistle). XC707929's audio failed to
+  download. Their mp3/html stay in `raw/`.
+- Measured: song mostly ~1.6-3.4 kHz (median ~2.1-2.6 kHz) with high thin notes to 8-10 kHz; whistle call ~3 ->
+  2.3 kHz with harmonics; alarm down-slurs ~3.5 -> 2 kHz; flight call ~7-8 kHz.
+- **Plate name:** lettered *Turdus flavirostris* (Swainson's name), identified as *T. rufopalliatus* on Wikimedia
+  Commons. `bhl_url` empty (BHL blocks scripted access).
+- **No voice or syrinx study** of this species was found, so SCIENCE_BIRD is empty and anatomy is group-level.
+- Facts paraphrased from Wikipedia (English and Spanish, CC BY-SA), Carbó-Ramírez et al. (2015, via Wikipedia), GBIF and
+  the IOC list.
+
+### Curve-billed thrasher / cuitlacoche (added 2026-11-30, Mexico City batch)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| thrasher | 9 | 927851, 1107040, 611110, 1091249 (song); 620781 (song with mimicry of thick-billed kingbird); 818080, 678344, 554910 ('whit-wheet' calls); 593444 (calls + dawn song) | Louis Agassiz Fuertes, colour frontispiece in *Bird-Lore* vol. XVIII no. 5 (Sept-Oct 1916), facing p. 289, fig. 4 "Curve-billed Thrasher" (with Sennett's, San Lucas and Bendire's thrashers), AMNH Library copy, IA `birdlore18nati` leaf n321 |
+
+All xeno-canto, Mexico, quality A, CC BY-NC-SA 4.0 (recordists Manuel Grosselet 5, Alán Palacios, David Ruíz Domínguez,
+Jules Evens, Richard E. Webster). Mexico City area (Iztapalapa; Volcán El Pino on the Estado de México border, 2,700 m),
+Michoacán (Morelia), Jalisco (Chapala) and Oaxaca (Teotitlán del Valle, San Agustín Etla, Oaxaca City, San Miguel Peras).
+All in the eastern group (nominate *curvirostre* / *celsum*), none from the western *palmeri* group. ND, CC BY-SA and
+CC0 were not used. Plate public domain (published 1916 in the USA; Fuertes died 1927). No extra plate.
+Fit band 1200-8000 Hz, songbird body (0).
+
+- **Few central-Mexico song clips.** xeno-canto has only call clips from Mexico City; the songs come from Oaxaca,
+  Jalisco and Michoacán (same subspecies group). XC620288 (Toluca, CC BY-NC, no sound type) was downloaded and dropped:
+  its flat buzzy blocks at 2-4 kHz don't look like this species' song.
+- **Call types weren't checked by listening.** Grouping is from the recordists' labels plus our spectrograms. The
+  'whit-wheet' is clear in XC818080 (two steep up-sweeps ~1.5 -> 6 kHz). XC678344 has other birds' notes between the
+  calls (none listed); XC554910 has faint steady insect bands at ~3 and ~5.5 kHz; XC593444 lists a rooster.
+- **Mimicry:** only XC620781 names a copied species (thick-billed kingbird, per the recordist).
+- **Dropped after download:** XC620288 (above), XC537438 and XC1025821 (Oaxaca calls under steady insect tones).
+  Their mp3/html stay in `raw/`.
+- Measured: whit-wheet ~1.5-6 kHz; song mostly ~2-4.5 kHz (median ~2.8-3.4 kHz), sweeps to 8-10 kHz.
+- **Names:** cuicacoche piquicurvo (Spanish Wikipedia); 'cuitlacoche' is the popular name used in central Mexico (as
+  given in the brief; no written source was checked). TAXONOMY 'original' (*Orpheus curvirostris* Swainson, 1827) is
+  from memory, not checked against Swainson's paper (Philos. Mag. n.s. 1: 364-369, DOI 10.1080/14786442708674330).
+- **Anatomy:** no syrinx study of this species; MODEL_NOTES and info.json use the brown thrasher studies (Suthers,
+  Goller & Hartley 1994, 1996; the 1996 paper cited by title only).
+- `bhl_url` empty (BHL blocks scripted access). Tweit (Birds of the World) cited by title only.
+- Facts paraphrased from Wikipedia (English and Spanish, CC BY-SA), Suthers et al. (1994), GBIF and the IOC list.
+
+### Monk parakeet (added 2026-11-30)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| monkparakeet | 9 | native range: 829481, 620674, 391507 (nest/colony chatter); 824384 (calls, flight calls); 196520 (duet); 823442 (flight calls); feral Mexico City: 682586, 631973, 755161 (calls) | J. Barraband in F. Levaillant, *Histoire naturelle des perroquets* vol. I (1801), pl. 38, "La Perruche souris", "Barraband pinx.", "De l'Imprimerie de Langlois" (IA `mobot31753003742951` leaf 152) |
+
+All xeno-canto, quality A, CC BY-NC-SA 4.0 (recordists Bernard Bousquet, Meena Haribal, Barry Edmonston, Gabriel Rosa,
+Guy Kirwan, Manuel Grosselet). Native range: Argentina (Córdoba x2, Entre Ríos, Salta), Brazil (Rio Grande do Sul,
+Pantanal of Mato Grosso do Sul). Feral: Iztapalapa, Mexico City (2200 m), free-flying birds. ND, CC BY-SA and CC0 were
+not used. Plate public domain (Barraband died 1809).
+
+- **Mixed origins on purpose:** 6 native + 3 Mexico City clips. Feral populations have their own call dialects
+  (Smeele et al. 2023), so the preset averages over native and Mexico City birds.
+- **Dropped after download:** XC1001665 (labelled song, dominated by other sounds), XC620638 (wild mimicry of other
+  species), XC369811 (steady hum band and noise), XC308348 (Santa Catarina coast, probably outside the native range).
+- **XC755161:** the soft, slurred notes between the parakeet's calls are probably the lesser goldfinch listed in the
+  background; only the loud harsh calls are the parakeet's.
+- **Dense flock clips:** XC829481, XC391507 and XC620674 hold many birds calling at once; XC196520 is two birds.
+- **No alarm call** from the native range at quality A (the alarm clips found are Chilean, Spanish or Brazilian-coast
+  feral birds).
+- **Call types weren't checked by listening.** Grouping from the recordists' labels plus our spectrograms.
+- Measured: harsh pulsed harmonic stacks, partials ~0.8 kHz apart, most energy ~2.5-4.5 kHz, up to 7-8 kHz. Fit band
+  600-8000 Hz, parrot body (Beckers et al. 2004; Ohms et al. 2012, both on this species).
+- **Plate:** Barraband's bird has a bluish-grey breast; wild birds are pale pearl-grey. The LOOK follows the published
+  plumage. Levaillant's text says he knew only one, talking, captive bird at the Cape of Good Hope.
+- Facts paraphrased from Wikipedia (EN, ES; CC BY-SA), Levaillant's text and the cited abstracts.
+
+### Cassin's kingbird (added 2026-11-30)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| kingbird | 10 | 687846, 687845 (calls, Mexico City); 1191198, 537964 (calls, Oaxaca); 896639, 624271, 565884 (dawn song / song, Oaxaca); 1034110 (alarm, Arizona); 1034117 (flight display, New Mexico); 1034116 (dusk 'vesper' calls, New Mexico) | S. F. Baird, J. Cassin & G. N. Lawrence, *The Birds of North America*, Atlas (1860), pl. 48, *Tyrannus vociferans*, lettered "United States & Mexican Boundary. Birds Pl. X." (IA `birdsofnorthamer1860bair` leaf 215) |
+
+All xeno-canto, quality A, CC BY-NC-SA 4.0 (recordists Manuel Grosselet, Richard E. Webster). Mexico City
+(Iztapalapa, 2200 m), Oaxaca valley (San Agustín Etla, Teotitlán del Valle; 1700-1800 m), Arizona, New Mexico.
+ND, CC BY-SA and CC0 were not used. Plate public domain (1859/1860).
+
+- **Central Mexico covered:** two quality-A call clips from Mexico City; songs come from the Oaxaca highlands.
+  The species was described from Temascaltepec, State of Mexico (type locality).
+- **Dropped after download:** XC620778 (second pre-dawn song bout from the same site as XC896639).
+- **US clips for rarer call types:** alarm (XC1034110, yellow warbler and other birds later in the clip), flight
+  display (XC1034117, a steady tone near 2 kHz runs under it; two whirring sounds may be wings) and dusk calls
+  (XC1034116, sparse).
+- XC537964 was normalised and filtered by the recordist; XC624271 holds at least two birds.
+- **Call types weren't checked by listening.** Grouping from the recordists' labels plus our spectrograms.
+- Measured: arched harsh notes, f0 ~1.5-3 kHz, harmonics to 6-7 kHz. Fit band 1000-7000 Hz.
+- **Body:** songbird model (body 0) as for the piha, although this is a suboscine (tyrant flycatcher): the kiskadee
+  study (Amador et al. 2008) shows pitch driven by air-sac pressure, not syrinx muscles; Carol's two-sided control is
+  a fitting aid here, not anatomy. No syrinx study of this species exists.
+- **Plate:** artist and lithographer are not lettered on this copy; the crown patch, normally hidden, is shown
+  raised and yellow. A former owner pencilled "Cassin's Flycatcher" under the name.
+- Facts paraphrased from Wikipedia (EN, ES; CC BY-SA), the Audubon field guide and the cited abstracts.
+
+### White-winged dove (added 2026-11-30)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| wwdove | 11 | 878988, 782416, 732626, 915046, 1084260 (song, Oaxaca highlands); 1000296 (song, Chihuahua); 1085857 (song, Arizona); 1010599 (calls to a fledgling); 1106379, 660907 (song, display coos, rough calls); 1196455 (aggressive pursuit calls) | George Edwards, *A Natural History of Uncommon Birds* Part II (1747), pl. 76, "The Brown Indian Dove", signed "G. Edwards 1746" (IA `naturalhistoryu00EdwaA` leaf 265) - the figure Linnaeus cited for *Columba asiatica* |
+
+All xeno-canto, quality A, CC BY-NC-SA 4.0 (recordists Manuel Grosselet, Barry Edmonston, Scott Crabtree, Bill Pyle,
+Richard E. Webster). Mexico: Oaxaca (5 sites, 1600-1900 m), Chihuahua, Jalisco, Baja California; plus Arizona (2) and
+Texas. ND, CC BY-SA and CC0 were not used. Plate public domain (Edwards died 1773).
+
+- **No central-Mexico clips.** No quality-A recording exists from Mexico City, Estado de México, Puebla, Hidalgo or
+  Morelos (two Puebla clips are quality B); the Oaxaca valley clips are the nearest highland birds.
+- **Dropped after download:** XC566607 (faint, only a few songs) and XC573488 (low rumble and insects under the song).
+- **Rough calls:** XC1196455, XC1106379 (from ~2:05) and XC660907 (after 1:31) hold rough harmonic coos with partials
+  to ~2 kHz, unlike the near-pure song. Whether they are given with the bill open is not documented.
+- **Non-vocal sounds:** wing-clapping (XC1106379, 0:55-2:05) and wing flicks (XC1196455) are in the clips.
+- XC732626 has insect pulses near 2.3 kHz (above the fit band). XC1085857 has some wind. XC660907 is long (3 min) with
+  several birds and other species singing.
+- **Call types weren't checked by listening.** Grouping from the recordists' labels plus our spectrograms.
+- Measured: song coos ~0.55-0.75 kHz, 2nd harmonic 35-50 dB down; rough calls f0 ~0.5-0.65 kHz with partials to
+  ~2 kHz. Fit band 300-2000 Hz, dove body (closed-mouth cooer, like the pigeon).
+- **Anatomy:** no species-specific syrinx study; the closed-beak model comes from pigeons and ring doves.
+- **Plate:** Edwards' bird has a yellowish head and neck and only a narrow white wing edge; it was a live captive
+  "from the East Indies" (in fact West Indian). The LOOK uses the published plumage, checked against the plate.
+- Facts paraphrased from Wikipedia (EN, ES; CC BY-SA), Edwards' text and the Riede et al. abstract.
+
+### Golden eagle (added 2026-11-30)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| goldeneagle | 10 | 860990, 453324 (alarm); 449077, 341722, 462030 (adult calls: contact call, male, pair at mating); 605650 (juvenile flight calls); 504830 (female and chick in nest); 504831, 449079, 929303 (begging) | J. J. Audubon, *The Birds of America* (Havell), vol. II pl. 181 "Golden Eagle", *Aquila chrysaetos*, female adult with a northern hare (Havell 1833), University of Pittsburgh scan via Wikimedia Commons |
+
+All xeno-canto, CC BY-NC-SA 4.0, quality A except XC341722 and XC462030 (B). Sweden 4, France 2, Romania 2, Finland,
+Norway. Recordists Vaslin Matthieu, Lars Edenius, Patrik Aberg, Tero Linjama, Stein O. Nilsen, Luc Souret, Stelian
+Bodnari. Plate public domain (Audubon died 1851). Fit band 900-6000 Hz, open-mouth non-songbird body (1). No extra plate.
+
+- **No American clips.** The brief preferred Americas recordings, but every US/Canada clip on XC is quality C-E and
+  faint or noisy (XC70431 and XC416762 were fetched and dropped: SNR ~5 and ~12 dB, other birds); there are none from
+  Mexico. The voice is the same species everywhere as far as is known, but the American subspecies (canadensis) was not
+  checked separately.
+- **Mexico's bird:** cited to SEMARNAT ("Aguila real: al rescate de un simbolo patrio", 2016: since colonial times
+  *Aquila chrysaetos* is taken to be the bird on the flag) and CONANP (2018). The same SEMARNAT page reports the
+  debate that the Mexica eagle may have been a crested caracara (see data/caracara).
+- **Dropped:** XC710018 (zoo bird, honey buzzard in background), XC747421 (zoo, B, clicks), XC876891 (low SNR, a
+  collage), XC462017 (female advertising calls, B, faint, SNR ~7 dB), XC1045328 and XC753804 (more of the same Swedish
+  begging series). Their mp3/html stay in `raw/`.
+- **Background:** XC453324 has a willow tit's buzzy calls (~3.5-5 kHz) between the eagle's notes. XC462030 has camera
+  clicks and handling noise in its first seconds (recordist's remark). XC860990 lists chaffinch and flies.
+- **Call types weren't checked by listening.** Begging dominates the good recordings (young eagles are noisy, adults
+  quiet). The Montana call names ('seeir', 'pssa', 'skonk', 'wonk' ...) could not be matched to our clips.
+- **Measured** (own spectrograms): adult alarm/contact calls rise to ~5-5.5 kHz then fall in notes with a harmonic
+  stack on ~1.3-1.9 kHz; male yelps strongest ~1.2-1.9 kHz; juvenile flight/begging calls ~1.6-2.4 kHz (harmonics
+  ~1.1 kHz apart); a small chick's begging whistle ~3.7 kHz. No eagle syrinx study was found.
+- Facts paraphrased from Wikipedia (CC BY-SA), the Audubon Field Guide, SEMARNAT, CONANP, GBIF and the IOC list.
+
+### Crested caracara (added 2026-11-30)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| caracara | 10 | 379558, 1184611, 502291, 910987, 460777, 288252 (rattles); 177275 (aggressive calls at a carcass); 1187040 (call series); 361501, 568420 (begging) | J. J. Audubon, *The Birds of America* (Havell), vol. II pl. 161 "Brasilian Caracara Eagle", *Polyborus vulgaris* (Havell 1833), University of Pittsburgh scan via Wikimedia Commons |
+
+All xeno-canto, CC BY-NC-SA 4.0, quality A except XC910987, XC460777, XC177275, XC568420 (B). All from the northern
+population (cheriway): Mexico 4 (Oaxaca 3, Sonora), USA/Florida 4, Venezuela, Colombia. Recordists Paul Marvin, Manuel
+Grosselet, Richard E. Webster, Eduardo and Fernando Freitez Gassan, Carlos Delgado (JUMABITA), Bruce Lagerquist.
+Plate public domain (Audubon died 1851). Fit band 600-6000 Hz, open-mouth non-songbird body (1). No extra plate.
+
+- **Taxonomy:** IOC v15.2 lumps Northern Crested Caracara (*C. cheriway*) into *Caracara plancus*, "Crested Caracara"
+  (SACC 878, NACC 2021-B-2, Chesser et al. 2021); GBIF agrees. We use *C. plancus* but recordings only from the
+  northern birds (Mexico, Central America, USA, northern South America) to match the Mexican bird.
+- **Aztec-codex argument:** cited to Wikipedia (Rafael Martin del Campo, 1960, identified the eagle of the
+  pre-Hispanic codex as the caracara, 'quebrantahuesos') and SEMARNAT 2016 (some ornithologists and historians argue
+  the Mexica cuauhtli was the caracara, replaced by the heraldic golden eagle). Martin del Campo's own paper was not
+  found or read.
+- **Dropped:** XC1176753 (B, noisy, other birds), XC1184610 (weak, four background species), XC364320 (Honduras, faint),
+  XC520166 (low SNR), XC257387 (Ecuador, mostly clicks). Their mp3/html stay in `raw/`. Few quality-A clips exist
+  for Mexico/Central America (4 A, mostly with background birds), so four B clips were taken.
+- **Background:** XC1184611 has a great kiskadee and groove-billed ani; XC502291 several small birds faintly; XC177275
+  grackle, mockingbird and black vulture; XC460777 gallinule and warbler; XC568420 a steady hum band; XC288252 was
+  amplified (mic clicks removed by the recordist).
+- **Call types weren't checked by listening.** XC "song" (XC288252, XC1187040) is taken as rattles / a call series.
+  XC1187040's high stacked notes (~5 kHz) may come from a second bird. The rattle's pulse mechanism is unknown.
+- **Measured** (own spectrograms): rattles broadband ~0.6-7 kHz, strongest ~0.7-1 and 2-3.5 kHz; aggressive notes
+  ~1-2 kHz; begging notes ~2.8-3.6 kHz.
+- Facts paraphrased from Wikipedia (CC BY-SA), the Audubon Field Guide, SEMARNAT, GBIF and the IOC list.
