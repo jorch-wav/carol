@@ -17,29 +17,32 @@ const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
 const REGIONS = ['Australia and New Zealand', 'Europe and Asia', 'The Americas', 'Africa'];
 export const HABITATS = {
-  tasmania: { name: 'Tasmanian forest', region: 'Australia and New Zealand', amb: 'breeze', acoustics: 'forest', birds: ['currawong', 'greenrosella', 'duskyrobin', 'yellowwattlebird', 'fairywren', 'shrikethrush', 'whistler', 'blackcockatoo'] },
-  garden: { name: 'Australian garden', region: 'Australia and New Zealand', amb: 'town', acoustics: 'city', birds: ['magpie', 'wattlebird', 'lorikeet', 'wagtail', 'fairywren', 'kookaburra', 'galah'] },
-  bush: { name: 'Eastern bush', region: 'Australia and New Zealand', amb: 'creek', acoustics: 'forest', birds: ['lyrebird', 'whipbird', 'bellminer', 'kookaburra', 'shrikethrush', 'whistler', 'butcherbird', 'rosella'] },
-  parrots: { name: 'Parrot flock', region: 'Australia and New Zealand', amb: 'cicadas', acoustics: 'open', birds: ['cockatoo', 'galah', 'lorikeet', 'rosella', 'gangang', 'blackcockatoo', 'greenrosella'] },
-  night: { name: 'Night', region: 'Australia and New Zealand', amb: 'night', acoustics: 'forest', birds: ['boobook', 'frogmouth', 'curlew'] },
+  tasmania: { name: 'Tasmanian bush', region: 'Australia and New Zealand', amb: 'breeze', acoustics: 'forest', birds: ['currawong', 'greenrosella', 'duskyrobin', 'yellowwattlebird', 'fairywren', 'shrikethrush', 'whistler', 'blackcockatoo'] },
+  garden: { name: 'Aussie backyard', region: 'Australia and New Zealand', amb: 'town', acoustics: 'city', birds: ['magpie', 'wattlebird', 'lorikeet', 'wagtail', 'fairywren', 'kookaburra', 'galah', 'piedcurrawong', 'noisyminer', 'silvereye', 'magpielark'] },
+  melbourne: { name: 'Melbourne morning', region: 'Australia and New Zealand', amb: 'town', acoustics: 'city', birds: ['magpie', 'noisyminer', 'wattlebird', 'littlewattlebird', 'lorikeet', 'magpielark', 'blackbird', 'raven', 'spotteddove', 'myna', 'starling', 'sparrow', 'silvereye', 'piedcurrawong', 'cockatoo'] },
+  street: { name: 'City street', region: 'Australia and New Zealand', amb: 'town', acoustics: 'city', birds: ['myna', 'sparrow', 'starling', 'noisyminer', 'spotteddove', 'piedcurrawong', 'pigeon', 'magpie', 'magpielark', 'lorikeet', 'wattlebird'] },
+  bush: { name: 'Fern gully', region: 'Australia and New Zealand', amb: 'creek', acoustics: 'forest', birds: ['lyrebird', 'whipbird', 'bellminer', 'kookaburra', 'shrikethrush', 'whistler', 'butcherbird', 'rosella'] },
+  parrots: { name: 'Parrot roost', region: 'Australia and New Zealand', amb: 'cicadas', acoustics: 'open', birds: ['cockatoo', 'galah', 'lorikeet', 'rosella', 'gangang', 'blackcockatoo', 'greenrosella'] },
+  night: { name: 'Bush at night', region: 'Australia and New Zealand', amb: 'night', acoustics: 'forest', birds: ['boobook', 'frogmouth', 'curlew'] },
   nz: { name: 'New Zealand bush', region: 'Australia and New Zealand', amb: 'drizzle', acoustics: 'forest', birds: ['tui'] },
   outback: { name: 'Outback waterhole', region: 'Australia and New Zealand', amb: 'cicadas', acoustics: 'open', birds: ['zebrafinch', 'budgie', 'galah', 'butcherbird', 'wagtail'] },
-  europe: { name: 'European garden', region: 'Europe and Asia', amb: 'breeze', acoustics: 'city', birds: ['robin', 'blackbird', 'nightingale', 'cuckoo', 'pigeon'] },
-  euronight: { name: 'European night wood', region: 'Europe and Asia', amb: 'night', acoustics: 'forest', birds: ['tawnyowl', 'nightingale'] },
-  canaries: { name: 'Canary Islands', region: 'Europe and Asia', amb: 'breeze', acoustics: 'canyon', birds: ['canary', 'blackbird', 'robin'] },
-  coast: { name: 'Seaside', region: 'Europe and Asia', amb: 'surf', acoustics: 'open', birds: ['gull'] },
-  japan: { name: 'Japanese spring wood', region: 'Europe and Asia', amb: 'creek', acoustics: 'forest', birds: ['uguisu'] },
-  america: { name: 'North American woods', region: 'The Americas', amb: 'breeze', acoustics: 'forest', birds: ['woodthrush', 'cardinal', 'mockingbird', 'hawk'] },
-  lake: { name: 'Northern lake at dusk', region: 'The Americas', amb: 'night', acoustics: 'wetland', birds: ['loon', 'woodthrush'] },
-  rainforest: { name: 'Tropical rainforest', region: 'The Americas', amb: 'cicadas', acoustics: 'forest', birds: ['piha', 'quetzal'] },
-  cdmx: { name: 'Mexico City park', region: 'The Americas', amb: 'town', acoustics: 'city', birds: ['zanate', 'housefinch', 'incadove', 'rbrobin', 'thrasher', 'monkparakeet', 'kingbird', 'wwdove'] },
-  highlands: { name: 'Mexican highlands', region: 'The Americas', amb: 'wind', acoustics: 'canyon', birds: ['goldeneagle', 'caracara', 'thrasher', 'kingbird', 'rbrobin', 'wwdove'] },
-  africa: { name: 'African river', region: 'Africa', amb: 'creek', acoustics: 'wetland', birds: ['fisheagle', 'hadada'] },
+  europe: { name: 'European spring garden', region: 'Europe and Asia', amb: 'breeze', acoustics: 'city', birds: ['robin', 'blackbird', 'nightingale', 'cuckoo', 'pigeon'] },
+  euronight: { name: 'Moonlit wood', region: 'Europe and Asia', amb: 'night', acoustics: 'forest', birds: ['tawnyowl', 'nightingale'] },
+  canaries: { name: 'Canary Islands ravine', region: 'Europe and Asia', amb: 'breeze', acoustics: 'canyon', birds: ['canary', 'blackbird', 'robin'] },
+  coast: { name: 'Harbour and gulls', region: 'Europe and Asia', amb: 'surf', acoustics: 'open', birds: ['gull'] },
+  japan: { name: 'Spring in Japan', region: 'Europe and Asia', amb: 'creek', acoustics: 'forest', birds: ['uguisu'] },
+  america: { name: 'Eastern woodland', region: 'The Americas', amb: 'breeze', acoustics: 'forest', birds: ['woodthrush', 'cardinal', 'mockingbird', 'hawk'] },
+  lake: { name: 'Loon lake at dusk', region: 'The Americas', amb: 'night', acoustics: 'wetland', birds: ['loon', 'woodthrush'] },
+  rainforest: { name: 'Rainforest canopy', region: 'The Americas', amb: 'cicadas', acoustics: 'forest', birds: ['piha', 'quetzal'] },
+  cdmx: { name: 'City park, CDMX', region: 'The Americas', amb: 'planes', acoustics: 'city', birds: ['zanate', 'housefinch', 'incadove', 'rbrobin', 'thrasher', 'monkparakeet', 'kingbird', 'wwdove'] },
+  backyard: { name: 'CDMX rooftops', region: 'The Americas', amb: 'planes', acoustics: 'city', birds: ['zanate', 'housefinch', 'collareddove', 'incadove', 'monkparakeet', 'vermilion', 'bewickswren', 'towhee', 'goldfinch', 'hummingbird', 'blackphoebe', 'rbrobin', 'kingbird', 'sparrow'] },
+  highlands: { name: 'Mexican high country', region: 'The Americas', amb: 'wind', acoustics: 'canyon', birds: ['goldeneagle', 'caracara', 'thrasher', 'kingbird', 'rbrobin', 'wwdove'] },
+  africa: { name: 'African riverbank', region: 'Africa', amb: 'creek', acoustics: 'wetland', birds: ['fisheagle', 'hadada'] },
 };
 // background sounds: all synthesised (filtered noise and tones), so none of them has a bird in it
 export const AMBIENCES = {
-  breeze: 'Breeze in leaves', wind: 'Strong wind', creek: 'Creek', rain: 'Rain', drizzle: 'Drips after rain',
-  surf: 'Ocean surf', cicadas: 'Summer cicadas', night: 'Night insects', town: 'Distant town', off: 'None',
+  breeze: 'Soft breeze', wind: 'Gusty wind', creek: 'Running creek', rain: 'Steady rain', drizzle: 'After the rain',
+  surf: 'Ocean waves', cicadas: 'Summer cicadas', night: 'Crickets at night', town: 'Distant traffic', planes: 'City sky, planes overhead', off: 'Silence',
 };
 // how sound carries: the room's echo, and how much distance dulls a call (hf)
 export const ACOUSTICS = {
@@ -610,6 +613,7 @@ export class Scene {
     const cur = this.ambLayers.base;
     if (cur && cur.kind !== kind) {   // crossfade out the old one
       cur.out.gain.setTargetAtTime(0, ctx.currentTime, 0.4);
+      (cur.timers || []).forEach((t) => clearTimeout(t));
       setTimeout(() => { try { cur.nodes.forEach((n) => n.stop && n.stop()); cur.out.disconnect(); } catch {} }, 2500);
       delete this.ambLayers.base;
     }
@@ -689,8 +693,46 @@ function buildAmbience(ctx, kind) {
       chain(src(pink), filt('bandpass', 700, 0.8), gain(0.06));
       break;
     }
+    case 'planes': {   // big-city air: moving air and a far traffic hum, and now and then a plane passing over
+      const g = gain(0.5); chain(src(brown), filt('lowpass', 220), g); lfo(0.025, 0.15, g.gain);
+      const air = gain(0.3), lp = filt('lowpass', 1100); chain(src(pink), lp, air); lfo(0.06, 0.15, air.gain); lfo(0.09, 300, lp.frequency);
+      chain(src(pink), filt('bandpass', 650, 0.7), gain(0.05));
+      // the first plane soon, then one every 1-3 minutes
+      const timers = [];
+      const next = (wait) => timers.push(setTimeout(() => { flyover(ctx, out); next(60000 + Math.random() * 120000); }, wait));
+      next(6000 + Math.random() * 14000);
+      return { kind, out, nodes, timers };
+    }
   }
   return { kind, out, nodes };
+}
+
+/** A plane passing overhead (25-45 s): jet roar swelling from far off and fading away, getting brighter as it
+ *  comes close; a turbine whine that drops in pitch as it passes (Doppler); a low rumble; moving across the sky. */
+export function flyover(ctx, dest) {
+  const t0 = ctx.currentTime + 0.1, dur = 25 + Math.random() * 20, mid = t0 + dur * (0.45 + 0.1 * Math.random()), end = t0 + dur;
+  const dir = Math.random() < 0.5 ? -1 : 1, peak = 0.35 + 0.35 * Math.random();
+  const pan = ctx.createStereoPanner(); pan.pan.setValueAtTime(-0.9 * dir, t0); pan.pan.linearRampToValueAtTime(0.9 * dir, end);
+  const env = ctx.createGain(); env.gain.setValueAtTime(peak * 0.004, t0);
+  env.gain.exponentialRampToValueAtTime(peak, mid); env.gain.exponentialRampToValueAtTime(peak * 0.002, end - 0.5); env.gain.linearRampToValueAtTime(0, end);
+  env.connect(pan).connect(dest);
+  const stops = [];
+  const noise = (kind) => { const s = ctx.createBufferSource(); s.buffer = noiseBuffer(ctx, kind); s.loop = true; s.start(t0, Math.random() * 5); s.stop(end + 0.2); stops.push(s); return s; };
+  // the roar: dull far away, brighter overhead
+  const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.5;
+  lp.frequency.setValueAtTime(250, t0); lp.frequency.exponentialRampToValueAtTime(1800, mid); lp.frequency.exponentialRampToValueAtTime(220, end);
+  const roar = ctx.createGain(); roar.gain.value = 6; noise('brown').connect(lp); noise('pink').connect(lp); lp.connect(roar).connect(env);
+  // the rumble underneath
+  const lo = ctx.createBiquadFilter(); lo.type = 'lowpass'; lo.frequency.value = 110;
+  const rum = ctx.createGain(); rum.gain.value = 5; noise('brown').connect(lo).connect(rum).connect(env);
+  // the turbine whine, falling in pitch as the plane goes past
+  const f0 = 1800 + Math.random() * 1400, osc = ctx.createOscillator(); osc.type = 'sawtooth';
+  osc.frequency.setValueAtTime(f0 * 1.07, t0); osc.frequency.setValueAtTime(f0 * 1.06, mid - dur * 0.12);
+  osc.frequency.linearRampToValueAtTime(f0 * 0.94, mid + dur * 0.12); osc.frequency.setValueAtTime(f0 * 0.94, end);
+  const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 14; bp.frequency.value = f0;
+  const whine = ctx.createGain(); whine.gain.setValueAtTime(0.0005, t0); whine.gain.exponentialRampToValueAtTime(0.13, mid); whine.gain.exponentialRampToValueAtTime(0.0005, end);
+  osc.connect(bp).connect(whine).connect(pan); osc.start(t0); osc.stop(end + 0.2); stops.push(osc);
+  setTimeout(() => { try { pan.disconnect(); } catch {} }, (dur + 1) * 1000);
 }
 
 /** The echo of a kind of place, made from shaped noise: forest (dense, dark), open (almost dry), canyon (distinct
