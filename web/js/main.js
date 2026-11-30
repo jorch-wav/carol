@@ -75,6 +75,8 @@ class App {
     const shared = this.readShareLink();
     const first = this.index.find((b) => b.id === 'magpie') ? 'magpie' : this.index[0].id;
     await this.loadBird(shared ? shared.bird : this.index.find((b) => b.id === last) ? last : first);
+    // a scene shared by link (?scene=...): open the SCENE tab with it
+    if (this.scene.readLink()) { this.playbar.open(true); this.playbar.setTab('scene'); }
     if (shared) this.applyTweaks(shared.t, true);
     this.setView(this.view);
     this.playbar.syncScale();
