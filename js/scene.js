@@ -10,15 +10,26 @@ const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 const ls = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 
 export const HABITATS = {
-  tasmania: { name: 'Tasmanian forest', amb: 'breeze', birds: ['currawong', 'greenrosella', 'duskyrobin', 'yellowwattlebird', 'fairywren', 'shrikethrush', 'whistler', 'blackcockatoo'] },
-  garden: { name: 'Australian garden', amb: 'town', birds: ['magpie', 'wattlebird', 'lorikeet', 'wagtail', 'fairywren', 'kookaburra', 'galah'] },
-  bush: { name: 'Eastern bush', amb: 'creek', birds: ['lyrebird', 'whipbird', 'bellminer', 'kookaburra', 'shrikethrush', 'whistler', 'butcherbird', 'rosella'] },
-  parrots: { name: 'Parrot flock', amb: 'cicadas', birds: ['cockatoo', 'galah', 'lorikeet', 'rosella', 'gangang', 'blackcockatoo', 'greenrosella'] },
-  night: { name: 'Night', amb: 'night', birds: ['boobook', 'frogmouth', 'curlew'] },
-  nz: { name: 'New Zealand bush', amb: 'drizzle', birds: ['tui'] },
-  europe: { name: 'European garden', amb: 'breeze', birds: ['robin', 'pigeon'] },
+  tasmania: { name: 'Tasmanian forest', region: 'Australia and New Zealand', amb: 'breeze', birds: ['currawong', 'greenrosella', 'duskyrobin', 'yellowwattlebird', 'fairywren', 'shrikethrush', 'whistler', 'blackcockatoo'] },
+  garden: { name: 'Australian garden', region: 'Australia and New Zealand', amb: 'town', birds: ['magpie', 'wattlebird', 'lorikeet', 'wagtail', 'fairywren', 'kookaburra', 'galah'] },
+  bush: { name: 'Eastern bush', region: 'Australia and New Zealand', amb: 'creek', birds: ['lyrebird', 'whipbird', 'bellminer', 'kookaburra', 'shrikethrush', 'whistler', 'butcherbird', 'rosella'] },
+  parrots: { name: 'Parrot flock', region: 'Australia and New Zealand', amb: 'cicadas', birds: ['cockatoo', 'galah', 'lorikeet', 'rosella', 'gangang', 'blackcockatoo', 'greenrosella'] },
+  night: { name: 'Night', region: 'Australia and New Zealand', amb: 'night', birds: ['boobook', 'frogmouth', 'curlew'] },
+  nz: { name: 'New Zealand bush', region: 'Australia and New Zealand', amb: 'drizzle', birds: ['tui'] },
+  outback: { name: 'Outback waterhole', region: 'Australia and New Zealand', amb: 'cicadas', birds: ['zebrafinch', 'budgie', 'galah', 'butcherbird', 'wagtail'] },
+  europe: { name: 'European garden', region: 'Europe and Asia', amb: 'breeze', birds: ['robin', 'blackbird', 'nightingale', 'cuckoo', 'pigeon'] },
+  euronight: { name: 'European night wood', region: 'Europe and Asia', amb: 'night', birds: ['tawnyowl', 'nightingale'] },
+  canaries: { name: 'Canary Islands', region: 'Europe and Asia', amb: 'breeze', birds: ['canary', 'blackbird', 'robin'] },
+  coast: { name: 'Seaside', region: 'Europe and Asia', amb: 'surf', birds: ['gull'] },
+  japan: { name: 'Japanese spring wood', region: 'Europe and Asia', amb: 'creek', birds: ['uguisu'] },
+  america: { name: 'North American woods', region: 'The Americas', amb: 'breeze', birds: ['woodthrush', 'cardinal', 'mockingbird', 'hawk'] },
+  lake: { name: 'Northern lake at dusk', region: 'The Americas', amb: 'night', birds: ['loon', 'woodthrush'] },
+  rainforest: { name: 'Tropical rainforest', region: 'The Americas', amb: 'cicadas', birds: ['piha', 'quetzal'] },
+  cdmx: { name: 'Mexico City park', region: 'The Americas', amb: 'town', birds: ['zanate', 'housefinch', 'incadove', 'rbrobin', 'thrasher', 'monkparakeet', 'kingbird', 'wwdove'] },
+  africa: { name: 'African river', region: 'Africa', amb: 'creek', birds: ['fisheagle', 'hadada'] },
 };
 // background sounds: all synthesised (filtered noise and tones), so none of them has a bird in it
+const REGIONS = ['Australia and New Zealand', 'Europe and Asia', 'The Americas', 'Africa'];
 export const AMBIENCES = {
   breeze: 'Breeze in leaves', wind: 'Strong wind', creek: 'Creek', rain: 'Rain', drizzle: 'Drips after rain',
   surf: 'Ocean surf', cicadas: 'Summer cicadas', night: 'Night insects', town: 'Distant town', off: 'None',
@@ -35,23 +46,31 @@ export class Scene {
   save() { ls.set('carol-scene', this.st); }
   hab() { return HABITATS[this.st.habitat] || HABITATS.tasmania; }
   ids() { return this.hab().birds.filter((id) => this.app.index.some((b) => b.id === id)); }
+  /** Habitats that have at least one bird Carol has, grouped by part of the world. */
+  habOptions() {
+    const have = (h) => h.birds.some((id) => this.app.index.some((b) => b.id === id));
+    return REGIONS.map((r) => {
+      const hs = Object.entries(HABITATS).filter(([, h]) => h.region === r && have(h));
+      return hs.length ? `<optgroup label="${r}">${hs.map(([k, h]) => `<option value="${k}"${k === this.st.habitat ? ' selected' : ''}>${esc(h.name)}</option>`).join('')}</optgroup>` : '';
+    }).join('');
+  }
   sound() { return this.st.sound === 'auto' || !AMBIENCES[this.st.sound] ? this.hab().amb : this.st.sound; }
 
   render() {
-    const el = this.el, chip = (attr, k, label, on) => `<button ${attr}="${k}" class="${on ? 'on' : ''}">${esc(label)}</button>`;
+    const el = this.el;
     el.innerHTML = `
       <div class="sc-top">
         <button class="sc-go${this.playing ? ' on' : ''}">${icon(this.playing ? 'stop' : 'play')} ${this.playing ? 'STOP' : 'START'}</button>
-        <div class="sc-row">${Object.entries(HABITATS).filter(([, v]) => v.birds.some((id) => this.app.index.some((b) => b.id === id))).map(([k, v]) => chip('data-h', k, v.name, k === this.st.habitat)).join('')}</div>
-      </div>
-      <div class="sc-row sc-opts">
+        <label class="sc-sel sc-hab"><span>HABITAT</span><select data-hab>${this.habOptions()}</select></label>
+        <label class="sc-sel"><span>SOUND</span><select data-amb>
+          <option value="auto"${this.st.sound === 'auto' ? ' selected' : ''}>Habitat's own: ${esc(AMBIENCES[this.hab().amb])}</option>
+          ${Object.entries(AMBIENCES).map(([k, v]) => `<option value="${k}"${this.st.sound === k ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></label>
         <button class="sc-place on" title="Where the birds are, left to right. Tap to change.">BIRDS: ${esc(PLACES[this.st.place] || PLACES.spread)}</button>
-        <span class="sc-lab">SOUND</span>${chip('data-a', 'auto', 'Habitat: ' + AMBIENCES[this.hab().amb], this.st.sound === 'auto')}${Object.entries(AMBIENCES).map(([k, v]) => chip('data-a', k, v, this.st.sound === k)).join('')}
       </div>
       <div class="sc-mid"><div class="sc-knobs"></div><div class="sc-birds"></div></div>`;
     el.querySelector('.sc-go').onclick = () => (this.playing ? this.stop() : this.start());
-    el.querySelectorAll('[data-h]').forEach((b) => b.onclick = () => this.setHabitat(b.dataset.h));
-    el.querySelectorAll('[data-a]').forEach((b) => b.onclick = () => { this.st.sound = b.dataset.a; this.save(); if (this.playing) this.ambience(true); this.render(); });
+    el.querySelector('[data-hab]').onchange = (e) => this.setHabitat(e.target.value);
+    el.querySelector('[data-amb]').onchange = (e) => { this.st.sound = e.target.value; this.save(); if (this.playing) this.ambience(true); this.render(); };
     el.querySelector('.sc-place').onclick = () => {
       const ks = Object.keys(PLACES); this.st.place = ks[(ks.indexOf(this.st.place) + 1) % ks.length];
       this.save(); this.placeAll(); this.render(); this.app.toast('Birds: ' + PLACES[this.st.place]);

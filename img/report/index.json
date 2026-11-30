@@ -3,6 +3,10 @@
   "calls": 10,
   "fmax": 10000.0
  },
+ "blackbird": {
+  "calls": 10,
+  "fmax": 12000.0
+ },
  "blackcockatoo": {
   "calls": 10,
   "fmax": 6500.0
@@ -11,7 +15,15 @@
   "calls": 10,
   "fmax": 9000.0
  },
+ "budgie": {
+  "calls": 10,
+  "fmax": 12000.0
+ },
  "butcherbird": {
+  "calls": 10,
+  "fmax": 12000.0
+ },
+ "canary": {
   "calls": 10,
   "fmax": 12000.0
  },
@@ -22,6 +34,10 @@
  "cockatoo": {
   "calls": 10,
   "fmax": 9500.0
+ },
+ "cuckoo": {
+  "calls": 10,
+  "fmax": 12000.0
  },
  "curlew": {
   "calls": 10,
@@ -55,6 +71,14 @@
   "calls": 10,
   "fmax": 12000.0
  },
+ "gull": {
+  "calls": 10,
+  "fmax": 12000.0
+ },
+ "hawk": {
+  "calls": 10,
+  "fmax": 8500.0
+ },
  "helmeted": {
   "calls": 10,
   "fmax": 12000.0
@@ -62,6 +86,10 @@
  "kookaburra": {
   "calls": 10,
   "fmax": 10000.0
+ },
+ "loon": {
+  "calls": 10,
+  "fmax": 12000.0
  },
  "lorikeet": {
   "calls": 10,
@@ -75,9 +103,21 @@
   "calls": 10,
   "fmax": 7500.0
  },
+ "mockingbird": {
+  "calls": 10,
+  "fmax": 12000.0
+ },
+ "nightingale": {
+  "calls": 10,
+  "fmax": 12000.0
+ },
  "pigeon": {
   "calls": 10,
   "fmax": 2500.0
+ },
+ "piha": {
+  "calls": 10,
+  "fmax": 12000.0
  },
  "quetzal": {
   "calls": 10,
@@ -99,6 +139,10 @@
   "calls": 10,
   "fmax": 12000.0
  },
+ "tawnyowl": {
+  "calls": 10,
+  "fmax": 4000.0
+ },
  "tui": {
   "calls": 10,
   "fmax": 11000.0
@@ -119,7 +163,15 @@
   "calls": 10,
   "fmax": 12000.0
  },
+ "woodthrush": {
+  "calls": 10,
+  "fmax": 12000.0
+ },
  "yellowwattlebird": {
+  "calls": 10,
+  "fmax": 10000.0
+ },
+ "zebrafinch": {
   "calls": 10,
   "fmax": 10000.0
  }
