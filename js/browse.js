@@ -11,6 +11,7 @@ export const LENSES = [
 
 // orders, in the IOC sequence: English name and what their voices have in common
 export const ORDERS = {
+  Apodiformes: ['Swifts and hummingbirds', 'Hummingbirds are vocal learners like songbirds and parrots, with a syrinx of their own: sharp chips, buzzes and squeaky songs.'],
   Caprimulgiformes: ['Nightjars and frogmouths', 'Night birds with low, steady, pulsing calls.'],
   Cuculiformes: ['Cuckoos', 'Simple calls that carry a long way. Many cuckoos are raised by other birds, so their calls are inborn.'],
   Columbiformes: ['Pigeons and doves', 'They coo with the beak shut: the sound inflates the neck, which rings at one low note.'],
@@ -55,6 +56,13 @@ export const FAMILY_VOICE = {
   Corvidae: 'Croaks and caws from clever vocal learners.',
   Petroicidae: 'Simple whistled songs.',
   Cettiidae: 'Loud songs from deep cover.',
+  Trochilidae: 'Sharp chips, buzzes and squeaky songs.',
+  Troglodytidae: 'Small birds with loud, rich, fast songs.',
+  Passerellidae: 'Chips, trills and pair duets.',
+  Monarchidae: 'Clear calls; magpie-larks duet in tight pairs.',
+  Zosteropidae: 'Thin, sweet contact calls and warbled song.',
+  Sturnidae: 'Chatter, whistles, clicks and mimicry.',
+  Passeridae: 'Chirps and cheeps, often in noisy groups.',
   Mimidae: 'They copy other birds and other sounds.',
   Turdidae: 'Flute-like songs; some sing two notes at once.',
   Muscicapidae: 'Includes the nightingale, with hundreds of song types.',
