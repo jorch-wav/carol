@@ -1,0 +1,23 @@
+[
+  {
+    "file": "plates/audubon-havell-424.jpg",
+    "raw_file": "plates/raw/424_Havell_3840px.jpg",
+    "artist": "John James Audubon",
+    "work": "John James Audubon, The Birds of America (London, 1827-1838), Havell double-elephant folio edition, 4 vols",
+    "year": "1838",
+    "volume": "IV",
+    "plate": "424 (lettered 'PLATE CCCCXXIV'; issued in Number 85, lettered 'No. 85'; fig. 2 house finch)",
+    "name_on_plate": "Crimson-necked Bull-finch, Pyrrhula frontalis, Bonap. (fig. 2, male), with five other species",
+    "gould_common_name": "Crimson-necked Bull-finch",
+    "artist_credit_on_plate": "Drawn from Nature by J. J. Audubon, F.R.S. F.L.S. / Engraved, Printed and Coloured by Robt. Havell, 1838",
+    "artist_died": 1851,
+    "other_artists_died": {"Robert Havell Jr. (engraver)": 1878},
+    "other_species_on_plate": "fig. 1 lazuli bunting (Lazuli Finch), fig. 3 grey-crowned rosy-finch (Grey-crowned Linnet), fig. 4 brown-headed cowbird young (Cow-pen Bird), figs. 5-6 evening grosbeak, fig. 7 fox sparrow (Brown Longspur)",
+    "copy": "University of Pittsburgh copy (Darlington Digital Library), via Wikimedia Commons",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:424_I._Lazuli_Finch_-_2._Crimson-necked_Bull-Finch_-_3._Gray-crowned_Linnet_-_4._Cow-pen_Bird_-_5._Evening_Grosbeak_-_6._Brown_Longspur.jpg",
+    "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/424_I._Lazuli_Finch_-_2._Crimson-necked_Bull-Finch_-_3._Gray-crowned_Linnet_-_4._Cow-pen_Bird_-_5._Evening_Grosbeak_-_6._Brown_Longspur.jpg/3840px-424_I._Lazuli_Finch_-_2._Crimson-necked_Bull-Finch_-_3._Gray-crowned_Linnet_-_4._Cow-pen_Bird_-_5._Evening_Grosbeak_-_6._Brown_Longspur.jpg",
+    "bhl_url": null,
+    "licence": "Public domain (published 1838; artist died 1851, engraver 1878; Wikimedia Commons: Public domain)",
+    "processing": "Commons 3840 px rendition of the 11176x15984 scan, cropped to the plate mark (box 990,1290,2880,4110), resized to 900 px tall (Lanczos), JPEG quality 85 (tools/make_plate.py)"
+  }
+]

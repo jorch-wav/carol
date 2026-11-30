@@ -1,0 +1,84 @@
+{
+ "id": "housefinch",
+ "common_name": "House finch",
+ "scientific_name": "Haemorhous mexicanus",
+ "family": "Fringillidae (finches)",
+ "overview": "The house finch, called pinzon mexicano or camachuelo mexicano in Spanish, is a small, sparrow-sized finch of towns, gardens and dry open country, and one of the commonest birds of Mexico City. Males have a red forehead, eyebrow, throat and rump on a streaky brown body; the red comes from pigments in their food and can be orange or even yellow. Females are plain grey-brown with blurry streaks. Males sing long, bubbly, jumbled warbles from rooftops, wires and treetops for much of the year, usually ending in a rising buzzy note. Native to Mexico and the western USA, it was released in New York in the 1940s by dealers selling it illegally as the 'Hollywood finch' and has since spread over almost all of North America.",
+ "deep_dive": {
+  "habitat": "Semi-open country from desert scrub and dry woodland to farms, and above all towns and cities, where it nests on buildings, in hanging plants, ivy and street trees and visits feeders. In central Mexico it is common from city parks to highland farmland.",
+  "range": "Native from the south-western USA through western and central Mexico south to Oaxaca and Guerrero; an isolated population in central Chiapas may come from escaped cage birds. Introduced to eastern North America (Long Island, about 1940) and to Hawaii (before 1870), and now found year-round across most of the USA and southern Canada. Mostly resident; some northern birds, mainly females, move south in winter. About 40 million birds in North America. Our recordings are from Mexico City, Estado de Mexico and Tlaxcala.",
+  "behaviour": "Feeds mostly on seeds, buds and fruit, on the ground or in plants, and is one of few birds that feed their nestlings almost only plant food. Not territorial: pairs live in loose flocks. In courtship the male touches bills with the female and feeds her, and he keeps feeding her during incubation. Females prefer the reddest males. The female builds a cup nest 2-3 m up in a cavity, ledge or plant, lays 2-6 pale blue-green eggs and incubates them for 12-14 days; the young fledge at 11-19 days and there are often two or more broods a year. Populations crashed in the 1990s in the east from a bacterial eye disease (Mycoplasma).",
+  "voice": "The song is a long, rambling jumble of rapid, slurred notes, often ending with a rising or falling buzzy 'wheer'. Males sing through most of the year; longer songs and faster singing go with earlier and larger clutches (Mennill et al. 2006). Songs are learned and change over the years in a population. In noisy cities males raise the lowest notes of their songs when noise rises and lower them again when it falls (Bermudez-Cuamatzin et al. 2011). Calls include a sweet 'cheep' or 'cheet' given in flight and when perched, and young birds beg with rapid paired notes. In our recordings the song notes sit at about 2.5-5 kHz (median about 3.5 kHz), with fast sweeps reaching 8-10 kHz; the 'cheep' calls are arched harmonic notes with a fundamental near 2.5-3.5 kHz and partials to about 10 kHz; begging calls are paired notes near 3-4 kHz.",
+  "anatomy": "A songbird (order Passeriformes) with the two-sided songbird syrinx; no syrinx study of this species was found. Its seed-cracking bill shapes its song: in a population where birds evolved larger bills, songs had slower trills and narrower frequency ranges (Badyaev et al. 2008). Length 12.5-15 cm, wingspan 20-25 cm, mass 16-27 g (average 21 g); wing chord 7-8.4 cm, tail 5.7-6.5 cm, bill 0.9-1.1 cm, tarsus 1.6-1.8 cm. Long, square-tipped brown tail."
+ },
+ "range": "South-western USA to southern Mexico; introduced across the rest of the USA, southern Canada and Hawaii",
+ "tags": {
+  "features": [
+   "bubbly warble",
+   "buzzy ending",
+   "city bird",
+   "red from its food",
+   "learned song"
+  ],
+  "region": [
+   "Mexico",
+   "North America"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "House finch - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/House_finch",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "range, introductions (New York 1940s, Hawaii before 1870), Chiapas population, population size, migration, measurements, plumage and diet-derived colour, song and calls, diet, nestling diet, breeding, courtship, Mycoplasma decline"
+  },
+  {
+   "title": "Haemorhous mexicanus - Wikipedia (Spanish)",
+   "url": "https://es.wikipedia.org/wiki/Haemorhous_mexicanus",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "Spanish names (pinzon mexicano, camachuelo mexicano, carpodaco domestico); Mexican range (Altiplano Central to Guerrero and Oaxaca)"
+  },
+  {
+   "title": "Mennill, D. J., Badyaev, A. V., Jonart, L. M. & Hill, G. E. (2006) Male house finches with elaborate songs have higher reproductive performance. Ethology 112: 174-180",
+   "url": "https://doi.org/10.1111/j.1439-0310.2006.01145.x",
+   "licence": "(c) Blackwell - abstract paraphrased",
+   "used_for": "non-territorial species; long songs and fast song rate linked to earlier and larger clutches"
+  },
+  {
+   "title": "Bermudez-Cuamatzin, E., Rios-Chelen, A. A., Gil, D. & Garcia, C. M. (2011) Experimental evidence for real-time song frequency shift in response to urban noise in a passerine bird. Biology Letters 7: 36-38",
+   "url": "https://doi.org/10.1098/rsbl.2010.0437",
+   "licence": "(c) The Royal Society - abstract paraphrased",
+   "used_for": "males raise the minimum song frequency in high noise and lower it again in quiet"
+  },
+  {
+   "title": "Badyaev, A. V., Young, R. L., Oh, K. P. & Addison, C. (2008) Evolution on a local scale: developmental, functional, and genetic bases of divergence in bill form and associated changes in song structure between adjacent habitats. Evolution 62: 1951-1964",
+   "url": "https://doi.org/10.1111/j.1558-5646.2008.00428.x",
+   "licence": "(c) Wiley - cited by title and general finding",
+   "used_for": "bill size and song structure (trill rate, frequency range) linked between adjacent populations"
+  },
+  {
+   "title": "Ju, C., Geller, F. C., Mundinger, P. C. & Lahti, D. C. (2019) Four decades of cultural evolution in House Finch songs. The Auk 136: uky012",
+   "url": "https://doi.org/10.1093/auk/uky012",
+   "licence": "(c) American Ornithological Society - abstract paraphrased",
+   "used_for": "song is learned and culturally transmitted; song types turned over completely in 37 years on Long Island"
+  },
+  {
+   "title": "Haemorhous mexicanus - GBIF Backbone Taxonomy",
+   "url": "https://www.gbif.org/species/8323485",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy (Passeriformes, Fringillidae; authority P. L. S. Muller 1776)"
+  },
+  {
+   "title": "IOC World Bird List v15.2 (Gill, Rasmussen & Donsker, eds.)",
+   "url": "https://www.worldbirdnames.org/new/ioc-lists/master-list-2/",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy: order Passeriformes, family Fringillidae, Haemorhous mexicanus (Statius Muller, 1776), English name House Finch"
+  },
+  {
+   "title": "Xeno-canto recordings listed in sources.json (own measurements)",
+   "url": "https://xeno-canto.org/species/Haemorhous-mexicanus",
+   "licence": "recordings CC BY-NC-SA; measurements are our own",
+   "used_for": "song notes ~2.5-5 kHz (median ~3.5 kHz), sweeps to 8-10 kHz; 'cheep' f0 ~2.5-3.5 kHz with partials to ~10 kHz; begging ~3-4 kHz"
+  }
+ ]
+}

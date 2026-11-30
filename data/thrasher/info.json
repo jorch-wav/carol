@@ -1,0 +1,72 @@
+{
+ "id": "thrasher",
+ "common_name": "Curve-billed thrasher",
+ "scientific_name": "Toxostoma curvirostre",
+ "family": "Mimidae (mockingbirds and thrashers)",
+ "overview": "The curve-billed thrasher, cuicacoche piquicurvo in Spanish and popularly cuitlacoche in central Mexico, is a grey-brown, long-tailed songbird of deserts, cactus scrub and dry country that also lives in the gardens and parks of Mexico City. It has a long, black, down-curved bill, a fiery orange eye and a pale breast with soft round spots. It is best known for its loud, sharp 'whit-wheet!' call, like a person whistling for attention, given from a high perch. Its song is a long, varied, mockingbird-like run of warbled phrases, and it sometimes copies other birds. Its rich repertoire is said to have earned it the Mexican name cuicacoche, 'songbird'.",
+ "deep_dive": {
+  "habitat": "Deserts and semi-deserts with cholla and other cacti, mesquite, palo verde, creosote bush and yucca; also dry thorn scrub, woodland edges and pinyon, and suburbs, gardens and city parks where there is enough shrub cover, from sea level up to 3,000 m. It is a relatively common bird of Mexico City's gardens and parks.",
+  "range": "From Arizona, New Mexico, west Texas, south-eastern Colorado and south-western Kansas south through most of Mexico: the Sonoran and Chihuahuan deserts and the Mexican Plateau to central Tamaulipas, inland to Oaxaca, and along the Pacific coast from Sonora to Nayarit. Non-migratory. Seven subspecies in two groups, an eastern one (including the nominate curvirostre of central and south-central Mexico) and a western one (palmeri and relatives), which may be separate species. Our recordings are from central and southern Mexico.",
+  "behaviour": "Runs fast from bush to bush and feeds on the ground, digging holes more than 5 cm deep with its bill for beetles, moths, spiders and snails; it also eats cactus fruit, berries and seeds, sips saguaro nectar (pollinating the flowers) and takes dog food. Aggressive at food and at the nest: it drives off doves, ground squirrels and cactus wrens, with which it often fights over nest sites in cholla. Both sexes build a bulky, thorny cup nest, usually in a cholla; the female lays 2-5 blue-green eggs spotted reddish-brown and does most of the incubating; the young fledge at 11-18 days. Snakes, coyotes and roadrunners take many eggs and chicks. Rival males have been seen fighting, purring and hissing and strutting before a female.",
+  "voice": "The call is an abrupt, brash 'whit-wheet' or 'whit-wheet-whit', usually given from a high perch. The song, given from an exposed perch, resembles the northern mockingbird's but its notes end less abruptly: phrases 2-15 s long, some repeated two or three times, some nasal and buzzy, with each song usually different from the last. It sometimes copies other species, such as scissor-tailed flycatcher, northern cardinal, pyrrhuloxia and thick-billed kingbird. In our recordings each 'whit-wheet' is a pair of loud, steep up-sweeps from about 1.5 to 6 kHz with harmonics above, and the song is a fast run of varied notes, mostly between about 2 and 4.5 kHz (median about 2.8-3.4 kHz), with sweeps to 8-10 kHz.",
+  "anatomy": "A songbird (order Passeriformes) with the two-sided songbird syrinx. No syrinx study exists for this species, but in its close relative the brown thrasher the two sides take turns and also sing together, rarely in harmony, the right side making the higher notes (Suthers et al. 1994). Length 24-29 cm, mass 60-94 g, wingspan 34-35 cm. Bill sickle-shaped and blackish; eye orange (yellow in young birds). Eastern birds have bolder breast spots, whiter tail tips and clearer wing bars than western palmeri."
+ },
+ "range": "South-western USA through most of Mexico to Oaxaca",
+ "tags": {
+  "features": [
+   "whit-wheet call",
+   "long varied song",
+   "some mimicry",
+   "curved bill",
+   "desert and garden bird"
+  ],
+  "region": [
+   "Mexico",
+   "North America"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "Curve-billed thrasher - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Curve-billed_thrasher",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "name cuicacoche, taxonomy (Swainson 1827), subspecies and groups, plumage and measurements, voice (whit-wheet, song length, repetition, mimicry), range, habitat and elevation, foraging, diet, saguaro pollination, nest-site conflict with cactus wrens, courtship, breeding, predators"
+  },
+  {
+   "title": "Toxostoma curvirostre - Wikipedia (Spanish)",
+   "url": "https://es.wikipedia.org/wiki/Toxostoma_curvirostre",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "Spanish name cuicacoche piquicurvo; length 24-29 cm; eye colour of young; Mexican range to the Oaxaca highlands; common in Mexico City gardens and parks"
+  },
+  {
+   "title": "Suthers, R. A., Goller, F. & Hartley, R. S. (1994) Motor dynamics of song production by mimic thrushes. J. Neurobiol. 25: 917-936",
+   "url": "https://doi.org/10.1002/neu.480250803",
+   "licence": "(c) Wiley - abstract paraphrased",
+   "used_for": "in brown thrashers and grey catbirds (Mimidae) the two syrinx sides alternate and sometimes sound together, seldom harmonically related; right side higher"
+  },
+  {
+   "title": "Tweit, R. C. (2020) Curve-billed Thrasher (Toxostoma curvirostre), version 1.0. Birds of the World (Cornell Lab of Ornithology)",
+   "url": "https://doi.org/10.2173/bow.cubthr.01",
+   "licence": "cited by title only (subscription; not consulted)",
+   "used_for": "further reading"
+  },
+  {
+   "title": "Toxostoma curvirostre - GBIF Backbone Taxonomy",
+   "url": "https://www.gbif.org/species/5231688",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy (Passeriformes, Mimidae; authority Swainson 1827)"
+  },
+  {
+   "title": "IOC World Bird List v15.2 (Gill, Rasmussen & Donsker, eds.)",
+   "url": "https://www.worldbirdnames.org/new/ioc-lists/master-list-2/",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy: order Passeriformes, family Mimidae, Toxostoma curvirostre (Swainson, 1827), English name Curve-billed Thrasher"
+  },
+  {
+   "title": "Xeno-canto recordings listed in sources.json (own measurements)",
+   "url": "https://xeno-canto.org/species/Toxostoma-curvirostre",
+   "licence": "recordings CC BY-NC-SA; measurements are our own",
+   "used_for": "whit-wheet calls: paired up-sweeps ~1.5 -> 6 kHz; song mostly ~2-4.5 kHz (median ~2.8-3.4 kHz), sweeps to 8-10 kHz"
+  }
+ ]
+}

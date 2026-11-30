@@ -1,0 +1,80 @@
+{
+ "id": "kingbird",
+ "common_name": "Cassin's kingbird",
+ "scientific_name": "Tyrannus vociferans",
+ "family": "Tyrannidae (tyrant flycatchers)",
+ "range": "Western USA and the Mexican highlands (resident in central Mexico); winters to Guatemala",
+ "overview": "A robin-sized tyrant flycatcher, 21-23 cm long and about 45 g: dark grey head and breast setting off a small white chin, olive-grey back, bright yellow belly, and a blackish, square tail with a pale buffy tip. In Mexico it is the 'tirano gritón', the shouting tyrant, and its scientific name says the same: vociferans means 'shouting'. It is the noisiest of the common kingbirds, calling a loud, harsh 'chi-beer' from treetops and wires, and at first light the male sings a strident dawn song of rising harsh notes. It was described in 1826 from Temascaltepec in the State of Mexico, just south-west of Mexico City, and it is a familiar bird of the capital's parks and the wooded valleys around it.",
+ "deep_dive": {
+  "habitat": "Semi-open country with tall trees: pine-oak and pinyon-juniper woodland, oak savanna, groves and streamside trees, ranchland, farmland and city parks; at lower elevations it also nests in eucalyptus. It uses more wooded and higher country than most kingbirds, from sea level up to about 3,000 m in Mexico, and more open habitats in winter.",
+  "range": "Breeds in the western United States (California, the Rocky Mountain states east to Montana, Wyoming and the western Great Plains, Arizona, New Mexico, west Texas) and in Mexico from Baja California, Sonora and Chihuahua south through the highlands to Oaxaca, where it is resident. Northern birds winter in western and southern Mexico, Baja California Sur and south to western Guatemala, often in large flocks and roosts. Two subspecies: vociferans (south-western USA to central Mexico) and xenopterus (highlands of Guerrero). Type locality: Temascaltepec, State of Mexico. Recordings used here come from Mexico City, the Oaxaca valley, Arizona and New Mexico.",
+  "behaviour": "Hunts from a high perch such as a treetop or wire, flying out to snap insects in the air (wasps, beetles, grasshoppers, moths, flies and more) or hovering to pick them from leaves; it eats more berries and fruit than most flycatchers. Like other kingbirds it pumps its tail when perched and boldly chases ravens and hawks away from its nest. In spring the male flies a fast zigzag display, and pairs perch together calling and quivering their wings or hover side by side over a favourite perch. The nest is a bulky cup of twigs, stems, rootlets and feathers, usually 6-15 m up on a horizontal branch of a large tree; 3-4 (up to 5) creamy, brown-spotted eggs are incubated by the female for about 18 days, both parents feed the young, and they fledge at 14-17 days.",
+  "voice": "Loud and harsh. The commonest call is a burry 'chi-beer' or 'chi-bew', a short note followed by a longer, rough, downslurred one, often given in excited series and by pairs together; there are also rapid chattering series, alarm calls and a bill snap. The dawn song, sung mostly in the first light and rarely later, is a strident series of harsh notes rising to an emphatic ending. Being a tyrant flycatcher (a suboscine), it is thought to develop its calls and song without learning them, unlike songbirds: an eastern phoebe, another tyrant flycatcher, developed normal song even when deafened young (Kroodsma & Konishi 1991). In our recordings both calls and dawn song are built from arched, harsh notes with a fundamental at about 1.5-3 kHz and strong harmonics up to 6-7 kHz; the alarm notes are the lowest and broadest.",
+  "anatomy": "A passerine but not a songbird: tyrant flycatchers are suboscines, whose syrinx has fewer muscles than an oscine songbird's. In the great kiskadee, a close relative, the pitch sweeps of song and calls follow the bird's air-sac pressure and stayed the same even after the syrinx muscles' nerve was cut (Amador et al. 2008), so these birds seem to steer pitch with breathing rather than with syrinx muscles. Nobody has studied the Cassin's kingbird's syrinx itself. It has a broad, flat, hooked-tipped bill ringed with bristles, ideal for snapping insects, and, like other kingbirds, a concealed coloured crown patch that is rarely seen (the plate shows it raised)."
+ },
+ "tags": {
+  "features": [
+   "loud harsh 'chi-beer' call",
+   "strident dawn song",
+   "suboscine (inborn song)",
+   "described from the State of Mexico",
+   "aerial insect hunter"
+  ],
+  "region": [
+   "Mexico City",
+   "Central Mexico",
+   "Western USA",
+   "Guatemala (winter)"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "Cassin's kingbird - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cassin%27s_kingbird",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "name (John Cassin), Swainson 1826, type locality Temascaltepec, 'vociferans' = shouting, subspecies, plumage, buffy tail tip vs western kingbird, size, breeding and wintering range, nest, 3-5 eggs, incubation 18-19 days, hawking, berries, 'chi-beer' call, tail pumping, hovering courtship display"
+  },
+  {
+   "title": "Tirano gritón (Tyrannus vociferans) - Wikipedia en español",
+   "url": "https://es.wikipedia.org/wiki/Tyrannus_vociferans",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "Spanish names (tirano gritón, tirano chibiú, tirano de Cassin), resident in north and south-central Mexico, winter to south-western Guatemala, habitats, sea level to 3,000 m in Mexico, subspecies ranges (xenopterus: Guerrero highlands)"
+  },
+  {
+   "title": "Cassin's Kingbird - Audubon Guide to North American Birds",
+   "url": "https://www.audubon.org/field-guide/bird/cassins-kingbird",
+   "licence": "(c) National Audubon Society - facts only, paraphrased",
+   "used_for": "noisiest common kingbird, chattering calls, strident dawn song at first light, habitat (pine-oak, pinyon-juniper, streamside, eucalyptus), diet, zigzag courtship flight, wing-quivering pairs, chasing ravens and hawks, nest materials and height, clutch, incubation by female ~18 days, fledging 14-17 days, winter flocks and roosts in Mexico"
+  },
+  {
+   "title": "Baird, S. F., Cassin, J. & Lawrence, G. N. (1860) The Birds of North America, Atlas, pl. 48 (Mexican Boundary 'Birds Pl. X'), Tyrannus vociferans, Cassin's Flycatcher",
+   "url": "https://archive.org/details/birdsofnorthamer1860bair",
+   "licence": "Public domain",
+   "used_for": "plate; old English name Cassin's Flycatcher; figured from a New Mexico specimen"
+  },
+  {
+   "title": "Amador, A., Goller, F. & Mindlin, G. B. (2008) Frequency modulation during song in a suboscine does not require vocal muscles. J. Neurophysiol. 99: 2383-2389",
+   "url": "https://doi.org/10.1152/jn.01002.2007",
+   "licence": "(c) American Physiological Society - facts from the abstract, paraphrased",
+   "used_for": "great kiskadee: pitch follows air-sac pressure, unchanged after denervating the syrinx muscles; two-mass model with a nonlinear restoring force"
+  },
+  {
+   "title": "Kroodsma, D. E. & Konishi, M. (1991) A suboscine bird (eastern phoebe, Sayornis phoebe) develops normal song without auditory feedback. Animal Behaviour 42: 477-487",
+   "url": "https://doi.org/10.1016/S0003-3472(05)80047-8",
+   "licence": "(c) Elsevier - facts from the title",
+   "used_for": "tyrant flycatcher song develops without learning"
+  },
+  {
+   "title": "Tyrannus vociferans - IOC World Bird List v15.1, GBIF Backbone Taxonomy and Wikispecies",
+   "url": "https://www.gbif.org/species/5229681",
+   "licence": "CC BY 4.0 / CC BY-SA - facts only",
+   "used_for": "taxonomy: Tyrannidae, Tyrannus vociferans Swainson, 1826; type locality Temascaltepec, México"
+  },
+  {
+   "title": "Xeno-canto recordings listed in sources.json (own measurements)",
+   "url": "https://xeno-canto.org/species/Tyrannus-vociferans",
+   "licence": "recordings CC BY-NC-SA; measurements are our own",
+   "used_for": "calls and dawn song: arched harsh notes, f0 ~1.5-3 kHz, harmonics to 6-7 kHz"
+  }
+ ]
+}

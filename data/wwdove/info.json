@@ -1,0 +1,68 @@
+{
+ "id": "wwdove",
+ "common_name": "White-winged dove",
+ "scientific_name": "Zenaida asiatica",
+ "family": "Columbidae (pigeons and doves)",
+ "range": "South-western USA through Mexico and Central America to Panama; Greater Antilles",
+ "overview": "A sturdy, medium-large dove, about 29 cm long and 150 g, brownish-grey above and paler below, with a bold white edge along the folded wing that flashes as a bright crescent in flight. Adults have crimson eyes ringed with bare blue skin, a dark streak on the lower cheek and pinkish-red feet. Its rhythmic cooing, likened in English to 'who cooks for you?', is one of the sounds of Mexico, where it is the 'paloma de alas blancas' or 'paloma ala blanca' (also 'paloma pitayera' and 'tehuacanera'). It is a famous pollinator: in the Sonoran Desert it times its breeding to the flowering and fruiting of the saguaro cactus, feeding on its nectar, pollen and fruit. It is also a major game bird, and despite losing most of its great nesting colonies it has adapted well to towns and farmland and is spreading northwards.",
+ "deep_dive": {
+  "habitat": "Desert scrub and cactus country, dry and riparian woodland, thorn forest, farmland and orchards, and increasingly towns and suburbs with gardens and feeders. In the deserts it may fly 40 km or more to water, though saguaro fruit alone can keep it going. In Mexico it lives from the coasts up to the highland valleys; the Oaxaca recordings used here were made at 1,600-1,900 m.",
+  "range": "From the south-western United States (Arizona, New Mexico, Texas, southern California, and spreading east and north) through Mexico and Central America to western Panama, and in the Greater Antilles; introduced to Florida. Some northern populations migrate south to Mexico and Central America for the winter; Texas birds increasingly stay all year. Three subspecies: the nominate asiatica (southern US to Nicaragua and the West Indies), the larger, paler mearnsi of the south-west and western Mexico, and the small, browner australis of Costa Rica and Panama. The species was first figured by George Edwards (1743-1751) from a live bird said to come from the East Indies; Linnaeus named it Columba asiatica in 1758, a misleading name, since the type locality is Jamaica.",
+  "behaviour": "Feeds on seeds and grain, often pulling grain straight from the ear, plus fruit, and in the desert on saguaro nectar, pollen and fruit; it does not feed insects to its young. It can descend on grain crops in big flocks. Historically it nested in huge colonies, with up to 1,000 nests per hectare, spread over hundreds or thousands of hectares (the largest in Tamaulipas), but most of these have been lost to land clearing, hunting and drought, and many birds now nest singly. Males court by circling the female with the tail spread and wings raised, and fight rivals with wing slaps. The nest is a flimsy stick platform in a tree or shrub, often mesquite; two white or cream eggs; the male sits through most of the day and the female at night. A wild bird has lived over 21 years.",
+  "voice": "The male sings from a regular perch, most often just before dawn and in late afternoon, and mostly in the breeding season: a rhythmic run of coos rendered 'who-cooks-for-you' or 'hhhHEPEP pou poooo' (Sibley), and a longer 'pep pair pooa, paair pooa, paair pooa' with the last phrase repeated. Females give a softer, more slurred version, mates use a shortened song, and both sexes give a muted trumpeting 'errUah' when contesting a perch or feeder. Nestlings whistle 'sur-ee' when begging. In our recordings the song coos are near-pure tones at about 0.55-0.75 kHz with only a faint second harmonic; the aggressive and display calls are rougher, with a fundamental near 0.5-0.65 kHz and strong partials up to about 2 kHz. The wings also make sounds: a soft whistle at take-off, heavy beats, and an exaggerated noisy flapping when a male leaves his cooing perch.",
+  "anatomy": "A dove: not a songbird, with a simple syrinx whose thin side membranes vibrate in the airflow. Like other pigeons and doves it is expected to coo with the bill shut, into an inflated oesophagus that filters the sound down to its fundamental, as studied in the rock and ring doves; its song coos fit that picture, being almost pure tones. No study has looked at this species' syrinx or filmed its throat while it coos. Its red eye sits in a patch of bare blue skin; the bill is blackish and fairly long for a dove; the tail is short and rounded with white corners."
+ },
+ "tags": {
+  "features": [
+   "'who-cooks-for-you' coo",
+   "closed-beak cooer (dove)",
+   "white wing crescent",
+   "saguaro pollinator",
+   "colonial nester"
+  ],
+  "region": [
+   "Mexico",
+   "South-western USA",
+   "Central America",
+   "Caribbean"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "White-winged dove - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/White-winged_dove",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "size and weight, plumage, eye and eye-skin, taxonomy (Edwards 1743, Linnaeus 1758, Jamaica type locality, 'asiatica' error, Zenaida 1838), subspecies, range and expansion, migration, saguaro link, colonies and densities, diet, courtship and nesting, incubation roles, lifespan, vocalisations (Sibley's renderings, errUah, sur-ee, timing), wing sounds, hunting and status"
+  },
+  {
+   "title": "Zenaida asiatica - Wikipedia en español",
+   "url": "https://es.wikipedia.org/wiki/Zenaida_asiatica",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "Spanish names (paloma de alas blancas, paloma pitayera, paloma tehuacanera, tórtola aliblanca), largest colonies in Tamaulipas, Mexican breeding season mid-April to early August"
+  },
+  {
+   "title": "Edwards, G. (1743-1751) A Natural History of Uncommon Birds, Part II, pl. 76 and text 'The Brown Indian Dove'",
+   "url": "https://archive.org/details/naturalhistoryu00EdwaA",
+   "licence": "Public domain",
+   "used_for": "the first figure and description: blue bare skin round the eye, black mark below the ear, white-tipped wing coverts forming a bar, white-tipped tail; drawn from a live bird said to come from the East Indies"
+  },
+  {
+   "title": "Riede, T., Eliason, C. M., Miller, E. H., Goller, F. & Clarke, J. A. (2016) Coos, booms, and hoots: the evolution of closed-mouth vocal behavior in birds. Evolution 70: 1734-1746",
+   "url": "https://doi.org/10.1111/evo.12988",
+   "licence": "(c) Wiley - facts from the abstract, paraphrased",
+   "used_for": "closed-mouth calling into an inflating cavity favours low sounds; evolved many times, mostly in larger birds"
+  },
+  {
+   "title": "Zenaida asiatica - IOC World Bird List v15.1 and GBIF Backbone Taxonomy",
+   "url": "https://www.gbif.org/species/2495370",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy: Columbidae, Zenaida asiatica (Linnaeus, 1758), protonym Columba asiatica; IOC range 'sw USA to Panama; also Greater Antilles'"
+  },
+  {
+   "title": "Xeno-canto recordings listed in sources.json (own measurements)",
+   "url": "https://xeno-canto.org/species/Zenaida-asiatica",
+   "licence": "recordings CC BY-NC-SA; measurements are our own",
+   "used_for": "song coos ~0.55-0.75 kHz with weak 2nd harmonic; aggressive/display calls f0 ~0.5-0.65 kHz with partials to ~2 kHz"
+  }
+ ]
+}

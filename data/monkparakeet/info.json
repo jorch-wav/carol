@@ -1,0 +1,87 @@
+{
+ "id": "monkparakeet",
+ "common_name": "Monk parakeet",
+ "scientific_name": "Myiopsitta monachus",
+ "family": "Psittacidae (New World and African parrots)",
+ "range": "Native to south-central South America; feral in Mexico City and 90+ Mexican cities, the USA, Spain and elsewhere",
+ "overview": "A bright green, long-tailed parakeet about 29 cm long and 95-120 g, with a pale grey forehead, face and breast (each feather finely scalloped), a yellowish-green belly, blue flight feathers and an orange bill. In Spanish it is the 'cotorra argentina' or 'perico monje'. It is the only parrot that builds its own large stick nests in the open, colonies sharing one huge nest with a separate 'flat' for each pair. Native to the lowlands of Argentina, Uruguay, Paraguay, southern Bolivia and southern Brazil, it was sold worldwide as a pet, and escaped birds now form loud, noisy colonies in cities on several continents. In Mexico it was first seen in Mexico City in 1994-95; by 2015 it had been reported from 97 Mexican cities, and its harsh flock calls are now an everyday sound in the capital's parks.",
+ "deep_dive": {
+  "habitat": "In its native range: open woodland, savanna and riverside trees, farmland and plantations (it has boomed with eucalyptus plantings, which give safe nest sites). Feral birds live in city parks, avenues, gardens and cemeteries, nesting in tall trees, palms, lamp posts, pylons and electrical equipment, whose warmth helps them through cold winters. It is one of the few parrots of temperate climates.",
+  "range": "Native: from southern Bolivia and southern Brazil (Mato Grosso and Rio Grande do Sul) through Paraguay and Uruguay to central Argentina, as three subspecies (monachus, calita, cotorra). The Andean cliff parakeet of Bolivia, once included, is now a separate species. Introduced: Mexico (first recorded in Mexico City in 1994-95, now across the country, helped by the pet trade's switch to this species after native parrots were protected in 2008), the USA (Florida, Texas, New York, Chicago and more), Puerto Rico, Chile, Rio de Janeiro, Spain (over 80% of Europe's birds), Italy, Greece, Belgium, Israel and others. Native-range recordings used here come from Córdoba, Entre Ríos and Salta (Argentina), Rio Grande do Sul and the Pantanal (Brazil); the feral ones from Iztapalapa, Mexico City.",
+  "behaviour": "Very social: flocks feed on seeds, grain, fruit, buds and flowers, and in its native range and some introduced ones it is a serious crop pest (Darwin noted it). Colonies build communal nests of thorny twigs that can reach the size of a small car, and other animals move in, from sparrows to kestrels and squirrels. Pairs sometimes nest with helpers, often grown young, and in Barcelona about a fifth of breeding units are groups of three to five. Clutches are 1-11 white eggs, incubated by the female while the male feeds her. Wild birds live about 6 years on average, captives up to 25-30. Levaillant (1801) knew only one bird, a tame captive at the Cape of Good Hope that talked well in French and Portuguese, including its master's oaths.",
+  "voice": "Loud, harsh and throaty: field guides write the calls 'chape' or 'chape-yee', 'quak quaki quak-wi quarr', and a screeching 'skveet'. Calls are given constantly at the nest and in flight, and pairs and groups call back and forth in rapid exchanges. Like other parrots it keeps learning calls throughout life (an 'open-ended' learner) and can mimic other sounds. Contact calls carry an individual signature, and feral populations have developed city 'dialects': in Europe calls differ between cities, consistent with founder effects and cultural drift (Smeele et al. 2023). In our recordings the calls are harsh, pulsed harmonic stacks with partials about 0.8 kHz apart and most energy at about 2.5-4.5 kHz, reaching 7-8 kHz.",
+  "anatomy": "A parrot: a single sound source in the syrinx (in the cockatiel, membranes moved by two small muscles; Larsen & Goller 2002), followed by a windpipe, a mouth and a large, mobile tongue. Monk parakeets are the best-studied parrots for this: changing the tongue's position shifts the resonances of the mouth like vowels in human speech (Beckers et al. 2004), and X-ray films of calling birds show the tongue rising and falling, the beak opening wider for louder sounds, and even the windpipe shortening as the bird calls (Ohms et al. 2012). The bill is orange and strongly hooked; the feet are grey."
+ },
+ "tags": {
+  "features": [
+   "harsh flock calls",
+   "tongue-shaped voice (parrot)",
+   "builds communal stick nests",
+   "vocal dialects in feral cities",
+   "Mexico City park bird (introduced)"
+  ],
+  "region": [
+   "Argentina",
+   "Uruguay",
+   "Southern Brazil",
+   "Mexico City (introduced)",
+   "USA and Europe (introduced)"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "Monk parakeet - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Monk_parakeet",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "size, plumage, taxonomy (Buffon 1780, Boddaert 1783, Myiopsitta 1854, name meanings), subspecies and ranges, cliff parakeet split, call renderings, nest building, colonies and tenants, group breeding in Barcelona, clutch and incubation, lifespan, individual voice prints, dialects, crop damage, introductions (Mexico City 1994-95, 97 cities by 2015, 2008 ban on native parrot trade, USA, Spain, Brussels, Athens etc.)"
+  },
+  {
+   "title": "Cotorra argentina (Myiopsitta monachus) - Wikipedia en español",
+   "url": "https://es.wikipedia.org/wiki/Myiopsitta_monachus",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "Spanish names (cotorra argentina, perico monje, cata, catita), native countries, spread with forestry in Argentina"
+  },
+  {
+   "title": "Levaillant, F. (1801) Histoire naturelle des perroquets, vol. I, text to pl. 38 'La Perruche souris'",
+   "url": "https://archive.org/details/mobot31753003742951",
+   "licence": "Public domain",
+   "used_for": "Levaillant's single live, talking bird at the Cape of Good Hope; plumage description (scaled pearl-grey face and breast)"
+  },
+  {
+   "title": "Ohms, V. R., Beckers, G. J. L., ten Cate, C. & Suthers, R. A. (2012) Vocal tract articulation revisited: the case of the monk parakeet. J. Exp. Biol. 215: 85-92",
+   "url": "https://doi.org/10.1242/jeb.064717",
+   "licence": "(c) The Company of Biologists - facts from the abstract, paraphrased",
+   "used_for": "X-ray films of calling monk parakeets: tongue height changes, beak opening, tracheal shortening; beak opening and tongue height correlate with amplitude"
+  },
+  {
+   "title": "Beckers, G. J. L., Nelson, B. S. & Suthers, R. A. (2004) Vocal-tract filtering by lingual articulation in a parrot. Current Biology 14: 1592-1597",
+   "url": "https://doi.org/10.1016/j.cub.2004.08.057",
+   "licence": "(c) Elsevier - facts only (title)",
+   "used_for": "tongue position filters the parrot's voice"
+  },
+  {
+   "title": "Larsen, O. N. & Goller, F. (2002) Direct observation of syringeal muscle function in songbirds and a parrot. J. Exp. Biol. 205: 25-35",
+   "url": "https://doi.org/10.1242/jeb.205.1.25",
+   "licence": "(c) The Company of Biologists - facts only",
+   "used_for": "parrot (cockatiel) syrinx: one source, membranes moved by two small muscles (as used for Carol's other parrots)"
+  },
+  {
+   "title": "Smeele, S. Q., Tyndel, S. A., Aplin, L. M. & McElreath, M. B. (2023) Multilevel Bayesian analysis of monk parakeet contact calls shows dialects between European cities. Behavioral Ecology 35: arad093",
+   "url": "https://doi.org/10.1093/beheco/arad093",
+   "licence": "(c) - facts from the abstract, paraphrased",
+   "used_for": "city-level dialects in the European invasive range (founder effects/cultural drift), little difference between parks within a city"
+  },
+  {
+   "title": "Myiopsitta monachus - IOC World Bird List v15.1 and GBIF Backbone Taxonomy",
+   "url": "https://www.gbif.org/species/2479407",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy: Psittacidae, Myiopsitta monachus (Boddaert, 1783), protonym Psittacus monachus; cliff parakeet split"
+  },
+  {
+   "title": "Xeno-canto recordings listed in sources.json (own measurements)",
+   "url": "https://xeno-canto.org/species/Myiopsitta-monachus",
+   "licence": "recordings CC BY-NC-SA; measurements are our own",
+   "used_for": "harsh pulsed harmonic calls, partials ~0.8 kHz apart, most energy ~2.5-4.5 kHz, up to 7-8 kHz"
+  }
+ ]
+}

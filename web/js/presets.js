@@ -1,216 +1,250 @@
-// Presets screen, tied to the BIRD knob. A catalogue: one tab per collection, its birds below,
-// the selected bird's plate on the left. New collections just add a tab.
+// The bird menu (tap the bird's name, or turn the BIRD knob): a wall of plate cards in one scroll.
+// BROWSE BY picks how the wall is grouped: PLACE (field guide: realms), FAMILY (encyclopedia: orders, then families),
+// VOICE (how the sound is made) or SOUND (what it sounds like). Every group says why its birds belong together.
+// PLACES filters every view to the places you pick (several at once). Tap a card to load the bird; its i button
+// opens the details (plates, names, range, groups).
 import { icon } from './icons.js';
 import { LENSES, ORDERS, FAMILY_VOICE, VOICES, SOUNDS } from './browse.js';
-const BODY_NAME = { kingfisher: 'non-songbird' };
-const bodyName = (b) => BODY_NAME[b] || b;
+
 const FAV = 'Favourites', FAMOUS = 'Famous voices';
+const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const VOICE_NAME = Object.fromEntries(VOICES.map((v) => [v[0], v[1]]));
+const SOUND_NAME = Object.fromEntries(SOUNDS.map((v) => [v[0], v[1]]));
 
 export class Presets {
   constructor(app) {
     this.app = app;
     this.el = document.getElementById('presets');
-    this.list = document.getElementById('psList');
-    this.cats = document.getElementById('psCats');
-    this.about = document.getElementById('psAbout');
-    this.coll = null; this._groups = []; this.hi = 0; this.visible = []; this.q = ''; this.area = null;
-    // area filter chips under the region tabs (a field guide's distribution filter)
-    this.chips = document.createElement('div'); this.chips.className = 'ps-chips'; this.chips.id = 'psChips'; this.cats.after(this.chips);
+    this.wall = document.getElementById('psWall');
+    this.lensEl = document.getElementById('psLens');
+    this.jump = document.getElementById('psJump');
+    this.placesBtn = document.getElementById('psPlacesBtn');
+    this.placesEl = document.getElementById('psPlaces');
+    this.info = document.getElementById('psInfo');
+    this.q = ''; this.hi = -1; this.flat = []; this.infoId = null;
     this.favs = new Set(lsGet('carol-favs', []));
-    // BROWSE BY: place (field guide), family (encyclopedia), voice (how it sings), sound (what it sounds like)
     this.lens = LENSES.some((l) => l[0] === lsGet('carol-browse', 'place')) ? lsGet('carol-browse', 'place') : 'place';
-    this.lensEl = document.createElement('div'); this.lensEl.className = 'ps-lens'; this.lensEl.setAttribute('role', 'tablist');
-    this.cats.before(this.lensEl);
+    this.places = new Set(lsGet('carol-places', []));
     const search = document.getElementById('psSearch');
-    search.oninput = () => { this.q = search.value.trim().toLowerCase(); this.hi = 0; this.render(); };
+    search.oninput = () => { this.q = search.value.trim().toLowerCase(); this.render(); this.wall.scrollTop = 0; };
     this.el.querySelector('[data-close]').onclick = () => this.close();
-    this.about.onclick = () => this.about.classList.toggle('open');
     this.el.addEventListener('pointerdown', (e) => { if (e.target === this.el) this.close(); });
+    this.placesBtn.onclick = () => { this.placesEl.hidden = !this.placesEl.hidden; this.renderPlaces(); };
+    this.wall.addEventListener('scroll', () => this.markJump(), { passive: true });
   }
-  /** The groups (tabs) of the current BROWSE BY view: {name, region (subtitle), about, tip, test(bird)}. */
-  collections() {
-    const idx = this.app.index, have = (g) => idx.some(g.test);
+
+  // ---------------------------------------------------------------- what is shown
+  /** Does the bird live in one of the picked places? (no places picked = everywhere) */
+  inPlaces(b) {
+    if (!this.places.size) return true;
+    return [...(b.areas || []), ...(b.introduced || [])].some((a) => this.places.has(a));
+  }
+  /** The groups of the current view: {name, sub, about, tip, test(bird)}, only those with birds. */
+  groups() {
+    const idx = this.app.index;
     let out = [];
     if (this.lens === 'family') {
-      const orders = [...new Set(idx.filter((b) => !b.mine).map((b) => b.order).filter(Boolean))];
-      out = orders.map((o) => ({ name: (ORDERS[o] || [o])[0], region: o, about: (ORDERS[o] || [])[1] || '', test: (b) => b.order === o }));
+      // the tree of life: orders and families in the IOC sequence (bird.tax = [order rank, family rank])
+      const rank = (b) => (b.tax || [99, 99]);
+      const byTax = [...idx].filter((b) => !b.mine).sort((a, b) => rank(a)[0] - rank(b)[0] || rank(a)[1] - rank(b)[1] || (a.family || '').localeCompare(b.family || '') || a.name.localeCompare(b.name));
+      this._taxOrder = new Map(byTax.map((b, i) => [b.id, i]));
+      const orders = [...new Set(byTax.map((b) => b.order).filter(Boolean))];
+      out = orders.map((o) => ({ name: (ORDERS[o] || [o])[0], sub: o, about: (ORDERS[o] || [])[1] || '', test: (b) => !b.mine && b.order === o, fams: true }));
     } else if (this.lens === 'voice') {
-      out = VOICES.map(([k, name, sub, about, tip]) => ({ name, region: sub, about, tip, test: (b) => b.voice === k }));
+      out = VOICES.map(([k, name, sub, about, tip]) => ({ name, sub, about, tip, test: (b) => !b.mine && b.voice === k }));
     } else if (this.lens === 'sound') {
-      out = SOUNDS.map(([k, name, about]) => ({ name, region: '', about, test: (b) => (b.sound || []).includes(k) }));
+      out = SOUNDS.map(([k, name, about]) => ({ name, sub: '', about, test: (b) => !b.mine && (b.sound || []).includes(k) }));
     } else {
       const known = this.app.collections || [];
       const names = [...new Set(idx.map((b) => b.collection || ''))];
-      out = known.filter((c) => names.includes(c.name)).map((c) => ({ ...c }));
-      for (const n of names) if (!out.some((c) => c.name === n)) out.push({ name: n });
-      for (const c of out) c.test = (b) => (b.collection || '') === c.name;
+      out = known.filter((c) => names.includes(c.name)).map((c) => ({ name: c.name, sub: c.region, about: c.about }));
+      for (const n of names) if (!out.some((c) => c.name === n)) out.push({ name: n, sub: '' });
+      for (const c of out) { const n = c.name; c.test = (b) => (b.collection || '') === n; }
     }
-    out = out.filter(have);
-    out.unshift({ name: FAMOUS, region: 'start here', about: 'Some of the most famous bird voices in the world. Tap one, then play the keys.', test: (b) => b.famous });
-    if (idx.some((b) => this.favs.has(b.id))) out.unshift({ name: FAV, region: 'your favourites', about: 'Tap the star next to any bird to add it here.', test: (b) => this.favs.has(b.id) });
-    return out.filter(have);
+    out.unshift({ name: FAMOUS, sub: 'start here', about: 'Some of the most famous bird voices in the world. Tap one, then play the keys.', test: (b) => b.famous, extra: true });
+    out.unshift({ name: FAV, sub: 'your favourites', about: 'Tap the star on any bird to add it here.', test: (b) => this.favs.has(b.id), extra: true });
+    for (const g of out) {
+      g.birds = idx.filter((b) => g.test(b) && this.inPlaces(b));
+      if (g.fams) g.birds.sort((a, b) => this._taxOrder.get(a.id) - this._taxOrder.get(b.id));
+    }
+    return out.filter((g) => g.birds.length);
   }
-  group(c) { return this._groups.find((g) => g.name === c); }
-  birdsIn(c, all = false) {
-    const g = this.group(c), list = g ? this.app.index.filter(g.test) : [];
-    if (all || !this.area || c !== this.coll || this.lens !== 'place') return list;
-    return list.filter((b) => (b.areas || []).includes(this.area) || (b.introduced || []).includes(this.area));
+  found() {
+    const q = this.q;
+    return this.app.index.filter((b) => [b.name, b.sci, b.family, b.family_name, b.order, (ORDERS[b.order] || [])[0], b.collection, b.range,
+      VOICE_NAME[b.voice], ...(b.sound || []).map((k) => SOUND_NAME[k]), ...((b.tags && b.tags.region) || []), ...((b.tags && b.tags.features) || []),
+      ...[...(b.areas || []), ...(b.introduced || [])].map((a) => (this.app.areaNames || {})[a])].join(' ').toLowerCase().includes(q));
   }
-  setLens(l) {
-    if (l === this.lens) return;
-    this.lens = l; lsSet('carol-browse', l); this.area = null;
-    this._groups = this.collections();
-    const b = this.app.bird && this.app.index.find((x) => x.id === this.app.bird.id);
-    const g = b && this._groups.find((x) => x.name !== FAV && x.name !== FAMOUS && x.test(b));
-    this.coll = g ? g.name : (this._groups[0] || {}).name;
-    this.hi = b ? Math.max(0, this.birdsIn(this.coll).findIndex((x) => x.id === b.id)) : 0;
-    this.render();
+  toggleFav(id) { this.favs.has(id) ? this.favs.delete(id) : this.favs.add(id); lsSet('carol-favs', [...this.favs]); }
+
+  // ---------------------------------------------------------------- drawing
+  render() {
+    this.renderLens(); this.renderPlaces();
+    const gs = this.q ? [{ name: 'Search', sub: '', birds: this.found(), about: '' }] : this.groups();
+    if (this.q) gs[0].name = gs[0].birds.length ? `${gs[0].birds.length} found` : 'No birds match';
+    this.gs = gs;
+    // jump chips: every group, wrapping (never scrolling off the side)
+    this.jump.innerHTML = this.q ? '' : gs.map((g, i) => `<button data-g="${i}">${esc(g.name)} <i>${g.birds.length}</i></button>`).join('');
+    this.jump.querySelectorAll('[data-g]').forEach((b) => b.onclick = () => {
+      const h = this.wall.querySelector(`.ps-grp[data-g="${b.dataset.g}"]`); if (h) this.wall.scrollTo({ top: h.offsetTop - this.wall.offsetTop, behavior: 'smooth' });
+    });
+    // the wall
+    const cur = this.app.bird && this.app.bird.id;
+    this.flat = [];
+    let html = '';
+    gs.forEach((g, gi) => {
+      html += `<section class="ps-grp" data-g="${gi}"><h3 class="ps-gh"><b>${esc(g.name)}</b><small>${esc(g.sub || '')}${g.sub ? ' · ' : ''}${g.birds.length} bird${g.birds.length === 1 ? '' : 's'}</small></h3>`;
+      if (g.about || g.tip) html += `<p class="ps-ga">${esc(g.about || '')}${g.tip ? ` <b>${esc(g.tip)}</b>` : ''}</p>`;
+      html += '<div class="ps-grid">';
+      let fam = null;
+      for (const b of g.birds) {
+        if (g.fams && b.family !== fam) {
+          fam = b.family;
+          html += `<div class="ps-fam"><span>${esc(b.family_name || b.family)}</span> <i>${esc(b.family)}</i>${FAMILY_VOICE[b.family] ? `<p>${esc(FAMILY_VOICE[b.family])}</p>` : ''}</div>`;
+        }
+        const k = this.flat.length; this.flat.push(b);
+        html += `<div class="ps-card${b.id === cur ? ' cur' : ''}" role="button" tabindex="0" data-k="${k}">
+          <img loading="lazy" alt="" src="${esc(b.thumb || b.image || '')}">
+          <span class="nm">${esc(b.name)}</span>
+          ${b.match != null ? `<span class="m">${Math.round(b.match)}%</span>` : ''}
+          <button class="ps-fav${this.favs.has(b.id) ? ' on' : ''}" data-fav="${esc(b.id)}" title="Favourite">${icon(this.favs.has(b.id) ? 'star' : 'starOff')}</button>
+          <button class="ps-i" data-info="${esc(b.id)}" title="About this bird">i</button>
+        </div>`;
+      }
+      html += '</div></section>';
+    });
+    this.wall.innerHTML = html;
+    this.wall.querySelectorAll('.ps-card').forEach((c) => {
+      c.onclick = (e) => {
+        if (e.target.closest('[data-fav]')) { e.stopPropagation(); const id = e.target.closest('[data-fav]').dataset.fav; this.toggleFav(id); this.render(); return; }
+        if (e.target.closest('[data-info]')) { e.stopPropagation(); this.showInfo(e.target.closest('[data-info]').dataset.info); return; }
+        const b = this.flat[+c.dataset.k]; this.app.loadBird(b.id); this.close();
+      };
+    });
+    this.hi = Math.min(this.hi, this.flat.length - 1);
+    this.markHi(false); this.markJump();
   }
   renderLens() {
     this.lensEl.innerHTML = '<span>BROWSE BY</span>' + LENSES.map(([k, label, help]) => `<button data-l="${k}" title="${help}" class="${k === this.lens ? 'on' : ''}">${label}</button>`).join('');
     this.lensEl.querySelectorAll('[data-l]').forEach((b) => b.onclick = () => this.setLens(b.dataset.l));
     this.lensEl.hidden = !!this.q;
   }
-  /** The area chips for the current tab: only areas its birds live in, in a fixed order; tap to filter, again to clear. */
-  renderChips() {
-    const order = Object.keys(this.app.areaNames || {});
-    const birds = this.birdsIn(this.coll, true), have = new Set(birds.flatMap((b) => (b.areas || []).concat(b.introduced || [])));
-    const areas = order.filter((a) => have.has(a) && a !== 'WORLD');
-    if (this.area && !areas.includes(this.area)) this.area = null;
-    this.chips.hidden = !!this.q || areas.length < 2 || this.lens !== 'place';
-    this.chips.innerHTML = '';
-    for (const a of [null, ...areas]) {
-      const c = document.createElement('button');
-      c.className = 'ps-chip' + (a === this.area ? ' on' : '');
-      c.textContent = a ? this.app.areaNames[a] : 'All areas';
-      c.onclick = () => { this.area = a === this.area ? null : a; this.hi = 0; this.render(); };
-      this.chips.appendChild(c);
-    }
+  setLens(l) {
+    if (l === this.lens) return;
+    this.lens = l; lsSet('carol-browse', l);
+    this.render(); this.toCurrent();
   }
-  found() {
-    const q = this.q;
-    return this.app.index.filter((b) => [b.name, b.sci, b.family, b.order, b.collection, bodyName(b.body), ...((b.tags && b.tags.region) || []), ...((b.tags && b.tags.features) || []), ...(b.sound || []).map((k) => (SOUNDS.find((x) => x[0] === k) || [])[1]), (VOICES.find((x) => x[0] === b.voice) || [])[1], (ORDERS[b.order] || [])[0]].join(' ').toLowerCase().includes(q));
-  }
-  toggleFav(id) { this.favs.has(id) ? this.favs.delete(id) : this.favs.add(id); lsSet('carol-favs', [...this.favs]); }
-  renderCats() {
-    const cs = this._groups = this.collections();
-    if (!cs.some((c) => c.name === this.coll)) this.coll = cs.length ? cs[0].name : null;
-    this.cats.innerHTML = '';
-    for (const c of cs) {
-      const t = document.createElement('button');
-      t.className = 'ps-cat' + (c.name === this.coll ? ' on' : '');
-      t.setAttribute('role', 'tab');
-      t.innerHTML = '<b></b><small></small>';
-      t.querySelector('b').textContent = c.name;
-      const nb = this.birdsIn(c.name, true).length;
-      t.querySelector('small').innerHTML = `${nb} bird${nb === 1 ? '' : 's'}<span class="rg">${c.region ? ' · ' + c.region.replace(/[&<>]/g, '') : ''}</span>`;
-      t.onclick = () => { if (this.coll !== c.name) this.area = null; this.coll = c.name; this.hi = 0; this.render(); };
-      this.cats.appendChild(t);
-    }
-    const cur = cs.find((c) => c.name === this.coll);
-    this.about.innerHTML = '';
-    if (cur && cur.about) this.about.textContent = cur.about;
-    if (cur && cur.tip) { const t = document.createElement('b'); t.textContent = ' ' + cur.tip; this.about.appendChild(t); }
-    const on = this.cats.querySelector('.on'); on && on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-  }
-  render() {
-    this.renderLens(); this.renderCats(); this.renderChips();
-    this.cats.style.display = this.q ? 'none' : '';
-    const items = this.q ? this.found() : this.birdsIn(this.coll);
-    if (this.q) this.about.textContent = items.length ? `${items.length} found` : 'No birds match.';
-    this.visible = items;
-    this.hi = Math.min(this.hi, Math.max(0, items.length - 1));
-    this.list.innerHTML = '';
-    let fam = null;
-    items.forEach((b, i) => {
-      // family headings, in taxonomic order (the index is already sorted that way)
-      if (b.family && b.family !== fam && !this.q) {
-        fam = b.family;
-        const h = document.createElement('li'); h.className = 'fam';
-        h.innerHTML = '<span></span><i></i>'; h.querySelector('span').textContent = b.family_name || b.family; h.querySelector('i').textContent = b.family;
-        if (this.lens === 'family' && FAMILY_VOICE[b.family]) { const v = document.createElement('p'); v.textContent = FAMILY_VOICE[b.family]; h.appendChild(v); }
-        this.list.appendChild(h);
-      }
-      const li = document.createElement('li');
-      li.className = (i === this.hi ? 'hi' : '') + (this.app.bird && b.id === this.app.bird.id ? ' cur' : '');
-      li.innerHTML = '<b></b><span class="m"></span><i></i><button class="ps-fav" title="Favourite"></button><small class="rng"></small>';
-      const rg = li.querySelector('.rng'); if (b.range) { rg.textContent = b.endemic ? b.range.replace(/\s*\(endemic\)/, '') : b.range; if (b.endemic) rg.insertAdjacentHTML('afterbegin', '<em class="endemic">ENDEMIC</em> '); } else rg.remove();
-      const fv = li.querySelector('.ps-fav'); fv.innerHTML = icon(this.favs.has(b.id) ? 'star' : 'starOff'); fv.classList.toggle('on', this.favs.has(b.id));
-      fv.onclick = (e) => { e.stopPropagation(); this.toggleFav(b.id); this.render(); };
-      li.querySelector('b').textContent = b.name;
-      li.querySelector('.m').textContent = b.match != null ? Math.round(b.match) + '%' : '';
-      li.querySelector('i').textContent = (b.sci || '') + (b.authority ? ' ' + b.authority : '') + (b.family ? ' · ' + b.family : '') + (b.body ? ' · ' + bodyName(b.body) : '');
-      li.onclick = () => { this.hi = i; this.app.loadBird(b.id); this.close(); };
-      if (b.mine) {
-        li.classList.add('has-del');
-        const del = document.createElement('button'); del.className = 'x ps-del'; del.innerHTML = icon('close'); del.title = 'Delete this preset';
-        del.onclick = (e) => { e.stopPropagation(); if (confirm(`Delete "${b.name}"?`)) this.app.deleteMyPreset(b.id).then(() => this.render()); };
-        li.appendChild(del);
-      }
-      li.dataset.i = i;
-      this.list.appendChild(li);
+  /** Areas Carol has birds in, in field-guide order; pick any number. */
+  renderPlaces() {
+    const names = this.app.areaNames || {};
+    const have = new Set(this.app.index.flatMap((b) => [...(b.areas || []), ...(b.introduced || [])]));
+    const areas = Object.keys(names).filter((a) => have.has(a) && a !== 'WORLD');
+    for (const a of [...this.places]) if (!areas.includes(a)) this.places.delete(a);
+    const picked = areas.filter((a) => this.places.has(a)).map((a) => names[a]);
+    this.placesBtn.innerHTML = `${icon('map')}<span>${picked.length ? esc(picked.length > 2 ? `${picked.slice(0, 2).join(', ')} +${picked.length - 2}` : picked.join(', ')) : 'All places'}</span>`;
+    this.placesBtn.classList.toggle('on', picked.length > 0);
+    this.placesBtn.hidden = !!this.q;
+    if (this.placesEl.hidden) return;
+    this.placesEl.innerHTML = `<button data-a="" class="${this.places.size ? '' : 'on'}">All places</button>` +
+      areas.map((a) => `<button data-a="${a}" class="${this.places.has(a) ? 'on' : ''}">${esc(names[a])}</button>`).join('') +
+      '<button class="ps-done">DONE</button>';
+    this.placesEl.querySelectorAll('[data-a]').forEach((b) => b.onclick = () => {
+      const a = b.dataset.a;
+      if (!a) this.places.clear(); else if (this.places.has(a)) this.places.delete(a); else this.places.add(a);
+      lsSet('carol-places', [...this.places]); this.render();
     });
-    this.showPlate();
+    this.placesEl.querySelector('.ps-done').onclick = () => { this.placesEl.hidden = true; this.renderPlaces(); };
   }
-  showPlate() {
-    const b = this.visible[this.hi];
-    const img = document.getElementById('psImg'), cap = document.getElementById('psCap');
-    if (!b) { img.removeAttribute('src'); cap.textContent = ''; return; }
-    const p = this.app.plateOf(b), n = this.app.plates(b).length;
-    if (p) img.src = p.image; else img.removeAttribute('src');
-    cap.textContent = p ? p.caption : b.name;
-    // swipe the plate sideways to see this bird's other plates
-    if (!img.dataset.swipe) {
-      img.dataset.swipe = '1'; img.draggable = false; img.addEventListener('dragstart', (e) => e.preventDefault());
-      let sx = null;
-      img.parentElement.addEventListener('pointerdown', (e) => { sx = { x: e.clientX, y: e.clientY, t: performance.now() }; });
-      img.parentElement.addEventListener('pointerup', (e) => {
-        if (!sx) return; const dx = e.clientX - sx.x, dy = e.clientY - sx.y, quick = performance.now() - sx.t < 700; sx = null;
-        const bb = this.visible[this.hi];
-        if (bb && quick && Math.abs(dx) > 45 && Math.abs(dy) < Math.abs(dx) * 0.6) this.app.setPlate(bb, this.app.plateIndex(bb) + (dx < 0 ? 1 : -1));
-      });
-      img.parentElement.style.touchAction = 'pan-y';
+  /** Light the jump chip of the group at the top of the wall. */
+  markJump() {
+    if (!this.jump.children.length) return;
+    const top = this.wall.scrollTop + 8;
+    let on = 0;
+    this.wall.querySelectorAll('.ps-grp').forEach((s) => { if (s.offsetTop - this.wall.offsetTop <= top) on = +s.dataset.g; });
+    this.jump.querySelectorAll('[data-g]').forEach((b) => b.classList.toggle('on', +b.dataset.g === on));
+  }
+  markHi(scroll = true) {
+    this.wall.querySelectorAll('.ps-card.hi').forEach((c) => c.classList.remove('hi'));
+    const c = this.wall.querySelector(`.ps-card[data-k="${this.hi}"]`);
+    if (c) { c.classList.add('hi'); if (scroll) c.scrollIntoView({ block: 'nearest' }); }
+  }
+  /** Scroll to the bird on screen, in its own group (not Favourites / Famous voices). */
+  toCurrent() {
+    const id = this.app.bird && this.app.bird.id;
+    let k = -1;
+    const cards = [...this.wall.querySelectorAll('.ps-card')];
+    for (const c of cards) {
+      const g = this.gs[+c.closest('.ps-grp').dataset.g];
+      if (this.flat[+c.dataset.k].id === id) { k = +c.dataset.k; if (!g.extra) break; }
     }
-    if (n > 1) cap.textContent = `${p.caption}  (${this.app.plateIndex(b) + 1}/${n}, swipe for more)`;
-    this.list.querySelectorAll('li[data-i]').forEach((li) => li.classList.toggle('hi', Number(li.dataset.i) === this.hi));
-    const cur = this.list.querySelector('li.hi'); cur && cur.scrollIntoView({ block: 'nearest' });
+    this.hi = k;
+    const c = this.wall.querySelector(`.ps-card[data-k="${k}"]`);
+    if (c) this.wall.scrollTop = Math.max(0, c.offsetTop - this.wall.offsetTop - 120);
+    this.markHi(false); this.markJump();
   }
+
+  // ---------------------------------------------------------------- one bird's details
+  showInfo(id) {
+    const b = this.app.index.find((x) => x.id === id); if (!b) return;
+    this.infoId = id;
+    const p = this.app.plateOf(b), n = this.app.plates(b).length, names = this.app.areaNames || {};
+    const where = [...(b.areas || [])].map((a) => names[a]).filter(Boolean);
+    const intro = [...(b.introduced || [])].map((a) => names[a]).filter(Boolean);
+    this.info.innerHTML = `<div class="pi-card">
+      <button class="x pi-x" aria-label="Close">${icon('close')}</button>
+      <figure class="pi-plate"><img alt="" src="${esc(p ? p.image : b.image)}"><figcaption>${esc(p ? p.caption : '')}${n > 1 ? ` (${this.app.plateIndex(b) + 1}/${n})` : ''}</figcaption>
+        ${n > 1 ? '<div class="pi-nav"><button data-p="-1">‹</button><button data-p="1">›</button></div>' : ''}</figure>
+      <div class="pi-text">
+        <h3>${esc(b.name)}</h3>
+        <p class="pi-sci"><i>${esc(b.sci || '')}</i> ${esc(b.authority || '')}</p>
+        ${b.family ? `<p><span>FAMILY</span> ${esc(b.family_name || b.family)} <i>${esc(b.family)}</i>${b.order ? ` · ${esc((ORDERS[b.order] || [b.order])[0])}` : ''}</p>` : ''}
+        ${b.range ? `<p><span>LIVES</span> ${b.endemic ? '<em class="endemic">ENDEMIC</em> ' : ''}${esc(b.range)}</p>` : (where.length ? `<p><span>LIVES</span> ${esc(where.join(', '))}${intro.length ? `; introduced to ${esc(intro.join(', '))}` : ''}</p>` : '')}
+        ${b.voice ? `<p><span>VOICE</span> ${esc(VOICE_NAME[b.voice] || '')}</p>` : ''}
+        ${(b.sound || []).length ? `<p><span>SOUNDS</span> ${esc(b.sound.map((k) => SOUND_NAME[k]).join(' · '))}</p>` : ''}
+        ${b.match != null ? `<p><span>MATCH</span> ${Math.round(b.match)}% to the real recordings</p>` : ''}
+        <div class="pi-btns">
+          <button class="rocker on" data-go="load">PLAY THIS BIRD</button>
+          ${b.mine ? '' : '<button class="rocker" data-go="learn">LEARN</button>'}
+          ${b.mine ? '<button class="rocker" data-go="del">DELETE</button>' : ''}
+        </div>
+      </div></div>`;
+    this.info.hidden = false;
+    this.info.querySelector('.pi-x').onclick = () => this.hideInfo();
+    this.info.onclick = (e) => { if (e.target === this.info) this.hideInfo(); };
+    this.info.querySelectorAll('[data-p]').forEach((x) => x.onclick = () => { this.app.setPlate(b, this.app.plateIndex(b) + +x.dataset.p); });
+    this.info.querySelector('[data-go="load"]').onclick = () => { this.hideInfo(); this.app.loadBird(b.id); this.close(); };
+    const lb = this.info.querySelector('[data-go="learn"]');
+    if (lb) lb.onclick = async () => { this.hideInfo(); this.close(); await this.app.loadBird(b.id); this.app.learn.open && this.app.learn.open(); };
+    const del = this.info.querySelector('[data-go="del"]');
+    if (del) del.onclick = () => { if (confirm(`Delete "${b.name}"?`)) { this.hideInfo(); this.app.deleteMyPreset(b.id).then(() => this.render()); } };
+  }
+  hideInfo() { this.info.hidden = true; this.infoId = null; }
+  /** Called when a bird's plate changes (main.js): keep the details sheet in step. */
+  showPlate() { if (this.infoId) this.showInfo(this.infoId); }
+
+  // ---------------------------------------------------------------- open, close, the BIRD knob
   open() {
     if (!this.el.hidden) return;
-    const b = this.app.bird && this.app.index.find((x) => x.id === this.app.bird.id);
-    this._groups = this.collections();
-    const g = b && this._groups.find((x) => x.name !== FAV && x.name !== FAMOUS && x.test(b));
-    if (g && !(this.group(this.coll) && this.group(this.coll).test(b))) this.coll = g.name;
     const search = document.getElementById('psSearch'); search.value = ''; this.q = '';
-    if (b && this.area && !this.birdsIn(this.coll).some((x) => x.id === b.id)) this.area = null;   // keep the current bird in view
-    this.hi = b ? Math.max(0, this.birdsIn(this.coll).findIndex((x) => x.id === b.id)) : 0;
-    this.el.hidden = false; this.render();
+    this.placesEl.hidden = true; this.hideInfo();
+    this.el.hidden = false; this.render(); this.toCurrent();
   }
-  close() { this.el.hidden = true; clearTimeout(this.idle); }
-  /** BIRD knob turned by d steps: browse; past either end, move on to the next collection. */
+  close() { this.el.hidden = true; this.hideInfo(); clearTimeout(this.idle); }
+  /** BIRD knob turned by d steps: move along the wall; it loads where you stop. */
   step(d) {
     this.open();
-    const cs = this._groups = this.collections(); if (!cs.length) return;
-    let ci = Math.max(0, cs.findIndex((c) => c.name === this.coll));
-    let hi = this.hi + d;
-    for (let guard = 0; guard < 50; guard++) {
-      const n = this.birdsIn(cs[ci].name).length;
-      if (hi >= n) { hi -= n; ci = (ci + 1) % cs.length; continue; }
-      if (hi < 0) { ci = (ci - 1 + cs.length) % cs.length; hi += this.birdsIn(cs[ci].name).length; continue; }
-      break;
-    }
-    const changed = cs[ci].name !== this.coll;
-    this.coll = cs[ci].name; this.hi = hi;
-    if (changed) this.render(); else this.showPlate();
+    if (!this.flat.length) return;
+    this.hi = this.hi < 0 ? 0 : (this.hi + d + this.flat.length) % this.flat.length;
+    this.markHi();
     clearTimeout(this.idle);
     this.idle = setTimeout(() => this.confirm(false), 1400);
   }
   confirm(close = true) {
-    const b = this.visible[this.hi];
+    const b = this.flat[this.hi];
     if (b && (!this.app.bird || b.id !== this.app.bird.id)) this.app.loadBird(b.id);
-    this.render();
+    this.wall.querySelectorAll('.ps-card').forEach((c) => c.classList.toggle('cur', b && this.flat[+c.dataset.k].id === b.id));
     clearTimeout(this.idle);
     if (close) this.close(); else this.idle = setTimeout(() => this.close(), 2500);
   }

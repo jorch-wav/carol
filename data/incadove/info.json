@@ -1,0 +1,81 @@
+{
+ "id": "incadove",
+ "common_name": "Inca dove",
+ "scientific_name": "Columbina inca",
+ "family": "Columbidae (pigeons and doves)",
+ "range": "South-western USA through Mexico to Costa Rica; common in Mexico City",
+ "overview": "A small, slim, long-tailed dove, about 17-23 cm long and 30-60 g, that looks finely scaled all over: each grey-brown feather is edged with dark brown. In flight it flashes rufous wing feathers and white edges to the tail, and its wings make a dry rattle as it takes off. In Mexico it is the 'tortolita' or 'tortolita cola larga', one of the most familiar birds of towns, parks and gardens, Mexico City included, where its soft two-note coo, written 'no-hope' or 'cow-coo' in English, is heard all day. Despite its name it has nothing to do with the Inca: it never lived in the lands of the Inca Empire.",
+ "deep_dive": {
+  "habitat": "Lives almost entirely around people: towns, villages, city parks and lawns, farms and irrigated yards, and dry scrub or desert where there is water nearby. In the wild it is found mostly near lowland streams. It feeds on the ground on bare soil or short grass. In Mexico it ranges from sea level up to the high central plateau; the Mexico City recording used here was made at about 2,300 m on the university campus (Ciudad Universitaria).",
+  "range": "From the south-western United States (Arizona, New Mexico, Texas, now spreading into neighbouring states) through Mexico and Central America to north-western Costa Rica. It was probably not found north of Mexico originally, and spread into the US Southwest as towns and irrigation grew; the range is still expanding northwards and southwards. Mostly resident. Recordings used here come from Mexico City, Oaxaca, Veracruz, Colima and Sonora, plus Arizona and Texas.",
+  "behaviour": "Walks with small, dainty steps, picking up seeds of grasses and weeds, spilled grain and birdseed, and swallows grit to grind them; city flocks also use feeders. Outside the breeding season it forms flocks of up to about 100. On cold winter nights groups huddle in a 'pyramid', up to a dozen birds stacked two or three deep to keep warm. Males defend territories fiercely, threatening rivals by raising one wing over the back; in courtship the male bobs his head and fans the black-and-white tail. The female builds a small twig platform from material the male brings, usually 1.5-6 m up in a tree or shrub or on a ledge or wire, and the nest is often reused. Two white eggs are incubated by both parents for 15-16 days (the male mostly at midday); the young are fed crop milk and leave the nest at 12-16 days, and a pair can raise four or five broods a year.",
+  "voice": "The song is a soft but carrying coo of two notes, the first longer, written 'no-hope', 'cow-coo' or 'poo-pup' in English and 'cúu-cu' in Spanish, repeated over and over from a wire, roof or treetop, often through the hottest part of the day. In our recordings each note is an arched, almost pure tone: the first at about 0.75-0.95 kHz, sliding slightly up then down, the second shorter; different birds sit at slightly different pitches, and the second harmonic is 30-50 dB weaker than the fundamental. Excited birds give a rougher, pulsed 'growl' song, and pairs keep in touch with series of very soft, low 'pup' notes (about 0.35-0.6 kHz). The wings make a dry rattle on take-off, a sound that is part of the bird's character but is not made by the voice.",
+  "anatomy": "A dove: not a songbird, with a simple syrinx whose thin side membranes vibrate as air is pushed past them. Doves and pigeons are the classic 'closed-mouth' callers: they coo with the bill shut, breathing out into the upper oesophagus, which balloons in the neck and filters the sound down to its fundamental (studied in the rock and ring doves). Nobody has studied the Inca dove's syrinx or filmed its throat while it coos, but the nearly pure tone of its coo fits that picture. Closed-mouth calling is mostly found in larger birds (Riede et al. 2016), and at 30-60 g this is one of the smallest birds to coo, which may be why its notes sit higher than a pigeon's. The bill is slender and blackish, the eye red, the feet pinkish-red; the tail is long and graduated, with white-tipped outer feathers."
+ },
+ "tags": {
+  "features": [
+   "two-note 'no-hope' coo",
+   "closed-beak cooer (dove)",
+   "scaled plumage",
+   "wing rattle on take-off",
+   "huddles in pyramids on cold nights",
+   "city bird of Mexico"
+  ],
+  "region": [
+   "Mexico City",
+   "Mexico",
+   "Central America",
+   "South-western USA"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "Inca dove - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Inca_dove",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "size (16.5-23 cm, 30-58 g), scaled plumage, white tail edges, rufous underwing, wing rattle on take-off, range Costa Rica to the US Southwest and its expansion, name not linked to the Inca lands, habitat (towns, farms, scrub, irrigation), nest, pyramid roosting, flocks to 100, song renderings (cowl-coo, POO-pup, NO-hope) from open perches"
+  },
+  {
+   "title": "Tórtola inca (Columbina inca) - Wikipedia en español",
+   "url": "https://es.wikipedia.org/wiki/Columbina_inca",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "Spanish names (tortolita mexicana, tórtola/tortolita cola larga, conguita, coquita), familiar in city parks, song 'cúu-cu', incubation by both sexes 15-16 days, no recognised subspecies"
+  },
+  {
+   "title": "Inca Dove - Audubon Guide to North American Birds",
+   "url": "https://www.audubon.org/field-guide/bird/inca-dove",
+   "licence": "(c) National Audubon Society - facts only, paraphrased",
+   "used_for": "measurements, rufous wings and white tail edges in flight, dry wing rattle, habitat near settlements and lowland streams, diet and grit, territorial wing-raising and courtship display, nest sites and heights, 2 eggs, incubation shared (male at midday), fledging 12-16 days, up to 4-5 broods, range expansion, population estimate"
+  },
+  {
+   "title": "Elliot, D. G. (1866-1869) The New and Heretofore Unfigured Species of the Birds of North America, vol. II, text to pl. 'Scardafella inca'",
+   "url": "https://archive.org/details/newheretoforeun2elli",
+   "licence": "Public domain",
+   "used_for": "first published figures of the Inca dove, drawn from specimens from Laredo, Texas (Dr H. B. Butcher); plumage notes; 'Little Dove'"
+  },
+  {
+   "title": "Riede, T., Eliason, C. M., Miller, E. H., Goller, F. & Clarke, J. A. (2016) Coos, booms, and hoots: the evolution of closed-mouth vocal behavior in birds. Evolution 70: 1734-1746",
+   "url": "https://doi.org/10.1111/evo.12988",
+   "licence": "(c) Wiley - facts from the abstract, paraphrased",
+   "used_for": "closed-mouth calling into an inflating cavity favours low sounds, evolved many times and mostly in large-bodied birds"
+  },
+  {
+   "title": "Johnston, R. F. (1960) Behavior of the Inca Dove. The Condor 62: 7-24",
+   "url": "https://doi.org/10.2307/1365655",
+   "licence": "(c) - cited as the main behaviour study; not read (no open copy reachable), no facts taken from it",
+   "used_for": "reference only"
+  },
+  {
+   "title": "Columbina inca - IOC World Bird List v15.1 and GBIF Backbone Taxonomy",
+   "url": "https://www.gbif.org/species/2495863",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy: Columbidae, Columbina inca (Lesson, 1847); IOC range 'sw USA to Costa Rica'"
+  },
+  {
+   "title": "Xeno-canto recordings listed in sources.json (own measurements)",
+   "url": "https://xeno-canto.org/species/Columbina-inca",
+   "licence": "recordings CC BY-NC-SA; measurements are our own",
+   "used_for": "coo notes ~0.75-0.95 kHz, second harmonic 30-50 dB down, 'pup' notes ~0.35-0.6 kHz, rough pulsed growl song"
+  }
+ ]
+}

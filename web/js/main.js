@@ -115,7 +115,7 @@ class App {
     this.myPresets = ls.get('carol-mypresets', []);
     for (const m of this.myPresets) {
       const base = this.index.find((b) => b.id === m.base);
-      if (base) this.index.push({ id: m.id, name: m.name, sci: base.name, body: base.body, image: base.image, image_caption: base.image_caption, collection: 'My Presets', mine: true });
+      if (base) this.index.push({ id: m.id, name: m.name, sci: base.name, body: base.body, image: base.image, thumb: base.thumb, image_caption: base.image_caption, collection: 'My Presets', mine: true, voice: base.voice, sound: base.sound, order: base.order, family: base.family, areas: base.areas, introduced: base.introduced });
     }
     if (this.myPresets.length) this.collections.push({ name: 'My Presets', region: 'saved sounds', count: this.myPresets.length });
   }
