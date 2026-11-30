@@ -1,0 +1,80 @@
+{
+ "id": "tawnyowl",
+ "common_name": "Tawny Owl",
+ "scientific_name": "Strix aluco",
+ "family": "Strigidae (typical owls)",
+ "overview": "The tawny or brown owl is a stocky, round-headed woodland owl with no ear tufts, large dark eyes in a plain facial disc, and bark-patterned plumage that is rufous-brown in some birds and grey-brown in others. It is the commonest owl across much of Europe and the one most people hear at night. The famous 'twit-twoo', which Shakespeare wrote as 'tu-whit, tu-who', is not one bird but two: the female's sharp 'ke-wick' answered by the male's long, quavering hoot. Pairs mate for life and hold the same territory year after year, and they defend their nest fiercely; the bird photographer Eric Hosking lost an eye to one.",
+ "deep_dive": {
+  "habitat": "Deciduous and mixed woodland with old trees for nest holes, also mature conifer plantations, parks, large gardens, churchyards and cemeteries, which have let it move into towns, even central London. It prefers sites near water and avoids places with a lot of night-time noise. In the colder north of its range it is mainly a lowland bird.",
+  "range": "Resident across Europe from Britain (but not Ireland) and southern Scandinavia to the Mediterranean, and east to western Siberia, Turkey, the Caucasus and Iran; also in North Africa (the Maghreb owl, sometimes split as a species). Closely related owls in the Himalayas and the Middle East were formerly included. Northern birds are larger and greyer; brown birds predominate in the damp west. Tawny owls hardly ever move far: young birds settle within a few kilometres of where they hatched.",
+  "behaviour": "Hunts almost entirely at night, watching from a perch and dropping silently onto its prey: mostly woodland mice and voles, also birds (especially in towns), frogs, earthworms and beetles, all swallowed whole and the bones coughed up as pellets. Its hearing does most of the work: the two ear openings are placed asymmetrically, so it can pinpoint a rustle in the dark, and long wet spells that drown out such sounds can starve it. The nest is usually a tree hole or nest box; two or three eggs hatch after about 30 days. Juveniles must find a vacant territory in autumn or they usually starve. Wild birds have lived over 18 years.",
+  "voice": "The male's territorial song is a long, mellow hoot: a drawn-out 'hooo', a pause of a few seconds, a short 'hu', then a quavering, tremulous 'hu-hu-hu-hooooo'. In our recordings it is a nearly pure tone at about 650-860 Hz, with weaker harmonics above. Each male's hoot is distinctive enough for researchers to identify individuals from spectrograms (Galeotti & Pavan 1991; Appleby & Redpath 1997), and males carrying more blood parasites use a narrower, lower range of frequencies (Redpath et al. 2000). The commonest call is the sharp, rising 'ke-wick' (or 'kew-wick'), the female's contact call, with a rising fundamental at about 0.95-1.5 kHz and strong harmonics up to 3-4 kHz. Pairs duet, the female's 'ke-wick' answered by the male's hoot; the call is easily imitated by blowing into cupped hands.",
+  "anatomy": "Owls are not songbirds. Their syrinx is bronchial: two separate sound sources a little way down the two bronchi rather than at the base of the windpipe (Miller 1934). Whether the hoot is made with the beak closed and the throat inflated has not been shown for this species; a large survey coded the owls it checked, including the closely related barred owl, as open-mouth callers (Riede et al. 2016). The tawny owl's eyes are huge and tube-shaped, packed with rod cells for night vision, and its soft-edged flight feathers make its flight almost silent."
+ },
+ "tags": {
+  "features": [
+   "hooter",
+   "'ke-wick' call",
+   "duets (twit-twoo)",
+   "nocturnal",
+   "resident, pairs for life"
+  ],
+  "region": [
+   "Europe",
+   "British Isles (not Ireland)",
+   "North Africa",
+   "Western Asia"
+  ]
+ },
+ "range": "Resident in Europe (not Ireland), North Africa, Turkey and the Caucasus to Iran and western Siberia",
+ "facts_sources": [
+  {
+   "title": "Tawny owl - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tawny_owl",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "description, colour morphs, size cline, range and subspecies, habitat and urban spread, noise avoidance, diet and hunting, hearing and eyes, breeding, lifespan, juvenile dispersal, voice (male hoot, female kew-wick, the twit-twoo duet, Shakespeare), Eric Hosking"
+  },
+  {
+   "title": "Tawny owl - RSPB bird guide",
+   "url": "https://www.rspb.org.uk/birds-and-wildlife/tawny-owl",
+   "licence": "(c) RSPB - facts only, paraphrased",
+   "used_for": "identification, calls, absence from Ireland"
+  },
+  {
+   "title": "Galeotti, P. & Pavan, G. (1991) Individual recognition of male tawny owls (Strix aluco) using spectrograms of their territorial calls. Ethology Ecology & Evolution 3: 113-126. doi:10.1080/08927014.1991.9525378",
+   "url": "https://doi.org/10.1080/08927014.1991.9525378",
+   "licence": "facts only",
+   "used_for": "individual males identified from their hoots (99% correct classification)"
+  },
+  {
+   "title": "Appleby, B. M. & Redpath, S. M. (1997) Variation in the male territorial hoot of the tawny owl Strix aluco in three English populations. Ibis 139: 152-158. doi:10.1111/j.1474-919X.1997.tb04515.x",
+   "url": "https://doi.org/10.1111/j.1474-919X.1997.tb04515.x",
+   "licence": "facts only",
+   "used_for": "hoots individually distinct; differences between areas; neighbours' hoots not more alike"
+  },
+  {
+   "title": "Redpath, S. M., Appleby, B. M. & Petty, S. J. (2000) Do male hoots betray parasite loads in tawny owls? Journal of Avian Biology 31: 457-462. doi:10.1034/j.1600-048X.2000.310404.x",
+   "url": "https://doi.org/10.1034/j.1600-048X.2000.310404.x",
+   "licence": "facts only",
+   "used_for": "highest frequency and frequency range of hoots decrease with blood-parasite load"
+  },
+  {
+   "title": "Miller, A. H. (1934) The vocal apparatus of some North American owls. Condor 36: 204-213. doi:10.2307/1363856",
+   "url": "https://doi.org/10.2307/1363856",
+   "licence": "facts only",
+   "used_for": "owls have a bronchial syrinx with two sound sources"
+  },
+  {
+   "title": "Riede, T., Eliason, C. M., Miller, E. H., Goller, F. & Clarke, J. A. (2016) Coos, booms, and hoots: the evolution of closed-mouth vocal behavior in birds. Evolution 70: 1734-1746. doi:10.1111/evo.12988",
+   "url": "https://doi.org/10.1111/evo.12988",
+   "licence": "facts only",
+   "used_for": "Table S3 codes all owls checked (barred, great horned, burrowing, barn, scops) as open-mouth callers"
+  },
+  {
+   "title": "IOC World Bird List - Tawny Owl (World Bird Names)",
+   "url": "https://www.worldbirdnames.com/bird/tawny-owl",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy (Strigidae; Strix aluco Linnaeus, 1758)"
+  }
+ ]
+}

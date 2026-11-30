@@ -1,0 +1,23 @@
+[
+  {
+    "file": "plates/gould-birds-of-europe.jpg",
+    "raw_file": "plates/raw/birdsEuropeIGoul_0214.jp2",
+    "artist": "John Gould and Elizabeth Gould",
+    "work": "John Gould, The Birds of Europe (London, 1832-1837), 5 vols, imperial folio",
+    "year": "1832-1837 (vol. I dated 1837 on the IA record; issued in parts)",
+    "volume": "I",
+    "plate": "47 (Gould's List of Plates number; pencilled '47' below the plate; BHL 'Plate 47')",
+    "name_on_plate": "TAWNY OR WOOD OWL. Strix aluco, (Linn.) Surnia ---, (Dum.)",
+    "gould_common_name": "Tawny or Wood Owl",
+    "artist_credit_on_plate": "Drawn from Life & on Stone by J. & E. Gould.",
+    "printer_on_plate": "Printed by C. Hullmandel.",
+    "artist_died": 1881,
+    "copy": "Smithsonian Libraries copy, digitised for the Biodiversity Heritage Library (Internet Archive birdsEuropeIGoul)",
+    "source_page_url": "https://archive.org/details/birdsEuropeIGoul/page/n213/mode/1up",
+    "source_file_url": "https://archive.org/download/birdsEuropeIGoul/birdsEuropeIGoul_jp2.zip/birdsEuropeIGoul_jp2%2FbirdsEuropeIGoul_0214.jp2",
+    "bhl_url": "https://www.biodiversitylibrary.org/part/317216",
+    "bhl_doi": "10.5962/p.317216",
+    "licence": "Public domain (published 1832-1837; John Gould died 1881, Elizabeth Gould 1841; BHL/IA: 'no longer under copyright protection')",
+    "processing": "JP2 -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)"
+  }
+]

@@ -1,0 +1,62 @@
+{
+ "id": "piha",
+ "common_name": "Screaming Piha",
+ "scientific_name": "Lipaugus vociferans",
+ "family": "Cotingidae (Cotingas)",
+ "range": "Amazon rainforest and the Guianas; also the Atlantic Forest of north-east Brazil",
+ "overview": "The screaming piha is a plain grey, thrush-sized cotinga, about 25 cm long, that is far easier to hear than to see. Its ringing 'pee-pee-yo' (also written 'qui-qui-yo') carries up to about 400 m through the forest and is the sound of the Amazon in countless films and documentaries. Measured at over 110 dB at a metre, it is one of the loudest bird songs known, beaten only by its relative the white bellbird. Males and females look alike: medium grey above, paler grey below, with browner wings and tail.",
+ "deep_dive": {
+  "habitat": "Lowland evergreen rainforest, mainly terra firme forest that never floods, but locally also igapo and varzea flooded forest. Mostly below 500 m, though it reaches about 1,400 m in Venezuela. It stays in the understorey and mid-storey, where its grey plumage blends into the shade.",
+  "range": "Throughout the Amazon basin and the Guianas (Brazil, Peru, Ecuador, Colombia, Venezuela, Bolivia, Guyana, Suriname, French Guiana), with a separate population in the Atlantic Forest of Pernambuco and Bahia in north-east Brazil. It is resident all year. Monotypic: no subspecies are recognised.",
+  "behaviour": "Eats fruit, especially figs, and insects such as caterpillars and grasshoppers, usually taking fruit in a short sally from a perch; it sometimes joins mixed-species flocks. Males gather in loose leks, usually up to about ten birds but sometimes thirty, and court females by voice alone: no visual display has been seen. Each male tips his body forward and back as he screams. The nest is an untidy platform of thin twigs and tendrils about 7-8 m up. Its breeding season is still not known. It is listed as Least Concern, but is sensitive to disturbance and forest loss.",
+  "voice": "The song starts with two or three soft, low 'groo' notes, then the explosive 'pee-pee-yo': whistled notes that sweep steeply up and down. In our recordings each scream rises from about 1.5 kHz to 5.5 kHz and falls back within a fraction of a second, and the low intro notes sit near 0.5-1 kHz. Pihas call all year, all day, shifting perches between bouts. Other calls include loud mewing 'toww' notes, often in series, sharp down-slurred whistles and various squeaks and moans.",
+  "anatomy": "A suboscine passerine: it belongs to the perching birds but not to the songbirds (oscines). Suboscines have a syrinx with few or no intrinsic muscles and are thought not to learn their songs; in one suboscine studied, the great kiskadee, frequency sweeps are produced without syrinx muscles, by air pressure (Amador et al. 2008). No study of the piha's syrinx exists, so how it makes such loud, fast sweeps is not known. The bill is broad and slightly hooked, black above and dusky below."
+ },
+ "tags": {
+  "features": [
+   "one of the loudest birds",
+   "lek singer",
+   "suboscine (cotinga)",
+   "whistled sweeps",
+   "rainforest soundtrack"
+  ],
+  "region": [
+   "South America",
+   "Amazonia",
+   "Guianas",
+   "Atlantic Forest (north-east Brazil)"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "Screaming piha - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Screaming_piha",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "size, plumage, taxonomy history, range and habitat, elevations, diet, leks and vocal-only courtship, nest, voice (qui-qui-yo, groo notes, toww notes, audible to 400 m, over 110 dB), body tipping while singing, status"
+  },
+  {
+   "title": "Nemeth, E. (2004) Measuring the sound pressure level of the song of the screaming piha Lipaugus vociferans: one of the loudest birds in the world? Bioacoustics 14: 225-228. doi:10.1080/09524622.2004.9753527",
+   "url": "https://doi.org/10.1080/09524622.2004.9753527",
+   "licence": "facts only",
+   "used_for": "song loudness"
+  },
+  {
+   "title": "Podos, J. & Cohn-Haft, M. (2019) Extremely loud mating songs at close range in white bellbirds. Current Biology 29: R1068-R1069. doi:10.1016/j.cub.2019.09.028",
+   "url": "https://doi.org/10.1016/j.cub.2019.09.028",
+   "licence": "facts only",
+   "used_for": "the white bellbird is louder than the screaming piha"
+  },
+  {
+   "title": "Amador, A., Goller, F. & Mindlin, G. B. (2008) Frequency modulation during song in a suboscine does not require vocal muscles. J. Neurophysiol. 99: 2383-2389. doi:10.1152/jn.01002.2007",
+   "url": "https://doi.org/10.1152/jn.01002.2007",
+   "licence": "facts only",
+   "used_for": "suboscine syrinx: frequency sweeps without syrinx muscles (great kiskadee)"
+  },
+  {
+   "title": "IOC World Bird List v15.1 (Gill, Donsker & Rasmussen, eds) - Cotingas",
+   "url": "https://www.worldbirdnames.org/new/bow/cotingas/",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy (Cotingidae; Lipaugus vociferans (Wied-Neuwied, 1820)), range 'Amazonia, e Brazil'"
+  }
+ ]
+}

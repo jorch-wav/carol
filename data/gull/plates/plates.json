@@ -1,0 +1,24 @@
+[
+  {
+    "file": "plates/gould-europe-1837.jpg",
+    "raw_file": "plates/raw/birdsEuropeVGoul_0366.jp2",
+    "artist": "John Gould and Elizabeth Gould",
+    "work": "John Gould, The Birds of Europe (London, 1832-1837), 5 vols, imperial folio, hand-coloured lithographs",
+    "year": "1832-1837 (vol. V dated 1837)",
+    "volume": "V",
+    "plate": "434 (BHL part title 'Herring Gull. Larus argentatus, Brunn. Le Goeland a manteau bleu. [Pl. 434]'; '434' pencilled on the plate)",
+    "name_on_plate": "Larus Argentatus, (Brunn.)",
+    "other_lettering": "'HERRING GULL.' (title)",
+    "gould_common_name": "Herring Gull",
+    "artist_credit_on_plate": "Drawn from Life and on Stone by J. & E. Gould.",
+    "printer_on_plate": "Printed by C. Hullmandel.",
+    "artist_died": 1881,
+    "copy": "Smithsonian Libraries copy, digitised for the Biodiversity Heritage Library (Internet Archive birdsEuropeVGoul)",
+    "source_page_url": "https://archive.org/details/birdsEuropeVGoul/page/n365/mode/1up",
+    "source_file_url": "https://archive.org/download/birdsEuropeVGoul/birdsEuropeVGoul_jp2.zip/birdsEuropeVGoul_jp2%2FbirdsEuropeVGoul_0366.jp2",
+    "bhl_url": "https://www.biodiversitylibrary.org/part/317618",
+    "bhl_doi": "10.5962/p.317618",
+    "licence": "Public domain (published 1837; John Gould died 1881, Elizabeth Gould 1841; BHL/IA: 'no longer under copyright protection')",
+    "processing": "JP2 -> RGB, rotated 90 degrees clockwise (printed sideways), resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py --rotate=-90)"
+  }
+]

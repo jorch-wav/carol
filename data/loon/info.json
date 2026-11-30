@@ -1,0 +1,78 @@
+{
+ "id": "loon",
+ "common_name": "Common loon",
+ "scientific_name": "Gavia immer",
+ "family": "Gaviidae (loons/divers)",
+ "overview": "The common loon, called the great northern diver in Europe, is a big, heavy diving bird of northern lakes. In breeding plumage its head and thick neck are black with a green, blue or purple sheen, crossed by a striped white necklace and collar; the back is black chequered with white squares and spots, the underparts are white, the dagger-like bill is black and the eyes are red. In winter it turns brownish-grey above and whitish below. It swims low in the water, dives as deep as 60 m after fish, and must run across the water to take off. Its calls, especially the wolf-like wail and the male's yodel echoing over a lake at night, are among the best-known sounds of the North American wilderness.",
+ "deep_dive": {
+  "habitat": "Breeds on clear, deep lakes in forest and tundra, large enough for a running take-off and rich in small fish; prefers lakes with islands and sheltered coves for nesting. Winters mostly on sea coasts, with migrants stopping on the Great Lakes.",
+  "range": "Mainly Nearctic: breeds from the northern USA (including Alaska) across Canada to southern Greenland, Iceland, and in small numbers on Svalbard, Jan Mayen and Bear Island. Winters on the Atlantic and Pacific coasts of North America south to north-western Mexico, and on the Atlantic coast of Europe; some Icelandic birds stay all year. Migrates by day at 1,500-2,700 m. All recordings used here are from Canada and the USA.",
+  "behaviour": "An expert underwater hunter: about 80% of its diet is fish up to about 26 cm, swallowed mostly underwater, plus crayfish, snails, insect larvae and frogs. Clumsy on land because its legs sit far back. Pairs are monogamous and may stay together for a decade or more, defending a territory together. Both build a mound nest of marsh plants at the water's edge and incubate one or two olive-brown, dark-spotted eggs for about 28 days; chicks can dive within days and fledge at 70-77 days. Territorial males posture upright on the water with wings spread (the 'vulture' posture) and yodel at intruders. Adults survive well into their twenties.",
+  "voice": "Four main calls. The tremolo, or 'laughing' call, is a quavering series of up to about ten notes, given in alarm, in territorial disputes and as the only call used in flight. The wail, a long call of up to three notes often likened to a wolf's howl, keeps pairs and parents and chicks in contact over distance. The yodel, given only by males, is a long territorial call of rising notes then repeated two-part phrases; its length rises with the male's aggression (Mager et al. 2012), its dominant frequencies signal body mass and condition (Mager et al. 2007), and a male that takes over a new territory changes his yodel (Walcott et al. 2006). The hoot is a short, soft contact call within families. Loons call more at night, in May-June, in cold, dry weather, and the calls carry further at night (Mennill 2014). In our recordings the calls are clear harmonic tones: wails start near 0.7-0.75 kHz and rise to about 0.9-1.1 kHz, with a higher second note near 1.8-1.9 kHz; tremolos waver around a fundamental of about 0.75-1.3 kHz with harmonics; yodel phrases sit near 1.6-1.9 kHz, dipping briefly to about 0.6 kHz between syllables. Most energy lies between about 0.85 and 1.9 kHz.",
+  "anatomy": "A non-songbird (order Gaviiformes, the only family Gaviidae and genus Gavia), so it lacks the songbird's muscular two-sided syrinx; no study of the loon syrinx was found. It is a large bird: 66-91 cm long (about 81 cm on average), wingspan 127-147 cm, 2.2-7.6 kg, males up to about a quarter heavier than females (in Maine about 6.0 kg against 4.65 kg). Unlike most flying birds it has many solid, unpneumatised bones, which helps it dive. The neck is short and thick, the bill heavy and evenly tapered, and the large webbed feet are set far back on the body."
+ },
+ "range": "Northern North America, Greenland and Iceland; winters on coasts south to Mexico and western Europe",
+ "tags": {
+  "features": [
+   "wail",
+   "yodel",
+   "tremolo",
+   "diver",
+   "night caller"
+  ],
+  "region": [
+   "North America",
+   "Greenland and Iceland"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "Common loon - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Common_loon",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "overview, plumage, measurements and weights, solid bones, range and wintering, migration altitude, habitat, diet, diving depth, breeding, survival, the four calls (tremolo, yodel, wail, hoot) and their uses, diel and seasonal calling, taxonomy history (Colymbus immer Brunnich 1764; Gavia Forster 1788), names"
+  },
+  {
+   "title": "Mennill, D. J. (2014) Variation in the vocal behavior of common loons (Gavia immer): insights from landscape-level recordings. Waterbirds 37 (sp1): 26-36",
+   "url": "https://doi.org/10.1675/063.037.sp105",
+   "licence": "(c) Waterbird Society - cited only",
+   "used_for": "more wails, yodels and tremolos at night, and better night-time transmission (via Wikipedia and the abstract summary)"
+  },
+  {
+   "title": "Mager, J. N., Walcott, C. & Piper, W. H. (2007) Male common loons, Gavia immer, communicate body mass and condition through dominant frequencies of territorial yodels. Animal Behaviour 73: 683-690",
+   "url": "https://doi.org/10.1016/j.anbehav.2006.10.009",
+   "licence": "(c) Elsevier - cited only",
+   "used_for": "yodel dominant frequencies signal body mass and condition"
+  },
+  {
+   "title": "Mager, J. N., Walcott, C. & Piper, W. H. (2012) Male common loons signal greater aggressive motivation by lengthening territorial yodels. Wilson Journal of Ornithology 124: 73-80",
+   "url": "https://doi.org/10.1676/11-024.1",
+   "licence": "(c) Wilson Ornithological Society - cited only",
+   "used_for": "longer yodels signal greater aggression"
+  },
+  {
+   "title": "Walcott, C., Mager, J. N. & Piper, W. (2006) Changing territories, changing tunes: male loons, Gavia immer, change their vocalizations when they change territories. Animal Behaviour 71: 673-683",
+   "url": "https://doi.org/10.1016/j.anbehav.2005.07.011",
+   "licence": "(c) Elsevier - cited only",
+   "used_for": "males change their yodel when they take over a new territory"
+  },
+  {
+   "title": "Gavia immer - GBIF Backbone Taxonomy",
+   "url": "https://www.gbif.org/species/2481962",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy (Gaviiformes, Gaviidae; authority Brunnich 1764)"
+  },
+  {
+   "title": "IOC World Bird List v15.2 (Gill, Rasmussen & Donsker, eds.)",
+   "url": "https://www.worldbirdnames.org/new/ioc-lists/master-list-2/",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy: order Gaviiformes, family Gaviidae, Gavia immer (Brunnich, 1764), English name Common Loon"
+  },
+  {
+   "title": "Xeno-canto recordings listed in sources.json (own measurements)",
+   "url": "https://xeno-canto.org/species/Gavia-immer",
+   "licence": "recordings CC BY-NC-SA; measurements are our own",
+   "used_for": "wail ~0.7-1.1 kHz with a second note ~1.8-1.9 kHz; tremolo fundamental ~0.75-1.3 kHz; yodel phrases ~1.6-1.9 kHz dipping to ~0.6 kHz; most energy 0.85-1.9 kHz"
+  }
+ ]
+}

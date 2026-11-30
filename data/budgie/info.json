@@ -1,0 +1,96 @@
+{
+ "id": "budgie",
+ "common_name": "Budgerigar",
+ "scientific_name": "Melopsittacus undulatus",
+ "family": "Psittaculidae (Old World parrots)",
+ "range": "Drier inland Australia, nomadic; escaped pets turn up worldwide",
+ "overview": "The budgerigar is a small, slim, long-tailed parrot of the Australian interior and the world's most popular pet bird. Wild budgies are always grass-green below with a yellow face and forehead, black-scalloped yellow back and wings, a cobalt-blue tail, a small violet-blue cheek patch and a row of black throat spots; males have a blue cere above the bill, females a brownish one. They roam the inland in flocks that can swell to thousands after rain, following seeding grasses and water. The name may come from the Gamilaraay word gidjirrigaa; Gould (1848) recorded 'Betcherrygah' from the people of the Liverpool Plains. Gould also called it the Warbling Grass-Parrakeet, for the male's endless, chattering warble song.",
+ "deep_dive": {
+  "habitat": "Open, dry country: mulga and other scrublands, open woodland, spinifex and tussock grasslands, and the trees along inland creeks. Flocks need fresh water daily because their seed diet holds so little, and farm dams and bores have helped them in places. Drought can push them into more wooded or coastal areas.",
+  "range": "Widespread over the drier parts of mainland Australia, nomadic, moving with rain, seeding grass and water; Gould described flocks arriving in the south in spring and leaving after breeding. Rare near the wetter east, south-east and south-west coasts, where most sightings are escaped pets. A feral population lived in Florida for over 50 years but died out in 2014. Recordings used here are wild birds from inland Queensland, NSW, SA, WA and the NT.",
+  "behaviour": "Highly social and nomadic, in small flocks or swarms of thousands. Flight is fast and straight, often with a chattering or screeching flock call, and birds cluster in trees before dropping to water to drink. Feeds on or near the ground on grass and spinifex seeds. Pairs are monogamous and preen and feed each other. Breeds opportunistically after rain in loose colonies, laying 4-8 white eggs in a tree hollow, fence post or fallen log without a nest; the female incubates for about 18-21 days while the male feeds her, and the young fledge at about 30-35 days. Wild birds are about 18 cm long and weigh 30-40 g, smaller than most pet birds.",
+  "voice": "A vocal learner with a complex repertoire. Both sexes give short, strongly frequency-modulated contact calls; these are learned, and mates and flockmates converge on a shared call (Farabaugh et al. 1994; Hile et al. 2000). Males also sing a long, rambling 'warble' of chattering, buzzy and whistled elements, poured out for minutes; about a third of its elements look like contact calls but are acoustically distinct, learned elements used only in warble (Tu et al. 2011). Flocks chatter and screech in flight, and there are harsh alarm and nest calls. Captive budgies can mimic speech: one held the record for the largest vocabulary of any bird (1,728 words). In our wild recordings the warble and contact calls are fast-wobbling tones mostly between about 2 and 4 kHz (peaks near 3 kHz), with harsh broadband bursts reaching 8-10 kHz.",
+  "anatomy": "A parrot: its syrinx sits low in the windpipe and has a single pair of membranes worked by a different set of muscles from a songbird's (Gaunt & Gaunt 1985). Experiments with budgies calling in helium-oxygen air (Brittan-Powell et al. 1997) suggest the contact call comes from the syringeal membranes acting as one sound source, with a fundamental near the windpipe's resonance, and that the windpipe only weakly shapes the spectrum. Like other parrots it also has a thick, mobile tongue that can shape the sound in the mouth (shown in the monk parakeet, Beckers et al. 2004). Other features: a short, hooked, olive-grey bill with a coloured cere, zygodactyl feet (two toes forward, two back), blue-grey legs, and plumage that fluoresces under ultraviolet light; the throat spots reflect UV and may help birds tell one another apart."
+ },
+ "tags": {
+  "features": [
+   "warble song",
+   "learned contact calls",
+   "vocal learner (parrot)",
+   "nomadic flocks",
+   "speech mimic in captivity"
+  ],
+  "region": [
+   "Australia",
+   "inland Australia"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "Budgerigar - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Budgerigar",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "overview, name origins (Gamilaraay gidjirrigaa; betcherrygah), alternative names, size (18 cm, 30-40 g), plumage and cere, UV fluorescence and throat spots, habitat, nomadism, Florida feral population, breeding (clutch, incubation 18-21 days, fledging), diet, relatives (lories and fig parrots), speech mimicry record (Puck, 1,728 words)"
+  },
+  {
+   "title": "Gould, J. (1848) The Birds of Australia, vol. V, text to pl. 44 'Warbling Grass-Parrakeet' (Melopsittacus undulatus)",
+   "url": "https://archive.org/details/birdsAustraliav5Goul",
+   "licence": "Public domain",
+   "used_for": "names Warbling Grass-Parrakeet, Canary Parrot (colonists) and Betcherrygah (Aboriginal people of the Liverpool Plains), migratory flocks in the south, screeching in flight, clustering before drinking, eggs laid without a nest, the 'inward warbling song'"
+  },
+  {
+   "title": "Brittan-Powell, E. F., Dooling, R. J., Larsen, O. N. & Heaton, J. T. (1997) Mechanisms of vocal production in budgerigars (Melopsittacus undulatus). J. Acoust. Soc. Am. 101: 578-589",
+   "url": "https://doi.org/10.1121/1.418121",
+   "licence": "(c) Acoustical Society of America - facts from the abstract, paraphrased",
+   "used_for": "heliox experiments: syringeal membranes as a single source, fundamental matched to tracheal resonance, weak tracheal filtering of contact calls"
+  },
+  {
+   "title": "Tu, H.-W., Osmanski, M. S. & Dooling, R. J. (2011) Learned vocalizations in budgerigars (Melopsittacus undulatus): the relationship between contact calls and warble song. J. Acoust. Soc. Am. 129: 2289-2297",
+   "url": "https://doi.org/10.1121/1.3557035",
+   "licence": "(c) Acoustical Society of America - facts from the abstract, paraphrased",
+   "used_for": "male warble song; over 30% of warble elements resemble contact calls but are distinct learned elements carrying identity"
+  },
+  {
+   "title": "Farabaugh, S. M., Linzenbold, A. & Dooling, R. J. (1994) Vocal plasticity in budgerigars (Melopsittacus undulatus): evidence for social factors in the learning of contact calls. J. Comp. Psychol. 108: 81-92",
+   "url": "https://doi.org/10.1037/0735-7036.108.1.81",
+   "licence": "(c) American Psychological Association - facts only (title)",
+   "used_for": "contact calls are learned under social influence"
+  },
+  {
+   "title": "Hile, A. G., Plummer, T. K. & Striedter, G. F. (2000) Male vocal imitation produces call convergence during pair bonding in budgerigars. Animal Behaviour 59: 1209-1218",
+   "url": "https://doi.org/10.1006/anbe.1999.1438",
+   "licence": "(c) Elsevier - facts only (title)",
+   "used_for": "mates' contact calls converge through male imitation"
+  },
+  {
+   "title": "Gaunt, A. S. & Gaunt, S. L. L. (1985) Electromyographic studies of the syrinx in parrots (Aves, Psittacidae). Zoomorphology 105: 1-11",
+   "url": "https://doi.org/10.1007/BF00312067",
+   "licence": "(c) Springer - facts only",
+   "used_for": "parrot syrinx muscles studied separately from the songbird type"
+  },
+  {
+   "title": "Beckers, G. J. L., Nelson, B. S. & Suthers, R. A. (2004) Vocal-tract filtering by lingual articulation in a parrot. Current Biology 14: 1592-1597",
+   "url": "https://doi.org/10.1016/j.cub.2004.08.057",
+   "licence": "(c) Elsevier - facts only",
+   "used_for": "parrot tongue movements shape vocal-tract resonances"
+  },
+  {
+   "title": "IOC World Bird List v15.2 (Gill, Rasmussen & Donsker, eds.)",
+   "url": "https://www.worldbirdnames.org/new/ioc-lists/master-list-2/",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy: order Psittaciformes, family Psittaculidae, Melopsittacus undulatus (Shaw, 1805), English name Budgerigar"
+  },
+  {
+   "title": "Melopsittacus undulatus - GBIF Backbone Taxonomy",
+   "url": "https://www.gbif.org/species/2479798",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "authority (Shaw, 1805)"
+  },
+  {
+   "title": "Xeno-canto and iNaturalist recordings listed in sources.json (own measurements)",
+   "url": "https://xeno-canto.org/species/Melopsittacus-undulatus",
+   "licence": "recordings CC BY-NC-SA / CC BY-NC; measurements are our own",
+   "used_for": "warble and contact calls mostly 2-4 kHz (peaks near 3 kHz); harsh broadband bursts to 8-10 kHz"
+  }
+ ]
+}

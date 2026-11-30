@@ -1,0 +1,65 @@
+{
+ "id": "hawk",
+ "common_name": "Red-tailed hawk",
+ "scientific_name": "Buteo jamaicensis",
+ "family": "Accipitridae (hawks, eagles and kites)",
+ "overview": "The red-tailed hawk is one of the commonest and most widespread hawks of the Americas: a stocky, broad-winged buzzard (Buteo) that soars over open country and perches on poles and trees along roads. Most adults are brown above and whitish below with a band of dark streaks across the belly, and the short, broad tail is brick-red above and buff-orange below, ending in a black band; plumage varies a lot, and western birds come in light, rufous and dark morphs. Cere, legs and feet are yellow. Its hoarse, rasping scream, a 'kee-eeee-arr' slurring down from a high start, is the cry film-makers dub onto almost any bird of prey on screen, bald eagles included.",
+ "deep_dive": {
+  "habitat": "Mixed forest and fields with high perches such as bluffs, trees and utility poles; also deserts, grasslands, coasts, mountains, farmland, tropical forest and cities, where it hunts pigeons and rats. Second only to the peregrine falcon in the range of habitats it uses in North America; absent only from unbroken forest and the high Arctic.",
+  "range": "Breeds from central Alaska, the Yukon and northern Canada across North America and south through Mexico and Central America to Panama and the West Indies. Northern birds mostly leave Canada and Alaska in winter; most migrants go no further than southern Mexico. 14 subspecies, including Harlan's hawk (harlani), sometimes split as a species. Our recordings come from the USA (Arizona, Nevada, California, Texas), Canada (British Columbia) and Mexico (Oaxaca).",
+  "behaviour": "Hunts mostly from a perch, swooping down on prey, or from the air; rodents make up most of its diet (up to about 85%), with rabbits, birds, snakes and lizards. Soars on slightly raised wings and can dive at over 190 km/h. Pairs mate for life and hold the same territory for years; in courtship they circle high with shrill cries and the male dives and climbs. Both build a big stick nest high in a tree, on a cliff or on a structure, and incubate 1-5 eggs; young leave the nest after 42-46 days. Often mobbed by smaller birds, and competes with great horned owls for nests.",
+  "voice": "The main call is a 2-3 second hoarse, rasping scream, 'kree-eee-ar', that starts high and slurs downward, likened to a steam whistle. It calls while hunting or soaring, and loudest when annoyed: at predators, intruding hawks and people near the nest. At close range it gives a croaking 'guh-runk'; young birds beg with a wailing 'klee-uk' food call. The scream is used as a stock raptor sound effect in films and television, even when the bird shown is an eagle or another hawk (US National Park Service; Missouri Department of Conservation). In our recordings the scream is a rough, rasping tone whose energy sits mostly between about 2.1 and 4 kHz, strongest near 2.3-2.9 kHz, with many closely spaced partials (side-bands about 0.15 kHz apart in one clip) and weaker components down to about 0.5-1.2 kHz as it fades; alarm screams near a nest are noisier and reach 8-10 kHz. Begging calls of a young bird are repeated harmonic notes near 3.4 kHz.",
+  "anatomy": "A non-songbird (order Accipitriformes), so it has no songbird syrinx with independently controlled sides; no study of the syrinx of a hawk or eagle was found. A large Buteo: 45-65 cm long, wingspan about 105-145 cm, males about 690-1,300 g and females 900-2,000 g (females up to about 25% larger). Short hooked dark bill, yellow cere, legs and feet; the iris is yellowish in young birds and darkens to reddish-brown over 3-4 years. The short, broad tail and thick, rounded wings suit soaring."
+ },
+ "range": "Alaska and Canada to Panama and the West Indies",
+ "tags": {
+  "features": [
+   "raspy scream",
+   "movie eagle voice",
+   "soaring raptor",
+   "red tail"
+  ],
+  "region": [
+   "North America",
+   "Central America"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "Red-tailed hawk - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Red-tailed_hawk",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "overview, plumage and morphs, measurements and weights, range and migration, habitat, diet and hunting, flight, breeding, voice (kree-eee-ar scream, guh-runk, klee-uk food call, use as a stock sound effect), subspecies, taxonomy history (Falco jamaicensis Gmelin 1788; Buteo Lacepede 1799)"
+  },
+  {
+   "title": "Red-tailed Hawk - Cabrillo National Monument, U.S. National Park Service (updated 2020)",
+   "url": "https://www.nps.gov/cabr/learn/nature/red-tailed-hawk.htm",
+   "licence": "US government work (public domain) - facts paraphrased",
+   "used_for": "the hoarse 'kee-eeeee-arr' cry as the cry film-makers use for any bird of prey on screen; size about 19 in, wingspan 49 in"
+  },
+  {
+   "title": "Craft, P. (2022) Hollywood's Voice of Choice. Missouri Department of Conservation, Discover Nature Notes",
+   "url": "https://mdc.mo.gov/blogs/discover-nature-notes/hollywoods-voice-choice-0",
+   "licence": "(c) Missouri Department of Conservation - facts only",
+   "used_for": "the red-tail's call is often used for eagles, other hawks and in scary films"
+  },
+  {
+   "title": "Buteo jamaicensis - GBIF Backbone Taxonomy",
+   "url": "https://www.gbif.org/species/2480542",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy (Accipitriformes, Accipitridae; authority Gmelin 1788)"
+  },
+  {
+   "title": "IOC World Bird List v15.2 (Gill, Rasmussen & Donsker, eds.)",
+   "url": "https://www.worldbirdnames.org/new/ioc-lists/master-list-2/",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy: order Accipitriformes, family Accipitridae, Buteo jamaicensis (Gmelin, 1788), English name Red-tailed Hawk"
+  },
+  {
+   "title": "Xeno-canto recordings listed in sources.json (own measurements)",
+   "url": "https://xeno-canto.org/species/Buteo-jamaicensis",
+   "licence": "recordings CC BY-NC-SA; measurements are our own",
+   "used_for": "scream energy 2.1-4 kHz, peak 2.3-2.9 kHz, side-bands ~0.15 kHz apart, weaker parts 0.5-1.2 kHz; nest alarm screams to 8-10 kHz; begging notes ~3.4 kHz"
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "id": "blackbird",
+ "common_name": "Common Blackbird",
+ "scientific_name": "Turdus merula",
+ "family": "Turdidae (thrushes)",
+ "overview": "The common or Eurasian blackbird is a true thrush and one of Europe's most familiar garden birds. The male is glossy black with an orange-yellow bill and a yellow ring round the eye; the female is dark sooty brown with a paler, faintly mottled throat and breast. From late winter to early summer males sing a slow, mellow, fluting warble from rooftops, aerials and treetops, often at dawn and dusk, and the song has found its way into nursery rhymes, poems and a Beatles song. Blackbirds are also loud alarmists: a rattling 'chink-chink' at dusk or at a cat is one of the commonest sounds of a European evening. It is the national bird of Sweden.",
+ "deep_dive": {
+  "habitat": "Originally deciduous woodland with dense undergrowth; now just as much a bird of gardens, parks, hedgerows, churchyards and town centres. Gardens are its best breeding habitat, holding up to about seven pairs per hectare, roughly ten times the density of woodland. In Europe it breeds up to about 1,000 m; at higher altitudes it is replaced by the ring ouzel.",
+  "range": "Breeds across Europe from Iceland, Britain and Scandinavia east to the Urals, and in North Africa, the Canary Islands, Madeira, the Azores, Turkey, the Middle East and east to Central Asia. Birds in the south and west stay all year; northern and eastern birds migrate south-west, many Scandinavian blackbirds wintering in Britain and Ireland. Introduced to Australia (Melbourne, 1857) and New Zealand (1862), where it is now widespread. Several Asian forms once treated as subspecies are now separate species (Indian, Tibetan and Chinese blackbirds).",
+  "behaviour": "Feeds on the ground with a run-and-stop gait, pulling earthworms from lawns and flicking through leaf litter for insects, adding berries and fruit in autumn and winter. Pairs are usually faithful and in mild climates hold their territory all year. The female builds a neat cup of grass and leaves bound with mud, in a bush, creeper, hedge or shed, and two or three broods a year are common. Males fight over territory with bowing, tail-fanning runs and chases. Urban males sing higher-pitched songs than forest males (Nemeth & Brumm 2009), and many town birds now stay through the winter instead of migrating. The oldest ringed blackbird lived almost 22 years.",
+  "voice": "The full song is a series of strophes, each starting with a loud, low, flute-like whistled motif and ending in a softer, high, squeaky twitter. The motif carries far and the twitter only a short way, so the song works at two ranges at once (Dabelsteen 1984). In our recordings the whistled motifs sit at about 1.5-3.5 kHz and the twitters run up to about 8 kHz. Males sing mainly from March to June, and young males may start in late January. Calls: a hard, rapid 'chink-chink' or 'pink-pink' given at dusk and at roosts; a low 'chook' or 'tuk-tuk' and a 'pook-pook-pook' alarm at ground predators such as cats, often running into a loud rattling chatter when the bird flies off; and a thin, high 'seee' (about 7-8 kHz) for hawks, which is hard to locate. Blackbirds sometimes copy other birds and even car alarms.",
+  "anatomy": "A songbird (order Passeriformes), so it has the songbird syrinx with a sound source on each side where the windpipe splits into the bronchi; the two sides can be controlled independently, letting songbirds switch notes between sides or sound two notes at once. No blackbird-specific syrinx study was found. The bill is fairly long and straight, orange-yellow in adult males (it darkens a little in winter); territorial males react more strongly to rivals with oranger bills."
+ },
+ "tags": {
+  "features": [
+   "flute-like song",
+   "dusk alarm chatter",
+   "garden bird",
+   "two-part song (motif + twitter)",
+   "occasional mimic"
+  ],
+  "region": [
+   "Europe",
+   "British Isles",
+   "North Africa",
+   "Western Asia",
+   "Macaronesia (Azores, Madeira, Canaries)",
+   "introduced: Australia, New Zealand"
+  ]
+ },
+ "range": "Europe, North Africa and Macaronesia east to Central Asia; introduced to south-eastern Australia and New Zealand",
+ "facts_sources": [
+  {
+   "title": "Common blackbird - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Common_blackbird",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "plumage, size, subspecies and split Asian forms, range, migration, introductions to Australia and New Zealand, habitat and garden densities, altitude, breeding, lifespan record, bill colour and aggression, song season, calls (seee, pook, chink, chook), mimicry, national bird of Sweden, cultural references"
+  },
+  {
+   "title": "Blackbird - RSPB bird guide",
+   "url": "https://www.rspb.org.uk/birds-and-wildlife/blackbird",
+   "licence": "(c) RSPB - facts only, paraphrased",
+   "used_for": "identification, garden habitat, song and alarm calls"
+  },
+  {
+   "title": "Dabelsteen, T. (1984) An analysis of the full song of the blackbird Turdus merula with respect to message coding and adaptations for acoustic communication. Ornis Scandinavica 15: 227-239. doi:10.2307/3675931",
+   "url": "https://doi.org/10.2307/3675931",
+   "licence": "facts only",
+   "used_for": "song strophe = loud motif (long-range) + soft twitter (short-range)"
+  },
+  {
+   "title": "Nemeth, E. & Brumm, H. (2009) Blackbirds sing higher-pitched songs in cities: adaptation to habitat acoustics or side-effect of urbanization? Animal Behaviour 78: 637-641. doi:10.1016/j.anbehav.2009.06.016",
+   "url": "https://doi.org/10.1016/j.anbehav.2009.06.016",
+   "licence": "facts only",
+   "used_for": "urban blackbirds sing higher-pitched songs than forest birds"
+  },
+  {
+   "title": "Syrinx (bird anatomy) - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Syrinx_(bird_anatomy)",
+   "licence": "CC BY-SA 4.0 (paraphrased)",
+   "used_for": "songbirds have a two-sided tracheobronchial syrinx; the sides can be modulated independently"
+  },
+  {
+   "title": "IOC World Bird List - Eurasian Blackbird (World Bird Names)",
+   "url": "https://www.worldbirdnames.com/bird/eurasian-blackbird",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy (Turdidae; Turdus merula Linnaeus, 1758)"
+  }
+ ]
+}

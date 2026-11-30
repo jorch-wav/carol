@@ -699,6 +699,12 @@ PLATES.update({
 })
 
 
+# Birds added from 2026-11-30 on keep their entries in tools/birds/<id>_sources.py (CATEGORY.update / PLATES.update),
+# so several birds can be collected at once without editing this file.
+for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "birds", "*_sources.py"))):
+    exec(open(_f).read())
+
+
 def probe(path):
     out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration:stream=sample_rate,channels,bits_per_sample",
                           "-of", "json", path], capture_output=True, text=True).stdout

@@ -1,0 +1,69 @@
+{
+ "id": "nightingale",
+ "common_name": "Common Nightingale",
+ "scientific_name": "Luscinia megarhynchos",
+ "family": "Muscicapidae (Old World flycatchers and chats)",
+ "overview": "The common nightingale is a plain little bird with a famous voice. It is a little bigger than a robin, warm brown above with a rufous tail, and pale buff to whitish below; males and females look alike. It skulks in thick scrub and is far easier to hear than to see. Males sing by day and, uniquely loudly, through the night, which is how the bird got its name: the Old English nihtegale means 'night singer'. For centuries poets from Homer and Ovid to Keats and Shelley have used its song as the voice of poetry itself. It is a summer visitor to Europe, arriving in April and leaving for Africa by late summer.",
+ "deep_dive": {
+  "habitat": "Dense, low cover: thickets, scrub, overgrown hedges, coppiced woodland, woodland edges and riverside tangles, usually with bare ground or leaf litter underneath where it feeds. It prefers warm, dry lowlands; a German study found breeding sites mostly below about 400 m, with warm summers, low rainfall and no closed tree canopy. The nest is built on or close to the ground in thick vegetation.",
+  "range": "Breeds across southern and central Europe, north to southern England, the Netherlands and Poland, and east through Turkey, the Caucasus and Iran to Central Asia and western Mongolia; also in North Africa. It is a long-distance migrant that winters in Africa south of the Sahara. Three subspecies are recognised, the eastern ones paler with a stronger face pattern. In Britain it is at the northern edge of its range and has declined steeply (it is red-listed there), but the European population of several million pairs is not threatened.",
+  "behaviour": "Feeds mainly on the ground on beetles, ants, other insects, spiders and worms, adding berries in late summer before migration. Shy and secretive, it sings from inside bushes rather than from open perches. Unpaired males sing through the night, probably to attract females migrating overhead; once paired, a male mostly stops night singing but keeps singing at dawn to hold his territory. Night-long singing can go on for 7-8 hours. Neighbouring males answer and match each other's songs. Males in noisy places sing louder: measurements of wild males showed that birds in noisier territories sang at higher sound levels, the first time such volume control was shown in a wild animal (Brumm 2004).",
+  "voice": "The song is loud and extremely varied: short strophes of a few seconds each, separated by pauses, built from rich whistles, rapid trills, 'chook-chook' notes, buzzes and gurgles. Its signature is a slow series of pure, sobbing whistles that swells in volume ('piu piu piu...'), which the closely related thrush nightingale does not sing. A male has on average about 190 different song types and up to 250 or more, among the largest repertoires known in songbirds; repertoire size is linked to a male's body measures and to how early he arrives in spring (Kipper et al. 2006). In our recordings the song notes run from about 1 kHz (the crescendo whistles, about 1.2-1.5 kHz) up to about 9 kHz. Calls: a rising, whistled 'hweet' (about 3-4 kHz in our clips), a hard 'tak' or 'tek', and a croaking, frog-like 'krrr' used in alarm, here a noisy burst at about 0.6-4 kHz.",
+  "anatomy": "A songbird (order Passeriformes), so it has the songbird syrinx with a sound source on each side where the windpipe splits into the bronchi; the two sides can be controlled independently, letting songbirds switch notes between sides or sound two notes at once. No study has measured the nightingale's syrinx itself. The bill is fine and pointed (the species name megarhynchos, 'big bill', is a little unfair), and the large dark eye with a pale eye-ring suits a bird that is active at dusk and in deep shade."
+ },
+ "tags": {
+  "features": [
+   "night singer",
+   "huge song repertoire",
+   "crescendo whistles",
+   "skulker",
+   "long-distance migrant"
+  ],
+  "region": [
+   "Europe",
+   "North Africa",
+   "Western Asia",
+   "Central Asia",
+   "winters in Africa"
+  ]
+ },
+ "range": "Southern and central Europe, North Africa, Turkey to Central Asia; winters in tropical Africa",
+ "facts_sources": [
+  {
+   "title": "Common nightingale - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Common_nightingale",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "description, subspecies, range, German habitat study, UK decline and European population, night singing by unpaired males, 7-8 hour singing sessions, repertoire size (average ~190, up to ~250 song types), crescendo whistle absent in thrush nightingale, frog-like alarm call, name origin, cultural history"
+  },
+  {
+   "title": "Nightingale - RSPB bird guide",
+   "url": "https://www.rspb.org.uk/birds-and-wildlife/nightingale",
+   "licence": "(c) RSPB - facts only, paraphrased",
+   "used_for": "identification, habitat in southern and eastern England, nest on or near the ground, one to two broods"
+  },
+  {
+   "title": "Brumm, H. (2004) The impact of environmental noise on song amplitude in a territorial bird. Journal of Animal Ecology 73: 434-440. doi:10.1111/j.0021-8790.2004.00814.x",
+   "url": "https://doi.org/10.1111/j.0021-8790.2004.00814.x",
+   "licence": "facts only",
+   "used_for": "males in noisier territories sing at higher sound levels (first evidence of noise-dependent amplitude control in a wild animal)"
+  },
+  {
+   "title": "Kipper, S., Mundry, R., Sommer, C., Hultsch, H. & Todt, D. (2006) Song repertoire size is correlated with body measures and arrival date in common nightingales, Luscinia megarhynchos. Animal Behaviour 71: 211-217. doi:10.1016/j.anbehav.2005.04.011",
+   "url": "https://doi.org/10.1016/j.anbehav.2005.04.011",
+   "licence": "facts only",
+   "used_for": "repertoire size correlates with body measures and spring arrival date"
+  },
+  {
+   "title": "Syrinx (bird anatomy) - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Syrinx_(bird_anatomy)",
+   "licence": "CC BY-SA 4.0 (paraphrased)",
+   "used_for": "songbirds have a two-sided tracheobronchial syrinx; the sides can be modulated independently"
+  },
+  {
+   "title": "IOC World Bird List - Common Nightingale (World Bird Names)",
+   "url": "https://www.worldbirdnames.com/bird/common-nightingale",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy (Muscicapidae; Luscinia megarhynchos C. L. Brehm, 1831)"
+  }
+ ]
+}

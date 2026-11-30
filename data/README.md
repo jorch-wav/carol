@@ -145,3 +145,417 @@ ARU clips); ND, CC BY-SA and CC0 were skipped. None of the four species is restr
 - **Anatomy** is group-level (songbird/parrot); no species-specific syrinx study exists for any of them.
 - Facts paraphrased from Wikipedia (CC BY-SA), the Australian Museum, the Australian Faunal Directory, BirdLife
   International, the IOC list and Gould's text.
+
+## Birds of the world, batch 2 (added 2026-11-30)
+
+Sixteen birds collected in parallel; each one's entries live in `../tools/birds/<id>_sources.py` and `<id>_presets.py`
+(executed by build_sources.py / build_presets.py), its fit band in `<id>.fit`. Licence rules as above: CC BY-NC-SA or
+CC BY-NC only (no ND, no BY-SA, no CC0). Call types from recordists' labels plus spectrograms, not checked by ear.
+
+### Common nightingale (added 2026-11-30)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| nightingale | 11 | 1192280, 1154133, 1146834, 1141464 (song); 1142090 (crescendo whistles + song); 760864 (night song); 939042 (two males counter-singing); 770394, 800482, 793029 (calls: 'hweet', 'heed', whistle + crackle); 828786 (raspy 'krrr' alarm + 'tek') | Gould, *The Birds of Great Britain* vol. II pl. 56, *Luscinia philomela* (IA `birdsgreatbrita2goul` leaf 228; BHL part 323870); extra plate in `plates/`: J. & E. Gould, *The Birds of Europe* vol. II pl. 116 (IA `birdsEuropeIIGoul` leaf 276) |
+
+All xeno-canto, Europe (Spain 2, France 4 incl. Corsica, Poland, Austria, Hungary, United Kingdom 2), quality A,
+CC BY-NC-SA 4.0 (recordists Esperanza Poveda, Arjun Dutta, Grzegorz Lorek, Pablo Guillemaud, Clement Bruneau,
+Hazel Reeves, Michel Veldt, Stanislas Wroza). ND, CC BY-SA and CC0 were not used. Both plates are public domain.
+
+- **Call types weren't checked by listening.** Grouping is from the recordists' labels plus our spectrograms.
+  'Hweet', 'heed' and 'krrr' are the recordists' or field-guide names; XC800482 is labelled "oriental 'heed' call".
+- **Dropped after download:** XC1011172 (a steady ~4.5 kHz tone, probably electrical or insect, runs through the whole
+  clip, and the recordist did not see the bird), XC1040913 (3.9 s 'trrrr' call, mostly one broadband burst; the same
+  call type is in XC793029 and XC828786), XC1144987 (busy background).
+- **XC1154133** was high-passed and noise-reduced by the recordist. XC828786 is a migrant at Cap Gris-Nez in September,
+  so it holds calls only. XC939042 has two males, so two voices overlap in places.
+- **Night song:** only XC760864 (UK, 80 min before sunrise) is explicitly a night recording; the others are day or
+  dawn song. The crescendo whistles are clearest in XC1142090; XC1146834 has the low repeated 'chook' notes.
+- **No sub-species check:** all clips are from the range of the nominate subspecies *L. m. megarhynchos*; the paler
+  eastern birds (*golzii*, *africana*) are not represented.
+- **Anatomy** is group-level (songbird); no nightingale-specific syrinx study was found.
+- Facts paraphrased from Wikipedia (CC BY-SA), the RSPB, Brumm (2004), Kipper et al. (2006) and the IOC list.
+
+### Common blackbird (added 2026-11-30)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| blackbird | 10 | 982612, 811628, 1099328, 1165101, 1150997 (song); 1074719, 1085620, 1193767 ('chink' calls); 1156194 (alarm chatter); 1050351 (song + thin 'seee' alarm) | Gould, *The Birds of Great Britain* vol. II pl. 37, *Merula vulgaris* (IA `birdsgreatbrita2goul` leaf 152; BHL part 323851); extra plate in `plates/`: J. & E. Gould, *The Birds of Europe* vol. II pl. 72, "Black-Ouzel or Blackbird" (IA `birdsEuropeIIGoul` leaf 100) |
+
+All xeno-canto, Europe (UK 2, Ireland, Sweden, France 3 incl. Corsica, Spain 2, Germany), quality A, CC BY-NC-SA 4.0
+(recordists Will Scott, Paul Driver, Lars Edenius, Zsombor Károlyi, Clement Bruneau, Paul Kelly, Adrien Peillon,
+Lars Lachmann, João Ferreira Tomás). ND, CC BY-SA and CC0 were not used. Both plates are public domain.
+IOC English name: Eurasian Blackbird.
+
+- **Call types weren't checked by listening.** Grouping is from the recordists' labels plus our spectrograms.
+  No clip is explicitly labelled 'chook' or 'pook'; low 'tuk' notes are in XC1193767 and the clicky chatter of
+  XC1156194. The 'seee' alarm (XC1050351) is mixed with song, and a robin sings in the background.
+- **Dropped after download:** XC1196722, XC1153210, XC1142413, XC1107338 (songs listed with no background species, but
+  the spectrograms show other birds or strong reverberation), XC1194463 (chinks in a high noise floor; XC1074719 is
+  cleaner), XC1189984 (3 s nocturnal flight call, faint).
+- Many clean blackbird songs on xeno-canto are CC BY-NC (David Darrell-Lambert, Olivier Swift); none were needed.
+- XC1193767 comes from a mixed roost with redwings and song thrushes; the recordist attributes the calls to one blackbird.
+- **Anatomy** is group-level (songbird); no blackbird-specific syrinx study was found.
+- Facts paraphrased from Wikipedia (CC BY-SA), the RSPB, Dabelsteen (1984), Nemeth & Brumm (2009) and the IOC list.
+
+### Common cuckoo (added 2026-11-30)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| cuckoo | 10 | 1102212, 830613, 802661 (male 'cuck-oo'); 831573 (three-note song); 916983, 916984, 421042, 801807 (female bubbling call); 1151786 (male excitement calls); 1151785 (male alarm, calls, song) | Gould, *The Birds of Great Britain* vol. III pl. 67, *Cuculus canorus* (IA `birdsgreatbrita3goul` leaf 266; BHL part 323954); extra plates in `plates/`: Gould & Hart, BoGB vol. III pl. 68 (young cuckoo ejecting its nest-mates), and J. & E. Gould, *The Birds of Europe* vol. III pl. 240 (IA `birdsEuropeIIIGoul` leaf 374) |
+
+All xeno-canto, Europe (Hungary, France 2, Sweden 3, Germany, UK, Finland 2), CC BY-NC-SA 4.0 (recordists Garai József,
+Jack Berteau, Pichard Olivier, Lars Edenius, Esperanza Poveda, Sonnenburg, Huw Lloyd, Aku Kalliomäki). Quality A
+except XC801807 and XC916984 (B): clean female recordings are scarce, and most labelled female bubbling clips on
+xeno-canto are short quality-B clips. ND, CC BY-SA (e.g. XC1143461) and CC0 were not used. All plates public domain.
+
+- **Body choice (open-mouth, body 1):** evidence is split. Meshcheryagina & Opaev (2021, *Avian Research* 12:10)
+  describe the male giving the first note with the beak open and the second with it closed, with an enlarged throat;
+  Riede et al. (2016, Table S3) code *C. canorus* as open-mouth only (117 g). The female's harmonic-rich bubbling
+  call is open-mouth in character. We followed Riede et al., as for the boobook. The dove model (body 3) might suit the
+  "oo" note alone; it was not tried.
+- **Call types weren't checked by listening.** Grouping is from the recordists' labels plus our spectrograms.
+  The female call is in 4 clips; in XC421042 and XC916984 a male sings too.
+- **Background:** XC1102212 and XC831573 have other songbirds above about 1.5 kHz (the cuckoo itself is below 1.4 kHz);
+  XC802661 lists a mistle thrush. The fit band (400-3500 Hz) keeps most of that out, but not all.
+- **Dropped after download:** XC994520 (recordist low-passed at 1 kHz, which removes the harmonics), XC240968 (faint
+  calls in a loud chorus), XC570802 (4 s, noisy), XC609684 ('aggression' calls barely above low-frequency noise).
+- **No gruff 'gowk'/'wah-wah' growl clip and no chick begging call** were included.
+- Facts paraphrased from Wikipedia (CC BY-SA), the RSPB, Meshcheryagina & Opaev (2021), Riede et al. (2016), Davies et
+  al. (1998) and the IOC list.
+
+### Tawny owl (added 2026-11-30)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| tawnyowl | 10 | 1163713, 1069938, 1060302 (male hoot); 1195653, 1189421, 1082907 (duets, 'twit-twoo'; 1082907 a pair at the nest); 1197720, 1189424, 1183230 ('ke-wick'); 1080086 ('ke-wick' + quavering notes) | Gould, *The Birds of Great Britain* vol. I pl. 29, *Syrnium aluco* (IA `birdsgreatbrita1goul` leaf 268; BHL part 323808); extra plate in `plates/`: J. & E. Gould, *The Birds of Europe* vol. I pl. 47, "Tawny or Wood Owl" (IA `birdsEuropeIGoul` leaf 214) |
+
+All xeno-canto, Europe (Sweden 2, Portugal, Spain, France 2, Finland, Germany, UK 2), quality A, CC BY-NC-SA 4.0
+(recordists Zsombor Károlyi, Nelson Conceição, Jacobo Ramil Millarengo, Thierry Thomas, Tahvo Repo, Tom Gibson,
+Manuela Heiden, Per Folkesson, Mark Plummer). ND, CC BY-SA, CC BY (e.g. XC982285) and CC0 were not used. Both plates
+are public domain.
+
+- **Body choice (open-mouth, body 1):** no study shows whether tawny owls hoot with the beak closed. Riede et al.
+  (2016, Table S3) code all five owls they checked (barred, great horned, burrowing, barn, Eurasian scops) as
+  open-mouth; the boobook preset made the same choice. The hoot (650-860 Hz, near-pure) is low and tonal enough that
+  the dove model (body 3) could be worth comparing.
+- **Call types weren't checked by listening.** Grouping is from the recordists' labels plus our spectrograms. The
+  'ke-wick' is usually a female call; the sex is not given for XC1189424, XC1183230 and XC1080086.
+- **Dropped after download:** XC1193822 (hoots barely above a high noise floor), XC1011561 (wind/handling bursts).
+- XC1082907 is 8 min long and recorded within 10 m of a nest; most of its energy is 'ke-wick' calls and soft pulsed
+  hoots. No juvenile begging calls were included.
+- **Anatomy:** owl syrinx from Miller (1934, North American owls); nothing species-specific for *S. aluco*.
+- Facts paraphrased from Wikipedia (CC BY-SA), the RSPB, Galeotti & Pavan (1991), Appleby & Redpath (1997),
+  Redpath et al. (2000), Miller (1934), Riede et al. (2016) and the IOC list.
+
+### European herring gull (added 2026-11-30)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| gull | 10 | 412743, 412742, 1032692, 798407 (long calls); 804195, 804205 (alarm 'ha-ha-ha'); 483098, 1150087 (calls, 'kyow'); 1025218 (flight calls); 845875 (juvenile begging) | Gould, *The Birds of Great Britain* vol. V (1873) pl. 59, *Larus argentatus* (IA `birdsgreatbrita5goul`, printed sideways, rotated); extra plate in `gull/plates/`: J. & E. Gould, *The Birds of Europe* vol. V (1837) pl. 434 (IA `birdsEuropeVGoul`) |
+
+All xeno-canto, quality A, CC BY-NC-SA 4.0, western Europe only (France 6, Ireland 2, UK 2; recordists Stanislas Wroza,
+Lionel Frederic, Paul Kelly, Sven Normant, Ashley Fisher, Clement Bruneau, Colm Philpott, David Bissett). No ND, CC BY-SA
+or CC0 clips. Both plates are public domain (Gould died 1881, Richter 1902, Elizabeth Gould 1841).
+
+- **Species limits.** IOC (v15.1) splits the American herring gull (*L. smithsonianus*) and the Vega gull (*L. vegae*)
+  from *L. argentatus*, so the preset is the European herring gull and only European recordings were used. xeno-canto
+  already files them under "European Herring Gull".
+- **Call types weren't checked by listening.** Grouping is from the recordists' labels plus our spectrograms. XC labels
+  the long call "song" (XC1032692) or "call, song, long call" (Wroza). No clip is labelled "mew"; the courtship mew
+  may or may not be among the long-call or call clips.
+- **Dropped:** XC518969 (faint, noisy), XC282194 (Poland; dense background with a great black-backed gull) and XC1194349
+  (colony din) were downloaded and rejected; their mp3/html stay in `raw/`, their wavs were deleted.
+- XC1025218 (flight calls) is sparse: a few calls in 38 s. XC798407 has a faint low rumble.
+- **Fit band:** adult calls are harmonic stacks with the fundamental at ~1-1.5 kHz and overtones to ~4-6 kHz; the
+  juvenile begging notes sit at ~3-4.5 kHz. Band chosen 700-5000 Hz, open-mouth non-songbird body (1).
+- **Plate credit:** the BGB plate is printed sideways and no artist/printer line is visible on this copy; the series is
+  by Gould & H. C. Richter. BHL part 324103 confirmed through Crossref (DOI 10.5962/p.324103 'Herring-Gull ... [Pl. 59]').
+- **Anatomy** is group-level (Charadriiformes, tracheobronchial syrinx); no herring-gull syrinx study was found.
+- Facts paraphrased from Wikipedia (CC BY-SA), the RSPB, the IOC list and Tinbergen (1960).
+
+### Atlantic canary (added 2026-11-30)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| canary | 11 | 709603, 791860, 722081, 398574, 1156694 (song); 831509, 1145742, 262763 (calls); 349871 (alarm); 1145743 (juvenile begging); 1045527 (flight/display calls) | J. G. Keulemans in H. E. Dresser, *A History of the Birds of Europe* vol. III (1871-81), pl. 172, *Serinus canarius*, "Canary", "J. G. Keulemans lith.", "Hanhart imp." (Smithsonian copy, IA `historyofbirdsof13dres` leaf 726) |
+
+All xeno-canto, quality A, CC BY-NC-SA 4.0, wild birds: Tenerife, La Palma, Gran Canaria (Canary Islands),
+Madeira, and São Miguel, Terceira, São Jorge (Azores). Recordists Michał Jezierski, Markus Jacobs, SonoNatura,
+Jacob Lotz, Radek Grochowski, Mats Rellmar, Lionel FREDERIC, Cedric Mroczko, Tero Linjama, David Darrell-Lambert.
+Plate public domain (Keulemans died 1912).
+
+- **Wild vs domestic.** The physical-model and syrinx papers cited (Gardner et al. 2001 PRL 87:208101, verified via
+  Crossref; Hartley & Suthers 1989/1990; Suthers et al. 2012) all used domestic canaries. No study of the wild
+  bird's syrinx exists; MODEL_NOTES says so.
+- **Dropped:** XC1052673 (flock of ~200, a continuous wall of calls), XC1105203 (twitter labelled 'call', song-like;
+  overlaps the song set) and XC349868 (song with other birds' notes ~7 kHz).
+- **Call types weren't checked by listening.** Grouping is from the XC labels plus spectrograms. XC1045527 is
+  labelled 'flight call, displaying' and is short (4.9 s) with traffic-like noise. XC831509 has a faint steady tone
+  near 4.5 kHz.
+- XC709603, XC791860, XC722081 are long (1.5-3.5 min); songs from several islands, so dialect differences are mixed in.
+- Measured: song mostly 2-6 kHz, loudest ~4-5 kHz; begging f0 ~2.2 kHz; flight/alarm notes from ~1.5 kHz.
+  Fit band 1200-8000 Hz, songbird body.
+- `bhl_url` empty (BHL blocks scripted access); IA leaf verified by eye (plate lettering). No extra plates.
+- Range: AREAS = MAC (endemic); INTRODUCED = HI stands for Midway Atoll (Northwestern Hawaiian Islands).
+- Facts paraphrased from Wikipedia (CC BY-SA), Dresser's text (incl. Bolle's and Godman's notes) and paper abstracts.
+
+### Japanese bush warbler / uguisu (added 2026-11-30)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| uguisu | 9 | 507288, 419699, 1069473, 236038, 993079 (song); 191195 (valley-crossing series + song); 1101246, 858056 (winter calls); 479567 (call series, quality B) | Joseph Wolf in Temminck & Schlegel, *Fauna Japonica*, Aves (1844-50), Tab. XIX, *Salicaria cantans* (MCZ Harvard copy, IA `faunajaponicasi4sieb` leaf 207) |
+
+All xeno-canto, Japan (Hokkaido, Iwate, Nagano, Kanagawa, Tokyo, Kagoshima, Okinawa), CC BY-NC-SA 4.0. Recordists
+Amar-Singh HSS, Hideki Osaka, JJSUN, Stijn De Win, Xavier Riera, Meena Haribal, Dillen Ng, Joshua Chong,
+Phil Gregory. Plate public domain (Wolf died 1899).
+
+- **Japan only.** Korean, Russian (Primorye) and most mainland clips are probably Manchurian bush warbler
+  (H. canturians/borealis, split by IOC; different song per Boesman 2016) and were skipped, as were Taiwanese
+  (wintering) and US/Hawaiian (introduced) clips.
+- **Dropped after download:** XC884474 (faint calls under heavy noise) and XC992374 (labelled call, mixed with song and
+  other birds).
+- **Subspecies mixed:** Hokkaido/Honshu birds (cantans), Kyushu winter birds and Okinawa (XC236038, likely
+  riukiuensis or a wintering bird). Opening whistles differ: ~0.8 kHz (Okinawa), ~1.1 kHz (Hokkaido), ~2.2 kHz
+  (Kanagawa variant).
+- **Call types weren't checked by listening.** XC479567 is quality B and noisy; its call series is mostly near the
+  start. XC236038 has a steady background tone ~0.47 kHz (below the fit band). XC858056 has low-frequency noise.
+- No alarm-call clip with an allowed licence and Japanese origin was found beyond XC479567's agitated series.
+- Measured: song energy ~1.7-3.7 kHz, explosive ending to ~3.5-4 kHz, winter calls broadband to 6-7 kHz. Fit band
+  600-7000 Hz, songbird body.
+- Plate: the scan cuts the plate's left edge slightly ('auna japonica'); no crop applied. `bhl_url` empty. No extra plates.
+- Facts paraphrased from Wikipedia (CC BY-SA), Boesman (2016), Hamao (1993 abstract), Temminck & Schlegel's text;
+  other Hamao papers and Tojo & Nakamura (2021) cited by title only.
+
+### Australian zebra finch (added 2026-11-30)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| zebrafinch | 8 | **iNaturalist** INAT1230539, INAT868079, INAT750632 (distance / 'tet' calls); INAT2188911, INAT1506227, INAT587243, INAT1936799 (flock calls); INAT855951 (calls, possibly song) | Gould, *The Birds of Australia* vol. III pl. 87, *Amadina castanotis*, Chestnut-eared Finch (IA `birdsAustraliav3Goul` leaf 356; BHL part 313118, Crossref title of 10.5962/p.313118 confirms '[Pl. 87]') |
+
+All clips are research-grade, wild (not captive) iNaturalist sounds from Australia (NSW, VIC, SA, NT), CC BY-NC 4.0
+(recordists Jemaine Mulcahy, Vermilingua_pygmaeus, mary-a-crawf, bennybotany85, anniealdridge_australia, ao_10k).
+Files `rec/INAT<id>.wav`, API records in `raw/INAT<id>.json` (coordinates not copied into sources.json).
+The plate is public domain (Gould and Richter; published 1840-48).
+
+- **xeno-canto restricts this species.** Every zebra finch download returns "Download disabled for this species"
+  (conservation/trapping restriction), and only 9 non-ND Australian clips exist anyway (1 A, 3 B). So, like the
+  lorikeet, the preset uses iNaturalist. Of 17 CC BY-NC Australian sounds, 9 were dropped (wind, handling noise, speech,
+  too faint, or another species dominant: INAT2036135 has a loud bird near 8 kHz). Two CC BY sounds were skipped.
+- **No confirmed song.** The male's learned song motif, the most-studied part of its voice, isn't confirmed in any clip.
+  INAT855951 has down-slurred stacked notes and a run of short repeated notes that could be song; check by ear.
+- **Call types weren't checked by listening.** Grouping is from spectrograms only; iNaturalist sounds carry no
+  call-type labels. Most clips are phone recordings with low-frequency wind/handling noise below ~0.6 kHz.
+- Measured: calls are harmonic stacks with partial spacing ~575-585 Hz (fundamental), partials ~1-7 kHz, loudest
+  ~2.5-4.5 kHz. Fit band 400-8000 Hz, songbird body.
+- Recordist names are as given on iNaturalist (logins where no name is set).
+- Facts paraphrased from Wikipedia (CC BY-SA), BirdLife Australia, Gould's text, and the abstracts of Elie & Theunissen
+  (2016), Düring et al. (2013), Elemans et al. (2008, 2015); Simpson & Vicario (1990) for learned vs unlearned calls.
+- No extra plates collected. No Indigenous names cited (no citable source checked).
+
+### Budgerigar (added 2026-11-30)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| budgie | 9 | xeno-canto 1095962, 134241 (warble); 820503, 924266 (contact calls); 504279 (flight calls); 754679, 690349 (flock chatter); **iNaturalist** INAT1162939 (contact calls), INAT2221929 (flock calls) | Gould, *The Birds of Australia* vol. V pl. 44, *Melopsittacus undulatus*, Warbling Grass-Parrakeet, "J. & E. Gould del.", "C. Hullmandel Imp." (IA `birdsAustraliav5Goul` leaf 184; BHL part 313276, Crossref title of 10.5962/p.313276 confirms '[Pl. 44]') |
+
+Licences: xeno-canto clips CC BY-NC-SA 4.0 (XC134241 CC BY-NC-SA 3.0); recordists Mike Letnic, nick talbot,
+Marc Anderson, Louis Masarei, Mark Carter, Eddy Smith, Greg McLachlan. iNaturalist clips CC BY-NC 4.0 (Tom Hunt,
+Matthew Connors). All wild birds in inland Australia (QLD, NSW, SA, WA, NT). Plate public domain.
+
+- **Few clips exist.** Only 7 non-ND quality A/B Australian budgie clips are on xeno-canto (budgies are not restricted
+  there); all 7 are used. XC188678 (quality C, Aldinga Beach near Adelaide, likely an escaped pet) was dropped. Of 12
+  CC BY-NC iNaturalist sounds, 2 were kept; the rest were faint, wind-noisy, dominated by the pulses below, or
+  doubtful (one from suburban Melbourne, one the recordist was unsure of).
+- **Unexplained pulses.** XC690349, XC754679 (at take-off) and INAT2221929 hold rhythmic broadband bursts (~3-10 kHz,
+  ~6-8 per second). They could be harsh flock chatter or wing noise; XC690349's recordist lists no other species.
+  Check by ear; if they are wings, drop XC690349 and INAT2221929.
+- **Warble is thin.** Only XC1095962 (3 s) is labelled song; XC134241 is dense flock warbling. Long solo warble
+  bouts of wild males are missing.
+- **Background:** XC924266 has a steady insect band near 5 kHz; XC134241 a pied butcherbird; XC504279 a cockatiel and
+  singing honeyeater. INAT1162939's long run of identical slurred notes should be checked (could be another species).
+- **Call types weren't checked by listening.** Grouping from XC labels/remarks and spectrograms.
+- Measured: warble and contact calls mostly 2-4 kHz (peaks near 3 kHz); harsh bursts to 8-10 kHz. Fit band
+  1000-8000 Hz, parrot body (single syringeal source, tongue; Brittan-Powell et al. 1997).
+- Names: Gamilaraay gidjirrigaa (via Wikipedia) and 'Betcherrygah' (Gould 1848, Liverpool Plains) are mentioned in
+  the overview with their sources. No extra plates collected.
+- Facts paraphrased from Wikipedia (CC BY-SA), Gould's text, and abstracts/titles of the cited papers.
+
+### Wood thrush (added 2026-11-30)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| woodthrush | 11 | 1185237, 1013065, 995787, 818024, 771930, 368730, 139092 (song; 818024 dawn song, 139092 ends in whisper song); 1038301, 1012505, 771929, 827235 ('pit' alarm calls and volleys) | J. J. Audubon, *The Birds of America* (Havell), vol. I pl. 73 "Wood Thrush", *Turdus mustelinus*, University of Pittsburgh scan via Wikimedia Commons; extra plate in `woodthrush/plates/`: A. Wilson, *American Ornithology* vol. I pl. 2 (1808), *Turdus melodus*, with robin and two nuthatches (IA `Americanornitho1Wils`) |
+
+All xeno-canto, quality A, breeding range (USA: Virginia, New York, Iowa, Pennsylvania, Missouri, Massachusetts,
+Kentucky; Canada: Quebec). Licences CC BY-NC-SA 4.0, except XC139092 (CC BY-NC-SA 3.0). Recordists Jacob Saucier,
+Stanislas Wroza, Rory Nefdt, Bobby Wilcox, Paul Driver, Ethan Duke, Richard E. Webster. Both plates are public domain
+(Audubon died 1851; Wilson 1813, engraver Lawson 1846). Fit band 1300-8500 Hz, songbird body (0).
+
+- **Dropped:** XC1018228 (song; faint bird under a strong low-frequency band) and XC1139954 (labelled call, but long
+  tonal notes of another species dominate). Their mp3/html stay in `raw/`.
+- **Call types weren't checked by listening.** No clip is labelled with the soft 'tut' or the nocturnal 'heeh' flight
+  call (the XC flight-call clips are 1-4 s long). The 'pit' clips are broadband volleys; XC827235 is labelled
+  "vesper Weet alarm calls" and the bird was not seen. XC771929 is a 2-minute agitated series (very loud).
+- **XC139092:** the whisper song after ~80 s comes with repeated arched notes at ~6-9 kHz that may be another species
+  or the whisper song itself; not checked.
+- **XC818024** is a dawn chorus of overlapping wood thrush phrases (possibly more than one bird).
+- **Two voices:** in XC1013065 (~4.0-4.15 s) two steady tones ~2.65 and ~3.2 kHz (ratio ~1.2, not harmonic) overlap;
+  the terminal trills hold dense stacks of simultaneous tones 4-9 kHz. This fits the "internal duet" described by the
+  Smithsonian Migratory Bird Center, but no wood thrush syrinx study (airflow/EMG) was found to confirm it. Overlap
+  with reverberation of the preceding note can't be fully excluded.
+- **Literature:** Borror & Reese (1956) is cited from its OSU Knowledge Bank record only (full text was not
+  reachable); an Auk paper on the "two-voice phenomenon" (vol. 94, 1977) mentions the wood thrush but couldn't be
+  retrieved or identified, so it isn't cited. Cornell's All About Birds refused scripted access and isn't cited.
+- **Plate year:** the Havell lettering on pl. 73 carries no date; vol. I covers 1827-1830.
+- Facts paraphrased from Wikipedia (CC BY-SA), the Smithsonian Migratory Bird Center, BirdNote/Audubon and the IOC list.
+
+### Common loon (added 2026-11-30)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| loon | 11 | 1154922, 436665, 824369 (wails); 751279, 189383, 569715 (tremolos; 569715 in flight); 1009388, 601772, 832712 (yodels); 659476 (night calling: yodel, wail, tremolo); 756930 (fight: yodel + 14 tremolos) | J. J. Audubon, *The Birds of America* (Havell), vol. IV pl. 306 "Great Northern Diver or Loon", *Colymbus glacialis* (1836), University of Pittsburgh scan via Wikimedia Commons (landscape sheet) |
+
+All xeno-canto, quality A, CC BY-NC-SA 4.0, breeding lakes in Canada (Ontario, Quebec, British Columbia, Yukon) and the
+USA (New York, Washington, Minnesota). Recordists Jeff Stewart, Bruce Lagerquist, Denis Provencher, Sylvain Archambault,
+Andrew Spencer, Michael Hurben, Peter Ward and Ken Hall, Molly Jacobson, Valerie Heemstra. Plate public domain
+(Audubon died 1851). Fit band 500-3500 Hz, open-mouth non-songbird body (1). No extra plate.
+
+- **No hoot.** The only clips that mention the soft family 'hoot' (XC121585/121586) are quality C with boat noise;
+  XC121586 was downloaded and dropped. The preset has wail, tremolo and yodel only.
+- **Dropped:** XC240521 (spring peepers fill ~3 kHz, inside the fit band) and XC479760 (quiet pair wails, other
+  species listed, low-frequency noise). Iceland clips (several clean wail/tremolo ones) were skipped to keep to the
+  Nearctic.
+- **Call types weren't checked by listening.** XC types are mostly 'call'/'song'; the wail/tremolo/yodel grouping is
+  from the recordists' remarks (XC659476, XC756930) and the spectrogram shapes. XC824369 has long wail-like notes with a
+  wavering section; XC832712 holds yodel phrases then tremolos from at least two loons.
+- **Echoes:** XC1154922 ("good echos") is reverberant; XC756930 has wing-paddling splashes; XC189383 has splashes.
+- **Body model:** no loon syrinx study found. Riede et al. (2016) is cited for closed-mouth calling in general; its
+  species list wasn't accessible, so whether it codes loons is unchecked. Open-mouth model chosen from the call
+  character (loud, harmonic, 0.7-1.9 kHz).
+- **Literature:** the yodel papers (Mager et al. 2007, 2012; Walcott et al. 2006) are cited from their titles/Crossref
+  records; their full texts weren't read. Mennill (2014) via Wikipedia and a search summary of the abstract.
+- Facts paraphrased from Wikipedia (CC BY-SA), GBIF and the IOC list.
+
+### Red-tailed hawk (added 2026-11-30)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| hawk | 11 | 973856, 914680, 577037, 565424, 373822, 483974, 173875 (screams); 809879 (alarm screams over fledglings); 1090861, 141540 (other calls); 819407 (begging + flight calls) | J. J. Audubon, *The Birds of America* (Havell), vol. I pl. 51 "Red-tailed Hawk", *Falco borealis* (male and female fighting over an American hare), University of Pittsburgh scan via Wikimedia Commons |
+
+All xeno-canto, quality A, CC BY-NC-SA 4.0 except XC141540 (CC BY-NC-SA 3.0). USA (Arizona, Nevada, California,
+Texas), Canada (British Columbia), Mexico (Oaxaca). Recordists Richard E. Webster, Bobby Wilcox, Paul Marvin, Jeff Dyck,
+Ned Bohman, Manuel Grosselet, Mike Nelson. Plate public domain (Audubon died 1851). Fit band 1200-6000 Hz, open-mouth
+non-songbird body (1). No extra plate.
+
+- **Film scream:** cited to the US National Park Service (Cabrillo NM page) and the Missouri Department of
+  Conservation; a news piece quoting Cornell's All About Birds was found but Cornell itself refused scripted access.
+- **Dropped:** XC1033919 (faint, noisy), XC805876 (triplets of short stacked notes, uncertain they are this species),
+  XC645523 (a western kingbird chasing the hawk dominates). Their mp3/html stay in `raw/`.
+- **Call types weren't checked by listening.** No clip is labelled with the close-range 'guh-runk'. XC141540
+  (two perched birds) and XC1090861 (labelled song) hold short harmonic chips, not screams; their function is unknown.
+  XC819407 (begging, Oaxaca) lists one background species on XC. XC565424 has a faint insect tick near 3.6 kHz.
+- **Rasp:** in XC914680 the scream's peak region shows partials ~0.15 kHz apart around 2.3-3 kHz (rough, modulated
+  tone), weaker energy at 0.5-1.2 kHz as it fades. No raptor syrinx study was found.
+- Facts paraphrased from Wikipedia (CC BY-SA), the NPS, MDC, GBIF and the IOC list.
+
+### Northern mockingbird (added 2026-11-30)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| mockingbird | 11 | 1089514, 901003, 630434, 905259 (song); 798536, 696318, 653383 (mimicry-rich song); 806604, 636553, 636554 ('chat' alarm calls); 802792 (harmonic down-slurred call, possibly 'hew') | J. J. Audubon, *The Birds of America* (Havell), vol. I pl. 21 "Mocking Bird", *Turdus polyglottus* (mockingbirds mobbing a rattlesnake at the nest), University of Pittsburgh scan via Wikimedia Commons |
+
+All xeno-canto, quality A, CC BY-NC-SA 4.0. USA (Arizona, Texas, California, Alabama) plus two alarm-call clips from
+Harbour Island, Bahamas (native range, ssp. *orpheus*). Recordists Scott Crabtree, David Tattersley, Ron Overholtz,
+Bill Grantham, Paul Marvin, Ed Pandolfino, Anand, Bobby Wilcox, Thomas Ryder Payne. Plate public domain (Audubon died
+1851). Fit band 1500-8000 Hz, songbird body (0). No extra plate.
+
+- **Mimicry:** only XC798536 lists the species copied (recordist's list). Which phrases in the other clips are
+  copies is unknown; each preset call is one stretch of song, whatever it was copying.
+- **Dropped:** XC980141 (a constant insect band at ~5 kHz over the whole clip), XC932559 (faint, busy background),
+  XC824768 (mobbing a red-tailed hawk, but cicadas fill 5-7.5 kHz). Their mp3/html stay in `raw/`.
+- **Calls:** Wikipedia lists four calls (hew, chat/chatburst, nest-relief, begging). Our 'chat' clips are harsh
+  broadband bursts; XC802792 (unlabelled 'call') is a clean harmonic down-slur and might be the 'hew'; nest-relief and
+  begging calls are missing. XC806604 has low-frequency noise.
+- **Syrinx:** three verified papers measured the syrinx in this species or its relatives (Zollinger & Suthers 2004;
+  Zollinger, Riede & Suthers 2008; Suthers, Goller & Hartley 1994); cited from their abstracts.
+- Facts paraphrased from Wikipedia (CC BY-SA), the paper abstracts, GBIF and the IOC list.
+
+### Screaming piha (added 2026-11-30)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| piha | 9 | 130373, 123334, 200334, 1032441 (song); 259071, 574018 (lek / alternating males); 526104, 129952, 259073 (calls) | W. Swainson, *Flycatchers* (Jardine's Naturalist's Library, Ornithology vol. X, 1838; UC copy of the c.1845 reissue, IA `flycatchers00swairich`) pl. 2 "Grey Piha" (*Lathria cinerea* = *Lipaugus vociferans*), engraved by W. H. Lizars |
+
+All xeno-canto, quality A, CC BY-NC-SA 3.0 or 4.0 (Brazil 3, Ecuador 2, Guyana 2, Peru 1, Suriname 1; recordists Eric
+DeFonso, Jeremy Minns, Richard E. Webster, John V. Moore, Garry Bakker, Barry Edmonston). No ND, BY-SA or CC0 clips.
+
+- **Suboscine.** The piha is a cotinga, not an oscine songbird; its syrinx has few or no intrinsic muscles. Carol uses
+  the songbird body (0) anyway (passerine, a source in each bronchus, tonal song); see MODEL_NOTES. Its fit is a fair
+  test of whether the open-mouth non-songbird body (1) would suit suboscines better.
+- **Call types weren't checked by listening.** Grouping is from the recordists' labels plus our spectrograms. The
+  'toww' mewing calls are not clearly identified; XC526104 (labelled call) holds song-like screams.
+- **Dropped:** XC1184058 and XC854535 (insect chorus at ~6.5 kHz louder than the bird) and XC527925 (faint low call in
+  broadband noise) were downloaded and rejected; their mp3/html stay in `raw/`.
+- XC259073 (low calls) is quiet against forest noise; XC129952 has a euphonia in the background.
+- **Fit band:** screams sweep ~1.5 -> 5.5 kHz; intro 'groo' notes ~0.5-1 kHz; calls 1.1-3 kHz. Band 500-6000 Hz.
+- **Plate:** no Gould/Sclater/Keulemans colour plate of this species was found; Swainson's is the only public-domain
+  plate located. It is a small hand-coloured engraving, dark and yellowed, and the bill tip is lost in the binding
+  gutter of this copy (the Wikimedia Commons version patches it from a Google Books scan). The Wellcome copy of the
+  1838 issue (IA `b22026368`) had no plate near the text. Levaillant's 'Cotinga cendre' (Oiseaux de l'Amerique et des
+  Indes pl. 44, cited by Swainson) was not looked up. No extra plates.
+- No piha syrinx study exists; anatomy text is suboscine-level (Amador et al. 2008 studied the great kiskadee).
+- Facts paraphrased from Wikipedia (CC BY-SA), Nemeth (2004), Podos & Cohn-Haft (2019) and the IOC list.
+
+### Hadada ibis (added 2026-11-30)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| hadada | 10 | 1165886, 353669, 748254, 460062 (flight calls); 539146, 701560, 777903, 299755 (calls); 542698 (alarm, quality B); 708908 (dawn calls) | C. G. Finch-Davies ('C. G. Davies del.', signed 1910) in B. Horsbrugh, *The Game-Birds & Water-Fowl of South Africa* (1912) pl. 65, *Hagedashia hagedash* (Cornell copy, IA `cu31924001576226`) |
+
+All xeno-canto, CC BY-NC-SA 4.0, South Africa 8, Kenya 2 (recordists Walter Wallner, Tim Cockcroft, Alexander
+Schlatmann, Rick Nuttall, Lynette Rudman, Paul Driver, Ciira Maina, Dawie de Swardt). All quality A except XC542698 (B,
+the only clean alarm clip). No ND, BY-SA or CC0 clips. Plate public domain (published 1912; Finch-Davies died 1920).
+
+- **West Africa not covered:** all clips are from South Africa and Kenya (ssp. hagedash / nilotica); the darker western
+  brevirostris is missing.
+- **Call types weren't checked by listening.** Grouping is from the recordists' labels plus our spectrograms. No clip is
+  labelled as the low foraging growl.
+- **Dropped:** XC1183546 (noisy, smeared), XC285675 ('courtship vocalisation', quality B, mostly broadband noise) and
+  XC414768 (begging, quality B, mostly broadband clicks) were downloaded and rejected; mp3/html stay in `raw/`.
+- XC460062 was band-filtered by the recordist; XC777903's xeno-canto location reads "Mpala Safari Lodge", South Africa.
+- **Body:** no ibis syrinx study, and bill posture while calling is undocumented. The calls are harmonic-rich brays
+  (f0 ~0.3-0.5 kHz, energy ~1.1-5 kHz), unlike the pure filtered tones of closed-mouth callers (Riede et al. 2016), so
+  the open-mouth non-songbird body (1) was chosen. Band 300-5000 Hz.
+- **Plate:** lettered "Male", but Horsbrugh's text says the bird figured is an adult female (sexes look alike). The
+  plate shows green wing gloss; Wikipedia describes a purple sheen (both occur with the light). No extra plates.
+- **Indigenous names:** Horsbrugh (1912) gives 'Ingagane' (Black Ibis) of the Amaxosa; Wikipedia lists Xhosa
+  ing'ang'ane/ingagane and several other onomatopoeic names. Not added to info.json (old transcriptions; check first).
+- Facts paraphrased from Wikipedia (CC BY-SA), Horsbrugh (1912) and the IOC list.
+
+### African fish eagle (added 2026-11-30)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| fisheagle | 10 | 267425, 378540, 297600 (duets / pairs); 939035, 662581, 505562, 957337 (calls); 378779, 775123 (flight calls); 858665 (juvenile begging + adult call) | F. Levaillant, *Histoire naturelle des oiseaux d'Afrique* vol. I (1799) pl. 4 "Le Vocifer", painted by J. L. Reinold, engraved by C. Fessard (Smithsonian copy, IA `histoirenaturell01leva`) |
+
+All xeno-canto, quality A, CC BY-NC-SA 4.0: South Africa 4, Kenya 2, Ethiopia, Senegal, Malawi, Chad 1 each (recordists
+Andrew Spencer, Tim Cockcroft, Bram Piot, Magnus Wadstein, Scott Olmstead, Julien Birard, Lynette Rudman, Oliver
+Fowler, Andras Schmidt). No ND, BY-SA or CC0 clips. Plate public domain (1799).
+
+- **Name:** IOC v15.1 lists it as *Icthyophaga vocifer* (moved from *Haliaeetus* in IOC 13.2, Mindell et al. 2018);
+  xeno-canto and GBIF still use *Haliaeetus vocifer*. TAXONOMY follows IOC; gbif_url is the Haliaeetus record.
+- **Call types weren't checked by listening.** Duet vs single bird is from the recordists' labels; in the 'call'
+  clips two birds may be calling.
+- **Dropped:** XC1018203 (faint, noisy), XC783396 and XC782870 (Lake Mburo, busy backgrounds) were downloaded and
+  rejected; mp3/html stay in `raw/`. Only 18 quality-A non-ND clips exist.
+- XC378540 and XC662581: gaps shortened by the recordist, other birds in background. XC775123 amplified and
+  high-passed. XC505562 is a short phone recording.
+- **Fit band:** f0 ~1-1.7 kHz with overtones at 2x/3x; juvenile begging ~2.5-3.7 kHz. Band 700-4500 Hz, open-mouth
+  non-songbird body (1); no raptor syrinx study used, closed-mouth calling not reported for eagles.
+- **Plate:** the IA viewer page (n41) and the JP2 file number (_0052) differ because this scan holds extra
+  border shots; the JP2 was checked by eye. Lettering credits "Jn Lebrecht Reinold Pt." and "Cl.de Fessard, Sculp.";
+  a later owner pencilled 'Haliaetus vocifer' under the title. No extra plates.
+- **Local names:** Wikipedia lists nkwazi (Chewa), hungwe (Shona), inkwazi (isiZulu), visarend (Afrikaans) and others;
+  not added to info.json (secondary source only).
+- Facts paraphrased from Wikipedia (CC BY-SA), Levaillant (1799) and the IOC list.

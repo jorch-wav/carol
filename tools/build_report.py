@@ -26,6 +26,9 @@ def fit_ranges():
             a = line.split('&& run ')[1].split()
             try: r[a[0]] = float(a[3].split(':-')[-1].rstrip('}'))
             except (ValueError, IndexError): pass
+    for f in glob.glob(os.path.join(ROOT, 'tools/birds/*.fit')):   # newer birds: "body fmin fmax"
+        try: r[os.path.basename(f)[:-4]] = float(open(f).read().split()[2])
+        except (ValueError, IndexError): pass
     return r
 
 

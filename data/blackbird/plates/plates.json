@@ -1,0 +1,23 @@
+[
+  {
+    "file": "plates/gould-birds-of-europe.jpg",
+    "raw_file": "plates/raw/birdsEuropeIIGoul_0100.jp2",
+    "artist": "John Gould and Elizabeth Gould",
+    "work": "John Gould, The Birds of Europe (London, 1832-1837), 5 vols, imperial folio",
+    "year": "1832-1837 (vol. II dated 1837 on the IA record; issued in parts)",
+    "volume": "II",
+    "plate": "72 (Gould's List of Plates number; pencilled '72' below the plate; BHL 'Plate 72')",
+    "name_on_plate": "BLACK-OUZEL OR BLACKBIRD. Merula vulgaris, (Ray)",
+    "gould_common_name": "Black-Ouzel or Blackbird",
+    "artist_credit_on_plate": "Drawn from Nature & on Stone by J. & E. Gould.",
+    "printer_on_plate": "Printed by C. Hullmandel.",
+    "artist_died": 1881,
+    "copy": "Smithsonian Libraries copy, digitised for the Biodiversity Heritage Library (Internet Archive birdsEuropeIIGoul)",
+    "source_page_url": "https://archive.org/details/birdsEuropeIIGoul/page/n99/mode/1up",
+    "source_file_url": "https://archive.org/download/birdsEuropeIIGoul/birdsEuropeIIGoul_jp2.zip/birdsEuropeIIGoul_jp2%2FbirdsEuropeIIGoul_0100.jp2",
+    "bhl_url": "https://www.biodiversitylibrary.org/part/317243",
+    "bhl_doi": "10.5962/p.317243",
+    "licence": "Public domain (published 1832-1837; John Gould died 1881, Elizabeth Gould 1841; BHL/IA: 'no longer under copyright protection')",
+    "processing": "JP2 -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)"
+  }
+]
