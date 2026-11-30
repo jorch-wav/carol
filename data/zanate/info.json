@@ -1,0 +1,92 @@
+{
+ "id": "zanate",
+ "common_name": "Great-tailed grackle",
+ "scientific_name": "Quiscalus mexicanus",
+ "family": "Icteridae (New World blackbirds, grackles and orioles)",
+ "overview": "The great-tailed grackle, called zanate, chanate or clarinero in Mexico, is the loud black bird of Mexico City's plazas, parks and street trees. Males are glossy black with a purple-blue sheen, staring yellow eyes and a very long tail that they can fold into a keel or 'V'; females are much smaller and brown. Flocks roost noisily in town trees, and the males fill the day with an extraordinary range of whistles, creaks, clacks and rattles. The bird is not native to the Valley of Mexico: the Aztec ruler Ahuitzotl brought it to Tenochtitlan from the Gulf Coast around 1486-1502, probably for its feathers, the earliest recorded human introduction of a bird in the Americas. A Mexican legend says the zanate stole its seven songs from the sea turtle.",
+ "deep_dive": {
+  "habitat": "Open country with scattered trees and water: farmland, pastures, marshes, mangroves, lake shores and, above all, towns and cities, where it forages on lawns, in markets and around rubbish, and roosts communally in park trees or reed beds. Its spread has followed farms, irrigation and cities. Mexico City's birds live at 2,200-2,500 m.",
+  "range": "From the southern and south-western USA through Mexico and Central America to north-western Venezuela, Colombia, western Ecuador and north-western Peru. Mostly resident. Between 1880 and 2000 its breeding range grew by more than 5,500%, moving north into the USA along agricultural and urban corridors, now to Oregon, Idaho, Minnesota and Florida. Eight subspecies; central Mexico holds the nominate mexicanus. Our recordings are from Mexico City and Estado de Mexico, plus one from Sinaloa.",
+  "behaviour": "Highly social: large flocks roost together at night and break into smaller foraging groups by day. It eats almost anything: insects and larvae from grass and ploughed fields, lizards, eggs and nestlings, fish and tadpoles caught by wading or by snatching at the surface, fruit, grain, and human food scraps; it even picks insects off car licence plates. In the breeding season a territorial male defends a patch where several females build their cup nests, while other males live in the colony without a territory or pass through; territorial males are heavier and longer-tailed and father more young. Females lay about 4-7 bluish eggs, incubate them for 13-14 days, and the young leave the nest at 12-17 days. Males display with ruffled feathers, spread wings and the bill pointed skywards. Grackles solve puzzles (including the 'crow and pitcher' water task) and change their behaviour quickly when the rules change, which may help explain their success.",
+  "voice": "It has an unusually large vocal repertoire, used all year round. Males sing a varied, loud song mixing harsh rattles, clicks and creaks like a rusty hinge or a saw being sharpened with clear rising whistles and tinkling notes, often while displaying; females mostly chatter. A sharp 'clack' or 'chuck' is the common call and alarm. In our recordings the 'clack' calls are short broadband bursts at about 2-8 kHz; the song's rising whistles start with a fundamental near 0.8-1.2 kHz and sweep up to about 1.8-2 kHz, with strong harmonics up to 10-11 kHz; harsh creaking calls have a fundamental near 0.9-1 kHz; and tonal song notes sit near 3.5 kHz. Most song energy lies between about 2.3 and 3.7 kHz. Begging young give harsh harmonic notes at about 2-7 kHz.",
+  "anatomy": "A songbird (order Passeriformes) with the two-sided songbird syrinx; no syrinx study of this species was found. In its relative the brown-headed cowbird (also an icterid) the two sides of the syrinx divide the song between them in a fixed, stereotyped way (Allan & Suthers 1994). Strongly dimorphic: males 38-46 cm long including the long keeled tail and 203-265 g, females much smaller (about 115-142 g, up to about 33 cm); wingspan 48-58 cm. Adults of both sexes have bright yellow eyes; juveniles have brown eyes and female-like brown plumage with streaks below."
+ },
+ "range": "Southern USA through Mexico and Central America to north-western South America; spreading north",
+ "tags": {
+  "features": [
+   "huge vocal repertoire",
+   "whistles and creaks",
+   "city bird",
+   "brought to Tenochtitlan by the Aztecs",
+   "strongly dimorphic"
+  ],
+  "region": [
+   "Mexico",
+   "North America",
+   "Central America",
+   "South America"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "Great-tailed grackle - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Great-tailed_grackle",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "names, taxonomy (Corvus mexicanus Gmelin 1788, based on Hernandez's 'Hocitzanatl'), eight subspecies, size and weights, plumage, keeled tail, vocal repertoire (males varied, females chatter), Aztec introduction to Tenochtitlan (Florentine Codex), range and expansion, habitat, roosting, mating strategies, breeding, diet, problem solving, the seven-songs legend"
+  },
+  {
+   "title": "Quiscalus mexicanus - Wikipedia (Spanish)",
+   "url": "https://es.wikipedia.org/wiki/Quiscalus_mexicanus",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "Spanish names zanate, chanate, clarinero; alarm call; display song with spread wings; female size"
+  },
+  {
+   "title": "Wehtje, W. (2003) The range expansion of the great-tailed grackle (Quiscalus mexicanus Gmelin) in North America since 1880. Journal of Biogeography 30: 1593-1607",
+   "url": "https://doi.org/10.1046/j.1365-2699.2003.00970.x",
+   "licence": "(c) Blackwell - cited via Wikipedia's summary",
+   "used_for": "range expansion of over 5,500% between 1880 and 2000 along agricultural and urban corridors"
+  },
+  {
+   "title": "Johnson, K., DuVal, E., Kielt, M. & Hughes, C. (2000) Male mating strategies and the mating system of great-tailed grackles. Behavioral Ecology 11: 132-141",
+   "url": "https://doi.org/10.1093/beheco/11.2.132",
+   "licence": "(c) Oxford University Press - cited via Wikipedia's summary",
+   "used_for": "territorial, resident and transient males; territorial males heavier, longer-tailed, more offspring"
+  },
+  {
+   "title": "Logan, C. J. (2016) Behavioral flexibility and problem solving in an invasive bird. PeerJ 4: e1975",
+   "url": "https://doi.org/10.7717/peerj.1975",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "solving the water-displacement ('crow and pitcher') task; quick changes of preference"
+  },
+  {
+   "title": "Kok, O. B. (1971) Vocal behavior of the great-tailed grackle (Quiscalus mexicanus prosopidicola). The Condor 73: 348-363",
+   "url": "https://doi.org/10.2307/1365762",
+   "licence": "cited by title only (full text not consulted)",
+   "used_for": "further reading on the vocal repertoire (Texas birds)"
+  },
+  {
+   "title": "Allan, S. E. & Suthers, R. A. (1994) Lateralization and motor stereotypy of song production in the brown-headed cowbird. Journal of Neurobiology 25: 1154-1166",
+   "url": "https://doi.org/10.1002/neu.480250910",
+   "licence": "(c) Wiley - cited by title and general finding",
+   "used_for": "syrinx use in a related icterid (two sides, stereotyped division of the song)"
+  },
+  {
+   "title": "Quiscalus mexicanus - GBIF Backbone Taxonomy",
+   "url": "https://www.gbif.org/species/9476062",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy (Passeriformes, Icteridae; authority Gmelin 1788)"
+  },
+  {
+   "title": "IOC World Bird List v15.2 (Gill, Rasmussen & Donsker, eds.)",
+   "url": "https://www.worldbirdnames.org/new/ioc-lists/master-list-2/",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy: order Passeriformes, family Icteridae, Quiscalus mexicanus (Gmelin, JF, 1788), English name Great-tailed Grackle"
+  },
+  {
+   "title": "Xeno-canto recordings listed in sources.json (own measurements)",
+   "url": "https://xeno-canto.org/species/Quiscalus-mexicanus",
+   "licence": "recordings CC BY-NC-SA; measurements are our own",
+   "used_for": "clacks broadband ~2-8 kHz; rising whistles f0 ~0.8-2 kHz with harmonics to 10-11 kHz; creaks f0 ~0.9-1 kHz; tonal notes ~3.5 kHz; song energy ~2.3-3.7 kHz; begging ~2-7 kHz"
+  }
+ ]
+}

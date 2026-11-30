@@ -12,7 +12,7 @@ CALL_TYPES['loon'] = {
 # Audubon pl. 306, adult in breeding plumage: glossy blue-green black head and neck, striped white necklace,
 # black back chequered white, white underparts, black dagger bill, red eye. Long low body, very short tail.
 LOOKS['loon'] = {
-    'body': [5.2, 2.4, 2.4], 'head': 1.5, 'neck': 1.3, 'tail': 1.2,
+    'body': [5.2, 2.4, 2.4], 'head': 1.5, 'neck': 1.3, 'tail': 1.8,
     'beak': {'len': 2.5, 'depth': 0.6, 'curve': 0.02, 'hook': 0},
     'colors': {'body': '#1c1c18', 'belly': '#ece8dc', 'head': '#143437', 'wing': '#22221c', 'tail': '#1a1a16',
                'beak': '#1a1a1a', 'beak2': '#262626', 'eye': '#c0281c', 'legs': '#3a3a36'},

@@ -26,6 +26,7 @@ export const HABITATS = {
   lake: { name: 'Northern lake at dusk', region: 'The Americas', amb: 'night', birds: ['loon', 'woodthrush'] },
   rainforest: { name: 'Tropical rainforest', region: 'The Americas', amb: 'cicadas', birds: ['piha', 'quetzal'] },
   cdmx: { name: 'Mexico City park', region: 'The Americas', amb: 'town', birds: ['zanate', 'housefinch', 'incadove', 'rbrobin', 'thrasher', 'monkparakeet', 'kingbird', 'wwdove'] },
+  highlands: { name: 'Mexican highlands', region: 'The Americas', amb: 'wind', birds: ['goldeneagle', 'caracara', 'thrasher', 'kingbird', 'rbrobin', 'wwdove'] },
   africa: { name: 'African river', region: 'Africa', amb: 'creek', birds: ['fisheagle', 'hadada'] },
 };
 // background sounds: all synthesised (filtered noise and tones), so none of them has a bird in it

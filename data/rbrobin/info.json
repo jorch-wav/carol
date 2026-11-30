@@ -1,0 +1,65 @@
+{
+ "id": "rbrobin",
+ "common_name": "Rufous-backed robin",
+ "scientific_name": "Turdus rufopalliatus",
+ "family": "Turdidae (thrushes)",
+ "overview": "The rufous-backed robin or rufous-backed thrush (zorzal dorsicanelo, mirlo dorso canela or maravilla in Spanish; Mexico's Turdus thrushes are also called primaveras) is a thrush found only in Mexico. About the size of an American robin, it has a soft grey head, wings and tail, a rich chestnut back and orange-chestnut breast and flanks, a white throat boldly streaked black, a white belly, and a yellow bill and eye-ring. It sings a leisurely, rich warble in which some phrases are repeated two or three times, and gives a plaintive, drawn-out whistle. Native to the Pacific slope and the dry interior of Mexico, it now also lives in parks and gardens of Mexico City, Pachuca and Oaxaca City, where the birds probably descend from escaped cage birds.",
+ "deep_dive": {
+  "habitat": "Arid to semi-humid tropical and subtropical country: deciduous and semi-deciduous forest, gallery forest along streams, thorn forest, plantations, orchards and gardens. It forages on the ground and in trees. Sources give its upper limit as 1,500 m or 2,500 m; the highland city populations live at 2,200-2,600 m.",
+  "range": "Endemic to Mexico. The nominate subspecies lives in western Mexico from Sonora south to about Jalisco; interior from Jalisco south to western Puebla and Oaxaca; graysoni on the Tres Marias Islands (some authors treat it as a separate species, Grayson's thrush). Isolated city populations in Mexico City, Oaxaca City and Pachuca (Hidalgo) are outside the original range. Non-migratory, but wanderers turn up fairly regularly in the south-western USA (California, Arizona, New Mexico, west Texas), mostly from October to April. Our recordings are from Mexico City, Oaxaca, Colima and Sonora.",
+  "behaviour": "Eats mostly fruit, at least outside the breeding season, and forms small flocks in winter. Its breeding in the wild range is almost unknown. In the city of Pachuca, females alone built shallow cups of plant material and mud lined with fine fibres (including man-made ones) about 6 m up in trees, laid about 2-3 whitish, red-brown-spotted eggs and incubated them for about 13 days; both parents fed the chicks, which left the nest at about 14 days (Carbo-Ramirez et al. 2015). Population at least 500,000 adults and stable (IUCN Least Concern).",
+  "voice": "The song is a leisurely, rich warble of short phrases, some repeated two or three times, like other Turdus thrushes. Calls include a plaintive, mellow, drawn-out whistle ('cheeoo' or 'teeeuu'), a fairly hard clucking 'chuk chuk', and a high, thin 'ssi' or 'ssit', mostly in flight. In our recordings the song phrases sit mainly at about 1.8-4 kHz, with high thin notes and sweeps reaching 8-10 kHz; the whistle call is a down-slurred tone falling from about 3 to 2.3 kHz with harmonics up to 8-10 kHz; and the alarm calls of a bird near fledglings are short down-slurs from about 3.5 to 2 kHz.",
+  "anatomy": "A songbird (order Passeriformes) with the two-sided songbird syrinx; no syrinx study of this species was found. Length 21.5-25.5 cm, mass 72-85 g, wingspan about 40 cm. Sexes alike, females duller. Black lores and a yellow eye-ring around a dark eye; yellow bill; juveniles are spotted buff above and mottled below."
+ },
+ "range": "Endemic to Mexico (Pacific slope and interior, Sonora to Oaxaca); city populations in Mexico City, Pachuca and Oaxaca",
+ "tags": {
+  "features": [
+   "Mexican endemic",
+   "rich warble",
+   "repeated phrases",
+   "plaintive whistle",
+   "city newcomer"
+  ],
+  "region": [
+   "Mexico"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "Rufous-backed thrush - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Rufous-backed_thrush",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "names, taxonomy (Turdus rufo-palliatus Lafresnaye 1840) and subspecies, measurements, plumage, range and city populations from cage birds, US records, habitat and elevation, diet, breeding (Pachuca study), voice descriptions, status"
+  },
+  {
+   "title": "Turdus rufopalliatus - Wikipedia (Spanish)",
+   "url": "https://es.wikipedia.org/wiki/Turdus_rufopalliatus",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "Spanish names (zorzal dorsicanelo, maravilla, mirlo dorso canela, mirlo dorso rufo, mirlo nayarita); 'primaveras' as a Spanish group name for thrushes; endemic to Mexico; Pacific-slope range to the Isthmus of Tehuantepec; Mexico City and Oaxaca populations"
+  },
+  {
+   "title": "Carbo-Ramirez, P., Gonzalez-Arrieta, R. & Zuria, I. (2015) Breeding biology of the rufous-backed robin (Turdus rufopalliatus) in an urban area outside its original distribution range. The Wilson Journal of Ornithology 127: 515-521",
+   "url": "https://doi.org/10.1676/14-056.1",
+   "licence": "(c) Wilson Ornithological Society - cited via Wikipedia's summary",
+   "used_for": "nests, clutch, incubation and fledging in Pachuca, Hidalgo; the city is outside the original range"
+  },
+  {
+   "title": "Turdus rufopalliatus - GBIF Backbone Taxonomy",
+   "url": "https://www.gbif.org/species/2490741",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy (Passeriformes, Turdidae; authority Lafresnaye 1840)"
+  },
+  {
+   "title": "IOC World Bird List v15.2 (Gill, Rasmussen & Donsker, eds.)",
+   "url": "https://www.worldbirdnames.org/new/ioc-lists/master-list-2/",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy: order Passeriformes, family Turdidae, Turdus rufopalliatus Lafresnaye, 1840, English name Rufous-backed Thrush; three subspecies"
+  },
+  {
+   "title": "Xeno-canto recordings listed in sources.json (own measurements)",
+   "url": "https://xeno-canto.org/species/Turdus-rufopalliatus",
+   "licence": "recordings CC BY-NC-SA; measurements are our own",
+   "used_for": "song ~1.8-4 kHz with high notes to 8-10 kHz; whistle call ~3 -> 2.3 kHz with harmonics; alarm down-slurs ~3.5 -> 2 kHz"
+  }
+ ]
+}

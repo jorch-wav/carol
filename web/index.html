@@ -97,18 +97,19 @@
 
 <!-- presets screen (main knob) -->
 <div class="overlay" id="presets" hidden>
-  <div class="ps-plate"><img id="psImg" alt=""><div class="ps-cap" id="psCap"></div></div>
   <div class="ps-side">
-    <div class="ps-head"><h2>BIRDS</h2><input type="search" id="psSearch" placeholder="Search birds, families, places" autocomplete="off"><button class="x" data-close data-icon="close" aria-label="Close"></button></div>
-    <div class="ps-cats" id="psCats" role="tablist"></div>
-    <p class="ps-about" id="psAbout"></p>
-    <ol class="ps-list" id="psList"></ol>
+    <div class="ps-head"><h2>BIRDS</h2><input type="search" id="psSearch" placeholder="Search birds, families, places, sounds" autocomplete="off"><button class="x" data-close data-icon="close" aria-label="Close"></button></div>
+    <div class="ps-lens" id="psLens" role="tablist"></div>
+    <div class="ps-filter"><button class="ps-placesbtn" id="psPlacesBtn"></button><div class="ps-jump" id="psJump"></div></div>
+    <div class="ps-places" id="psPlaces" hidden></div>
+    <div class="ps-wall" id="psWall"></div>
     <div class="ps-foot">
-      <span class="hint">Turn the BIRD knob to browse (it moves on to the next group) · tap to load</span>
+      <span class="hint">Tap a bird to play it · <b>i</b> for its details · the BIRD knob moves through the wall</span>
       <button class="rocker" id="saveMineBtn">+ SAVE CURRENT SOUND</button>
       <button class="rocker" id="importBtn">+ IMPORT YOUR OWN</button>
     </div>
   </div>
+  <div class="ps-info" id="psInfo" hidden></div>
 </div>
 
 <!-- learning layer -->

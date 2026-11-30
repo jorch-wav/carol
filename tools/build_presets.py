@@ -31,11 +31,11 @@ ORDER_SEQ = ['Struthioniformes', 'Casuariiformes', 'Galliformes', 'Anseriformes'
              'Cuculiformes', 'Columbiformes', 'Gruiformes', 'Charadriiformes', 'Gaviiformes', 'Pelecaniformes', 'Accipitriformes', 'Strigiformes', 'Trogoniformes',
              'Bucerotiformes', 'Coraciiformes', 'Piciformes', 'Falconiformes', 'Psittaciformes', 'Passeriformes']
 FAMILY_SEQ = ['Podargidae', 'Cuculidae', 'Columbidae', 'Burhinidae', 'Laridae', 'Gaviidae', 'Threskiornithidae', 'Accipitridae',
-              'Strigidae', 'Trogonidae', 'Alcedinidae', 'Cacatuidae', 'Psittacidae', 'Psittaculidae', 'Cotingidae', 'Tyrannidae',
+              'Strigidae', 'Trogonidae', 'Alcedinidae', 'Falconidae', 'Cacatuidae', 'Psittacidae', 'Psittaculidae', 'Cotingidae', 'Tyrannidae',
               'Menuridae', 'Maluridae', 'Meliphagidae', 'Psophodidae', 'Pachycephalidae', 'Colluricinclidae', 'Artamidae',
               'Rhipiduridae', 'Corvidae', 'Petroicidae', 'Cettiidae', 'Mimidae', 'Turdidae', 'Muscicapidae', 'Estrildidae',
               'Fringillidae', 'Icteridae', 'Cardinalidae']
-FAMILY_NAMES = {'Psittacidae': 'New World and African parrots', 'Tyrannidae': 'Tyrant flycatchers',
+FAMILY_NAMES = {'Falconidae': 'Falcons and caracaras', 'Psittacidae': 'New World and African parrots', 'Tyrannidae': 'Tyrant flycatchers',
                 'Icteridae': 'New World blackbirds and grackles', 'Cuculidae': 'Cuckoos', 'Laridae': 'Gulls and terns', 'Gaviidae': 'Loons', 'Threskiornithidae': 'Ibises and spoonbills',
                 'Accipitridae': 'Hawks and eagles', 'Cotingidae': 'Cotingas', 'Cettiidae': 'Bush warblers', 'Mimidae': 'Mockingbirds and thrashers',
                 'Turdidae': 'Thrushes', 'Estrildidae': 'Waxbills and grass finches', 'Fringillidae': 'Finches',
@@ -563,6 +563,7 @@ SOUND = {
     'quetzal': ['whistle', 'chatter'], 'piha': ['whistle'], 'uguisu': ['whistle'], 'mockingbird': ['mimic', 'warble'],
     'hadada': ['chatter', 'wail'], 'fisheagle': ['wail'],
     'zanate': ['whistle', 'chatter', 'scream'], 'housefinch': ['warble'], 'incadove': ['coo'], 'rbrobin': ['warble', 'whistle'],
+    'goldeneagle': ['wail'], 'caracara': ['chatter', 'scream'],
     'thrasher': ['whistle', 'warble'], 'monkparakeet': ['scream', 'chatter'], 'kingbird': ['scream', 'chatter'], 'wwdove': ['coo'],
 }
 # A first tap that always impresses: the menu's "Famous voices" group
@@ -576,6 +577,15 @@ def voice_group(bid, t, body):
     if body == 'parrot': return 'tongue'
     if body == 'songbird': return 'simple' if t.get('family') in SUBOSCINE else 'twovoice'
     return 'open'
+
+
+def make_thumb(bid):
+    """A small picture of the plate for the bird menu's wall of cards: web/img/thumb/<id>.webp, 300 px tall."""
+    from PIL import Image
+    os.makedirs(os.path.join(WEB, 'img', 'thumb'), exist_ok=True)
+    im = Image.open(os.path.join(WEB, 'img', bid + '.jpg')).convert('RGB')
+    im.thumbnail((400, 300), Image.LANCZOS)
+    im.save(os.path.join(WEB, 'img', 'thumb', bid + '.webp'), quality=72)
 
 
 def range_line(bid):
@@ -618,6 +628,7 @@ def build(bid):
     src = json.load(open(os.path.join(d, 'sources.json')))
     img = src.get('image', {})
     shutil.copy(os.path.join(d, 'plate.jpg'), os.path.join(WEB, 'img', bid + '.jpg'))
+    make_thumb(bid)
     types = {xc: name for name, ids in CALL_TYPES.get(bid, {}).items() for xc in ids}
     count = {}
     calls = []
@@ -677,7 +688,7 @@ def build(bid):
     return {'id': bid, 'name': preset['name'], 'sci': preset['sci'], 'authority': t.get('authority'), 'order': t.get('order'), 'family': t.get('family'),
             'body': preset['body'], 'tags': preset['tags'], 'collection': preset['collection'],
             'family_name': FAMILY_NAMES.get(t.get('family'), t.get('family')), 'tax': list(tax_key(t))[:2],
-            'image': preset['image'], 'image_caption': caption, 'match': fit['match']['total'],
+            'image': preset['image'], 'thumb': f'img/thumb/{bid}.webp', 'image_caption': caption, 'match': fit['match']['total'],
             'areas': AREAS.get(bid, []), 'introduced': INTRODUCED.get(bid, []), 'endemic': bid in ENDEMIC, 'range': range_line(bid), 'voice': voice_group(bid, t, preset.get('body')), 'sound': SOUND.get(bid, []), 'famous': bid in FAMOUS,
             'plates': [{'image': p['image'], 'caption': p['caption'], 'artist': p['artist'], 'year': p['year']} for p in plates]}
 
