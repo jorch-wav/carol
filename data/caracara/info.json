@@ -1,0 +1,73 @@
+{
+ "id": "caracara",
+ "common_name": "Crested caracara",
+ "scientific_name": "Caracara plancus",
+ "family": "Falconidae (falcons and caracaras)",
+ "overview": "The crested caracara is a long-legged, eagle-sized falcon of the Americas that spends much of its time walking on the ground, scavenging carrion and bullying vultures off carcasses. Adults have a black cap with a short shaggy crest, a bare red-orange face, a big pale hooked bill, a whitish neck, a buff breast barred with black, a blackish body and a pale barred tail with a black tip; in flight it shows pale wing patches near the tips. It is famous for its loud, dry rattle, given with the head thrown right back until the crown almost touches the back. In Mexico it is called 'quebrantahuesos' (bone-breaker), and some ornithologists have argued that the eagle of the Mexica founding legend, now on the Mexican flag, was really this bird.",
+ "deep_dive": {
+  "habitat": "Semi-open and open country: savanna, ranchland, prairie, desert scrub with cacti, farmland, coastal plains, beaches and the edges of towns, with trees, palms or tall cacti to nest in. It avoids dense humid forest and the high Andes. In the USA it lives on the Florida wet prairies, the Texas coastal plain and in southern Arizona.",
+  "range": "From the southern USA (Florida, Texas, Arizona) and Baja California through Mexico and Central America to Cuba, and across South America to Tierra del Fuego and the Falkland Islands. The northern birds (cheriway, from the USA to northern South America) were long treated as a separate species, the northern crested caracara, but were lumped with the southern birds in 2021 because they interbreed freely where they meet and differ little genetically. Mostly resident; young birds wander. The Guadalupe caracara of Guadalupe Island, Mexico, was killed off around 1900. Our recordings come from Mexico (Oaxaca, Sonora), Florida, Venezuela and Colombia.",
+  "behaviour": "An opportunist: it eats carrion of every kind and also catches insects, frogs, reptiles, fish, small mammals and birds, digs up turtle eggs, steals from other birds and patrols roads early in the morning for roadkill, where it chases vultures away. It hunts by walking, by flying low, and sometimes follows tractors, fires or trains. Pairs are long-term; in courtship and at nest sites both throw their heads back and rattle, and they preen each other. The nest is a bulky stick platform in a tree, palm or cactus, often reused; 2-3 eggs (up to 4), incubated about 30 days by both parents, and the young fly at about 6-8 weeks.",
+  "voice": "Usually quiet, but its loud call, the rattle, is one of the signature sounds of open country in the American tropics: a dry, harsh cackle or 'krrrr-krrrr', given with the head thrown far back, often by both birds of a pair, in courtship, at the nest and in disputes. The name caracara probably comes from Old Tupi. It also gives single harsh grating notes when aggressive, and the young beg with thin, high notes. In our recordings each rattle is a burst of rapid harsh pulses, broadband from about 0.6 to 7 kHz, with its strongest energy near 0.7-1 kHz and 2-3.5 kHz; aggressive calls at a carcass are harsh notes strongest near 1-2 kHz; begging nestlings give thin level notes near 2.8-3.6 kHz.",
+  "anatomy": "A falcon, not an eagle (order Falconiformes, family Falconidae, whose closest relatives are, surprisingly, the parrots and songbirds); it has the simple non-songbird syrinx, and no study of a caracara's syrinx was found. 50-65 cm long, wingspan 120-132 cm, about 0.8-1.6 kg; southern birds are larger. Large, deep, pale bluish-horn hooked bill, bare face skin that flushes from yellow-orange to red with excitement, long yellow legs suited to walking."
+ },
+ "range": "Southern USA and Mexico to Tierra del Fuego",
+ "tags": {
+  "features": [
+   "head-thrown-back rattle",
+   "scavenging falcon",
+   "Mexico's other eagle",
+   "walks on the ground"
+  ],
+  "region": [
+   "Mexico",
+   "Central America",
+   "South America",
+   "North America"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "Crested caracara - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Crested_caracara",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "overview, measurements, range, subspecies (cheriway, plancus), habitat, diet and behaviour, nesting, the Old Tupi name, 'Mexican eagle', Rafael Martin del Campo's 1960 proposal that the bird of the Mexica founding myth was the caracara, conservation (Florida population threatened)"
+  },
+  {
+   "title": "Coat of arms of Mexico - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Coat_of_arms_of_Mexico",
+   "licence": "CC BY-SA 4.0 (facts only)",
+   "used_for": "in 1960 the Mexican ornithologist Rafael Martin del Campo identified the eagle in the pre-Hispanic codex as the crested caracara or 'quebrantahuesos'; the golden eagle remains the official bird"
+  },
+  {
+   "title": "Aguila real: al rescate de un simbolo patrio. SEMARNAT, Gobierno de Mexico (24 Feb 2016)",
+   "url": "https://www.gob.mx/semarnat/articulos/aguila-real-al-rescate-de-un-simbolo-patrio?idiom=at",
+   "licence": "Mexican government page - facts only",
+   "used_for": "some ornithologists and historians argue the sacred bird (cuauhtli) of the ancient Mexicans was the caracara (Caracara cheriway, quebrantahuesos), replaced by the golden eagle of European heraldry after the conquest"
+  },
+  {
+   "title": "Crested Caracara - Audubon Field Guide (National Audubon Society)",
+   "url": "https://www.audubon.org/field-guide/bird/crested-caracara",
+   "licence": "(c) National Audubon Society - facts only",
+   "used_for": "voice (loud harsh cackle; rattling and screaming calls), courtship head-throwing with a guttural call, nesting (2-3 eggs, ~30 days, fledging 6-8 weeks), habitat, feeding, US range, Guadalupe caracara extinct ~1900"
+  },
+  {
+   "title": "Caracara plancus - GBIF Backbone Taxonomy",
+   "url": "https://www.gbif.org/species/2480989",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy (Falconiformes, Falconidae; authority J. F. Miller 1777; Caracara cheriway treated as a synonym)"
+  },
+  {
+   "title": "IOC World Bird List v15.2 (Gill, Rasmussen & Donsker, eds.)",
+   "url": "https://www.worldbirdnames.org/new/ioc-lists/master-list-2/",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy: Crested Caracara Caracara plancus; C. cheriway (Northern Crested Caracara) lumped into it (SACC 878, NACC 2021-B-2; Chesser et al. 2021)"
+  },
+  {
+   "title": "Xeno-canto recordings listed in sources.json (own measurements)",
+   "url": "https://xeno-canto.org/species/Caracara-plancus",
+   "licence": "recordings CC BY-NC-SA; measurements are our own",
+   "used_for": "rattles: broadband pulse bursts ~0.6-7 kHz, strongest ~0.7-1 and 2-3.5 kHz; aggressive calls ~1-2 kHz; begging notes ~2.8-3.6 kHz"
+  }
+ ]
+}

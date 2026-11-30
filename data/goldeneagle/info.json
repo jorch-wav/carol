@@ -1,0 +1,74 @@
+{
+ "id": "goldeneagle",
+ "common_name": "Golden eagle",
+ "scientific_name": "Aquila chrysaetos",
+ "family": "Accipitridae (hawks, eagles and kites)",
+ "overview": "The golden eagle is the most widespread eagle in the world, a big dark-brown hunter of open mountains and plains across North America, Europe, North Africa and Asia. Adults are dark brown with a golden-buff crown and nape, and their legs are feathered down to the yellow feet; young birds show white patches in the wings and a white tail with a black tip. It is Mexico's national bird, the 'aguila real' on the coat of arms and flag, perched on a cactus with a snake, from the founding legend of Tenochtitlan. For so formidable a bird its voice is surprisingly thin: high yelps, whistled 'kee' or 'kya' notes and chirps, heard mostly near the nest.",
+ "deep_dive": {
+  "habitat": "Open and semi-open country with cliffs, crags or big trees for nesting: mountains, foothills, canyons, steppe, tundra edges, prairie, rangeland and desert mountains. It avoids dense forest and built-up land; in forested eastern North America it hunts over marshes and rivers. It needs wide, open hunting ground and may desert a nest if people disturb it.",
+  "range": "Holarctic: Alaska, western Canada and the western USA south into the highlands of northern and central Mexico (roughly to the latitude of Guadalajara and Tampico), with smaller numbers breeding in eastern Canada and wintering in the eastern USA; Scotland, Scandinavia, the Alps, Iberia and other European mountains; North Africa; and across Asia from Turkey and the Middle East to Siberia, the Himalaya, China, Korea and Japan. Six subspecies; the North American and Mexican birds are A. c. canadensis. Birds breeding above about 60 deg N migrate; most others stay all year. Mexico records about 140 breeding pairs (CONANP, 2018) and lists the species as threatened. Our recordings come from Sweden, Finland, Norway, France and Romania.",
+  "behaviour": "Hunts mostly by soaring or flying low over open ground and dropping onto hares, rabbits, ground squirrels, prairie dogs and marmots; also takes gamebirds, reptiles and carrion, and sometimes animals as large as foxes or young deer. In a dive it can reach about 240-320 km/h. Pairs stay together for years, often for life, and hold large territories with several big stick nests, usually on cliff ledges, sometimes in tall trees, reused and added to over the years. Usually 2 eggs (1-4), incubated about 41-45 days mainly by the female; young fly at about 60-80 days and stay near the parents for weeks. Prized in falconry; Kazakh and Kyrgyz eagle hunters of Central Asia still fly it at foxes and hares. Wild birds have lived over 30 years.",
+  "voice": "Usually silent, even when breeding; its voice is weak, high and shrill, a 'puppy-like' yelping that seems out of place for so large a bird. When it calls it gives repeated high 'kee' or 'kya' notes, chirps, and sometimes a squealing scream; most calls are contact calls between mates or from parents to young, and some are given at intruding eagles. A study in western Montana named nine calls, among them a chirp, 'seeir', 'pssa', 'skonk', cluck, 'wonk', honk and hiss. Chicks and fledged young beg with long, persistent series of notes. In our recordings the adult alarm and contact calls are thin up-slurs to about 5-5.5 kHz followed by quick falling notes with a harmonic stack on about 1.3-1.9 kHz; a male's yelps are rougher, strongest at about 1.2-1.9 kHz; a juvenile's flight calls and begging calls are stacked falling notes strongest at about 1.6-2.4 kHz, and a small chick's begging is a level whistle near 3.7 kHz.",
+  "anatomy": "A non-songbird (order Accipitriformes), so it has no songbird syrinx with independently controlled sides; no study of the syrinx of the golden eagle (or any eagle) was found. A large Aquila eagle: 66-102 cm long, wingspan about 1.8-2.3 m; females are larger, about 3.8-6.7 kg against 2.8-4.6 kg for males in Europe. Hooked bill dark at the tip and horn-coloured at the base, yellow cere and toes, legs feathered to the toes; long, broad wings held in a shallow V when soaring."
+ },
+ "range": "Holarctic: western North America to central Mexico, Europe, North Africa, Asia",
+ "tags": {
+  "features": [
+   "Mexico's national bird",
+   "eagle on the Mexican flag",
+   "thin yelping voice",
+   "soaring raptor"
+  ],
+  "region": [
+   "North America",
+   "Mexico",
+   "Europe",
+   "Asia",
+   "North Africa"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "Golden eagle - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Golden_eagle",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "overview, plumage, measurements and weights, range and subspecies (A. c. canadensis in North America and Mexico; range to central Mexico), migration, diet and hunting, dive speed, breeding, lifespan, falconry, voice (weak, high, shrill, 'puppy-like'; mostly contact calls; nine calls named in western Montana), taxonomy (Falco chrysaetos Linnaeus 1758; Aquila Brisson 1760), the Mexican eagle on the coat of arms"
+  },
+  {
+   "title": "Golden Eagle - Audubon Field Guide (National Audubon Society)",
+   "url": "https://www.audubon.org/field-guide/bird/golden-eagle",
+   "licence": "(c) National Audubon Society - facts only",
+   "used_for": "voice (usually silent; high repeated 'kee' notes, sometimes a scream or squeal), habitat, diet, nesting (eggs, incubation 41-45 days, fledging), migration"
+  },
+  {
+   "title": "Aguila real: al rescate de un simbolo patrio. SEMARNAT, Gobierno de Mexico (24 Feb 2016)",
+   "url": "https://www.gob.mx/semarnat/articulos/aguila-real-al-rescate-de-un-simbolo-patrio?idiom=at",
+   "licence": "Mexican government page - facts only",
+   "used_for": "since colonial times Aquila chrysaetos, the aguila real, has been taken to be the bird on the national flag and coat of arms; threatened and protected in Mexico; the debate over whether the Mexica bird was a caracara"
+  },
+  {
+   "title": "El Aguila real, un simbolo de identidad nacional / Celebramos el Dia del Aguila Real con el registro de 142 parejas reproductivas. CONANP, Gobierno de Mexico (13 Feb 2018)",
+   "url": "https://www.gob.mx/conanp/articulos/celebramos-el-dia-del-aguila-real-con-el-registro-de-142-parejas-reproductivas",
+   "licence": "Mexican government page - facts only",
+   "used_for": "national symbol on the coat of arms and coins; 142 breeding pairs registered in 2018 (81 in 2012); Dia del Aguila Real on 13 February"
+  },
+  {
+   "title": "Aquila chrysaetos - GBIF Backbone Taxonomy",
+   "url": "https://www.gbif.org/species/2480506",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy (Accipitriformes, Accipitridae; authority Linnaeus 1758)"
+  },
+  {
+   "title": "IOC World Bird List v15.2 (Gill, Rasmussen & Donsker, eds.)",
+   "url": "https://www.worldbirdnames.org/new/ioc-lists/master-list-2/",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy: order Accipitriformes, family Accipitridae, Aquila chrysaetos (Linnaeus, 1758), English name Golden Eagle"
+  },
+  {
+   "title": "Xeno-canto recordings listed in sources.json (own measurements)",
+   "url": "https://xeno-canto.org/species/Aquila-chrysaetos",
+   "licence": "recordings CC BY-NC-SA; measurements are our own",
+   "used_for": "alarm/contact calls: up-slur to ~5-5.5 kHz then falling notes on ~1.3-1.9 kHz; male yelps ~1.2-1.9 kHz; juvenile flight and begging calls ~1.6-2.4 kHz; chick begging whistle ~3.7 kHz"
+  }
+ ]
+}
