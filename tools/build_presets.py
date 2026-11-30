@@ -18,12 +18,14 @@ COLLECTIONS = {
     'Nearctic': ['cardinal'],
     'Neotropics': ['quetzal'],
     'Afrotropics': [],
+    'Indomalaya': [],
 }
 COLLECTION_INFO = {
     'Australasia': {'region': 'Australia, New Guinea, New Zealand', 'about': 'Birds of Australia and its neighbours, from the garden to the bush. Plates by John Gould, The Birds of Australia.'},
     'Palearctic': {'region': 'Europe, North Africa, North Asia', 'about': 'Native to Europe, North Africa and northern Asia (the rock dove now lives wild in cities worldwide). Plates by John Gould, The Birds of Great Britain.'},
     'Nearctic': {'region': 'North America', 'about': 'Native to North America. Plate by John James Audubon, The Birds of America.'},
     'Afrotropics': {'region': 'Africa south of the Sahara', 'about': 'Native to Africa south of the Sahara.'},
+    'Indomalaya': {'region': 'South and Southeast Asia', 'about': 'Native to South and Southeast Asia.'},
     'Neotropics': {'region': 'Central and South America', 'about': 'Native to Central and South America. Plate by John Gould, A Monograph of the Trogonidae.'},
 }
 # IOC sequence (approximate, for the orders and families Carol has; unknown ones sort last, by name)
@@ -31,11 +33,11 @@ ORDER_SEQ = ['Struthioniformes', 'Casuariiformes', 'Galliformes', 'Anseriformes'
              'Cuculiformes', 'Columbiformes', 'Gruiformes', 'Charadriiformes', 'Gaviiformes', 'Pelecaniformes', 'Accipitriformes', 'Strigiformes', 'Trogoniformes',
              'Bucerotiformes', 'Coraciiformes', 'Piciformes', 'Falconiformes', 'Psittaciformes', 'Passeriformes']
 FAMILY_SEQ = ['Podargidae', 'Cuculidae', 'Columbidae', 'Burhinidae', 'Laridae', 'Gaviidae', 'Threskiornithidae', 'Accipitridae',
-              'Strigidae', 'Trogonidae', 'Alcedinidae', 'Falconidae', 'Cacatuidae', 'Psittacidae', 'Psittaculidae', 'Cotingidae', 'Tyrannidae',
+              'Trochilidae', 'Strigidae', 'Trogonidae', 'Alcedinidae', 'Falconidae', 'Cacatuidae', 'Psittacidae', 'Psittaculidae', 'Cotingidae', 'Tyrannidae',
               'Menuridae', 'Maluridae', 'Meliphagidae', 'Psophodidae', 'Pachycephalidae', 'Colluricinclidae', 'Artamidae',
-              'Rhipiduridae', 'Corvidae', 'Petroicidae', 'Cettiidae', 'Mimidae', 'Turdidae', 'Muscicapidae', 'Estrildidae',
-              'Fringillidae', 'Icteridae', 'Cardinalidae']
-FAMILY_NAMES = {'Falconidae': 'Falcons and caracaras', 'Psittacidae': 'New World and African parrots', 'Tyrannidae': 'Tyrant flycatchers',
+              'Rhipiduridae', 'Monarchidae', 'Corvidae', 'Petroicidae', 'Cettiidae', 'Zosteropidae', 'Troglodytidae', 'Sturnidae', 'Mimidae', 'Turdidae', 'Muscicapidae', 'Estrildidae', 'Passeridae',
+              'Fringillidae', 'Passerellidae', 'Icteridae', 'Cardinalidae']
+FAMILY_NAMES = {'Trochilidae': 'Hummingbirds', 'Troglodytidae': 'Wrens', 'Passerellidae': 'New World sparrows and towhees', 'Monarchidae': 'Monarchs and magpie-larks', 'Zosteropidae': 'White-eyes', 'Sturnidae': 'Starlings and mynas', 'Passeridae': 'Old World sparrows', 'Falconidae': 'Falcons and caracaras', 'Psittacidae': 'New World and African parrots', 'Tyrannidae': 'Tyrant flycatchers',
                 'Icteridae': 'New World blackbirds and grackles', 'Cuculidae': 'Cuckoos', 'Laridae': 'Gulls and terns', 'Gaviidae': 'Loons', 'Threskiornithidae': 'Ibises and spoonbills',
                 'Accipitridae': 'Hawks and eagles', 'Cotingidae': 'Cotingas', 'Cettiidae': 'Bush warblers', 'Mimidae': 'Mockingbirds and thrashers',
                 'Turdidae': 'Thrushes', 'Estrildidae': 'Waxbills and grass finches', 'Fringillidae': 'Finches',
@@ -519,7 +521,7 @@ AREA_NAMES = {'TAS': 'Tasmania', 'VIC': 'Victoria', 'NSW': 'NSW & ACT', 'QLD': '
               'WA': 'Western Australia', 'NT': 'Northern Territory', 'NZ': 'New Zealand', 'NG': 'New Guinea',
               'EU': 'Europe', 'NAF': 'North Africa', 'WAS': 'Western Asia', 'US': 'USA', 'CA': 'Canada', 'MX': 'Mexico',
               'CAM': 'Central America', 'HI': 'Hawaii', 'SAM': 'South America', 'EAS': 'East Asia', 'AFR': 'Africa',
-              'MAC': 'Canary Islands, Madeira, Azores', 'WORLD': 'cities worldwide'}
+              'MAC': 'Canary Islands, Madeira, Azores', 'SAS': 'South Asia', 'SEA': 'Southeast Asia', 'WORLD': 'cities worldwide'}
 AUS = ['QLD', 'NSW', 'VIC', 'TAS', 'SA', 'WA', 'NT']
 
 
@@ -564,6 +566,9 @@ SOUND = {
     'hadada': ['chatter', 'wail'], 'fisheagle': ['wail'],
     'zanate': ['whistle', 'chatter', 'scream'], 'housefinch': ['warble'], 'incadove': ['coo'], 'rbrobin': ['warble', 'whistle'],
     'goldeneagle': ['wail'], 'caracara': ['chatter', 'scream'],
+    'collareddove': ['coo'], 'vermilion': ['whistle', 'chatter'], 'bewickswren': ['warble', 'whistle'], 'towhee': ['chatter'], 'goldfinch': ['warble', 'mimic'], 'hummingbird': ['chatter'], 'blackphoebe': ['whistle'],
+    'noisyminer': ['chatter', 'scream'], 'littlewattlebird': ['chatter', 'scream'], 'magpielark': ['chatter', 'whistle'], 'spotteddove': ['coo'], 'silvereye': ['warble', 'chatter'],
+    'piedcurrawong': ['bell', 'wail'], 'sparrow': ['chatter'], 'starling': ['mimic', 'warble', 'chatter'], 'myna': ['chatter', 'mimic', 'scream'],
     'thrasher': ['whistle', 'warble'], 'monkparakeet': ['scream', 'chatter'], 'kingbird': ['scream', 'chatter'], 'wwdove': ['coo'],
 }
 # A first tap that always impresses: the menu's "Famous voices" group

@@ -1,0 +1,81 @@
+{
+ "id": "piedcurrawong",
+ "common_name": "Pied Currawong",
+ "scientific_name": "Strepera graculina",
+ "family": "Artamidae (butcherbirds, currawongs and woodswallows)",
+ "range": "Eastern Australia from Cape York to western Victoria; Lord Howe Island",
+ "overview": "The pied currawong is the big black bird with a yellow eye and flashes of white in the wings and tail that rings out over the gardens and parks of Brisbane, Sydney, Canberra and Melbourne. Its loud 'curra-wong' call gave it its name, which probably comes from an Aboriginal language of the Brisbane or Sydney region. Despite its crow-like look it is a relative of the Australian magpie and the butcherbirds. Once mostly a winter visitor to the cities, it now lives and breeds in them all year, and its numbers have roughly doubled since the 1960s, helped by berry-bearing garden plants. Early French naturalists called it the 'reveilleur', the wake-up bird, for its calls at first light.",
+ "deep_dive": {
+  "habitat": "Wet and dry eucalypt forest, rainforest edges, woodland, farmland with trees, and above all suburbs, parks and gardens. It prefers mature forest or big trees for nesting. In autumn and winter birds from the hills and higher country move down into lowland towns, where they gather in flocks around fruiting trees.",
+  "range": "Eastern Australia, from Cape York Peninsula south through Queensland and New South Wales to the ACT and western Victoria, recently also around Mount Gambier in South Australia. Six subspecies, including the small, vulnerable crissalis on Lord Howe Island (perhaps 70-80 birds) and the rare 'Otway forester' of south-western Victoria. Mostly resident; high-country birds come down in the cool months. Our recordings come from Brisbane, Melbourne, Armidale, Rockhampton, forest in Victoria and New South Wales, and Lord Howe Island.",
+  "behaviour": "Mostly a tree bird, foraging a few metres up, so it can share ground with the ground-feeding magpie. Alone or in pairs in the breeding season, but in autumn and winter it gathers in flocks of 50 or more that roost together in big trees and spread out to feed by day. It eats almost anything: beetles, ants, stick insects and caterpillars in summer, fruit and berries in winter (spreading privet, asparagus fern and other weeds), and the eggs and nestlings of smaller birds. It sometimes stores food in a tree fork or crevice to eat later. Flocks play a 'king of the castle' game, diving at a bird on a high perch until it is knocked off. The female builds a stick nest high in a eucalypt in spring and incubates about three eggs while the male feeds her. The channel-billed cuckoo lays its eggs in currawong nests.",
+  "voice": "Very noisy, calling in flight and from perches all day, most of all at dawn, before roosting and before rain. The main call is a loud, ringing 'curra-wong' or 'kadow-kadang', and it also gives a long, rising and falling wolf-whistle ('wheeo'), deep croaks, and a softer warbling subsong. The Lord Howe birds are said to sound more melodious. In our recordings the ringing calls are harmonic stacks with a fundamental of about 0.65-0.85 kHz; the second harmonic, near 1.2-1.6 kHz, is usually the loudest. The wolf-whistle is an almost pure tone that sweeps from about 1 kHz up to 2.75 kHz and back down to about 1.6 kHz, and groups give arched whistles with their loudest partial sweeping between about 1 and 2.6 kHz. Winter flocks at Armidale repeat a fast rattling run of notes near 2 kHz. Most energy lies between about 1.1 and 3.5 kHz; begging young give harsh broadband notes up to about 5 kHz.",
+  "anatomy": "A songbird (order Passeriformes), with the two-sided songbird syrinx, each side under separate muscular control; no currawong syrinx study was found. A long, heavy, slightly hooked black bill about one and a half times the length of the head, a bright yellow eye, long broad wings and a long tail. About 44-50 cm long with a wingspan of about 56-77 cm; males weigh about 320 g and females about 280 g. Black or sooty grey-black, with white undertail coverts, a white patch in the wing, and a white base and tip to the tail. The sexes look alike; young birds are browner with dark eyes and a yellow gape. Wild birds have lived more than 20 years."
+ },
+ "tags": {
+  "features": [
+   "ringing 'curra-wong' call",
+   "wolf-whistle",
+   "city bird",
+   "winter flocks",
+   "yellow eye"
+  ],
+  "region": [
+   "Eastern Australia",
+   "Queensland",
+   "New South Wales",
+   "Victoria",
+   "Lord Howe Island"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "Pied currawong - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pied_currawong",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "taxonomy (Corvus graculinus Shaw 1790), six subspecies and their ranges, Lord Howe population, size and weights, plumage, lifespan, range and seasonal movement, habitat, flocks and roosting, flock play, diet and weed spread, nest predation, breeding, channel-billed cuckoo, voice ('curra-wong', 'kadow-kadang', wolf-whistle 'wheeo', Lord Howe birds more melodious), population increase and spread into Sydney and Canberra, origin of the name 'currawong', French name reveilleur"
+  },
+  {
+   "title": "Pied Currawong - BirdLife Australia bird profile",
+   "url": "https://birdlife.org.au/bird-profiles/pied-currawong/",
+   "licence": "(c) BirdLife Australia - facts only, paraphrased",
+   "used_for": "identification, deep croaks and wolf-whistle, food larder, nest building and the male feeding the incubating female"
+  },
+  {
+   "title": "Readshaw, J. L. (1968) The distribution, abundance and seasonal movements of the pied currawong, Strepera graculina (Shaw), an important bird predator of Phasmatidae, in eastern Australia. Australian Journal of Zoology 16: 37-47",
+   "url": "https://doi.org/10.1071/zo9680037",
+   "licence": "cited by title only (full text not consulted)",
+   "used_for": "further reading on seasonal movements and its role as a predator of stick insects"
+  },
+  {
+   "title": "Major, R. E., Gowing, G. & Kendal, C. E. (1996) Nest predation in Australian urban environments and the role of the pied currawong, Strepera graculina. Australian Journal of Ecology 21: 399-409",
+   "url": "https://doi.org/10.1111/j.1442-9993.1996.tb00626.x",
+   "licence": "cited by title only (full text not consulted)",
+   "used_for": "further reading on nest predation in cities"
+  },
+  {
+   "title": "Menkhorst, P. & Morley, C. (2017) The Otway Forester Strepera graculina ashbyi: a neglected and misunderstood subspecies of the Pied Currawong. Australian Field Ornithology 34: 37-46",
+   "url": "https://doi.org/10.20938/af034037046",
+   "licence": "cited by title only (full text not consulted)",
+   "used_for": "the 'Otway forester' subspecies of south-western Victoria"
+  },
+  {
+   "title": "Strepera graculina - GBIF Backbone Taxonomy",
+   "url": "https://www.gbif.org/species/2482570",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy (Passeriformes, Artamidae; authority Shaw 1790)"
+  },
+  {
+   "title": "IOC World Bird List v15.2 (Gill, Rasmussen & Donsker, eds.)",
+   "url": "https://www.worldbirdnames.org/new/ioc-lists/master-list-2/",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy: order Passeriformes, family Artamidae, Strepera graculina (Shaw, 1790), English name Pied Currawong"
+  },
+  {
+   "title": "Xeno-canto recordings listed in sources.json (own measurements)",
+   "url": "https://xeno-canto.org/species/Strepera-graculina",
+   "licence": "recordings CC BY-NC-SA; measurements are our own",
+   "used_for": "ringing calls f0 ~0.65-0.85 kHz with 2nd harmonic ~1.2-1.6 kHz loudest; wolf-whistle ~1 -> 2.75 -> 1.6 kHz; arched whistles ~1-2.6 kHz; flock rattle ~2 kHz; main energy ~1.1-3.5 kHz; begging to ~5 kHz"
+  }
+ ]
+}
