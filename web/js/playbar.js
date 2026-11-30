@@ -33,6 +33,8 @@ export class PlayBar {
     document.getElementById('scene').classList.toggle('on', t === 'scene');
     document.body.classList.toggle('pb-seq', t === 'seq');
     document.body.classList.toggle('pb-scene', t === 'scene');
+    // the scene fills the window while it's open (by default on the Pi and phones; the map's button remembers)
+    document.body.classList.toggle('scene-full', t === 'scene' && this.app.scene && this.app.scene.wantFull());
     if (t === 'keys') this.renderKeys(); else if (t === 'pads') this.renderPads(); else if (t === 'scene') this.app.scene && this.app.scene.render(); else this.app.seq && this.app.seq.render();
   }
   syncScale() {

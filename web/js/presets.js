@@ -120,7 +120,12 @@ export class Presets {
       c.onclick = (e) => {
         if (e.target.closest('[data-fav]')) { e.stopPropagation(); const id = e.target.closest('[data-fav]').dataset.fav; this.toggleFav(id); this.render(); return; }
         if (e.target.closest('[data-info]')) { e.stopPropagation(); this.showInfo(e.target.closest('[data-info]').dataset.info); return; }
-        const b = this.flat[+c.dataset.k]; this.app.loadBird(b.id); this.close();
+        const b = this.flat[+c.dataset.k];
+        if (this.pickCb) {   // picking a bird for the scene, not loading it
+          if (b.mine) { this.app.toast('Pick one of Carol\'s birds (saved sounds can\'t join a scene)'); return; }
+          const cb = this.pickCb; this.close(); cb(b.id); return;
+        }
+        this.app.loadBird(b.id); this.close();
       };
     });
     this.hi = Math.min(this.hi, this.flat.length - 1);
@@ -234,7 +239,12 @@ export class Presets {
     this.placesEl.hidden = true; this.hideInfo();
     this.el.hidden = false; this.render(); this.toCurrent();
   }
-  close() { this.el.hidden = true; this.hideInfo(); clearTimeout(this.idle); }
+  close() { this.el.hidden = true; this.hideInfo(); clearTimeout(this.idle); this.pickCb = null; this.el.querySelector('.ps-head h2').textContent = 'BIRDS'; }
+  /** Open the wall to pick a bird for something else (the scene's + BIRD): tapping a card calls cb(id). */
+  pick(cb, title) {
+    this.close(); this.open(); this.pickCb = cb;
+    this.el.querySelector('.ps-head h2').textContent = title || 'PICK A BIRD';
+  }
   /** BIRD knob turned by d steps: move along the wall; it loads where you stop. */
   step(d) {
     this.open();
