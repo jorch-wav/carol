@@ -22,16 +22,18 @@
   <main class="panel">
     <header class="topbar">
       <div class="logo">Carol<small>bird synthesiser</small></div>
-      <button class="bird-chip" id="birdChip" title="Browse birds">
-        <img id="birdThumb" alt="">
-        <span><b id="birdName">—</b><i id="birdSci"></i></span>
-      </button>
+      <div class="bird-group">
+        <button class="bird-chip" id="birdChip" title="Browse birds">
+          <img id="birdThumb" alt="">
+          <span><b id="birdName">—</b><i id="birdSci"></i></span>
+        </button>
+        <button class="bird-reset" id="resetBtn" title="You changed some knobs: put them all back to the fitted bird" hidden><span class="br-ic" data-icon="reset"></span><span class="br-t"><b>RESET TO BIRD</b><i id="resetN"></i></span><em id="resetDot"></em></button>
+      </div>
       <div class="bird-arrows" role="group" aria-label="Previous or next bird">
         <button class="rocker" id="birdPrev" data-icon="prev" title="Previous bird" aria-label="Previous bird"></button>
         <button class="rocker" id="birdNext" data-icon="next" title="Next bird" aria-label="Next bird"></button>
       </div>
       <div class="top-buttons">
-        <button class="rocker" id="resetBtn" title="Return every knob to the fitted bird"><span class="long">RESET TO BIRD</span><span class="short" data-icon="reset"></span></button>
         <div class="seg" id="viewSeg">
           <button data-view="2d" class="on">2D</button><button data-view="3d">3D</button><button data-view="sono">SONO</button><button data-view="wave">WAVE</button><button data-view="motion" title="How the call moves each organ over time, and the LFO">MOTION</button><button data-view="plate">PLATE</button>
         </div>

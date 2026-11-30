@@ -244,8 +244,6 @@ select { background: #24211e; border: 1px solid #3f3a34; border-radius: 3px; pad
   .bird-arrows .ic { width: 20px; height: 20px; }
   .top-buttons { margin-left: 0; gap: 5px; }
   .rocker { padding: 5px 8px; font-size: 12px; letter-spacing: 1px; min-height: 38px; }
-  #resetBtn .long { display: none; }
-  #resetBtn .short { display: inline; font-size: 18px; }
   .view #viewSeg { position: absolute; top: 8px; left: 8px; z-index: 5; }
   .seg button { padding: 6px 9px; font-size: 12px; min-height: 36px; }
   .view-size { top: auto; bottom: 8px; }
@@ -302,7 +300,6 @@ body[data-viewsize="big"] .work { grid-template-columns: 1fr !important; }
 body[data-viewsize="big"] .view { border-right: 0; }
 body[data-viewsize="full"] .view { position: fixed; inset: 0; z-index: 15; border: 0; }
 
-@media (min-width: 901px) { #resetBtn .short { display: none; } }
 
 /* bird menu shows only the birds for now */
 #importBtn, .ps-list .tags { display: none; }
@@ -538,7 +535,6 @@ body.kstrip .kn .dial { touch-action: pan-x; }   /* swipe sideways to scroll, dr
 @media (min-width: 901px) and (max-width: 1500px) {
   .seg button { padding: 9px 9px; font-size: 13px; letter-spacing: 1px; }
   .top-buttons { gap: 8px; }
-  #resetBtn .long { white-space: nowrap; }
   .logo small { white-space: nowrap; font-size: 10px; letter-spacing: 2px; }
 }
 /* plate arrows: big enough to tap, and always on top of the zoomed image */
@@ -575,7 +571,6 @@ body.kstrip .kn .dial { touch-action: pan-x; }   /* swipe sideways to scroll, dr
 /* monochrome line icons (js/icons.js): sized to the text, coloured like it */
 .ic { width: 1.15em; height: 1.15em; vertical-align: -0.2em; flex: none; }
 .rocker.gear .ic { width: 22px; height: 22px; vertical-align: middle; }
-#resetBtn .short .ic { width: 20px; height: 20px; vertical-align: middle; }
 .view-size button .ic { width: 18px; height: 18px; vertical-align: middle; }
 button.x .ic { width: 18px; height: 18px; vertical-align: middle; }
 .ps-fav .ic { width: 17px; height: 17px; vertical-align: middle; }
@@ -588,8 +583,8 @@ button.x .ic { width: 18px; height: 18px; vertical-align: middle; }
 @media (max-width: 600px) {
   .topbar { gap: 4px; }
   .top-buttons { gap: 3px; }
-  .bird-arrows .rocker, #resetBtn, .rocker.gear { min-width: 30px; padding: 4px 4px; }
-  .bird-arrows .ic, #resetBtn .short .ic, .rocker.gear .ic { width: 19px; height: 19px; }
+  .bird-arrows .rocker, .rocker.gear { min-width: 30px; padding: 4px 4px; }
+  .bird-arrows .ic, .rocker.gear .ic { width: 19px; height: 19px; }
   .rocker.learn { padding: 5px 6px; letter-spacing: .5px; }
 }
 /* 3D scan style: the readout layer sits over the 3D canvas and follows it */
@@ -683,3 +678,30 @@ body.xy-on.xy-full .pb-body .keys.on { display: none; }
 .rp-pair figcaption { font-size: 10px; letter-spacing: 1.5px; color: #7a6f5e; font-family: var(--font); margin-top: 3px; font-weight: 700; }
 .rp-credit { display: block; margin-top: 6px; color: #6e6455; line-height: 1.4; }
 @media (max-width: 600px) { .rp-pair { grid-template-columns: 1fr; } }
+
+/* reset to bird: glued to the bird's name, shown only once a knob differs from the fitted bird */
+.bird-group { display: flex; align-items: stretch; min-width: 0; }
+.bird-chip.edited { border-top-right-radius: 0; border-bottom-right-radius: 0; border-right-color: transparent; }
+.bird-reset { display: flex; align-items: center; gap: 8px; padding: 4px 12px 4px 10px; flex: none; position: relative;
+  background: linear-gradient(#3d2b10, #2a1e0c); border: 1px solid var(--amber); border-radius: 0 6px 6px 0; color: var(--amber-2);
+  text-align: left; box-shadow: inset 0 1px 0 rgba(255,220,160,.1); }
+.bird-reset[hidden] { display: none; }
+.bird-reset:active { background: #5d421b; }
+.bird-reset .br-ic .ic { width: 22px; height: 22px; vertical-align: middle; }
+.bird-reset .br-t { display: flex; flex-direction: column; }
+.bird-reset b { font-size: 13px; letter-spacing: 1.5px; white-space: nowrap; }
+.bird-reset i { font-family: "CarolText", serif; font-size: 13px; color: var(--dim); white-space: nowrap; }
+.bird-reset em { display: none; }
+.bird-reset.pop { animation: brpop .9s ease; }
+@keyframes brpop { 0% { opacity: 0; transform: translateX(-8px); } 35% { opacity: 1; transform: none; box-shadow: 0 0 0 4px rgba(242,169,59,.35); } 100% { box-shadow: 0 0 0 0 rgba(242,169,59,0); } }
+/* narrower: just the icon, with how many knobs changed */
+@media (max-width: 1500px) and (min-width: 901px) { .bird-reset .br-t i { font-size: 12px; } }
+@media (max-width: 900px) {
+  .bird-group { flex: 1; }
+  .bird-group .bird-chip { flex: 1; }
+  .bird-reset { padding: 3px 9px; gap: 0; }
+  .bird-reset .br-t { display: none; }
+  .bird-reset .br-ic .ic { width: 20px; height: 20px; }
+  .bird-reset em { display: block; position: absolute; top: 2px; right: 2px; min-width: 14px; height: 14px; padding: 0 3px; border-radius: 7px;
+    background: var(--amber); color: #1a1208; font: 700 10px/14px var(--font); font-style: normal; text-align: center; }
+}
