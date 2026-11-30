@@ -206,6 +206,7 @@ export class Presets {
         ${b.match != null ? `<p><span>MATCH</span> ${Math.round(b.match)}% to the real recordings</p>` : ''}
         <div class="pi-btns">
           <button class="rocker on" data-go="load">PLAY THIS BIRD</button>
+          ${b.mine ? '' : `<button class="rocker pi-fav${this.favs.has(b.id) ? ' on' : ''}" data-go="fav">${icon(this.favs.has(b.id) ? 'star' : 'starOff')} ${this.favs.has(b.id) ? 'FAVOURITE' : 'ADD TO FAVOURITES'}</button>`}
           ${b.mine ? '' : '<button class="rocker" data-go="learn">LEARN</button>'}
           ${b.mine ? '<button class="rocker" data-go="del">DELETE</button>' : ''}
         </div>
@@ -215,6 +216,8 @@ export class Presets {
     this.info.onclick = (e) => { if (e.target === this.info) this.hideInfo(); };
     this.info.querySelectorAll('[data-p]').forEach((x) => x.onclick = () => { this.app.setPlate(b, this.app.plateIndex(b) + +x.dataset.p); });
     this.info.querySelector('[data-go="load"]').onclick = () => { this.hideInfo(); this.app.loadBird(b.id); this.close(); };
+    const fb = this.info.querySelector('[data-go="fav"]');
+    if (fb) fb.onclick = () => { this.toggleFav(b.id); this.showInfo(b.id); this.render(); };
     const lb = this.info.querySelector('[data-go="learn"]');
     if (lb) lb.onclick = async () => { this.hideInfo(); this.close(); await this.app.loadBird(b.id); this.app.learn.open && this.app.learn.open(); };
     const del = this.info.querySelector('[data-go="del"]');
