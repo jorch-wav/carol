@@ -16,14 +16,14 @@
   },
   {
    "name": "Nearctic",
-   "count": 5,
-   "cover": "loon",
+   "count": 11,
+   "cover": "incadove",
    "region": "North America",
    "about": "Native to North America. Plate by John James Audubon, The Birds of America."
   },
   {
    "name": "Neotropics",
-   "count": 2,
+   "count": 4,
    "cover": "quetzal",
    "region": "Central and South America",
    "about": "Native to Central and South America. Plate by John Gould, A Monograph of the Trogonidae."
@@ -2457,6 +2457,117 @@
    ]
   },
   {
+   "id": "incadove",
+   "name": "Inca dove",
+   "sci": "Columbina inca",
+   "authority": "(Lesson, 1847)",
+   "order": "Columbiformes",
+   "family": "Columbidae",
+   "body": "dove",
+   "tags": {
+    "features": [
+     "two-note 'no-hope' coo",
+     "closed-beak cooer (dove)",
+     "scaled plumage",
+     "wing rattle on take-off",
+     "huddles in pyramids on cold nights",
+     "city bird of Mexico"
+    ],
+    "region": [
+     "Mexico City",
+     "Mexico",
+     "Central America",
+     "South-western USA"
+    ]
+   },
+   "collection": "Nearctic",
+   "family_name": "Pigeons and doves",
+   "tax": [
+    8,
+    2
+   ],
+   "image": "img/incadove.jpg",
+   "thumb": "img/thumb/incadove.webp",
+   "image_caption": "Daniel Giraud Elliot, The New and Heretofore Unfigured Species of the Birds of North America, vol. II, pl. 37: Scardafella inca (Little Dove)",
+   "match": 93.7,
+   "areas": [
+    "MX",
+    "US",
+    "CAM"
+   ],
+   "introduced": [],
+   "endemic": false,
+   "range": "South-western USA through Mexico (common in Mexico City) to Costa Rica",
+   "voice": "closed",
+   "sound": [
+    "coo"
+   ],
+   "famous": false,
+   "plates": [
+    {
+     "image": "img/incadove.jpg",
+     "caption": "Daniel Giraud Elliot, The New and Heretofore Unfigured Species of the Birds of North America, vol. II, pl. 37: Scardafella inca (Little Dove)",
+     "artist": "Daniel Giraud Elliot",
+     "year": "1866"
+    }
+   ]
+  },
+  {
+   "id": "wwdove",
+   "name": "White-winged dove",
+   "sci": "Zenaida asiatica",
+   "authority": "(Linnaeus, 1758)",
+   "order": "Columbiformes",
+   "family": "Columbidae",
+   "body": "dove",
+   "tags": {
+    "features": [
+     "'who-cooks-for-you' coo",
+     "closed-beak cooer (dove)",
+     "white wing crescent",
+     "saguaro pollinator",
+     "colonial nester"
+    ],
+    "region": [
+     "Mexico",
+     "South-western USA",
+     "Central America",
+     "Caribbean"
+    ]
+   },
+   "collection": "Nearctic",
+   "family_name": "Pigeons and doves",
+   "tax": [
+    8,
+    2
+   ],
+   "image": "img/wwdove.jpg",
+   "thumb": "img/thumb/wwdove.webp",
+   "image_caption": "George Edwards, A Natural History of Uncommon Birds, and of Some Other Rare and Undescribed Animals, part II, pl. 76: Turtur Indicus fuscus (Brown Indian Dove)",
+   "match": 91.1,
+   "areas": [
+    "MX",
+    "US",
+    "CAM"
+   ],
+   "introduced": [],
+   "endemic": false,
+   "range": "South-western USA through Mexico and Central America to Panama; Greater Antilles; introduced to Florida",
+   "voice": "closed",
+   "sound": [
+    "coo"
+   ],
+   "famous": false,
+   "plates": [
+    {
+     "image": "img/wwdove.jpg",
+     "caption": "George Edwards, A Natural History of Uncommon Birds, and of Some Other Rare and Undescribed Animals, part II, pl. 76: Turtur Indicus fuscus (Brown Indian Dove)",
+     "artist": "George Edwards",
+     "year": "1747"
+    }
+   ]
+  },
+  {
    "id": "loon",
    "name": "Common loon",
    "sci": "Gavia immer",
@@ -2564,6 +2675,62 @@
    ]
   },
   {
+   "id": "kingbird",
+   "name": "Cassin's kingbird",
+   "sci": "Tyrannus vociferans",
+   "authority": "Swainson, 1826",
+   "order": "Passeriformes",
+   "family": "Tyrannidae",
+   "body": "songbird",
+   "tags": {
+    "features": [
+     "loud harsh 'chi-beer' call",
+     "strident dawn song",
+     "suboscine (inborn song)",
+     "described from the State of Mexico",
+     "aerial insect hunter"
+    ],
+    "region": [
+     "Mexico City",
+     "Central Mexico",
+     "Western USA",
+     "Guatemala (winter)"
+    ]
+   },
+   "collection": "Nearctic",
+   "family_name": "Tyrant flycatchers",
+   "tax": [
+    21,
+    16
+   ],
+   "image": "img/kingbird.jpg",
+   "thumb": "img/thumb/kingbird.webp",
+   "image_caption": "S. F. Baird, J. Cassin & G. N. Lawrence, The Birds of North America, pl. 48: Tyrannus vociferans (Cassin's Flycatcher)",
+   "match": 78.3,
+   "areas": [
+    "US",
+    "MX",
+    "CAM"
+   ],
+   "introduced": [],
+   "endemic": false,
+   "range": "Western USA and the Mexican highlands (resident in central Mexico, incl. Mexico City); winters to Guatemala",
+   "voice": "simple",
+   "sound": [
+    "scream",
+    "chatter"
+   ],
+   "famous": false,
+   "plates": [
+    {
+     "image": "img/kingbird.jpg",
+     "caption": "S. F. Baird, J. Cassin & G. N. Lawrence, The Birds of North America, pl. 48: Tyrannus vociferans (Cassin's Flycatcher)",
+     "artist": "S. F. Baird",
+     "year": "1860"
+    }
+   ]
+  },
+  {
    "id": "mockingbird",
    "name": "Northern mockingbird",
    "sci": "Mimus polyglottos",
@@ -2616,6 +2783,59 @@
      "caption": "John James Audubon, The Birds of America, vol. I, pl. 21: Turdus polyglottus, Linn (Mocking Bird)",
      "artist": "John James Audubon",
      "year": "1827"
+    }
+   ]
+  },
+  {
+   "id": "thrasher",
+   "name": "Curve-billed thrasher",
+   "sci": "Toxostoma curvirostre",
+   "authority": "(Swainson, 1827)",
+   "order": "Passeriformes",
+   "family": "Mimidae",
+   "body": "songbird",
+   "tags": {
+    "features": [
+     "whit-wheet call",
+     "long varied song",
+     "some mimicry",
+     "curved bill",
+     "desert and garden bird"
+    ],
+    "region": [
+     "Mexico",
+     "North America"
+    ]
+   },
+   "collection": "Nearctic",
+   "family_name": "Mockingbirds and thrashers",
+   "tax": [
+    21,
+    28
+   ],
+   "image": "img/thrasher.jpg",
+   "thumb": "img/thumb/thrasher.webp",
+   "image_caption": "Louis Agassiz Fuertes, Bird-Lore, vol. XVIII, vol. XVIII: 1. Sennett's Thrasher. 2. San Lucas Thrasher. 3. Bendire's Thrasher. 4. Curve-billed Thrasher (One-half natural size) (Curve-billed Thrasher)",
+   "match": 84.1,
+   "areas": [
+    "US",
+    "MX"
+   ],
+   "introduced": [],
+   "endemic": false,
+   "range": "South-western USA (Arizona to west Texas, Colorado and Kansas) through most of Mexico to Oaxaca",
+   "voice": "twovoice",
+   "sound": [
+    "whistle",
+    "warble"
+   ],
+   "famous": false,
+   "plates": [
+    {
+     "image": "img/thrasher.jpg",
+     "caption": "Louis Agassiz Fuertes, Bird-Lore, vol. XVIII, vol. XVIII: 1. Sennett's Thrasher. 2. San Lucas Thrasher. 3. Bendire's Thrasher. 4. Curve-billed Thrasher (One-half natural size) (Curve-billed Thrasher)",
+     "artist": "Louis Agassiz Fuertes",
+     "year": "1916"
     }
    ]
   },
@@ -2677,6 +2897,125 @@
      "caption": "Alexander Wilson (drawn); engraved by Alexander Lawson, Alexander Wilson, American Ornithology; or, The Natural History of the Birds of the United States, vol. I: 1. Turdus Melodus, Wood Thrush. 2. Turdus Migratorius, Red-breasted Thrush, or Robin. 3. Sitta Carolinensis, White breasted black-capped Nuthatch. 4. Sitta Varia, Red-bellied-black-capped Nuthatch (Wood Thrush)",
      "artist": "Alexander Wilson (drawn); engraved by Alexander Lawson",
      "year": "1808"
+    }
+   ]
+  },
+  {
+   "id": "housefinch",
+   "name": "House finch",
+   "sci": "Haemorhous mexicanus",
+   "authority": "(Statius M\u00fcller, 1776)",
+   "order": "Passeriformes",
+   "family": "Fringillidae",
+   "body": "songbird",
+   "tags": {
+    "features": [
+     "bubbly warble",
+     "buzzy ending",
+     "city bird",
+     "red from its food",
+     "learned song"
+    ],
+    "region": [
+     "Mexico",
+     "North America"
+    ]
+   },
+   "collection": "Nearctic",
+   "family_name": "Finches",
+   "tax": [
+    21,
+    32
+   ],
+   "image": "img/housefinch.jpg",
+   "thumb": "img/thumb/housefinch.webp",
+   "image_caption": "George G. White, John Cassin, Illustrations of the Birds of California, Texas, Oregon, British and Russian America, pl. 13: Carpodacus familiaris (M'Call) (The American House Finch)",
+   "match": 85.6,
+   "areas": [
+    "US",
+    "CA",
+    "MX"
+   ],
+   "introduced": [
+    "HI"
+   ],
+   "endemic": false,
+   "range": "South-western USA to southern Mexico (Oaxaca); introduced to eastern North America and Hawaii",
+   "voice": "twovoice",
+   "sound": [
+    "warble"
+   ],
+   "famous": false,
+   "plates": [
+    {
+     "image": "img/housefinch.jpg",
+     "caption": "George G. White, John Cassin, Illustrations of the Birds of California, Texas, Oregon, British and Russian America, pl. 13: Carpodacus familiaris (M'Call) (The American House Finch)",
+     "artist": "George G. White",
+     "year": "1853"
+    },
+    {
+     "image": "img/housefinch/audubon-havell-424.jpg",
+     "caption": "John James Audubon, The Birds of America, vol. IV, pl. 424: Crimson-necked Bull-finch, Pyrrhula frontalis, Bonap. (fig. 2, male), with five other species (Crimson-necked Bull-finch)",
+     "artist": "John James Audubon",
+     "year": "1838"
+    }
+   ]
+  },
+  {
+   "id": "zanate",
+   "name": "Great-tailed grackle",
+   "sci": "Quiscalus mexicanus",
+   "authority": "(Gmelin, 1788)",
+   "order": "Passeriformes",
+   "family": "Icteridae",
+   "body": "songbird",
+   "tags": {
+    "features": [
+     "huge vocal repertoire",
+     "whistles and creaks",
+     "city bird",
+     "brought to Tenochtitlan by the Aztecs",
+     "strongly dimorphic"
+    ],
+    "region": [
+     "Mexico",
+     "North America",
+     "Central America",
+     "South America"
+    ]
+   },
+   "collection": "Nearctic",
+   "family_name": "New World blackbirds and grackles",
+   "tax": [
+    21,
+    33
+   ],
+   "image": "img/zanate.jpg",
+   "thumb": "img/thumb/zanate.webp",
+   "image_caption": "Louis Agassiz Fuertes, Bird-Lore, vol. XXIV, vol. XXIV: 1. Boat-tailed Grackle, male. 2. Boat-tailed Grackle, female. 3. Great-tailed Grackle, male. 4. Great-tailed Grackle, female (Great-tailed Grackle)",
+   "match": 72.9,
+   "areas": [
+    "US",
+    "MX",
+    "CAM",
+    "SAM"
+   ],
+   "introduced": [],
+   "endemic": false,
+   "range": "Southern and south-western USA through Mexico and Central America to Venezuela, Colombia, Ecuador and Peru; still spreading north",
+   "voice": "twovoice",
+   "sound": [
+    "whistle",
+    "chatter",
+    "scream"
+   ],
+   "famous": true,
+   "plates": [
+    {
+     "image": "img/zanate.jpg",
+     "caption": "Louis Agassiz Fuertes, Bird-Lore, vol. XXIV, vol. XXIV: 1. Boat-tailed Grackle, male. 2. Boat-tailed Grackle, female. 3. Great-tailed Grackle, male. 4. Great-tailed Grackle, female (Great-tailed Grackle)",
+     "artist": "Louis Agassiz Fuertes",
+     "year": "1922"
     }
    ]
   },
@@ -2808,6 +3147,65 @@
    ]
   },
   {
+   "id": "monkparakeet",
+   "name": "Monk parakeet",
+   "sci": "Myiopsitta monachus",
+   "authority": "(Boddaert, 1783)",
+   "order": "Psittaciformes",
+   "family": "Psittacidae",
+   "body": "parrot",
+   "tags": {
+    "features": [
+     "harsh flock calls",
+     "tongue-shaped voice (parrot)",
+     "builds communal stick nests",
+     "vocal dialects in feral cities",
+     "Mexico City park bird (introduced)"
+    ],
+    "region": [
+     "Argentina",
+     "Uruguay",
+     "Southern Brazil",
+     "Mexico City (introduced)",
+     "USA and Europe (introduced)"
+    ]
+   },
+   "collection": "Neotropics",
+   "family_name": "New World and African parrots",
+   "tax": [
+    20,
+    13
+   ],
+   "image": "img/monkparakeet.jpg",
+   "thumb": "img/thumb/monkparakeet.webp",
+   "image_caption": "Jacques Barraband, Fran\u00e7ois Levaillant, Histoire naturelle des perroquets, vol. I, pl. 38: La Perruche souris (Mouse Parakeet)",
+   "match": 76.4,
+   "areas": [
+    "SAM"
+   ],
+   "introduced": [
+    "MX",
+    "US",
+    "EU"
+   ],
+   "endemic": false,
+   "range": "Argentina, Uruguay, Paraguay, s Bolivia and s Brazil; introduced to Mexico City and 90+ Mexican cities, the USA and Europe",
+   "voice": "tongue",
+   "sound": [
+    "scream",
+    "chatter"
+   ],
+   "famous": false,
+   "plates": [
+    {
+     "image": "img/monkparakeet.jpg",
+     "caption": "Jacques Barraband, Fran\u00e7ois Levaillant, Histoire naturelle des perroquets, vol. I, pl. 38: La Perruche souris (Mouse Parakeet)",
+     "artist": "Jacques Barraband",
+     "year": "1801"
+    }
+   ]
+  },
+  {
    "id": "piha",
    "name": "Screaming Piha",
    "sci": "Lipaugus vociferans",
@@ -2857,6 +3255,57 @@
      "caption": "William Swainson (drawing); engraved by W. H. Lizars, William Swainson, The Natural History of Flycatchers, vol. Ornithology vol. X (Flycatchers), pl. 2: Grey Piha (Grey Piha)",
      "artist": "William Swainson (drawing); engraved by W. H. Lizars",
      "year": "1838"
+    }
+   ]
+  },
+  {
+   "id": "rbrobin",
+   "name": "Rufous-backed robin",
+   "sci": "Turdus rufopalliatus",
+   "authority": "Lafresnaye, 1840",
+   "order": "Passeriformes",
+   "family": "Turdidae",
+   "body": "songbird",
+   "tags": {
+    "features": [
+     "Mexican endemic",
+     "rich warble",
+     "repeated phrases",
+     "plaintive whistle",
+     "city newcomer"
+    ],
+    "region": [
+     "Mexico"
+    ]
+   },
+   "collection": "Neotropics",
+   "family_name": "Thrushes",
+   "tax": [
+    21,
+    29
+   ],
+   "image": "img/rbrobin.jpg",
+   "thumb": "img/thumb/rbrobin.webp",
+   "image_caption": "John Gerrard Keulemans, F. D. Godman & O. Salvin, vol. IV, pl. 3: Fig. 1 Turdus flavirostris. Fig. 2 Melanoptila glabrirostris (Rufous-backed Robin (lettered Turdus flavirostris))",
+   "match": 90.9,
+   "areas": [
+    "MX"
+   ],
+   "introduced": [],
+   "endemic": true,
+   "range": "Endemic to Mexico (Pacific slope and interior, Sonora to Oaxaca); city populations in Mexico City, Pachuca and Oaxaca; rare visitor to the south-western USA",
+   "voice": "twovoice",
+   "sound": [
+    "warble",
+    "whistle"
+   ],
+   "famous": false,
+   "plates": [
+    {
+     "image": "img/rbrobin.jpg",
+     "caption": "John Gerrard Keulemans, F. D. Godman & O. Salvin, vol. IV, pl. 3: Fig. 1 Turdus flavirostris. Fig. 2 Melanoptila glabrirostris (Rufous-backed Robin (lettered Turdus flavirostris))",
+     "artist": "John Gerrard Keulemans",
+     "year": "1879"
     }
    ]
   },
