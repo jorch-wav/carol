@@ -15,6 +15,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Carol">
 <link rel="stylesheet" href="css/carol.css">
+<link rel="stylesheet" href="css/pi.css">
+<script>if (new URLSearchParams(location.search).get('device') === 'pi') document.documentElement.classList.add('pi');</script>
 </head>
 <body>
 <div id="app">
@@ -34,6 +36,7 @@
         <button class="rocker" id="birdNext" data-icon="next" title="Next bird" aria-label="Next bird"></button>
       </div>
       <div class="top-buttons">
+        <button class="rocker" id="viewBtn" aria-haspopup="true"></button>
         <div class="seg" id="viewSeg">
           <button data-view="2d" class="on">2D</button><button data-view="3d">3D</button><button data-view="sono">SONO</button><button data-view="wave">WAVE</button><button data-view="motion" title="How the call moves each organ over time, and the LFO">MOTION</button><button data-view="plate">PLATE</button>
         </div>

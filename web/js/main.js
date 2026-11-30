@@ -649,7 +649,10 @@ class App {
     $('viewHud').addEventListener('pointerdown', (e) => { e.stopPropagation(); const h = $('viewHud'); clearTimeout(this._hud); if (h.classList.contains('open')) { h.innerHTML = ''; h.classList.remove('open'); } else h.classList.add('open'); });
     document.querySelectorAll('#viewSize button').forEach((b) => b.onclick = () => this.setViewSize(this.viewSize === b.dataset.size ? '' : b.dataset.size));
     this.setViewSize(ls.get('carol-viewsize', ''));
-    document.querySelectorAll('#viewSeg button').forEach((b) => b.onclick = () => this.setView(b.dataset.view));
+    document.querySelectorAll('#viewSeg button').forEach((b) => b.onclick = () => { this.setView(b.dataset.view); $('viewSeg').classList.remove('open'); });
+    // the Pi: one VIEW button opens the six views as a list (they don't fit side by side at finger size)
+    $('viewBtn').onclick = (e) => { e.stopPropagation(); $('viewSeg').classList.toggle('open'); };
+    document.addEventListener('pointerdown', (e) => { if (!e.target.closest('#viewSeg, #viewBtn')) $('viewSeg').classList.remove('open'); });
     // a single tap on the bird panel (not on a part, not a drag or pinch) hides / shows its floating buttons
     {
       const view = $('view'); let t0 = null, n = 0;
@@ -719,6 +722,8 @@ class App {
   setView(v) {
     this.view = v; ls.set('carol-view', v);
     document.querySelectorAll('#viewSeg button').forEach((b) => b.classList.toggle('on', b.dataset.view === v));
+    const vb = document.querySelector(`#viewSeg button[data-view="${v}"]`);
+    $('viewBtn').innerHTML = `<span>${vb ? vb.textContent : v.toUpperCase()}</span>${icon('down')}`;
     $('view2d').classList.toggle('on', v === '2d');
     $('view3d').classList.toggle('on', v === '3d');
     if (v === '3d') this.v3.hintAt = performance.now();
