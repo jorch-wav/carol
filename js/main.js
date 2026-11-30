@@ -146,6 +146,7 @@ class App {
     // restore this bird's tweaks
     const tweaks = ls.get('carol-tweaks-' + id, {});
     for (const [k, v] of Object.entries(tweaks)) if (this.knobs[k]) { this.knobs[k].setValue(v); this.setValue(k, v, false); }
+    this.showEdited();
     this.playbar.syncScale(); this.playbar.renderPads(); this.playbar.renderCall();
     if (this.learn.openNow) this.learn.show(this.learn.tab);
     if (this.seq) { this.seq.birdChanged(); }
@@ -349,11 +350,23 @@ class App {
         if (Math.abs(toNorm(p, val) - toNorm(p, this.birdValue(p))) > 0.004) t[k] = val;
       }
       ls.set('carol-tweaks-' + this.bird.id, t);
+      this.showEdited();
     }
+  }
+  /** The reset button sits on the bird's name and only shows once a knob differs from the fitted bird. */
+  showEdited() {
+    const n = this.bird ? Object.keys(this.currentTweaks()).length : 0, el = $('resetBtn');
+    if (!el) return;
+    const was = !el.hidden;
+    el.hidden = n === 0; document.getElementById('birdChip').classList.toggle('edited', n > 0);
+    $('resetN').textContent = n === 1 ? '1 knob changed' : `${n} knobs changed`;
+    $('resetDot').textContent = n > 9 ? '9+' : String(n);
+    if (n && !was) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
   }
   resetToBird() {
     for (const p of this.defs.params) if (this.knobs[p.key]) { this.knobs[p.key].setValue(this.birdValue(p)); this.setValue(p.key, this.birdValue(p), false); }
     ls.set('carol-tweaks-' + this.bird.id, {});
+    this.showEdited();
     this.toast('Back to the real ' + this.bird.name.toLowerCase());
   }
   hint(p) {
@@ -526,6 +539,7 @@ class App {
   applyTweaks(t, persist) {
     for (const [k, v] of Object.entries(t || {})) if (this.knobs[k] && Number.isFinite(v)) { this.knobs[k].setValue(v); this.setValue(k, v, false); }
     if (persist) ls.set('carol-tweaks-' + this.bird.id, { ...this.currentTweaks(), ...t });
+    this.showEdited();
   }
   async saveMyPreset() {
     if (!this.bird || this.bird.user === undefined && !this.bird.id) return null;
