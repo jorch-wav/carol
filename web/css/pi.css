@@ -149,20 +149,14 @@ html.pi .st-body .field { font-size: 18px; }
 html.pi .st-body .field select, html.pi .st-body .field input { min-height: 72px; font-size: 20px; padding: 0 12px; }
 html.pi .st-body h3, html.pi .st-body h4 { font-size: 18px; }
 html.pi .ll-sheet { width: min(1060px, 100%); }
-/* scene v2 on the Pi: map + side panel, everything finger-sized */
-html.pi body.pb-scene .pb-body { height: 420px; }
-html.pi body.pb-scene .playbar.open { max-height: 520px; }
-html.pi .sc-side { width: 430px; }
-html.pi .sc-mode button { min-height: 72px; font-size: 20px; }
-html.pi .sc-sec h4 { font-size: 17px; }
-html.pi .sc-note { font-size: 18px; }
-html.pi .sc-panel select { min-height: 72px; font-size: 20px; }
-html.pi .sc-chips button, html.pi .sc-row2 button { min-height: 72px; font-size: 18px; }
-html.pi .sc-sl .sl-top { font-size: 17px; }
-html.pi .sc-sl .sl-top b { font-size: 19px; }
-html.pi .sc-sl .sl-track { height: 64px; border-radius: 32px; }
-html.pi .sc-sl .sl-track i { border-radius: 32px; }
-html.pi .sc-sl .sl-track em { width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 27px; }
-html.pi .sc-map .sc-go { min-height: 80px; min-width: 170px; }
-html.pi .sc-exp { width: 72px; height: 72px; }
-html.pi .sc-hint { font-size: 18px; }
+/* the scene on the Pi: finger-sized */
+html.pi body.pb-scene .pb-body { height: 400px; }
+html.pi body.pb-scene .playbar.open { max-height: 500px; }
+html.pi .sc-b, html.pi .sc-grp button, html.pi .sc-selbar > button { min-height: 72px; font-size: 17px; padding: 0 16px; }
+html.pi .sc-b .ic { width: 28px; height: 28px; }
+html.pi .sc-grp > span { font-size: 16px; }
+html.pi .sc-knobs { --knob: 84px; }
+html.pi .sc-labknobs { --knob: 72px; }
+html.pi .sc-selbar { --knob: 64px; }
+html.pi .sc-selbar b { font-size: 18px; }
+html.pi .sc-heard { font-size: 18px; }

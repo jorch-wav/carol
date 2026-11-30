@@ -1,14 +1,13 @@
-// SCENE tab: a living soundscape on a map. Birds sit where you drag them: left/right is where you hear them, up is
-// farther away (quieter, duller, more echo: the physics of sound outdoors). Each bird sings on its own engine slot.
-//   NATURE: time of day (the dawn chorus, owls at night), the habitat's acoustics (forest, open, canyon, wetland,
-//           city), weather (wind, rain), and behaviour (answering, taking turns, duets).
-//   LAB:    choir (snap every call to a key or a chord progression), grid (sing in tempo), slow (play at 1/2 or
-//           1/4 speed, an octave or two down, the way scientists listen), swarm, drift (voices slowly mutate),
-//           freeze (loop a moment), call back (whistle and the birds answer at your pitch).
+// SCENE tab: a soundscape you play with knobs. Pick a habitat as a realistic starting point (its birds, where they
+// sit, how sound carries there), then tweak freely: BUSY, SPACE, SOUND, WIDTH, DEPTH, where the birds are (BIRDS:),
+// which ones sing (tap a chip), and optionally drag each bird on the MAP. NATURAL makes them behave like birds
+// (answering each other, taking turns, duets). EXPERIMENTAL opens the stranger tools: swarm, drift, slow, choir,
+// grid, freeze and whistle (call back).
 // The background sounds are made from filtered noise in the browser, so there is never a bird in them.
-// The scene's birds use engine slots SLOT0.. on their own outputs (worklet outputs 1 and 2), so the habitat's
-// acoustics and FREEZE apply to them only; the bird on screen (slot 0) and the sequencer are untouched.
+// The scene's birds use engine slots SLOT0.. on their own outputs (worklet outputs 1 and 2): their distance (level,
+// air absorption, echo) and the room's echo and FREEZE apply to them only.
 import { icon } from './icons.js';
+import { Knob } from './knob.js';
 import { SCALES, scalePCs, snap } from './scales.js';
 
 const SLOT0 = 20, MAXBIRDS = 16;
@@ -22,16 +21,16 @@ export const HABITATS = {
   garden: { name: 'Australian garden', region: 'Australia and New Zealand', amb: 'town', acoustics: 'city', birds: ['magpie', 'wattlebird', 'lorikeet', 'wagtail', 'fairywren', 'kookaburra', 'galah'] },
   bush: { name: 'Eastern bush', region: 'Australia and New Zealand', amb: 'creek', acoustics: 'forest', birds: ['lyrebird', 'whipbird', 'bellminer', 'kookaburra', 'shrikethrush', 'whistler', 'butcherbird', 'rosella'] },
   parrots: { name: 'Parrot flock', region: 'Australia and New Zealand', amb: 'cicadas', acoustics: 'open', birds: ['cockatoo', 'galah', 'lorikeet', 'rosella', 'gangang', 'blackcockatoo', 'greenrosella'] },
-  night: { name: 'Night', region: 'Australia and New Zealand', amb: 'night', acoustics: 'forest', tod: 22, birds: ['boobook', 'frogmouth', 'curlew'] },
+  night: { name: 'Night', region: 'Australia and New Zealand', amb: 'night', acoustics: 'forest', birds: ['boobook', 'frogmouth', 'curlew'] },
   nz: { name: 'New Zealand bush', region: 'Australia and New Zealand', amb: 'drizzle', acoustics: 'forest', birds: ['tui'] },
   outback: { name: 'Outback waterhole', region: 'Australia and New Zealand', amb: 'cicadas', acoustics: 'open', birds: ['zebrafinch', 'budgie', 'galah', 'butcherbird', 'wagtail'] },
   europe: { name: 'European garden', region: 'Europe and Asia', amb: 'breeze', acoustics: 'city', birds: ['robin', 'blackbird', 'nightingale', 'cuckoo', 'pigeon'] },
-  euronight: { name: 'European night wood', region: 'Europe and Asia', amb: 'night', acoustics: 'forest', tod: 23, birds: ['tawnyowl', 'nightingale'] },
+  euronight: { name: 'European night wood', region: 'Europe and Asia', amb: 'night', acoustics: 'forest', birds: ['tawnyowl', 'nightingale'] },
   canaries: { name: 'Canary Islands', region: 'Europe and Asia', amb: 'breeze', acoustics: 'canyon', birds: ['canary', 'blackbird', 'robin'] },
   coast: { name: 'Seaside', region: 'Europe and Asia', amb: 'surf', acoustics: 'open', birds: ['gull'] },
   japan: { name: 'Japanese spring wood', region: 'Europe and Asia', amb: 'creek', acoustics: 'forest', birds: ['uguisu'] },
   america: { name: 'North American woods', region: 'The Americas', amb: 'breeze', acoustics: 'forest', birds: ['woodthrush', 'cardinal', 'mockingbird', 'hawk'] },
-  lake: { name: 'Northern lake at dusk', region: 'The Americas', amb: 'night', acoustics: 'wetland', tod: 19.5, birds: ['loon', 'woodthrush'] },
+  lake: { name: 'Northern lake at dusk', region: 'The Americas', amb: 'night', acoustics: 'wetland', birds: ['loon', 'woodthrush'] },
   rainforest: { name: 'Tropical rainforest', region: 'The Americas', amb: 'cicadas', acoustics: 'forest', birds: ['piha', 'quetzal'] },
   cdmx: { name: 'Mexico City park', region: 'The Americas', amb: 'town', acoustics: 'city', birds: ['zanate', 'housefinch', 'incadove', 'rbrobin', 'thrasher', 'monkparakeet', 'kingbird', 'wwdove'] },
   highlands: { name: 'Mexican highlands', region: 'The Americas', amb: 'wind', acoustics: 'canyon', birds: ['goldeneagle', 'caracara', 'thrasher', 'kingbird', 'rbrobin', 'wwdove'] },
@@ -42,50 +41,25 @@ export const AMBIENCES = {
   breeze: 'Breeze in leaves', wind: 'Strong wind', creek: 'Creek', rain: 'Rain', drizzle: 'Drips after rain',
   surf: 'Ocean surf', cicadas: 'Summer cicadas', night: 'Night insects', town: 'Distant town', off: 'None',
 };
-// how sound carries in each kind of place (the scene's echo, and how much the distance dulls a call)
+// how sound carries: the room's echo, and how much distance dulls a call (hf)
 export const ACOUSTICS = {
-  forest: { name: 'Forest', about: 'Leaves and trunks scatter high notes, so far birds sound dull; a soft, dense echo. Forest birds tend to sing slower, purer whistles that carry through it.', hf: 0.7, wet: 1 },
-  open: { name: 'Open country', about: 'Little to bounce off: dry and clear, but sound fades fast. Open-country birds tend to use fast trills and buzzes.', hf: 1, wet: 0.35 },
-  canyon: { name: 'Canyon', about: 'Rock walls throw back distinct echoes, then a long tail.', hf: 0.85, wet: 1.1 },
-  wetland: { name: 'Wetland', about: 'Water reflects sound well: bright and carrying, with an airy echo.', hf: 1, wet: 0.8 },
-  city: { name: 'City', about: 'Hard walls give short slap-back echoes; traffic hum masks low notes (city birds often sing higher).', hf: 0.8, wet: 0.75 },
+  forest: { name: 'Forest', hf: 0.7, wet: 1 },
+  open: { name: 'Open', hf: 1, wet: 0.35 },
+  canyon: { name: 'Canyon', hf: 0.85, wet: 1.1 },
+  wetland: { name: 'Wetland', hf: 1, wet: 0.8 },
+  city: { name: 'City', hf: 0.8, wet: 0.75 },
 };
-
-// when each bird sings (hours, 0-24): most sing at dawn (the dawn chorus) and less by day; owls and stone-curlews at
-// night; some sing day and night; kookaburras, ibises and gulls are loudest at dawn and dusk
-const NOCT = new Set(['boobook', 'frogmouth', 'tawnyowl', 'curlew']);
-const DAYNIGHT = new Set(['nightingale', 'wagtail', 'loon', 'mockingbird', 'butcherbird']);
-const CREPUSCULAR = new Set(['kookaburra', 'hadada', 'gull']);
-const near = (h, c, w) => { const d = ((h - c + 36) % 24) - 12; return Math.exp(-0.5 * (d / w) ** 2); };
-const dayness = (h) => clamp((h - 5.8) / 1.2, 0, 1) * clamp((19.2 - h) / 1.2, 0, 1);
-const nightness = (h) => clamp((h - 19.3) / 1.2, 0, 1) + clamp((4.8 - h) / 1.2, 0, 1);
-export function activity(id, h) {
-  if (NOCT.has(id)) return 0.03 + 0.9 * nightness(h) + 0.4 * near(h, 19.8, 0.9) + 0.25 * near(h, 4.5, 0.9);
-  if (DAYNIGHT.has(id)) return 0.3 + 0.7 * near(h, 5.6, 1.1) + 0.3 * dayness(h) + 0.45 * nightness(h);
-  if (CREPUSCULAR.has(id)) return 0.04 + 1.1 * near(h, 5.5, 0.9) + 0.9 * near(h, 18.6, 0.9) + 0.25 * dayness(h);
-  return 0.02 + 1.05 * near(h, 5.7, 1.0) + 0.35 * dayness(h) + 0.5 * near(h, 18.3, 0.9);
-}
-export const phaseName = (h) => (h < 4.5 || h >= 20.5 ? 'NIGHT' : h < 7.2 ? 'DAWN' : h < 17.3 ? 'DAY' : 'DUSK');
-const hhmm = (h) => `${String(Math.floor(h) % 24).padStart(2, '0')}:${String(Math.floor((h % 1) * 60)).padStart(2, '0')}`;
+export const PLACES = { spread: 'Spread out', random: 'New spot each call', fly: 'Flying past', centre: 'Centre' };
 
 const DEFAULTS = {
-  hab: 'tasmania', birds: null, acoustics: 'forest', room: 0.6, sound: 'auto', amb: 0.35, tod: 6, run: false, wind: 0, rain: 0,
-  busy: 0.5, answer: true, turns: true, duets: true, mode: 'nature',
+  hab: 'tasmania', birds: null, acoustics: 'forest', sound: 'auto', place: 'spread',
+  busy: 0.5, space: 0.45, amb: 0.35, width: 0.8, depth: 0.7, natural: true, map: false, lab: false,
   choir: 'off', grid: 'off', slow: 1, swarm: 0, drift: 0, flen: 2, callback: false,
 };
-// sliders: key, label, min, max, step, how to show the value
-const SLIDERS = {
-  tod: ['TIME OF DAY', 0, 24, 0.25, (v) => `${hhmm(v)} ${phaseName(v)}`],
-  room: ['ECHO', 0, 1, 0.01, (v) => Math.round(v * 100) + '%'],
-  amb: ['BACKGROUND LEVEL', 0, 1, 0.01, (v) => Math.round(v * 100) + '%'],
-  wind: ['WIND', 0, 1, 0.01, (v) => (v < 0.05 ? 'calm' : v < 0.4 ? 'breezy' : v < 0.75 ? 'windy' : 'gale')],
-  rain: ['RAIN', 0, 1, 0.01, (v) => (v < 0.05 ? 'dry' : v < 0.4 ? 'drizzle' : v < 0.75 ? 'rain' : 'downpour')],
-  busy: ['BUSY', 0, 1, 0.01, (v) => Math.round(v * 100) + '%'],
-  swarm: ['SWARM', 0, 1, 0.01, (v) => (v < 0.02 ? 'off' : Math.round(v * 100) + '%')],
-  drift: ['DRIFT', 0, 1, 0.01, (v) => (v < 0.02 ? 'off' : Math.round(v * 100) + '%')],
-  vol: ['VOLUME', 0, 1.5, 0.01, (v) => Math.round(v * 100) + '%'],
-  pitch: ['PITCH', -12, 12, 1, (v) => (v > 0 ? '+' : '') + v + ' st'],
-};
+const KNOBS = [['busy', 'BUSY', 'How often the birds sing'], ['space', 'SPACE', "How much of the room's echo you hear"],
+  ['amb', 'SOUND', 'How loud the background sound is'], ['width', 'WIDTH', 'How far left and right the birds are spread'],
+  ['depth', 'DEPTH', 'How far away the birds are: low = all close, high = some far off']];
+const LAB_KNOBS = [['swarm', 'SWARM', 'Far more calls than nature: short, scattered, a cloud of birds'], ['drift', 'DRIFT', "Each bird's voice slowly wanders away from its own"]];
 const DRIFT_KEYS = ['tension', 'mass', 'oec', 'beak', 'turb', 'two', 'two_int', 'closure'];
 
 export class Scene {
@@ -94,6 +68,7 @@ export class Scene {
     this.el = document.getElementById('scene');
     const old = ls.get('carol-scene', null);
     this.st = Object.assign({}, DEFAULTS, ls.get('carol-scene2', old ? { hab: old.habitat || 'tasmania' } : {}));
+    for (const k of ['tod', 'run', 'wind', 'rain', 'room', 'answer', 'turns', 'duets', 'mode']) delete this.st[k];   // the earlier map-only version's settings
     if (!this.st.birds) this.st.birds = this.habitatBirds(this.st.hab);
     this.mine = ls.get('carol-scenes', []);
     this.playing = false; this.timer = null; this.birds = []; this.nextId = 1; this.sel = -1; this.inflight = [];
@@ -103,96 +78,104 @@ export class Scene {
   save() { ls.set('carol-scene2', this.st); }
   hab() { return HABITATS[this.st.hab] || null; }
   have(id) { return this.app.index.some((b) => b.id === id); }
-  /** A habitat's birds, spread over the map: across evenly (shuffled), at mixed distances. */
+  /** A habitat's birds: spread across evenly (shuffled), at mixed distances. */
   habitatBirds(k) {
     const h = HABITATS[k]; if (!h) return [];
     const ids = h.birds.filter((id) => !this.app.index || !this.app.index.length || this.have(id));
-    return ids.map((id, i) => ({ id, x: ids.length > 1 ? 0.1 + 0.8 * ((i * 0.618 + 0.13) % 1) : 0.5, y: 0.12 + 0.7 * ((i * 0.381 + 0.27) % 1), vol: 1, pitch: 0, on: true }));
+    return ids.map((id, i) => ({ id, x: ids.length > 1 ? 0.06 + 0.88 * ((i * 0.618 + 0.13) % 1) : 0.5, y: 0.1 + 0.85 * ((i * 0.381 + 0.27) % 1), vol: 1, pitch: 0, on: true }));
   }
+  /** A habitat as a starting point: its birds and places, its background and its acoustics. Knobs stay as they are. */
   loadHabitat(k) {
     const h = HABITATS[k]; if (!h) return;
     this.st.hab = k; this.st.birds = this.habitatBirds(k); this.st.acoustics = h.acoustics || 'forest'; this.st.sound = 'auto';
-    if (h.tod !== undefined) this.st.tod = h.tod;
-    this.sel = -1; this.save(); this.restart();
+    this.sel = -1; this.save(); this.setAcoustics(); this.restart();
   }
-  sound() {
-    if (this.st.sound !== 'auto' && AMBIENCES[this.st.sound]) return this.st.sound;
-    const base = (this.hab() && this.hab().amb) || 'breeze';
-    return phaseName(this.st.tod) === 'NIGHT' && base !== 'surf' && base !== 'creek' ? 'night' : base;
-  }
+  sound() { return this.st.sound !== 'auto' && AMBIENCES[this.st.sound] ? this.st.sound : (this.hab() && this.hab().amb) || 'breeze'; }
 
   // ---------------------------------------------------------------- the page
   render() {
-    const el = this.el, st = this.st, lab = st.mode === 'lab';
-    const chips = (key, opts, cur) => `<div class="sc-chips">${opts.map(([v, l]) => `<button data-set="${key}" data-v="${v}" class="${String(cur) === String(v) ? 'on' : ''}">${l}</button>`).join('')}</div>`;
-    const tog = (key, label) => `<button class="sc-tog${st[key] ? ' on' : ''}" data-tog="${key}">${label}</button>`;
-    const slider = (key, val = st[key], tgt = '') => { const [l] = SLIDERS[key]; return `<div class="sc-sl" data-sl="${key}" ${tgt}><div class="sl-top"><span>${l}</span><b></b></div><div class="sl-track"><i></i><em></em></div></div>`; };
+    const el = this.el, st = this.st;
+    const chips = (key, opts, cur) => opts.map(([v, l]) => `<button data-set="${key}" data-v="${v}" class="${String(cur) === String(v) ? 'on' : ''}">${l}</button>`).join('');
     const scenes = REGIONS.map((r) => {
       const hs = Object.entries(HABITATS).filter(([, h]) => h.region === r && h.birds.some((id) => this.have(id)));
       return hs.length ? `<optgroup label="${r}">${hs.map(([k, h]) => `<option value="hab:${k}"${st.hab === k ? ' selected' : ''}>${esc(h.name)}</option>`).join('')}</optgroup>` : '';
     }).join('') + (this.mine.length ? `<optgroup label="My scenes">${this.mine.map((m, i) => `<option value="my:${i}"${st.hab === 'my:' + i ? ' selected' : ''}>${esc(m.name)}</option>`).join('')}</optgroup>` : '')
       + (st.hab === 'custom' ? '<option value="custom" selected>Your own mix</option>' : '');
-    const sb = this.sel >= 0 && st.birds[this.sel];
+    const sb = st.map && this.sel >= 0 && st.birds[this.sel];
     const sbName = sb ? (this.app.index.find((b) => b.id === sb.id) || {}).name || sb.id : '';
-    const key = this.choirKey();
+    const full = document.body.classList.contains('scene-full');
     el.innerHTML = `
-      <div class="sc-map"><canvas></canvas>
+      <div class="sc-top">
         <button class="sc-go${this.playing ? ' on' : ''}">${icon(this.playing ? 'stop' : 'play')} ${this.playing ? 'STOP' : 'START'}</button>
-        <button class="sc-exp" title="Bigger / smaller">${icon(document.body.classList.contains('scene-full') ? 'shrink' : 'expand')}</button>
-        <div class="sc-hint">Drag birds: left / right, near / far. Tap one for its settings, tap twice to make it sing.</div>
-      </div>
-      <div class="sc-side">
-        <div class="sc-mode"><button data-mode="nature" class="${lab ? '' : 'on'}">NATURE</button><button data-mode="lab" class="${lab ? 'on' : ''}">LAB</button></div>
-        <div class="sc-panel">
-          <section class="sc-sec"><h4>SCENE</h4>
-            <select class="sc-scenes">${scenes}</select>
-            <div class="sc-row2"><button data-act="add">+ BIRD</button><button data-act="save">SAVE</button><button data-act="share">SHARE</button></div>
-          </section>
-          ${sb ? `<section class="sc-sec sc-selbird"><h4>${esc(sbName.toUpperCase())}</h4>
-            <div class="sc-row2"><button data-bact="sing">SING</button><button data-bact="mute" class="${sb.on ? '' : 'on'}">${sb.on ? 'MUTE' : 'MUTED'}</button><button data-bact="solo" class="${this.solo === this.sel ? 'on' : ''}">SOLO</button><button data-bact="del">REMOVE</button></div>
-            ${slider('vol', sb.vol, 'data-bird="1"')}${slider('pitch', sb.pitch, 'data-bird="1"')}
-            <p class="sc-note">${this.distText(sb)}</p></section>` : ''}
-          ${lab ? `
-          <section class="sc-sec"><h4>CHOIR</h4>${chips('choir', [['off', 'OFF'], ['scale', 'SCALE'], ['chords', 'CHORDS']], st.choir)}
-            <p class="sc-note">Every call snaps to ${esc(key.label)}${st.choir === 'chords' ? ', moving through a chord progression' : ''}. Change the key with SCALE in the play bar.</p></section>
-          <section class="sc-sec"><h4>GRID</h4>${chips('grid', [['off', 'OFF'], ['1', '1/4'], ['0.5', '1/8'], ['0.25', '1/16']], st.grid)}
-            <p class="sc-note">Calls start on the beat, at ${Math.round(this.bpm())} BPM (the SEQ tempo).</p></section>
-          <section class="sc-sec"><h4>SLOW</h4>${chips('slow', [['1', '1x'], ['0.5', '1/2'], ['0.25', '1/4']], st.slow)}
-            <p class="sc-note">Played slower and lower, like a tape slowed down: fast trills become melodies.</p></section>
-          <section class="sc-sec">${slider('swarm')}${slider('drift')}<p class="sc-note">SWARM: far more calls than nature, short and scattered. DRIFT: each bird's voice slowly mutates.</p></section>
-          <section class="sc-sec"><h4>FREEZE</h4><div class="sc-row2"><button class="sc-freeze${this.frozen ? ' on' : ''}" data-act="freeze">${this.frozen ? 'FROZEN: TAP TO MELT' : 'FREEZE'}</button></div>
-            ${chips('flen', [['1', '1 s'], ['2', '2 s'], ['4', '4 s']], st.flen)}</section>
-          <section class="sc-sec"><h4>CALL BACK</h4><div class="sc-row2">${tog('callback', st.callback ? 'LISTENING' : 'WHISTLE TO THEM')}</div>
-            <p class="sc-note sc-heard">${esc(this.heard || 'Whistle a note into the microphone: the bird closest to your pitch answers you, at your pitch.')}</p></section>
-          ` : `
-          <section class="sc-sec">${slider('tod')}<div class="sc-row2">${tog('run', st.run ? 'TIME RUNNING' : 'RUN TIME')}</div>
-            <p class="sc-note">Most birds sing hardest at dawn (the dawn chorus); owls and stone-curlews take the night.</p></section>
-          <section class="sc-sec"><h4>PLACE</h4>${chips('acoustics', Object.entries(ACOUSTICS).map(([k, a]) => [k, a.name.toUpperCase()]), st.acoustics)}
-            <p class="sc-note">${esc((ACOUSTICS[st.acoustics] || ACOUSTICS.forest).about)}</p>${slider('room')}</section>
-          <section class="sc-sec"><h4>BACKGROUND</h4><select class="sc-amb"><option value="auto"${st.sound === 'auto' ? ' selected' : ''}>Habitat's own: ${esc(AMBIENCES[this.sound()])}</option>${Object.entries(AMBIENCES).map(([k, v]) => `<option value="${k}"${st.sound === k ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select>${slider('amb')}</section>
-          <section class="sc-sec"><h4>WEATHER</h4>${slider('wind')}${slider('rain')}<p class="sc-note">Birds sing less in strong wind, and go quiet in rain.</p></section>
-          <section class="sc-sec"><h4>BEHAVIOUR</h4>${slider('busy')}
-            <div class="sc-row2">${tog('answer', 'ANSWER')}${tog('turns', 'TAKE TURNS')}${tog('duets', 'DUETS')}</div>
-            <p class="sc-note">ANSWER: neighbours of the same kind reply. TAKE TURNS: birds avoid singing over each other (they really do). DUETS: pairs sing together, like owls' twit-twoo.</p></section>
-          `}
+        <label class="sc-sel sc-hab"><span>HABITAT</span><select class="sc-scenes">${scenes}</select></label>
+        <label class="sc-sel"><span>SOUND</span><select class="sc-amb"><option value="auto"${st.sound === 'auto' ? ' selected' : ''}>Habitat's own: ${esc(AMBIENCES[(this.hab() && this.hab().amb) || 'breeze'])}</option>${Object.entries(AMBIENCES).map(([k, v]) => `<option value="${k}"${st.sound === k ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></label>
+        <label class="sc-sel"><span>ROOM</span><select class="sc-room">${Object.entries(ACOUSTICS).map(([k, a]) => `<option value="${k}"${st.acoustics === k ? ' selected' : ''}>${a.name}</option>`).join('')}</select></label>
+        <button class="sc-place on" title="Where the birds are, left to right. Tap to change.">BIRDS: ${esc(PLACES[st.place] || PLACES.spread)}</button>
+        <div class="sc-btns">
+          <button class="sc-b${st.natural ? ' on' : ''}" data-tog="natural" title="Birds answer each other, take turns and sing duets">NATURAL</button>
+          <button class="sc-b${st.map ? ' on' : ''}" data-tog="map" title="Drag each bird where you want it">MAP</button>
+          <button class="sc-b${st.lab ? ' on' : ''}" data-tog="lab" title="Swarm, drift, slow, choir, grid, freeze, whistle">EXPERIMENTAL</button>
+          <button class="sc-b" data-act="add" title="Add any bird to the scene">+ BIRD</button>
+          <button class="sc-b" data-act="save" title="Keep this scene">SAVE</button>
+          <button class="sc-b" data-act="share" title="Copy a link to this scene">SHARE</button>
+          <button class="sc-b sc-exp" title="Fill the window / back">${icon(full ? 'shrink' : 'expand')}</button>
         </div>
+      </div>
+      ${st.lab ? `<div class="sc-lab">
+        <div class="sc-labknobs"></div>
+        <div class="sc-grp"><span>SLOW</span>${chips('slow', [['1', '1x'], ['0.5', '1/2'], ['0.25', '1/4']], st.slow)}</div>
+        <div class="sc-grp"><span>CHOIR</span>${chips('choir', [['off', 'OFF'], ['scale', 'KEY'], ['chords', 'CHORDS']], st.choir)}</div>
+        <div class="sc-grp"><span>GRID</span>${chips('grid', [['off', 'OFF'], ['1', '1/4'], ['0.5', '1/8'], ['0.25', '1/16']], st.grid)}</div>
+        <div class="sc-grp"><span>FREEZE</span><button class="sc-freeze${this.frozen ? ' on' : ''}" data-act="freeze">${this.frozen ? 'FROZEN' : 'FREEZE'}</button>${chips('flen', [['1', '1s'], ['2', '2s'], ['4', '4s']], st.flen)}</div>
+        <div class="sc-grp"><span>WHISTLE</span><button class="${st.callback ? 'on' : ''}" data-tog="callback" title="Whistle a note: the bird nearest your pitch answers, at your pitch">${st.callback ? 'LISTENING' : 'OFF'}</button>${this.heard ? `<i class="sc-heard">${esc(this.heard)}</i>` : ''}</div>
+      </div>` : ''}
+      <div class="sc-mid">
+        <div class="sc-knobs"></div>
+        ${st.map ? `<div class="sc-mapwrap">
+          ${sb ? `<div class="sc-selbar"><b>${esc(sbName)}</b>
+            <button data-bact="sing">SING</button><button data-bact="mute" class="${sb.on ? '' : 'on'}">${sb.on ? 'MUTE' : 'MUTED'}</button><button data-bact="solo" class="${this.solo === this.sel ? 'on' : ''}">SOLO</button><button data-bact="del">REMOVE</button>
+            <div class="sc-birdknobs"></div></div>` : ''}
+          <div class="sc-map"><canvas></canvas></div></div>`
+        : '<div class="sc-birds"></div>'}
       </div>`;
-    this.cv = el.querySelector('canvas'); this.ctx2 = this.cv.getContext('2d');
-    this.wire(); this.sizeMap(); this.loop();
+    this.wire();
+    if (st.map) { this.cv = el.querySelector('canvas'); this.ctx2 = this.cv.getContext('2d'); this.sizeMap(); this.loop(); }
+    else { this.cv = null; this.renderChips(); }
+  }
+  /** One chip per bird: tap to turn it on or off; the dot shows where you hear it. */
+  renderChips() {
+    const bl = this.el.querySelector('.sc-birds'); if (!bl) return;
+    this.st.birds.forEach((sb, k) => {
+      const b = this.app.index.find((x) => x.id === sb.id); if (!b) return;
+      const btn = document.createElement('button');
+      btn.className = 'sc-bird' + (sb.on ? ' on' : ''); btn.dataset.k = k;
+      btn.innerHTML = `<img src="${esc(b.thumb || b.image)}" alt=""><span>${esc(b.name)}</span><i class="sc-pan"></i>`;
+      btn.onclick = () => { sb.on = !sb.on; this.save(); btn.classList.toggle('on', sb.on); };
+      bl.appendChild(btn);
+    });
+    this.showPans();
+  }
+  showPans() {
+    for (const b of this.birds) {
+      if (b.k < 0) continue;
+      const i = this.el.querySelector(`.sc-bird[data-k="${b.k}"] .sc-pan`);
+      if (i) i.style.setProperty('--pan', (b.pan || 0).toFixed(2));
+    }
   }
   wire() {
     const el = this.el, st = this.st;
     el.querySelector('.sc-go').onclick = () => (this.playing ? this.stop() : this.start());
     el.querySelector('.sc-exp').onclick = () => this.expand(!document.body.classList.contains('scene-full'));
-    el.querySelectorAll('[data-mode]').forEach((b) => b.onclick = () => { st.mode = b.dataset.mode; this.save(); this.render(); });
     el.querySelector('.sc-scenes').onchange = (e) => this.pickScene(e.target.value);
-    const amb = el.querySelector('.sc-amb');
-    if (amb) amb.onchange = (e) => { st.sound = e.target.value; this.save(); this.ambience(); this.render(); };
+    el.querySelector('.sc-amb').onchange = (e) => { st.sound = e.target.value; this.save(); this.ambience(); };
+    el.querySelector('.sc-room').onchange = (e) => { st.acoustics = e.target.value; this.save(); this.setAcoustics(); this.placeAll(); };
+    el.querySelector('.sc-place').onclick = () => {
+      const ks = Object.keys(PLACES); st.place = ks[(ks.indexOf(st.place) + 1) % ks.length];
+      this.save(); this.placeAll(); this.render(); this.app.toast('Birds: ' + PLACES[st.place]);
+    };
     el.querySelectorAll('[data-set]').forEach((b) => b.onclick = () => {
       const k = b.dataset.set, v = b.dataset.v;
       st[k] = ['slow', 'flen'].includes(k) ? Number(v) : v; this.save();
-      if (k === 'acoustics') this.setAcoustics();
-      if (k === 'slow' || k === 'acoustics') this.placeAll();
       if (k === 'slow') this.birds.forEach((x) => this.app.audio.setParams({ speed: this.speedOf() }, x.s));
       if (k === 'flen' && this.frozen) { this.freeze(false); this.freeze(true); }
       this.render();
@@ -200,43 +183,38 @@ export class Scene {
     el.querySelectorAll('[data-tog]').forEach((b) => b.onclick = () => {
       const k = b.dataset.tog; st[k] = !st[k]; this.save();
       if (k === 'callback') this.listen(st.callback);
-      if (k === 'duets' && this.playing) this.restart();
+      if (k === 'natural' && this.playing) { this.restart(); return; }
       this.render();
     });
     el.querySelectorAll('[data-act]').forEach((b) => b.onclick = () => this.act(b.dataset.act));
     el.querySelectorAll('[data-bact]').forEach((b) => b.onclick = () => this.birdAct(b.dataset.bact));
-    el.querySelectorAll('.sc-sl').forEach((s) => this.wireSlider(s));
-    // the map
-    const cv = this.cv;
-    cv.onpointerdown = (e) => this.down(e);
-    cv.onpointermove = (e) => this.move(e);
-    cv.onpointerup = cv.onpointercancel = (e) => this.up(e);
-    if (!this._ro) { this._ro = new ResizeObserver(() => this.sizeMap()); }
-    this._ro.disconnect(); this._ro.observe(el.querySelector('.sc-map'));
-  }
-  /** A finger-sized slider (knobs are too fiddly here). */
-  wireSlider(s) {
-    const key = s.dataset.sl, [, min, max, step, fmt] = SLIDERS[key], bird = s.dataset.bird ? this.st.birds[this.sel] : null;
-    const get = () => (bird ? bird[key] : this.st[key]);
-    const show = () => { const v = get(), u = (v - min) / (max - min); s.querySelector('b').textContent = fmt(v); s.querySelector('i').style.width = (u * 100) + '%'; s.querySelector('em').style.left = (u * 100) + '%'; };
-    const set = (e) => {
-      const r = s.querySelector('.sl-track').getBoundingClientRect();
-      let v = min + clamp((e.clientX - r.left) / r.width, 0, 1) * (max - min); v = Math.round(v / step) * step;
-      if (bird) bird[key] = v; else this.st[key] = v;
-      show(); this.changed(key, bird);
+    // knobs (big ones: --knob in carol.css / pi.css)
+    const knob = (box, [key, label, help], get, set, min = 0, max = 1) => {
+      const k = new Knob({ key, label, min, max, help }, { onChange: (v) => set(v) });
+      k.setValue(get()); box.appendChild(k.el);
     };
-    show();
-    s.onpointerdown = (e) => { e.preventDefault(); try { s.setPointerCapture(e.pointerId); } catch {} s.dragging = true; set(e); };
-    s.onpointermove = (e) => { if (s.dragging) set(e); };
-    s.onpointerup = s.onpointercancel = () => { s.dragging = false; this.save(); if (key === 'tod') this.render(); };
+    const kb = el.querySelector('.sc-knobs');
+    for (const d of KNOBS) knob(kb, d, () => st[d[0]], (v) => { st[d[0]] = v; this.save(); this.apply(d[0]); });
+    const lk = el.querySelector('.sc-labknobs');
+    if (lk) for (const d of LAB_KNOBS) knob(lk, d, () => st[d[0]], (v) => { st[d[0]] = v; this.save(); if (d[0] === 'drift' && v < 0.02) this.resetDrift(); if (d[0] === 'swarm') this.birds.forEach((x) => this.app.audio.setParams({ speed: this.speedOf() }, x.s)); });
+    const bk = el.querySelector('.sc-birdknobs'), sb = st.birds[this.sel];
+    if (bk && sb) {
+      knob(bk, ['vol', 'VOLUME', 'This bird\'s level'], () => sb.vol, (v) => { sb.vol = v; this.save(); this.placeSel(); }, 0, 1.5);
+      knob(bk, ['pitch', 'PITCH', 'Semitones up or down'], () => sb.pitch, (v) => { sb.pitch = Math.round(v); this.save(); }, -12, 12);
+    }
+    if (this.cv) {
+      const cv = el.querySelector('canvas');
+      cv.onpointerdown = (e) => this.down(e); cv.onpointermove = (e) => this.move(e); cv.onpointerup = cv.onpointercancel = (e) => this.up(e);
+      if (!this._ro) this._ro = new ResizeObserver(() => this.sizeMap());
+      this._ro.disconnect(); this._ro.observe(el.querySelector('.sc-map'));
+    }
   }
-  changed(key, bird) {
-    if (bird) { const b = this.birds.find((x) => x.k === this.sel); if (b) this.placeBird(b); return; }
-    if (key === 'room') this.placeAll();
-    if (key === 'amb' || key === 'wind' || key === 'rain') this.ambience();
-    if (key === 'tod' && this.st.sound === 'auto') this.ambience();
-    if (key === 'drift' && this.st.drift < 0.02) this.resetDrift();
+  /** A knob moved: make it heard now. */
+  apply(key) {
+    if (key === 'amb') this.ambience();
+    if (key === 'space' || key === 'width' || key === 'depth') this.placeAll();
   }
+  placeSel() { const b = this.birds.find((x) => x.k === this.sel); if (b) this.placeBird(b); }
   wantFull() {
     const small = document.documentElement.classList.contains('pi') || innerWidth <= 700;
     return ls.get('carol-scene-full-' + (small ? 'small' : 'big'), small);
@@ -245,19 +223,19 @@ export class Scene {
     const small = document.documentElement.classList.contains('pi') || innerWidth <= 700;
     ls.set('carol-scene-full-' + (small ? 'small' : 'big'), on);
     document.body.classList.toggle('scene-full', on);
-    requestAnimationFrame(() => { this.sizeMap(); this.render(); this.app.resize && this.app.resize(); });
+    requestAnimationFrame(() => { this.render(); this.app.resize && this.app.resize(); });
   }
   pickScene(v) {
     if (v.startsWith('hab:')) return this.loadHabitat(v.slice(4));
-    if (v.startsWith('my:')) { const m = this.mine[Number(v.slice(3))]; if (m) { Object.assign(this.st, JSON.parse(JSON.stringify(m.st)), { hab: v }); this.sel = -1; this.save(); this.restart(); } }
+    if (v.startsWith('my:')) { const m = this.mine[Number(v.slice(3))]; if (m) { Object.assign(this.st, JSON.parse(JSON.stringify(m.st)), { hab: v }); this.sel = -1; this.save(); this.setAcoustics(); this.restart(); } }
   }
   act(a) {
     if (a === 'add') {
       if (this.st.birds.length >= MAXBIRDS) { this.app.toast(`Up to ${MAXBIRDS} birds in a scene`); return; }
       this.app.presets.pick((id) => {
-        this.st.birds.push({ id, x: 0.2 + 0.6 * Math.random(), y: 0.15 + 0.5 * Math.random(), vol: 1, pitch: 0, on: true });
+        this.st.birds.push({ id, x: 0.15 + 0.7 * Math.random(), y: 0.15 + 0.6 * Math.random(), vol: 1, pitch: 0, on: true });
         if (!this.st.hab.startsWith('my:')) this.st.hab = 'custom';
-        this.sel = this.st.birds.length - 1; this.save(); this.restart();
+        this.save(); this.restart();
       }, 'Pick a bird to add to the scene');
     } else if (a === 'save') {
       const name = (prompt('Name this scene', (this.hab() && this.hab().name) || 'My scene') || '').trim(); if (!name) return;
@@ -265,8 +243,8 @@ export class Scene {
       this.mine.push({ name: name.slice(0, 40), st }); ls.set('carol-scenes', this.mine);
       this.st.hab = 'my:' + (this.mine.length - 1); this.save(); this.render(); this.app.toast('Scene saved: ' + name);
     } else if (a === 'share') {
-      const st = this.st, data = { b: st.birds.map((b) => [b.id, +b.x.toFixed(3), +b.y.toFixed(3), +b.vol.toFixed(2), b.pitch, b.on ? 1 : 0]),
-        a: st.acoustics, r: st.room, s: st.sound, l: st.amb, t: st.tod, w: st.wind, n: st.rain, u: st.busy };
+      const st = this.st, data = { b: st.birds.map((b) => [b.id, +b.x.toFixed(3), +b.y.toFixed(3), +(+b.vol).toFixed(2), b.pitch, b.on ? 1 : 0]),
+        a: st.acoustics, s: st.sound, p: st.place, k: [st.busy, st.space, st.amb, st.width, st.depth].map((v) => +(+v).toFixed(2)), n: st.natural ? 1 : 0 };
       const url = location.origin + location.pathname + '?scene=' + btoa(unescape(encodeURIComponent(JSON.stringify(data)))).replace(/=+$/, '');
       navigator.clipboard.writeText(url).then(() => this.app.toast('Scene link copied'), () => prompt('Copy this link', url));
     } else if (a === 'freeze') { this.freeze(!this.frozen); this.render(); }
@@ -276,8 +254,10 @@ export class Scene {
     const q = new URLSearchParams(location.search), v = q.get('scene'); if (!v) return false;
     try {
       const d = JSON.parse(decodeURIComponent(escape(atob(v))));
+      const [busy, space, amb, width, depth] = d.k || [];
       Object.assign(this.st, { hab: 'custom', birds: d.b.filter((x) => this.have(x[0])).map(([id, x, y, vol, pitch, on]) => ({ id, x, y, vol, pitch, on: !!on })),
-        acoustics: d.a, room: d.r, sound: d.s, amb: d.l, tod: d.t, wind: d.w, rain: d.n, busy: d.u });
+        acoustics: d.a || 'forest', sound: d.s || 'auto', place: d.p || 'spread', natural: d.n !== 0 },
+        busy === undefined ? {} : { busy, space, amb, width, depth });
       this.save();
     } catch { return false; }
     q.delete('scene'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
@@ -293,28 +273,28 @@ export class Scene {
     this.save(); this.render();
   }
 
-  // ---------------------------------------------------------------- the map
+  // ---------------------------------------------------------------- the map (optional: MAP)
   sizeMap() {
     if (!this.cv) return;
     const r = this.cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
     if (r.width < 2) return;
     this.cv.width = Math.round(r.width * d); this.cv.height = Math.round(r.height * d); this.dpr = d;
   }
-  /** map coordinates (0..1; y = 0 near you, 1 far) <-> canvas pixels */
-  px(b) { const W = this.cv.width, H = this.cv.height, m = this.margin(); return [m + b.x * (W - 2 * m), H - m * 1.6 - b.y * (H - m * 3.3)]; }
-  margin() { return 34 * (this.dpr || 1) * (document.documentElement.classList.contains('pi') ? 1.4 : 1); }
-  radius(b) { return (document.documentElement.classList.contains('pi') ? 38 : 28) * (this.dpr || 1) * (1 - 0.35 * b.y); }
+  /** map coordinates (x 0..1 left to right; y 0 near you .. 1 far) <-> canvas pixels */
+  px(b) { const W = this.cv.width, H = this.cv.height, m = this.margin(); return [m + b.x * (W - 2 * m), H - m * 1.2 - b.y * (H - m * 2.2)]; }
+  margin() { return 30 * (this.dpr || 1) * (document.documentElement.classList.contains('pi') ? 1.3 : 1); }
+  radius(b) { return (document.documentElement.classList.contains('pi') ? 34 : 24) * (this.dpr || 1) * (1 - 0.3 * b.y); }
   hit(e) {
     const r = this.cv.getBoundingClientRect(), d = this.dpr || 1, x = (e.clientX - r.left) * d, y = (e.clientY - r.top) * d;
     const all = this.st.birds;
-    for (let k = all.length - 1; k >= 0; k--) { const [bx, by] = this.px(all[k]); if (Math.hypot(x - bx, y - by) < this.radius(all[k]) + 10 * d) return { k, x, y }; }
-    return { k: -1, x, y };
+    for (let k = all.length - 1; k >= 0; k--) { const [bx, by] = this.px(all[k]); if (Math.hypot(x - bx, y - by) < this.radius(all[k]) + 10 * d) return k; }
+    return -1;
   }
   down(e) {
     e.preventDefault(); try { this.cv.setPointerCapture(e.pointerId); } catch {}
-    const h = this.hit(e);
-    this.drag = h.k >= 0 ? { k: h.k, x0: e.clientX, y0: e.clientY, t0: performance.now(), moved: false } : null;
-    if (h.k < 0 && this.sel >= 0) { this.sel = -1; this.render(); }
+    const k = this.hit(e);
+    this.drag = k >= 0 ? { k, x0: e.clientX, y0: e.clientY, moved: false } : null;
+    if (k < 0 && this.sel >= 0) { this.sel = -1; this.render(); }
   }
   move(e) {
     const d = this.drag; if (!d) return;
@@ -323,21 +303,19 @@ export class Scene {
     const r = this.cv.getBoundingClientRect(), dp = this.dpr || 1, m = this.margin(), W = this.cv.width, H = this.cv.height;
     const b = this.st.birds[d.k];
     b.x = clamp(((e.clientX - r.left) * dp - m) / (W - 2 * m), 0, 1);
-    b.y = clamp((H - m * 1.6 - (e.clientY - r.top) * dp) / (H - m * 3.3), 0, 1);
+    b.y = clamp((H - m * 1.2 - (e.clientY - r.top) * dp) / (H - m * 2.2), 0, 1);
     const rb = this.birds.find((x) => x.k === d.k); if (rb) this.placeBird(rb);
   }
   up() {
     const d = this.drag; this.drag = null; if (!d) return;
-    if (d.moved) { this.save(); if (this.sel === d.k) this.render(); return; }
+    if (d.moved) { this.save(); return; }
     const now = performance.now();
-    if (this.lastTap && this.lastTap.k === d.k && now - this.lastTap.t < 350) {   // tap twice: sing now
-      this.lastTap = null; this.sel = d.k; this.birdAct('sing'); return;
-    }
+    if (this.lastTap && this.lastTap.k === d.k && now - this.lastTap.t < 350) { this.lastTap = null; this.sel = d.k; this.birdAct('sing'); return; }   // tap twice: sing
     this.lastTap = { k: d.k, t: now };
     if (this.sel !== d.k) { this.sel = d.k; this.render(); }
   }
-  distM(y) { return 4 * Math.pow(50, y); }
-  distText(b) { const d = this.distM(b.y); return `${Math.round(d)} m away, ${b.x < 0.4 ? 'to your left' : b.x > 0.6 ? 'to your right' : 'in front of you'}.`; }
+  /** How far away a bird sounds: its map distance, scaled by DEPTH (4 m to 200 m). */
+  distM(y) { return 4 * Math.pow(50, y * this.st.depth); }
   img(id) {
     if (this.imgs[id]) return this.imgs[id];
     const b = this.app.index.find((x) => x.id === id), im = new Image();
@@ -348,72 +326,38 @@ export class Scene {
     const frame = () => {
       this._raf = null;
       if (!this.el.classList.contains('on') || !this.cv || !this.cv.isConnected) return;
-      this.tickTime(); this.draw();
+      this.draw();
       this._raf = requestAnimationFrame(frame);
     };
     this._raf = requestAnimationFrame(frame);
   }
-  /** RUN TIME: a day passes in 8 minutes. */
-  tickTime() {
-    const now = performance.now(), dt = this._tt ? (now - this._tt) / 1000 : 0; this._tt = now;
-    if (!this.st.run || !this.playing) return;
-    const before = phaseName(this.st.tod);
-    this.st.tod = (this.st.tod + dt * 24 / 480) % 24;
-    if (phaseName(this.st.tod) !== before) { this.ambience(); this.render(); }
-    const s = this.el.querySelector('[data-sl="tod"]'); if (s) { const u = this.st.tod / 24; s.querySelector('b').textContent = SLIDERS.tod[4](this.st.tod); s.querySelector('i').style.width = u * 100 + '%'; s.querySelector('em').style.left = u * 100 + '%'; }
-    if ((this._ts = (this._ts || 0) + dt) > 10) { this._ts = 0; this.save(); }
-  }
   draw() {
-    const c = this.ctx2, W = this.cv.width, H = this.cv.height, d = this.dpr || 1, h = this.st.tod, m = this.margin();
+    const c = this.ctx2, W = this.cv.width, H = this.cv.height, d = this.dpr || 1, m = this.margin();
     if (!W || !H) return;
-    // the sky: night blue, dawn amber, day neutral, dusk rose (kept dim so the birds stand out)
-    const keys = [[0, [12, 16, 30]], [4.5, [22, 20, 36]], [5.8, [74, 48, 34]], [7.5, [44, 42, 38]], [17, [44, 42, 38]], [18.6, [70, 40, 42]], [20.3, [22, 20, 36]], [24, [12, 16, 30]]];
-    let k = 0; while (k < keys.length - 2 && h > keys[k + 1][0]) k++;
-    const [h0, c0] = keys[k], [h1, c1] = keys[k + 1], t = (h - h0) / (h1 - h0 || 1);
-    const sky = c0.map((v, i) => Math.round(v + (c1[i] - v) * t));
-    const g = c.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, `rgb(${sky})`); g.addColorStop(1, `rgb(${sky.map((v) => Math.round(v * 0.55))})`);
-    c.fillStyle = g; c.fillRect(0, 0, W, H);
-    // distance lines
-    c.font = `600 ${Math.round(13 * d)}px CarolLabel, sans-serif`; c.textBaseline = 'bottom';
-    for (const dm of [10, 25, 50, 100, 200]) {
-      const y = Math.log(dm / 4) / Math.log(50), [, py] = this.px({ x: 0, y });
-      c.strokeStyle = 'rgba(241,236,226,.08)'; c.lineWidth = d; c.beginPath(); c.moveTo(m * 0.5, py); c.lineTo(W - m * 0.5, py); c.stroke();
-      c.fillStyle = 'rgba(241,236,226,.32)'; c.fillText(`${dm} m`, m * 0.5 + 4 * d, py - 3 * d);
-    }
-    // you
-    const yx = W / 2, yy = H - m * 0.55;
-    c.fillStyle = 'rgba(242,169,59,.75)'; c.beginPath(); c.moveTo(yx, yy - 12 * d); c.lineTo(yx - 10 * d, yy + 6 * d); c.lineTo(yx + 10 * d, yy + 6 * d); c.closePath(); c.fill();
-    c.fillStyle = 'rgba(241,236,226,.5)'; c.textBaseline = 'middle'; c.fillText('YOU', yx + 16 * d, yy);
-    // time of day, top left
-    c.font = `700 ${Math.round(15 * d)}px CarolLabel, sans-serif`; c.fillStyle = 'rgba(241,236,226,.6)'; c.textBaseline = 'top';
-    c.fillText(`${hhmm(h)}  ${phaseName(h)}  ·  ${(ACOUSTICS[this.st.acoustics] || {}).name || ''}${this.st.rain > 0.05 ? '  ·  RAIN' : ''}${this.st.wind > 0.4 ? '  ·  WIND' : ''}`, m * 0.5, 10 * d);
-    // the birds
+    c.fillStyle = '#171513'; c.fillRect(0, 0, W, H);
+    // near / far guide lines and you
+    c.strokeStyle = 'rgba(241,236,226,.07)'; c.lineWidth = d;
+    for (let i = 0; i <= 4; i++) { const [, py] = this.px({ x: 0, y: i / 4 }); c.beginPath(); c.moveTo(m * 0.5, py); c.lineTo(W - m * 0.5, py); c.stroke(); }
+    c.font = `700 ${Math.round(12 * d)}px CarolLabel, sans-serif`; c.fillStyle = 'rgba(241,236,226,.3)'; c.textBaseline = 'top';
+    c.fillText('FAR', m * 0.5, 6 * d); c.textBaseline = 'bottom'; c.fillText('NEAR', m * 0.5, H - 6 * d);
+    const yx = W / 2, yy = H - m * 0.45;
+    c.fillStyle = 'rgba(242,169,59,.75)'; c.beginPath(); c.moveTo(yx, yy - 10 * d); c.lineTo(yx - 9 * d, yy + 5 * d); c.lineTo(yx + 9 * d, yy + 5 * d); c.closePath(); c.fill();
     const lv = this.app.audio.levels || [];
-    this.st.birds.forEach((sb, k2) => {
-      const [x, y] = this.px(sb), R = this.radius(sb), rb = this.birds.find((q) => q.k === k2);
-      const level = rb ? (lv[rb.s] || 0) : 0;
-      if (rb) rb.glow = Math.max(level * 6, (rb.glow || 0) * 0.85);
+    this.st.birds.forEach((sb, k) => {
+      const [x, y] = this.px(sb), R = this.radius(sb), rb = this.birds.find((q) => q.k === k);
+      if (rb) rb.glow = Math.max((lv[rb.s] || 0) * 6, (rb.glow || 0) * 0.85);
       const glow = rb ? clamp(rb.glow, 0, 1) : 0;
-      if (glow > 0.04) { c.strokeStyle = `rgba(242,169,59,${0.6 * glow})`; c.lineWidth = 3 * d; c.beginPath(); c.arc(x, y, R + 6 * d + 14 * d * glow, 0, 6.283); c.stroke(); }
-      if (rb && rb.partners) for (const p of rb.partners) { const [px2, py2] = this.px(p); c.strokeStyle = 'rgba(241,236,226,.25)'; c.setLineDash([4 * d, 4 * d]); c.beginPath(); c.moveTo(x, y); c.lineTo(px2, py2); c.stroke(); c.setLineDash([]);
-        c.fillStyle = 'rgba(241,236,226,.35)'; c.beginPath(); c.arc(px2, py2, R * 0.45, 0, 6.283); c.fill(); }
+      if (glow > 0.04) { c.strokeStyle = `rgba(242,169,59,${0.6 * glow})`; c.lineWidth = 3 * d; c.beginPath(); c.arc(x, y, R + 5 * d + 12 * d * glow, 0, 6.283); c.stroke(); }
       const im = this.img(sb.id);
       c.save(); c.beginPath(); c.arc(x, y, R, 0, 6.283); c.clip();
       c.fillStyle = '#efe6d2'; c.fillRect(x - R, y - R, 2 * R, 2 * R);
       if (im.complete && im.naturalWidth) { const s = Math.max(2 * R / im.naturalWidth, 2 * R / im.naturalHeight) * 1.15; c.drawImage(im, x - im.naturalWidth * s / 2, y - im.naturalHeight * s * 0.42, im.naturalWidth * s, im.naturalHeight * s); }
-      if (!sb.on || (this.solo != null && this.solo !== k2)) { c.fillStyle = 'rgba(20,19,18,.6)'; c.fillRect(x - R, y - R, 2 * R, 2 * R); }
+      if (!sb.on || (this.solo != null && this.solo !== k)) { c.fillStyle = 'rgba(20,19,18,.6)'; c.fillRect(x - R, y - R, 2 * R, 2 * R); }
       c.restore();
-      c.strokeStyle = k2 === this.sel ? '#f2a93b' : sb.on ? 'rgba(242,169,59,.55)' : 'rgba(241,236,226,.25)'; c.lineWidth = (k2 === this.sel ? 4 : 2) * d;
+      c.strokeStyle = k === this.sel ? '#f2a93b' : sb.on ? 'rgba(242,169,59,.55)' : 'rgba(241,236,226,.25)'; c.lineWidth = (k === this.sel ? 4 : 2) * d;
       c.beginPath(); c.arc(x, y, R, 0, 6.283); c.stroke();
-      if (k2 === this.sel) {
-        const b = this.app.index.find((q) => q.id === sb.id);
-        c.font = `700 ${Math.round(14 * d)}px CarolLabel, sans-serif`; c.textBaseline = 'top'; c.textAlign = 'center'; c.fillStyle = '#f1ece2';
-        const label = (b ? b.name : sb.id).toUpperCase(), lw = c.measureText(label).width;
-        c.fillText(label, clamp(x, lw / 2 + 6 * d, W - lw / 2 - 6 * d), y + R + 6 * d); c.textAlign = 'left';
-      }
     });
-    if (this.frozen) { c.font = `700 ${Math.round(18 * d)}px CarolLabel, sans-serif`; c.fillStyle = 'rgba(159,211,255,.9)'; c.textAlign = 'center'; c.textBaseline = 'top'; c.fillText('FROZEN', W / 2, 10 * d); c.textAlign = 'left'; }
+    if (this.frozen) { c.font = `700 ${Math.round(16 * d)}px CarolLabel, sans-serif`; c.fillStyle = 'rgba(159,211,255,.9)'; c.textAlign = 'center'; c.textBaseline = 'top'; c.fillText('FROZEN', W / 2, 6 * d); c.textAlign = 'left'; }
   }
 
   // ---------------------------------------------------------------- sound
@@ -446,31 +390,33 @@ export class Scene {
     else { r(g.fin.gain, 1); r(g.fb.gain, 0); r(g.fout.gain, 0); r(g.thru.gain, 1); }
     this.frozen = on;
   }
-  /** One bird's place: level, how much distance dulls it, how much of it reaches the echo. */
+  /** One bird's place: where you hear it (WIDTH, BIRDS:), how far (DEPTH: level, dullness), how much echo (SPACE). */
   placeBird(b) {
-    const audio = this.app.audio, sb = this.st.birds[b.k] || b.spec;
-    const pos = b.spec || sb;
-    const dm = this.distM(pos.y), ac = ACOUSTICS[this.st.acoustics] || ACOUSTICS.forest;
+    const audio = this.app.audio, st = this.st, sb = st.birds[b.k] || b.spec, pos = b.spec || sb;
+    const dm = this.distM(pos.y), ac = ACOUSTICS[st.acoustics] || ACOUSTICS.forest;
     const gain = Math.min(1, Math.pow(6 / dm, 0.8)) * 0.9 * (sb.vol ?? 1) * (b.spec ? 0.85 : 1);
     const lp = 20000 * Math.pow(6 / dm, 0.45) * ac.hf;
-    const send = (0.12 + 0.88 * pos.y) * this.st.room * 1.2;
-    audio.setPan(b.s, clamp((pos.x - 0.5) * 2.2, -1, 1));
+    const send = (0.15 + 0.85 * pos.y * st.depth) * st.space * 1.4;
+    if (st.place === 'spread') b.pan = clamp((pos.x - 0.5) * 2 * st.width, -1, 1);
+    else if (st.place === 'centre') b.pan = 0;
+    else if (b.pan === undefined) b.pan = 0;
+    audio.setPan(b.s, b.pan);
     audio.setSpace(b.s, gain, lp >= 18000 ? 0 : lp, send);
   }
-  placeAll() { for (const b of this.birds) this.placeBird(b); }
+  placeAll() { for (const b of this.birds) this.placeBird(b); this.showPans(); }
   restart() { const was = this.playing; if (was) this.stop(true); this.render(); if (was) this.start(); }
 
   async start() {
     const app = this.app, audio = app.audio;
     await audio.start().catch(() => {});
     if (!audio.ctx) return;
-    this.graph(); audio.levelsOn(true);
+    this.graph(); this.setAcoustics(); audio.levelsOn(true);
     this.playing = true; this.render();
     this.birds = []; this.solo = this.solo ?? null;
     const specs = this.st.birds.map((sb, k) => ({ k, sb }));
     // DUETS: a duetting species alone on the map gets a partner beside it (not saved; drawn small)
     const extra = [];
-    if (this.st.duets) {
+    if (this.st.natural) {
       for (const { k, sb } of specs) {
         if (this.st.birds.filter((x) => x.id === sb.id).length > 1) continue;
         const ix = this.app.index.find((x) => x.id === sb.id);
@@ -513,24 +459,21 @@ export class Scene {
   // ---------------------------------------------------------------- who sings when
   tick() {
     const audio = this.app.audio, now = audio.now, st = this.st;
-    this.inflight = this.inflight.filter((t) => t > now);
+    this.inflight = this.inflight.filter((x) => x > now);
     if (st.drift > 0.02) this.driftStep();
-    const weather = (1 - 0.85 * st.rain) * (1 - 0.5 * st.wind);
     const swarm = st.swarm, cap = document.documentElement.classList.contains('pi') ? 12 : 24;
     for (const b of this.birds) {
       if (b.k < 0 || now < b.next) continue;
       const sb = st.birds[b.k]; if (!sb) continue;
-      // how often: BUSY, the time of day, the weather, and SWARM way past nature
-      const act = Math.max(0.005, activity(b.id, st.tod) * weather);
-      const mean = (2.5 + 16 * (1 - st.busy)) / act / (1 + 40 * swarm * swarm);
+      // the gap to this bird's next call: random (birds don't keep time), shorter with BUSY, far shorter with SWARM
+      const mean = (2.5 + 16 * (1 - st.busy)) / (1 + 40 * swarm * swarm);
       b.next = now + (swarm > 0.3 ? 0.05 : 0.6) + -Math.log(1 - Math.random()) * mean;
       if (!sb.on || (this.solo != null && this.solo !== b.k)) continue;
-      if (act < 0.05 && Math.random() > act * 10) continue;
       if (this.inflight.length >= (swarm > 0.02 ? cap : 64)) continue;
-      // TAKE TURNS: wait for a gap if someone else is singing (birds really do avoid overlapping)
-      if (st.turns && swarm < 0.3) {
+      // NATURAL: wait for a gap if someone else is singing (birds really do avoid overlapping)
+      if (st.natural && swarm < 0.3) {
         const busy = this.birds.filter((o) => o !== b && o.busyUntil > now);
-        if (busy.length && Math.random() < 0.85) { b.next = Math.max(...busy.map((o) => o.busyUntil)) + 0.2 + Math.random() * 0.7; continue; }
+        if (busy.length && Math.random() < 0.8) { b.next = Math.max(...busy.map((o) => o.busyUntil)) + 0.2 + Math.random() * 0.7; continue; }
       }
       this.sing(b, this.gridTime(now + 0.05));
     }
@@ -569,15 +512,23 @@ export class Scene {
     if (b.partnerOf && calls.length > 1) ci = (b.lastCi + 1 + Math.floor(Math.random() * (calls.length - 1))) % calls.length;   // a duet partner answers with another call
     const c = calls[ci];
     const sp = this.speedOf(), dur = c.f.length * c.hop / sp;
-    const id = 900000 + this.nextId++, note = this.noteFor(b, c, want);
+    const id = 900000 + this.nextId++, note = this.noteFor(b, c, want), w = st.width;
+    if (st.place === 'random') { b.pan = (Math.random() * 2 - 1) * w; audio.setPan(b.s, b.pan, at - 0.01); }
+    else if (st.place === 'fly') {   // across the field during the call, from one side towards the other
+      const p0 = (Math.random() < 0.5 ? -1 : 1) * w * (0.6 + 0.4 * Math.random()), p1 = -p0 * (0.4 + 0.6 * Math.random());
+      const steps = Math.max(2, Math.round(dur / 0.08));
+      for (let k = 0; k <= steps; k++) audio.setPan(b.s, p0 + (p1 - p0) * k / steps, at - 0.01 + dur * k / steps);
+      b.pan = p1;
+    }
+    if (st.place === 'random' || st.place === 'fly') setTimeout(() => this.showPans(), 60);
     audio.noteOn(id, ci, this.app.tune(note), 0.55 + 0.4 * Math.random() * (1 - 0.5 * st.swarm), at, b.s, 'scene');
     audio.noteOff(id, at + dur + 0.2, b.s, 'scene');
     b.busyUntil = at + dur; b.lastCi = ci; this.inflight.push(at + dur + 0.3); this.lastSing = at + dur;
     const now = audio.now;
     // DUETS: the partner joins in, alternating or overlapping
-    if (st.duets && b.partner && Math.random() < 0.85) { b.partner.lastCi = ci; this.sing(b.partner, at + Math.min(dur * 0.6, 0.15 + Math.random() * 0.8)); }
+    if (st.natural && b.partner && Math.random() < 0.85) { b.partner.lastCi = ci; this.sing(b.partner, at + Math.min(dur * 0.6, 0.15 + Math.random() * 0.8)); }
     // ANSWER: another bird of the same kind replies after a short gap (countersinging)
-    if (st.answer && !b.partnerOf && st.swarm < 0.3) {
+    if (st.natural && !b.partnerOf && st.swarm < 0.3) {
       for (const o of this.birds) if (o !== b && o.k >= 0 && o.id === b.id && Math.random() < 0.7) o.next = Math.min(o.next, at + dur + 0.3 + Math.random() * 1.0);
       if (Math.random() < 0.15) { const others = this.birds.filter((o) => o !== b && o.k >= 0); const o = others[Math.floor(Math.random() * others.length)]; if (o) o.next = Math.min(o.next, at + dur + 0.6 + Math.random() * 1.5); }
     }
@@ -655,23 +606,16 @@ export class Scene {
   // ---------------------------------------------------------------- background sounds: the habitat's, plus weather
   ambience(off) {
     const ctx = this.app.audio.ctx; if (!ctx) return;
-    const want = off || !this.playing ? {} : {
-      base: this.sound() === 'off' ? null : this.sound(),
-      wind: this.st.wind > 0.03 ? 'wind' : null,
-      rain: this.st.rain > 0.03 ? 'rain' : null,
-    };
-    const levels = { base: 0.5 * this.st.amb * this.st.amb, wind: 0.6 * this.st.wind, rain: 0.6 * this.st.rain };
-    for (const layer of ['base', 'wind', 'rain']) {
-      const cur = this.ambLayers[layer], kind = want[layer] || null;
-      if (cur && cur.kind !== kind) {   // crossfade out the old one
-        cur.out.gain.setTargetAtTime(0, ctx.currentTime, 0.4);
-        setTimeout(() => { try { cur.nodes.forEach((n) => n.stop && n.stop()); cur.out.disconnect(); } catch {} }, 2500);
-        delete this.ambLayers[layer];
-      }
-      if (kind && !this.ambLayers[layer]) { const a = buildAmbience(ctx, kind); a.out.connect(this.app.audio.fx.input); this.ambLayers[layer] = a; }
-      const a = this.ambLayers[layer];
-      if (a) a.out.gain.setTargetAtTime(levels[layer], ctx.currentTime, 0.3);
+    const kind = off || !this.playing || this.sound() === 'off' ? null : this.sound();
+    const cur = this.ambLayers.base;
+    if (cur && cur.kind !== kind) {   // crossfade out the old one
+      cur.out.gain.setTargetAtTime(0, ctx.currentTime, 0.4);
+      setTimeout(() => { try { cur.nodes.forEach((n) => n.stop && n.stop()); cur.out.disconnect(); } catch {} }, 2500);
+      delete this.ambLayers.base;
     }
+    if (kind && !this.ambLayers.base) { const a = buildAmbience(ctx, kind); a.out.connect(this.app.audio.fx.input); this.ambLayers.base = a; }
+    const a = this.ambLayers.base;
+    if (a) a.out.gain.setTargetAtTime(0.5 * this.st.amb * this.st.amb, ctx.currentTime, 0.3);
   }
 }
 
