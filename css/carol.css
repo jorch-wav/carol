@@ -80,7 +80,7 @@ button { cursor: pointer; }
 .view-hud b { color: var(--amber-2); font-weight: 700; }
 .view-hud:not(:empty) { background: rgba(20,19,18,.78); padding: 4px 8px; border-radius: 4px; width: fit-content; box-sizing: border-box; }
 
-.knobs { display: flex; flex-wrap: wrap; align-content: flex-start; justify-content: center; gap: 0; padding: 4px 6px; overflow-y: auto; min-height: 0; }
+.knobs { display: flex; flex-wrap: wrap; align-content: flex-start; justify-content: flex-start; gap: 0; padding: 4px 6px; overflow-y: auto; min-height: 0; }
 .section { display: flex; flex-direction: column; padding: 6px 4px 4px; border-right: 1px solid var(--line); }
 .section:last-child { border-right: 0; }
 .section h3 { margin: 0 0 2px; font-size: 13px; letter-spacing: 3px; text-align: center; color: var(--label); font-weight: 700;
@@ -811,3 +811,59 @@ body.xy-on.xy-full .pb-body .keys.on { display: none; }
 @media (max-width: 600px) { .ps-fam { padding: 7px; } .ps-fam span { font-size: 11px; letter-spacing: 1px; } .ps-fam p { font-size: 11.5px; line-height: 1.3; } }
 
 #viewBtn { display: none; }
+
+/* ---------------------------------------------------------------- SCENE v2: a map + a side panel of big controls */
+body.pb-scene .playbar.open { max-height: calc(min(58vh, 600px) + 50px); }
+body.pb-scene .pb-body { height: min(58vh, 600px); }
+.scene.on { flex-direction: row; gap: 10px; }
+.sc-map { position: relative; flex: 1; min-width: 0; min-height: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #141312; }
+.sc-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+.sc-map .sc-go { position: absolute; left: 10px; bottom: 10px; z-index: 2; min-height: 52px; min-width: 130px; }
+.sc-exp { position: absolute; top: 8px; right: 8px; z-index: 2; width: 48px; height: 48px; border-radius: 8px; border: 1px solid var(--line); background: rgba(20,19,18,.8); color: var(--label); display: flex; align-items: center; justify-content: center; }
+.sc-exp .ic { width: 22px; height: 22px; }
+.sc-hint { position: absolute; right: 12px; bottom: 12px; max-width: 46%; text-align: right; font-size: 13px; color: rgba(241,236,226,.45); pointer-events: none; line-height: 1.3; }
+.sc-side { width: 360px; flex: none; display: flex; flex-direction: column; min-height: 0; border: 1px solid var(--line); border-radius: 8px; background: #171512; overflow: hidden; }
+.sc-mode { display: flex; flex: none; }
+.sc-mode button { flex: 1; min-height: 52px; background: #1f1d1a; border: 0; border-bottom: 1px solid var(--line); color: var(--dim); font: 700 16px/1 var(--font); letter-spacing: 3px; }
+.sc-mode button + button { border-left: 1px solid var(--line); }
+.sc-mode button.on { background: #3d2b10; color: var(--amber-2); border-bottom-color: var(--amber); }
+.sc-panel { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 6px 12px 16px; }
+.sc-sec { padding: 10px 0 12px; border-bottom: 1px solid #2a2724; }
+.sc-sec:last-child { border-bottom: 0; }
+.sc-sec h4 { margin: 0 0 8px; font-size: 13px; letter-spacing: 2.5px; color: var(--amber); }
+.sc-note { margin: 8px 0 0; font-size: 14px; line-height: 1.35; color: var(--dim); font-family: "CarolText", serif; }
+.sc-panel select { width: 100%; min-height: 52px; font: 400 17px var(--font); color: var(--label); border-radius: 6px; margin-bottom: 8px; }
+.sc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.sc-chips button, .sc-row2 button { flex: 1 1 auto; min-height: 52px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--line); background: #1f1d1a; color: var(--dim); font: 700 14px/1 var(--font); letter-spacing: 1px; }
+.sc-chips button.on, .sc-row2 button.on, .sc-tog.on { border-color: var(--amber); color: var(--amber-2); background: #3d2b10; }
+.sc-row2 { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.sc-row2:first-child { margin-top: 0; }
+.sc-freeze.on { border-color: #9fd3ff !important; color: #cfe9ff !important; background: #1c2c3a !important; }
+.sc-sl { padding: 6px 0 4px; touch-action: none; cursor: pointer; }
+.sc-sl .sl-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; letter-spacing: 1.5px; color: var(--dim); font-weight: 700; margin-bottom: 4px; }
+.sc-sl .sl-top b { color: var(--label); font-size: 15px; letter-spacing: .5px; }
+.sc-sl .sl-track { position: relative; height: 44px; border-radius: 22px; background: #24211e; border: 1px solid var(--line); overflow: visible; }
+.sc-sl .sl-track i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 22px; background: linear-gradient(90deg, #5d421b, #8a5f22); }
+.sc-sl .sl-track em { position: absolute; top: 50%; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 18px; background: #f2a93b; box-shadow: 0 2px 6px rgba(0,0,0,.6); }
+.sc-selbird { background: #1d1a16; margin: 0 -12px; padding: 10px 12px 12px; border-bottom-color: var(--amber); }
+/* the scene filling the whole window (expand button on the map) */
+body.scene-full .work { display: none; }
+body.scene-full .playbar.open { max-height: none; display: flex; flex-direction: column; min-height: 0; }
+body.scene-full .pb-body { flex: 1; height: auto !important; min-height: 0; }
+/* phones: map on top, controls below */
+@media (max-width: 700px) {
+  .scene.on { flex-direction: column; }
+  .sc-map { flex: 0 0 46%; }
+  .sc-side { width: auto; flex: 1; }
+  .sc-hint { display: none; }
+  body.pb-scene .pb-body { height: calc(66vh - 96px); }
+  body.pb-scene .playbar.open { max-height: calc(66vh + env(safe-area-inset-bottom)); }
+}
+/* the scene doesn't use the keyboard's scale / octave / call row */
+body.pb-scene .pb-scale, body.pb-scene .pb-oct, body.pb-scene .pb-call { display: none; }
+@media (max-width: 700px) {
+  body.scene-full .sc-map { flex: 0 0 52%; }
+}
+body.scene-full .panel { grid-template-rows: auto minmax(0, 1fr) !important; }
+body.scene-full .playbar { grid-row: 2 !important; height: 100%; max-height: none !important; display: flex; flex-direction: column; min-height: 0; }
+body.scene-full .pb-body { flex: 1 1 auto; height: auto !important; min-height: 0; }

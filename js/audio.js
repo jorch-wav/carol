@@ -40,7 +40,8 @@ export class CarolAudio {
     await this.ctx.audioWorklet.addModule('js/worklet.js');
     const bytes = await (await fetch('carol.wasm')).arrayBuffer();
     const module = await WebAssembly.compile(bytes);
-    this.node = new AudioWorkletNode(this.ctx, 'carol', { numberOfInputs: 0, numberOfOutputs: 1, outputChannelCount: [2], processorOptions: { module } });
+    // outputs: 0 = main, 1 = scene birds dry, 2 = scene birds' echo send (the scene's habitat acoustics)
+    this.node = new AudioWorkletNode(this.ctx, 'carol', { numberOfInputs: 0, numberOfOutputs: 3, outputChannelCount: [2, 2, 2], processorOptions: { module } });
     // effects, then the speakers; the recorder listens after the effects
     this.fx = new FX(this.ctx);
     this.node.connect(this.fx.input);
@@ -54,6 +55,7 @@ export class CarolAudio {
     this.node.connect(this.analyser);
     this.node.port.onmessage = (e) => {
       if (e.data && e.data.scope) { this.scope = e.data; return; }
+      if (e.data && e.data.lv) { this.levels = e.data.lv; return; }
       this.tele = e.data; this.onTele && this.onTele(e.data);
     };
     for (const m of this.pending) this.node.port.postMessage(m);
@@ -82,6 +84,9 @@ export class CarolAudio {
   /** Place an extra slot left (-1) to right (+1), optionally at an AudioContext time. Slot 0 stays centred. */
   setPan(s, v, at) { if (s > 0) this.send(at === undefined ? { t: 'pan', s, v } : { t: 'pan', s, v, at }); }
   /** The DRAWN LFO shape (one cycle, values -1..1) for the bird on screen. */
+  /** A scene bird's place: level, air-absorption low-pass (Hz) and echo send. */
+  setSpace(s, gain, lp, send) { if (s > 0) this.send({ t: 'space', s, gain, lp, send }); }
+  levelsOn(on) { this.send({ t: 'levels', on }); }
   setLfoTable(v) { this.send({ t: 'lfotab', v: Array.from(v), s: 0 }); }
   freeSlot(s) { if (s > 0) this.send({ t: 'free', s }); }
   setParam(key, v) { const i = this.index[key]; if (i !== undefined) this.send({ t: 'param', i, v }); }

@@ -13,7 +13,9 @@ class CarolProcessor extends AudioWorkletProcessor {
   instance() {
     const w = new WebAssembly.Instance(this.module, { env: { carol_progress() {} } }).exports;
     w.carol_init(sampleRate);
-    return { w, active: true, pan: 0 };
+    // scene birds (bus 1) go to their own outputs: dry (1) and echo send (2), with a level and an air-absorption
+    // low-pass for distance; everything else is the main output (0)
+    return { w, active: true, pan: 0, bus: 0, gain: 1, g: 1, send: 0, sd: 0, a: 0, z1: 0, z2: 0, peak: 0 };
   }
   slot(s) {
     s = s || 0;
@@ -35,6 +37,14 @@ class CarolProcessor extends AudioWorkletProcessor {
     if (m.t === 'unqueue') { this.queue = this.queue.filter((q) => q.tag !== m.tag); return; }
     if (m.t === 'free') { if (m.s > 0 && this.slots[m.s]) this.slots[m.s] = null; return; }
     if (m.t === 'pan') { const sl = this.slots[m.s || 0]; if (sl) sl.pan = Math.max(-1, Math.min(1, m.v)); return; }
+    // a scene bird's place: level, low-pass (Hz; 0 = open) and echo send
+    if (m.t === 'space') {
+      const sl = this.slots[m.s || 0]; if (!sl) return;
+      sl.bus = 1; sl.gain = m.gain; sl.send = m.send;
+      sl.a = m.lp > 0 && m.lp < 0.45 * sampleRate ? Math.exp(-2 * Math.PI * m.lp / sampleRate) : 0;
+      return;
+    }
+    if (m.t === 'levels') { this.levelsOn = m.on; return; }
     // only loading a bird ('body') creates a slot; anything else for a missing slot is dropped
     if (m.t !== 'body' && m.s > 0 && !this.slots[m.s]) return;
     const sl = this.slot(m.s), w = sl.w;
@@ -59,22 +69,46 @@ class CarolProcessor extends AudioWorkletProcessor {
     }
   }
   process(_in, outputs) {
-    const out = outputs[0];
+    const out = outputs[0], dry = outputs[1], wet = outputs[2];
     const n = out[0].length;
     // events due before the end of this block
     const end = currentTime + n / sampleRate;
     while (this.queue.length && this.queue[0].at < end) this.msg(this.queue.shift());
     const L = out[0], R = out[1] || out[0];
     L.fill(0); if (R !== L) R.fill(0);
+    const DL = dry && dry[0], DR = dry && (dry[1] || dry[0]), WL = wet && wet[0], WR = wet && (wet[1] || wet[0]);
+    if (DL) { DL.fill(0); DR.fill(0); WL.fill(0); WR.fill(0); }
     for (let s = 0; s < this.slots.length; s++) {
       const sl = this.slots[s]; if (!sl) continue;
       const w = sl.w;
       const p = w.carol_process(n);
       const buf = new Float32Array(w.memory.buffer, p, n);
+      if (sl.bus === 1 && DL) {
+        // a scene bird: distance low-pass (two one-poles), level and send glide over the block (no zipper)
+        const a = sl.a, b = 1 - a, g0 = sl.g, g1 = sl.gain, s0 = sl.sd, s1 = sl.send;
+        const gl = Math.min(1, 1 - sl.pan), gr = Math.min(1, 1 + sl.pan);
+        let z1 = sl.z1, z2 = sl.z2, pk = sl.peak;
+        for (let i = 0; i < n; i++) {
+          let x = buf[i];
+          if (a) { z1 = b * x + a * z1; z2 = b * z1 + a * z2; x = z2; }
+          const t = i / n, g = g0 + (g1 - g0) * t, sd = s0 + (s1 - s0) * t;
+          const y = x * g;
+          DL[i] += y * gl; DR[i] += y * gr; WL[i] += x * sd * gl; WR[i] += x * sd * gr;
+          const ay = y < 0 ? -y : y; if (ay > pk) pk = ay;
+        }
+        sl.z1 = z1; sl.z2 = z2; sl.g = g1; sl.sd = s1; sl.peak = pk;
+        continue;
+      }
       if (R === L) { for (let i = 0; i < n; i++) L[i] += buf[i]; continue; }
       // balance: the centre stays at full level on both sides (slot 0, the bird on screen, is never panned)
       const gl = Math.min(1, 1 - sl.pan), gr = Math.min(1, 1 + sl.pan);
       for (let i = 0; i < n; i++) { L[i] += buf[i] * gl; R[i] += buf[i] * gr; }
+    }
+    // how loud each scene bird is right now (its icon pulses on the scene map)
+    if (this.levelsOn && this.n % 4 === 0) {
+      const lv = new Float32Array(this.slots.length);
+      for (let s = 0; s < this.slots.length; s++) { const sl = this.slots[s]; if (sl && sl.bus === 1) { lv[s] = sl.peak; sl.peak = 0; } }
+      this.port.postMessage({ lv });
     }
     for (let c = 2; c < out.length; c++) out[c].set(L);
     if (++this.n % 6 === 0) {
