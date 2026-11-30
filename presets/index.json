@@ -2,28 +2,28 @@
  "collections": [
   {
    "name": "Australasia",
-   "count": 27,
-   "cover": "magpie",
+   "count": 29,
+   "cover": "frogmouth",
    "region": "Australia, New Guinea, New Zealand",
    "about": "Birds of Australia and its neighbours, from the garden to the bush. Plates by John Gould, The Birds of Australia."
   },
   {
    "name": "Palearctic",
-   "count": 2,
-   "cover": "robin",
+   "count": 8,
+   "cover": "cuckoo",
    "region": "Europe, North Africa, North Asia",
    "about": "Native to Europe, North Africa and northern Asia (the rock dove now lives wild in cities worldwide). Plates by John Gould, The Birds of Great Britain."
   },
   {
    "name": "Nearctic",
-   "count": 1,
-   "cover": "cardinal",
+   "count": 5,
+   "cover": "loon",
    "region": "North America",
    "about": "Native to North America. Plate by John James Audubon, The Birds of America."
   },
   {
    "name": "Neotropics",
-   "count": 1,
+   "count": 2,
    "cover": "quetzal",
    "region": "Central and South America",
    "about": "Native to Central and South America. Plate by John Gould, A Monograph of the Trogonidae."
@@ -72,6 +72,11 @@
    "introduced": [],
    "endemic": false,
    "range": "All of Australia",
+   "voice": "open",
+   "sound": [
+    "coo"
+   ],
+   "famous": false,
    "plates": [
     {
      "image": "img/frogmouth.jpg",
@@ -113,7 +118,7 @@
    "family_name": "Stone-curlews",
    "tax": [
     10,
-    2
+    3
    ],
    "image": "img/curlew.jpg",
    "image_caption": "John Gould, The Birds of Australia, vol. VI, pl. 5: Oedicnemus grallarius (Southern Stone Plover)",
@@ -130,6 +135,11 @@
    "introduced": [],
    "endemic": false,
    "range": "Northern and eastern Australia (now rare in the south-east), southern New Guinea",
+   "voice": "open",
+   "sound": [
+    "wail"
+   ],
+   "famous": false,
    "plates": [
     {
      "image": "img/curlew.jpg",
@@ -174,8 +184,8 @@
    "collection": "Australasia",
    "family_name": "Owls",
    "tax": [
-    12,
-    3
+    14,
+    8
    ],
    "image": "img/boobook.jpg",
    "image_caption": "John Gould, The Birds of Australia, vol. I, pl. 32: Athene boobook (Boobook Owl)",
@@ -192,6 +202,11 @@
    "introduced": [],
    "endemic": false,
    "range": "Mainland Australia, New Guinea, Timor",
+   "voice": "open",
+   "sound": [
+    "coo"
+   ],
+   "famous": false,
    "plates": [
     {
      "image": "img/boobook.jpg",
@@ -237,8 +252,8 @@
    "collection": "Australasia",
    "family_name": "Kingfishers",
    "tax": [
-    15,
-    5
+    17,
+    10
    ],
    "image": "img/kookaburra.jpg",
    "image_caption": "John Gould, The Birds of Australia, vol. II, pl. 18: Dacelo gigantea (Great Brown Kingfisher)",
@@ -255,6 +270,11 @@
    ],
    "endemic": false,
    "range": "Queensland, NSW & ACT, Victoria, South Australia; introduced to Tasmania, Western Australia",
+   "voice": "open",
+   "sound": [
+    "chatter"
+   ],
+   "famous": true,
    "plates": [
     {
      "image": "img/kookaburra.jpg",
@@ -300,8 +320,8 @@
    "collection": "Australasia",
    "family_name": "Cockatoos",
    "tax": [
-    18,
-    6
+    20,
+    11
    ],
    "image": "img/cockatoo.jpg",
    "image_caption": "John Gould, The Birds of Australia, vol. V, pl. 1: Cacatua galerita: Vieill (Crested Cockatoo)",
@@ -321,6 +341,11 @@
    ],
    "endemic": false,
    "range": "Northern and eastern Australia, Tasmania, New Guinea; introduced to New Zealand",
+   "voice": "tongue",
+   "sound": [
+    "scream"
+   ],
+   "famous": false,
    "plates": [
     {
      "image": "img/cockatoo.jpg",
@@ -366,8 +391,8 @@
    "collection": "Australasia",
    "family_name": "Cockatoos",
    "tax": [
-    18,
-    6
+    20,
+    11
    ],
    "image": "img/gangang.jpg",
    "image_caption": "John Gould, The Birds of Australia, vol. V, pl. 14: Callocephalon galeatum (Gang-gang Cockatoo)",
@@ -379,6 +404,11 @@
    "introduced": [],
    "endemic": false,
    "range": "NSW & ACT, Victoria",
+   "voice": "tongue",
+   "sound": [
+    "scream"
+   ],
+   "famous": false,
    "plates": [
     {
      "image": "img/gangang.jpg",
@@ -418,8 +448,8 @@
    "collection": "Australasia",
    "family_name": "Cockatoos",
    "tax": [
-    18,
-    6
+    20,
+    11
    ],
    "image": "img/galah.jpg",
    "image_caption": "John Gould, The Birds of Australia, vol. V, pl. 4: Cacatua Eos (Rose-breasted Cockatoo)",
@@ -438,6 +468,11 @@
    ],
    "endemic": false,
    "range": "Mainland Australia; introduced to Tasmania, New Zealand",
+   "voice": "tongue",
+   "sound": [
+    "scream"
+   ],
+   "famous": false,
    "plates": [
     {
      "image": "img/galah.jpg",
@@ -477,8 +512,8 @@
    "collection": "Australasia",
    "family_name": "Cockatoos",
    "tax": [
-    18,
-    6
+    20,
+    11
    ],
    "image": "img/blackcockatoo.jpg",
    "image_caption": "John Gould, The Birds of Australia, vol. V, pl. 11: Calyptorhynchus funereus (Funereal Cockatoo)",
@@ -493,6 +528,12 @@
    "introduced": [],
    "endemic": false,
    "range": "South-eastern Australia: central Queensland to south-east South Australia, Tasmania",
+   "voice": "tongue",
+   "sound": [
+    "wail",
+    "scream"
+   ],
+   "famous": false,
    "plates": [
     {
      "image": "img/blackcockatoo.jpg",
@@ -511,6 +552,62 @@
      "caption": "Frederick Polydore Nodder, George Shaw & Frederick P. Nodder, The Naturalist's Miscellany, vol. VI, pl. 186: none lettered (number only); text: Psittacus funereus (The Funereal Cockatoo)",
      "artist": "Frederick Polydore Nodder",
      "year": "1794"
+    }
+   ]
+  },
+  {
+   "id": "budgie",
+   "name": "Budgerigar",
+   "sci": "Melopsittacus undulatus",
+   "authority": "(Shaw, 1805)",
+   "order": "Psittaciformes",
+   "family": "Psittaculidae",
+   "body": "parrot",
+   "tags": {
+    "features": [
+     "warble song",
+     "learned contact calls",
+     "vocal learner (parrot)",
+     "nomadic flocks",
+     "speech mimic in captivity"
+    ],
+    "region": [
+     "Australia",
+     "inland Australia"
+    ]
+   },
+   "collection": "Australasia",
+   "family_name": "Old World parrots",
+   "tax": [
+    20,
+    13
+   ],
+   "image": "img/budgie.jpg",
+   "image_caption": "John Gould, The Birds of Australia, vol. V, pl. 44: Melopsittacus undulatus (Warbling Grass-Parrakeet)",
+   "match": 71.6,
+   "areas": [
+    "QLD",
+    "NSW",
+    "VIC",
+    "SA",
+    "WA",
+    "NT"
+   ],
+   "introduced": [],
+   "endemic": false,
+   "range": "Drier inland Australia (nomadic); rare near the wetter coasts",
+   "voice": "tongue",
+   "sound": [
+    "warble",
+    "chatter"
+   ],
+   "famous": false,
+   "plates": [
+    {
+     "image": "img/budgie.jpg",
+     "caption": "John Gould, The Birds of Australia, vol. V, pl. 44: Melopsittacus undulatus (Warbling Grass-Parrakeet)",
+     "artist": "John Gould",
+     "year": "1840"
     }
    ]
   },
@@ -538,8 +635,8 @@
    "collection": "Australasia",
    "family_name": "Old World parrots",
    "tax": [
-    18,
-    7
+    20,
+    13
    ],
    "image": "img/greenrosella.jpg",
    "image_caption": "John Gould, The Birds of Australia, vol. V, pl. 24: Platycercus flaviventris (Yellow-bellied Parrakeet)",
@@ -550,6 +647,12 @@
    "introduced": [],
    "endemic": true,
    "range": "Tasmania and the Bass Strait islands (endemic)",
+   "voice": "tongue",
+   "sound": [
+    "whistle",
+    "chatter"
+   ],
+   "famous": false,
    "plates": [
     {
      "image": "img/greenrosella.jpg",
@@ -587,8 +690,8 @@
    "collection": "Australasia",
    "family_name": "Old World parrots",
    "tax": [
-    18,
-    7
+    20,
+    13
    ],
    "image": "img/rosella.jpg",
    "image_caption": "John Gould, The Birds of Australia, vol. V, pl. 23: Platycercus pennantii (Pennant's Parrakeet)",
@@ -602,6 +705,12 @@
    "introduced": [],
    "endemic": false,
    "range": "Queensland, NSW & ACT, Victoria, South Australia",
+   "voice": "tongue",
+   "sound": [
+    "whistle",
+    "chatter"
+   ],
+   "famous": false,
    "plates": [
     {
      "image": "img/rosella.jpg",
@@ -647,8 +756,8 @@
    "collection": "Australasia",
    "family_name": "Old World parrots",
    "tax": [
-    18,
-    7
+    20,
+    13
    ],
    "image": "img/lorikeet.jpg",
    "image_caption": "John Gould, The Birds of Australia, vol. V, pl. 48: Trichoglossus Swainsonii: Jard. & Selb (Swainson's Lorikeet)",
@@ -665,6 +774,12 @@
    ],
    "endemic": false,
    "range": "Queensland, NSW & ACT, Victoria, South Australia; introduced to Western Australia, New Zealand",
+   "voice": "tongue",
+   "sound": [
+    "scream",
+    "chatter"
+   ],
+   "famous": false,
    "plates": [
     {
      "image": "img/lorikeet.jpg",
@@ -711,8 +826,8 @@
    "collection": "Australasia",
    "family_name": "Lyrebirds",
    "tax": [
-    19,
-    8
+    21,
+    16
    ],
    "image": "img/lyrebird.jpg",
    "image_caption": "John Gould, The Birds of Australia, vol. III, pl. 14: Menura superba (Lyre-Bird)",
@@ -727,6 +842,13 @@
    ],
    "endemic": false,
    "range": "Queensland, NSW & ACT, Victoria; introduced to Tasmania",
+   "voice": "twovoice",
+   "sound": [
+    "mimic",
+    "warble",
+    "whistle"
+   ],
+   "famous": true,
    "plates": [
     {
      "image": "img/lyrebird.jpg",
@@ -772,8 +894,8 @@
    "collection": "Australasia",
    "family_name": "Fairywrens",
    "tax": [
-    19,
-    9
+    21,
+    17
    ],
    "image": "img/fairywren.jpg",
    "image_caption": "John Gould, The Birds of Australia, vol. III, pl. 18: Malurus cyaneus: Vieill (Blue Wren)",
@@ -788,6 +910,11 @@
    "introduced": [],
    "endemic": false,
    "range": "Queensland, NSW & ACT, Victoria, Tasmania, South Australia",
+   "voice": "twovoice",
+   "sound": [
+    "warble"
+   ],
+   "famous": false,
    "plates": [
     {
      "image": "img/fairywren.jpg",
@@ -827,8 +954,8 @@
    "collection": "Australasia",
    "family_name": "Honeyeaters",
    "tax": [
-    19,
-    10
+    21,
+    18
    ],
    "image": "img/wattlebird.jpg",
    "image_caption": "John Gould, The Birds of Australia, vol. IV, pl. 55: Anthochaera carunculata (Wattled Honey-eater)",
@@ -843,6 +970,12 @@
    "introduced": [],
    "endemic": false,
    "range": "Queensland, NSW & ACT, Victoria, South Australia, Western Australia",
+   "voice": "twovoice",
+   "sound": [
+    "chatter",
+    "scream"
+   ],
+   "famous": false,
    "plates": [
     {
      "image": "img/wattlebird.jpg",
@@ -889,8 +1022,8 @@
    "collection": "Australasia",
    "family_name": "Honeyeaters",
    "tax": [
-    19,
-    10
+    21,
+    18
    ],
    "image": "img/yellowwattlebird.jpg",
    "image_caption": "John Gould, The Birds of Australia, vol. IV, pl. 54: Anthoch\u00e6ra inauris (Great Wattled Honey-eater)",
@@ -901,6 +1034,11 @@
    "introduced": [],
    "endemic": true,
    "range": "Tasmania and King Island (endemic)",
+   "voice": "twovoice",
+   "sound": [
+    "scream"
+   ],
+   "famous": false,
    "plates": [
     {
      "image": "img/yellowwattlebird.jpg",
@@ -940,8 +1078,8 @@
    "collection": "Australasia",
    "family_name": "Honeyeaters",
    "tax": [
-    19,
-    10
+    21,
+    18
    ],
    "image": "img/helmeted.jpg",
    "image_caption": "John Gould, The Birds of Australia, Supplement, vol. Supplement (1869), pl. 39: Ptilotis cassidix, Jard (Helmeted Honey-eater)",
@@ -955,6 +1093,12 @@
    "introduced": [],
    "endemic": false,
    "range": "South-eastern Australia (the helmeted form only at Yellingbo, Victoria)",
+   "voice": "twovoice",
+   "sound": [
+    "chatter",
+    "whistle"
+   ],
+   "famous": false,
    "plates": [
     {
      "image": "img/helmeted.jpg",
@@ -993,8 +1137,8 @@
    "collection": "Australasia",
    "family_name": "Honeyeaters",
    "tax": [
-    19,
-    10
+    21,
+    18
    ],
    "image": "img/bellminer.jpg",
    "image_caption": "John Gould, The Birds of Australia, vol. IV, pl. 80: Myzantha viridis (Australian Bell-bird)",
@@ -1007,6 +1151,11 @@
    "introduced": [],
    "endemic": false,
    "range": "Queensland, NSW & ACT, Victoria",
+   "voice": "twovoice",
+   "sound": [
+    "bell"
+   ],
+   "famous": false,
    "plates": [
     {
      "image": "img/bellminer.jpg",
@@ -1051,8 +1200,8 @@
    "collection": "Australasia",
    "family_name": "Honeyeaters",
    "tax": [
-    19,
-    10
+    21,
+    18
    ],
    "image": "img/tui.jpg",
    "image_caption": "John Gerrard Keulemans, Walter L. Buller, A History of the Birds of New Zealand, 2nd ed., vol. I: Prosthemadera nov\u00e6 zealandi\u00e6 (Tui or Parson Bird)",
@@ -1063,6 +1212,13 @@
    "introduced": [],
    "endemic": true,
    "range": "New Zealand only (endemic)",
+   "voice": "twovoice",
+   "sound": [
+    "bell",
+    "warble",
+    "mimic"
+   ],
+   "famous": true,
    "plates": [
     {
      "image": "img/tui.jpg",
@@ -1103,8 +1259,8 @@
    "collection": "Australasia",
    "family_name": "Whipbirds",
    "tax": [
-    19,
-    11
+    21,
+    19
    ],
    "image": "img/whipbird.jpg",
    "image_caption": "John Gould, The Birds of Australia, vol. III, pl. 15: Psophodes crepitans (Coach-whip Bird)",
@@ -1117,6 +1273,11 @@
    "introduced": [],
    "endemic": false,
    "range": "Queensland, NSW & ACT, Victoria",
+   "voice": "twovoice",
+   "sound": [
+    "whistle"
+   ],
+   "famous": false,
    "plates": [
     {
      "image": "img/whipbird.jpg",
@@ -1164,8 +1325,8 @@
    "collection": "Australasia",
    "family_name": "Whistlers and shrike-thrushes",
    "tax": [
-    19,
-    12
+    21,
+    20
    ],
    "image": "img/shrikethrush.jpg",
    "image_caption": "John Gould, The Birds of Australia, vol. II, pl. 74: Colluricincla harmonica (Harmonious Colluricincla)",
@@ -1183,6 +1344,11 @@
    "introduced": [],
    "endemic": false,
    "range": "All of Australia, southern New Guinea",
+   "voice": "twovoice",
+   "sound": [
+    "whistle"
+   ],
+   "famous": false,
    "plates": [
     {
      "image": "img/shrikethrush.jpg",
@@ -1224,8 +1390,8 @@
    "collection": "Australasia",
    "family_name": "Whistlers and shrike-thrushes",
    "tax": [
-    19,
-    12
+    21,
+    20
    ],
    "image": "img/whistler.jpg",
    "image_caption": "John Gould, The Birds of Australia, vol. II, pl. 64: Pachycephala gutturalis (Guttural Pachycephala)",
@@ -1241,6 +1407,11 @@
    "introduced": [],
    "endemic": false,
    "range": "Eastern, southern and south-western Australia, Tasmania",
+   "voice": "twovoice",
+   "sound": [
+    "whistle"
+   ],
+   "famous": false,
    "plates": [
     {
      "image": "img/whistler.jpg",
@@ -1281,10 +1452,10 @@
     ]
    },
    "collection": "Australasia",
-   "family_name": "Butcherbirds, magpies and woodswallows",
+   "family_name": "Butcherbirds, magpies, currawongs and woodswallows",
    "tax": [
-    19,
-    14
+    21,
+    22
    ],
    "image": "img/butcherbird.jpg",
    "image_caption": "John Gould, The Birds of Australia, vol. II, pl. 49: Cracticus nigrogularis (Black-throated Crow-Shrike)",
@@ -1299,6 +1470,11 @@
    "introduced": [],
    "endemic": false,
    "range": "Mainland Australia except the far south-east",
+   "voice": "twovoice",
+   "sound": [
+    "whistle"
+   ],
+   "famous": false,
    "plates": [
     {
      "image": "img/butcherbird.jpg",
@@ -1344,10 +1520,10 @@
     ]
    },
    "collection": "Australasia",
-   "family_name": "Butcherbirds, magpies and woodswallows",
+   "family_name": "Butcherbirds, magpies, currawongs and woodswallows",
    "tax": [
-    19,
-    14
+    21,
+    22
    ],
    "image": "img/magpie.jpg",
    "image_caption": "John Gould, The Birds of Australia, vol. II, pl. 46: Gymnorhina tibicen (Piping Crow-Shrike)",
@@ -1367,6 +1543,12 @@
    ],
    "endemic": false,
    "range": "All of Australia, southern New Guinea; introduced to New Zealand",
+   "voice": "twovoice",
+   "sound": [
+    "warble",
+    "whistle"
+   ],
+   "famous": true,
    "plates": [
     {
      "image": "img/magpie.jpg",
@@ -1413,8 +1595,8 @@
    "collection": "Australasia",
    "family_name": "Butcherbirds, magpies, currawongs and woodswallows",
    "tax": [
-    19,
-    14
+    21,
+    22
    ],
    "image": "img/currawong.jpg",
    "image_caption": "John Gould, The Birds of Australia, vol. II, pl. 43: Strepera fuliginosa: Gould (Sooty Crow-Shrike)",
@@ -1425,6 +1607,12 @@
    "introduced": [],
    "endemic": true,
    "range": "Tasmania and the Bass Strait islands (endemic)",
+   "voice": "twovoice",
+   "sound": [
+    "bell",
+    "wail"
+   ],
+   "famous": false,
    "plates": [
     {
      "image": "img/currawong.jpg",
@@ -1459,8 +1647,8 @@
    "collection": "Australasia",
    "family_name": "Fantails",
    "tax": [
-    19,
-    15
+    21,
+    23
    ],
    "image": "img/wagtail.jpg",
    "image_caption": "John Gould, The Birds of Australia, vol. II, pl. 86: Rhipidura motacilloides: Vig. & Horsf (Black Fantailed Flycatcher)",
@@ -1477,6 +1665,12 @@
    "introduced": [],
    "endemic": false,
    "range": "Mainland Australia, New Guinea",
+   "voice": "twovoice",
+   "sound": [
+    "warble",
+    "chatter"
+   ],
+   "famous": false,
    "plates": [
     {
      "image": "img/wagtail.jpg",
@@ -1516,8 +1710,8 @@
    "collection": "Australasia",
    "family_name": "Crows and ravens",
    "tax": [
-    19,
-    16
+    21,
+    24
    ],
    "image": "img/raven.jpg",
    "image_caption": "John Gould, The Birds of Australia, vol. IV, pl. 18: Corvus coronoides: Vig. et Horsf (White-eyed Crow)",
@@ -1530,6 +1724,11 @@
    "introduced": [],
    "endemic": false,
    "range": "NSW & ACT, Victoria, South Australia",
+   "voice": "twovoice",
+   "sound": [
+    "wail"
+   ],
+   "famous": false,
    "plates": [
     {
      "image": "img/raven.jpg",
@@ -1569,8 +1768,8 @@
    "collection": "Australasia",
    "family_name": "Australasian robins",
    "tax": [
-    19,
-    17
+    21,
+    25
    ],
    "image": "img/duskyrobin.jpg",
    "image_caption": "John Gould, The Birds of Australia, vol. III, pl. 8: Petroica fusca: Gould (Dusky Robin)",
@@ -1581,12 +1780,141 @@
    "introduced": [],
    "endemic": true,
    "range": "Tasmania and King Island (endemic)",
+   "voice": "twovoice",
+   "sound": [
+    "whistle"
+   ],
+   "famous": false,
    "plates": [
     {
      "image": "img/duskyrobin.jpg",
      "caption": "John Gould, The Birds of Australia, vol. III, pl. 8: Petroica fusca: Gould (Dusky Robin)",
      "artist": "John Gould",
      "year": "1840"
+    }
+   ]
+  },
+  {
+   "id": "zebrafinch",
+   "name": "Australian zebra finch",
+   "sci": "Taeniopygia castanotis",
+   "authority": "(Gould, 1837)",
+   "order": "Passeriformes",
+   "family": "Estrildidae",
+   "body": "songbird",
+   "tags": {
+    "features": [
+     "lab bird of birdsong science",
+     "learned song (males only)",
+     "nasal 'beep' calls",
+     "flocking",
+     "harmonic stacks"
+    ],
+    "region": [
+     "Australia",
+     "inland Australia"
+    ]
+   },
+   "collection": "Australasia",
+   "family_name": "Waxbills and grass finches",
+   "tax": [
+    21,
+    30
+   ],
+   "image": "img/zebrafinch.jpg",
+   "image_caption": "John Gould, The Birds of Australia, vol. III, pl. 87: Amadina castanotis: Gould (Chestnut-eared Finch)",
+   "match": 58.4,
+   "areas": [
+    "QLD",
+    "NSW",
+    "VIC",
+    "SA",
+    "WA",
+    "NT"
+   ],
+   "introduced": [],
+   "endemic": false,
+   "range": "Most of mainland Australia away from the cool, humid south and the wettest tropical coasts; introduced to Puerto Rico and Portugal",
+   "voice": "twovoice",
+   "sound": [
+    "chatter"
+   ],
+   "famous": false,
+   "plates": [
+    {
+     "image": "img/zebrafinch.jpg",
+     "caption": "John Gould, The Birds of Australia, vol. III, pl. 87: Amadina castanotis: Gould (Chestnut-eared Finch)",
+     "artist": "John Gould",
+     "year": "1840"
+    }
+   ]
+  },
+  {
+   "id": "cuckoo",
+   "name": "Common Cuckoo",
+   "sci": "Cuculus canorus",
+   "authority": "Linnaeus, 1758",
+   "order": "Cuculiformes",
+   "family": "Cuculidae",
+   "body": "kingfisher",
+   "tags": {
+    "features": [
+     "two-note 'cuck-oo'",
+     "female bubbling call",
+     "brood parasite",
+     "hawk mimic",
+     "long-distance migrant"
+    ],
+    "region": [
+     "Europe",
+     "North Africa",
+     "Western Asia",
+     "East Asia",
+     "winters in Africa"
+    ]
+   },
+   "collection": "Palearctic",
+   "family_name": "Cuckoos",
+   "tax": [
+    7,
+    1
+   ],
+   "image": "img/cuckoo.jpg",
+   "image_caption": "John Gould and Henry Constantine Richter, John Gould, The Birds of Great Britain, vol. III, pl. 67: Cuculus canorus, Linn (Cuckoo)",
+   "match": 84.8,
+   "areas": [
+    "EU",
+    "NAF",
+    "WAS",
+    "EAS",
+    "AFR"
+   ],
+   "introduced": [],
+   "endemic": false,
+   "range": "Breeds across Europe and Asia from Ireland and North Africa to Japan; winters in Africa and southern Asia",
+   "voice": "open",
+   "sound": [
+    "coo"
+   ],
+   "famous": true,
+   "plates": [
+    {
+     "image": "img/cuckoo.jpg",
+     "caption": "John Gould and Henry Constantine Richter, John Gould, The Birds of Great Britain, vol. III, pl. 67: Cuculus canorus, Linn (Cuckoo)",
+     "artist": "John Gould and Henry Constantine Richter",
+     "year": "1862"
+    },
+    {
+     "image": "img/cuckoo/gould-young-cuckoo.jpg",
+     "caption": "John Gould and William Hart, John Gould, The Birds of Great Britain, vol. III, pl. 68: CUCULUS CANORUS. Young ejecting its nestling Companions. (See Introduction, article Cuculus Canorus.) (Cuckoo)",
+     "artist": "John Gould and William Hart",
+     "year": "1862"
+    },
+    {
+     "image": "img/cuckoo/gould-birds-of-europe.jpg",
+     "caption": "John Gould and Elizabeth Gould, John Gould, The Birds of Europe, vol. III, pl. 240: COMMON CUCKOO. Cuculus canorus, (Linn.) (Common Cuckoo)",
+     "artist": "John Gould and Elizabeth Gould",
+     "year": "1832"
     }
    ]
   },
@@ -1615,7 +1943,7 @@
    "family_name": "Pigeons and doves",
    "tax": [
     8,
-    1
+    2
    ],
    "image": "img/pigeon.jpg",
    "image_caption": "John Gould, The Birds of Great Britain, vol. IV, pl. 3: Columba livia, Temm (Rock-Pigeon)",
@@ -1630,6 +1958,11 @@
    ],
    "endemic": false,
    "range": "Europe, North Africa, Western Asia; introduced to cities worldwide",
+   "voice": "closed",
+   "sound": [
+    "coo"
+   ],
+   "famous": false,
    "plates": [
     {
      "image": "img/pigeon.jpg",
@@ -1648,6 +1981,196 @@
      "caption": "Archibald Thorburn, Thomas Powys, 4th Baron Lilford, Coloured Figures of the Birds of the British Islands, vol. IV, pl. 41: Columba livia, J. F. Gmelin (Rock-Dove)",
      "artist": "Archibald Thorburn",
      "year": "1885"
+    }
+   ]
+  },
+  {
+   "id": "gull",
+   "name": "European Herring Gull",
+   "sci": "Larus argentatus",
+   "authority": "Pontoppidan, 1763",
+   "order": "Charadriiformes",
+   "family": "Laridae",
+   "body": "kingfisher",
+   "tags": {
+    "features": [
+     "laughing long call",
+     "colonial nester",
+     "urban rooftop nester",
+     "scavenger",
+     "open-mouth caller"
+    ],
+    "region": [
+     "Europe",
+     "British Isles",
+     "Iceland",
+     "Scandinavia",
+     "North Sea and Baltic coasts"
+    ]
+   },
+   "collection": "Palearctic",
+   "family_name": "Gulls and terns",
+   "tax": [
+    10,
+    4
+   ],
+   "image": "img/gull.jpg",
+   "image_caption": "John Gould and Henry Constantine Richter, John Gould, The Birds of Great Britain, vol. V, pl. 59: Larus argentatus, Brunn (Herring Gull)",
+   "match": 82.5,
+   "areas": [
+    "EU"
+   ],
+   "introduced": [],
+   "endemic": false,
+   "range": "Coasts and lakes of north-western Europe, from Iceland and Britain to Scandinavia and north-west Russia",
+   "voice": "open",
+   "sound": [
+    "chatter",
+    "wail"
+   ],
+   "famous": false,
+   "plates": [
+    {
+     "image": "img/gull.jpg",
+     "caption": "John Gould and Henry Constantine Richter, John Gould, The Birds of Great Britain, vol. V, pl. 59: Larus argentatus, Brunn (Herring Gull)",
+     "artist": "John Gould and Henry Constantine Richter",
+     "year": "1873"
+    },
+    {
+     "image": "img/gull/gould-europe-1837.jpg",
+     "caption": "John Gould and Elizabeth Gould, John Gould, The Birds of Europe, vol. V, pl. 434: Larus Argentatus, (Brunn.) (Herring Gull)",
+     "artist": "John Gould and Elizabeth Gould",
+     "year": "1832"
+    }
+   ]
+  },
+  {
+   "id": "tawnyowl",
+   "name": "Tawny Owl",
+   "sci": "Strix aluco",
+   "authority": "Linnaeus, 1758",
+   "order": "Strigiformes",
+   "family": "Strigidae",
+   "body": "kingfisher",
+   "tags": {
+    "features": [
+     "hooter",
+     "'ke-wick' call",
+     "duets (twit-twoo)",
+     "nocturnal",
+     "resident, pairs for life"
+    ],
+    "region": [
+     "Europe",
+     "British Isles (not Ireland)",
+     "North Africa",
+     "Western Asia"
+    ]
+   },
+   "collection": "Palearctic",
+   "family_name": "Owls",
+   "tax": [
+    14,
+    8
+   ],
+   "image": "img/tawnyowl.jpg",
+   "image_caption": "John Gould and Henry Constantine Richter, John Gould, The Birds of Great Britain, vol. I, pl. 29: Syrnium aluco (Tawny or Brown Owl)",
+   "match": 83.6,
+   "areas": [
+    "EU",
+    "NAF",
+    "WAS"
+   ],
+   "introduced": [],
+   "endemic": false,
+   "range": "Resident in Europe (not Ireland), North Africa, Turkey and the Caucasus to Iran and western Siberia",
+   "voice": "open",
+   "sound": [
+    "coo"
+   ],
+   "famous": true,
+   "plates": [
+    {
+     "image": "img/tawnyowl.jpg",
+     "caption": "John Gould and Henry Constantine Richter, John Gould, The Birds of Great Britain, vol. I, pl. 29: Syrnium aluco (Tawny or Brown Owl)",
+     "artist": "John Gould and Henry Constantine Richter",
+     "year": "1862"
+    },
+    {
+     "image": "img/tawnyowl/gould-birds-of-europe.jpg",
+     "caption": "John Gould and Elizabeth Gould, John Gould, The Birds of Europe, vol. I, pl. 47: TAWNY OR WOOD OWL. Strix aluco, (Linn.) Surnia ---, (Dum.) (Tawny or Wood Owl)",
+     "artist": "John Gould and Elizabeth Gould",
+     "year": "1832"
+    }
+   ]
+  },
+  {
+   "id": "blackbird",
+   "name": "Common Blackbird",
+   "sci": "Turdus merula",
+   "authority": "Linnaeus, 1758",
+   "order": "Passeriformes",
+   "family": "Turdidae",
+   "body": "songbird",
+   "tags": {
+    "features": [
+     "flute-like song",
+     "dusk alarm chatter",
+     "garden bird",
+     "two-part song (motif + twitter)",
+     "occasional mimic"
+    ],
+    "region": [
+     "Europe",
+     "British Isles",
+     "North Africa",
+     "Western Asia",
+     "Macaronesia (Azores, Madeira, Canaries)",
+     "introduced: Australia, New Zealand"
+    ]
+   },
+   "collection": "Palearctic",
+   "family_name": "Thrushes",
+   "tax": [
+    21,
+    28
+   ],
+   "image": "img/blackbird.jpg",
+   "image_caption": "John Gould and Henry Constantine Richter, John Gould, The Birds of Great Britain, vol. II, pl. 37: Merula vulgaris, Ray (Blackbird)",
+   "match": 74.3,
+   "areas": [
+    "EU",
+    "NAF",
+    "WAS",
+    "MAC"
+   ],
+   "introduced": [
+    "VIC",
+    "NSW",
+    "SA",
+    "TAS",
+    "NZ"
+   ],
+   "endemic": false,
+   "range": "Europe, North Africa and the Atlantic islands east to Central Asia; introduced to south-eastern Australia and New Zealand",
+   "voice": "twovoice",
+   "sound": [
+    "whistle",
+    "warble"
+   ],
+   "famous": false,
+   "plates": [
+    {
+     "image": "img/blackbird.jpg",
+     "caption": "John Gould and Henry Constantine Richter, John Gould, The Birds of Great Britain, vol. II, pl. 37: Merula vulgaris, Ray (Blackbird)",
+     "artist": "John Gould and Henry Constantine Richter",
+     "year": "1862"
+    },
+    {
+     "image": "img/blackbird/gould-birds-of-europe.jpg",
+     "caption": "John Gould and Elizabeth Gould, John Gould, The Birds of Europe, vol. II, pl. 72: BLACK-OUZEL OR BLACKBIRD. Merula vulgaris, (Ray) (Black-Ouzel or Blackbird)",
+     "artist": "John Gould and Elizabeth Gould",
+     "year": "1832"
     }
    ]
   },
@@ -1678,8 +2201,8 @@
    "collection": "Palearctic",
    "family_name": "Old World flycatchers and chats",
    "tax": [
-    19,
-    17
+    21,
+    29
    ],
    "image": "img/robin.jpg",
    "image_caption": "John Gould, The Birds of Great Britain, vol. II, pl. 48: Erythacus rubecula (Robin, or Redbreast)",
@@ -1692,6 +2215,11 @@
    "introduced": [],
    "endemic": false,
    "range": "Europe, North Africa, Western Asia",
+   "voice": "twovoice",
+   "sound": [
+    "warble"
+   ],
+   "famous": false,
    "plates": [
     {
      "image": "img/robin.jpg",
@@ -1710,6 +2238,343 @@
      "caption": "Archibald Thorburn, Thomas Powys, 4th Baron Lilford, Coloured Figures of the Birds of the British Islands, vol. III, pl. 3: Erithacus rubecula (Linn.) (Robin)",
      "artist": "Archibald Thorburn",
      "year": "1885"
+    }
+   ]
+  },
+  {
+   "id": "nightingale",
+   "name": "Common Nightingale",
+   "sci": "Luscinia megarhynchos",
+   "authority": "C. L. Brehm, 1831",
+   "order": "Passeriformes",
+   "family": "Muscicapidae",
+   "body": "songbird",
+   "tags": {
+    "features": [
+     "night singer",
+     "huge song repertoire",
+     "crescendo whistles",
+     "skulker",
+     "long-distance migrant"
+    ],
+    "region": [
+     "Europe",
+     "North Africa",
+     "Western Asia",
+     "Central Asia",
+     "winters in Africa"
+    ]
+   },
+   "collection": "Palearctic",
+   "family_name": "Old World flycatchers and chats",
+   "tax": [
+    21,
+    29
+   ],
+   "image": "img/nightingale.jpg",
+   "image_caption": "John Gould and Henry Constantine Richter, John Gould, The Birds of Great Britain, vol. II, pl. 56: Luscinia philomela (Nightingale)",
+   "match": 83.2,
+   "areas": [
+    "EU",
+    "NAF",
+    "WAS",
+    "AFR"
+   ],
+   "introduced": [],
+   "endemic": false,
+   "range": "Breeds in Europe, North Africa and western to central Asia; winters in tropical Africa",
+   "voice": "twovoice",
+   "sound": [
+    "warble",
+    "whistle"
+   ],
+   "famous": true,
+   "plates": [
+    {
+     "image": "img/nightingale.jpg",
+     "caption": "John Gould and Henry Constantine Richter, John Gould, The Birds of Great Britain, vol. II, pl. 56: Luscinia philomela (Nightingale)",
+     "artist": "John Gould and Henry Constantine Richter",
+     "year": "1862"
+    },
+    {
+     "image": "img/nightingale/gould-birds-of-europe.jpg",
+     "caption": "John Gould and Elizabeth Gould, John Gould, The Birds of Europe, vol. II, pl. 116: NIGHTINGALE. Philomela luscinia, (Swains.) (Nightingale)",
+     "artist": "John Gould and Elizabeth Gould",
+     "year": "1832"
+    }
+   ]
+  },
+  {
+   "id": "canary",
+   "name": "Atlantic canary",
+   "sci": "Serinus canaria",
+   "authority": "(Linnaeus, 1758)",
+   "order": "Passeriformes",
+   "family": "Fringillidae",
+   "body": "songbird",
+   "tags": {
+    "features": [
+     "wild ancestor of the cage canary",
+     "trilled song phrases",
+     "model bird of birdsong physics",
+     "two-sided singer",
+     "island endemic"
+    ],
+    "region": [
+     "Canary Islands",
+     "Madeira",
+     "Azores",
+     "Macaronesia"
+    ]
+   },
+   "collection": "Palearctic",
+   "family_name": "Finches",
+   "tax": [
+    21,
+    31
+   ],
+   "image": "img/canary.jpg",
+   "image_caption": "John Gerrard Keulemans, H. E. Dresser, A History of the Birds of Europe, including all the species inhabiting the Western Palaearctic Region, vol. III, pl. 172: Serinus canarius (Canary)",
+   "match": 81.3,
+   "areas": [
+    "MAC"
+   ],
+   "introduced": [
+    "HI"
+   ],
+   "endemic": true,
+   "range": "Canary Islands, Madeira and the Azores (endemic); introduced to Midway Atoll",
+   "voice": "twovoice",
+   "sound": [
+    "warble"
+   ],
+   "famous": false,
+   "plates": [
+    {
+     "image": "img/canary.jpg",
+     "caption": "John Gerrard Keulemans, H. E. Dresser, A History of the Birds of Europe, including all the species inhabiting the Western Palaearctic Region, vol. III, pl. 172: Serinus canarius (Canary)",
+     "artist": "John Gerrard Keulemans",
+     "year": "1871"
+    }
+   ]
+  },
+  {
+   "id": "loon",
+   "name": "Common loon",
+   "sci": "Gavia immer",
+   "authority": "(Br\u00fcnnich, 1764)",
+   "order": "Gaviiformes",
+   "family": "Gaviidae",
+   "body": "kingfisher",
+   "tags": {
+    "features": [
+     "wail",
+     "yodel",
+     "tremolo",
+     "diver",
+     "night caller"
+    ],
+    "region": [
+     "North America",
+     "Greenland and Iceland"
+    ]
+   },
+   "collection": "Nearctic",
+   "family_name": "Loons",
+   "tax": [
+    11,
+    5
+   ],
+   "image": "img/loon.jpg",
+   "image_caption": "John James Audubon, The Birds of America, vol. IV, pl. 306: Colymbus glacialis, L (Great Northern Diver or Loon)",
+   "match": 84.3,
+   "areas": [
+    "CA",
+    "US",
+    "MX",
+    "EU"
+   ],
+   "introduced": [],
+   "endemic": false,
+   "range": "Breeds on northern lakes of Alaska, Canada, the northern USA, Greenland and Iceland; winters on coasts south to Mexico and western Europe",
+   "voice": "open",
+   "sound": [
+    "wail"
+   ],
+   "famous": true,
+   "plates": [
+    {
+     "image": "img/loon.jpg",
+     "caption": "John James Audubon, The Birds of America, vol. IV, pl. 306: Colymbus glacialis, L (Great Northern Diver or Loon)",
+     "artist": "John James Audubon",
+     "year": "1827"
+    }
+   ]
+  },
+  {
+   "id": "hawk",
+   "name": "Red-tailed hawk",
+   "sci": "Buteo jamaicensis",
+   "authority": "(Gmelin, 1788)",
+   "order": "Accipitriformes",
+   "family": "Accipitridae",
+   "body": "kingfisher",
+   "tags": {
+    "features": [
+     "raspy scream",
+     "movie eagle voice",
+     "soaring raptor",
+     "red tail"
+    ],
+    "region": [
+     "North America",
+     "Central America"
+    ]
+   },
+   "collection": "Nearctic",
+   "family_name": "Hawks and eagles",
+   "tax": [
+    13,
+    7
+   ],
+   "image": "img/hawk.jpg",
+   "image_caption": "John James Audubon, The Birds of America, vol. I, pl. 51: Falco borealis, Gmel (Red-tailed Hawk)",
+   "match": 80.3,
+   "areas": [
+    "US",
+    "CA",
+    "MX",
+    "CAM"
+   ],
+   "introduced": [],
+   "endemic": false,
+   "range": "Alaska and Canada south through Mexico and Central America to Panama and the West Indies",
+   "voice": "open",
+   "sound": [
+    "scream"
+   ],
+   "famous": false,
+   "plates": [
+    {
+     "image": "img/hawk.jpg",
+     "caption": "John James Audubon, The Birds of America, vol. I, pl. 51: Falco borealis, Gmel (Red-tailed Hawk)",
+     "artist": "John James Audubon",
+     "year": "1827"
+    }
+   ]
+  },
+  {
+   "id": "mockingbird",
+   "name": "Northern mockingbird",
+   "sci": "Mimus polyglottos",
+   "authority": "(Linnaeus, 1758)",
+   "order": "Passeriformes",
+   "family": "Mimidae",
+   "body": "songbird",
+   "tags": {
+    "features": [
+     "mimic",
+     "repeated phrases",
+     "night singer",
+     "huge repertoire",
+     "two-sided syrinx studied"
+    ],
+    "region": [
+     "North America",
+     "Caribbean"
+    ]
+   },
+   "collection": "Nearctic",
+   "family_name": "Mockingbirds and thrashers",
+   "tax": [
+    21,
+    27
+   ],
+   "image": "img/mockingbird.jpg",
+   "image_caption": "John James Audubon, The Birds of America, vol. I, pl. 21: Turdus polyglottus, Linn (Mocking Bird)",
+   "match": 87.4,
+   "areas": [
+    "US",
+    "CA",
+    "MX"
+   ],
+   "introduced": [
+    "HI"
+   ],
+   "endemic": false,
+   "range": "South-eastern Canada and the USA to southern Mexico and the Greater Antilles; introduced to Hawaii",
+   "voice": "twovoice",
+   "sound": [
+    "mimic",
+    "warble"
+   ],
+   "famous": true,
+   "plates": [
+    {
+     "image": "img/mockingbird.jpg",
+     "caption": "John James Audubon, The Birds of America, vol. I, pl. 21: Turdus polyglottus, Linn (Mocking Bird)",
+     "artist": "John James Audubon",
+     "year": "1827"
+    }
+   ]
+  },
+  {
+   "id": "woodthrush",
+   "name": "Wood thrush",
+   "sci": "Hylocichla mustelina",
+   "authority": "(Gmelin, 1789)",
+   "order": "Passeriformes",
+   "family": "Turdidae",
+   "body": "songbird",
+   "tags": {
+    "features": [
+     "two-voice singer",
+     "flute-like song",
+     "internal duet",
+     "spotted breast",
+     "forest thrush"
+    ],
+    "region": [
+     "North America",
+     "Central America"
+    ]
+   },
+   "collection": "Nearctic",
+   "family_name": "Thrushes",
+   "tax": [
+    21,
+    28
+   ],
+   "image": "img/woodthrush.jpg",
+   "image_caption": "John James Audubon, The Birds of America, vol. I, pl. 73: Turdus mustelinus, Gmel (Wood Thrush)",
+   "match": 74.6,
+   "areas": [
+    "US",
+    "CA",
+    "MX",
+    "CAM"
+   ],
+   "introduced": [],
+   "endemic": false,
+   "range": "Breeds in eastern North America; winters from southern Mexico to Panama",
+   "voice": "twovoice",
+   "sound": [
+    "whistle",
+    "bell"
+   ],
+   "famous": true,
+   "plates": [
+    {
+     "image": "img/woodthrush.jpg",
+     "caption": "John James Audubon, The Birds of America, vol. I, pl. 73: Turdus mustelinus, Gmel (Wood Thrush)",
+     "artist": "John James Audubon",
+     "year": "1827"
+    },
+    {
+     "image": "img/woodthrush/wilson-1808.jpg",
+     "caption": "Alexander Wilson (drawn); engraved by Alexander Lawson, Alexander Wilson, American Ornithology; or, The Natural History of the Birds of the United States, vol. I: 1. Turdus Melodus, Wood Thrush. 2. Turdus Migratorius, Red-breasted Thrush, or Robin. 3. Sitta Carolinensis, White breasted black-capped Nuthatch. 4. Sitta Varia, Red-bellied-black-capped Nuthatch (Wood Thrush)",
+     "artist": "Alexander Wilson (drawn); engraved by Alexander Lawson",
+     "year": "1808"
     }
    ]
   },
@@ -1740,8 +2605,8 @@
    "collection": "Nearctic",
    "family_name": "Cardinals",
    "tax": [
-    19,
-    18
+    21,
+    33
    ],
    "image": "img/cardinal.jpg",
    "image_caption": "John James Audubon, The Birds of America, vol. II, pl. 159: Fringilla cardinalis, Bonap (Cardinal Grosbeak)",
@@ -1756,6 +2621,11 @@
    ],
    "endemic": false,
    "range": "USA, Canada, Mexico; introduced to Hawaii",
+   "voice": "twovoice",
+   "sound": [
+    "whistle"
+   ],
+   "famous": false,
    "plates": [
     {
      "image": "img/cardinal.jpg",
@@ -1799,8 +2669,8 @@
    "collection": "Neotropics",
    "family_name": "Trogons and quetzals",
    "tax": [
-    13,
-    4
+    15,
+    9
    ],
    "image": "img/quetzal.jpg",
    "image_caption": "John Gould, A Monograph of the Trogonidae, or Family of Trogons, 2nd ed., part III: Pharomacrus mocinno (Quezal)",
@@ -1812,6 +2682,12 @@
    "introduced": [],
    "endemic": false,
    "range": "Central America, Mexico",
+   "voice": "open",
+   "sound": [
+    "whistle",
+    "chatter"
+   ],
+   "famous": false,
    "plates": [
     {
      "image": "img/quetzal.jpg",
@@ -1824,6 +2700,58 @@
      "caption": "John Gould and Elizabeth Gould, John Gould, A Monograph of the Trogonidae, or Family of Trogons, 1st ed., vol. single volume (1st edition), pl. 21: Trogon resplendens (Resplendent Trogon)",
      "artist": "John Gould and Elizabeth Gould",
      "year": "1835"
+    }
+   ]
+  },
+  {
+   "id": "piha",
+   "name": "Screaming Piha",
+   "sci": "Lipaugus vociferans",
+   "authority": "(Wied-Neuwied, 1820)",
+   "order": "Passeriformes",
+   "family": "Cotingidae",
+   "body": "songbird",
+   "tags": {
+    "features": [
+     "one of the loudest birds",
+     "lek singer",
+     "suboscine (cotinga)",
+     "whistled sweeps",
+     "rainforest soundtrack"
+    ],
+    "region": [
+     "South America",
+     "Amazonia",
+     "Guianas",
+     "Atlantic Forest (north-east Brazil)"
+    ]
+   },
+   "collection": "Neotropics",
+   "family_name": "Cotingas",
+   "tax": [
+    21,
+    14
+   ],
+   "image": "img/piha.jpg",
+   "image_caption": "William Swainson (drawing); engraved by W. H. Lizars, William Swainson, The Natural History of Flycatchers, vol. Ornithology vol. X (Flycatchers), pl. 2: Grey Piha (Grey Piha)",
+   "match": 77.5,
+   "areas": [
+    "SAM"
+   ],
+   "introduced": [],
+   "endemic": true,
+   "range": "Amazon rainforest and the Guianas; also the Atlantic Forest of north-east Brazil",
+   "voice": "simple",
+   "sound": [
+    "whistle"
+   ],
+   "famous": true,
+   "plates": [
+    {
+     "image": "img/piha.jpg",
+     "caption": "William Swainson (drawing); engraved by W. H. Lizars, William Swainson, The Natural History of Flycatchers, vol. Ornithology vol. X (Flycatchers), pl. 2: Grey Piha (Grey Piha)",
+     "artist": "William Swainson (drawing); engraved by W. H. Lizars",
+     "year": "1838"
     }
    ]
   }
@@ -1846,6 +2774,10 @@
   "MX": "Mexico",
   "CAM": "Central America",
   "HI": "Hawaii",
+  "SAM": "South America",
+  "EAS": "East Asia",
+  "AFR": "Africa",
+  "MAC": "Canary Islands, Madeira, Azores",
   "WORLD": "cities worldwide"
  }
 }
