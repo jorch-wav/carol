@@ -1,0 +1,91 @@
+{
+ "id": "uguisu",
+ "common_name": "Japanese bush warbler (uguisu)",
+ "scientific_name": "Horornis diphone",
+ "family": "Cettiidae (bush warblers)",
+ "range": "Japan (with the Ryukyu and Bonin Islands), Sakhalin and the Kurils; some winter further south; introduced to Hawaii",
+ "overview": "The uguisu is a plain, skulking, olive-brown warbler about 15.5 cm long, with a pale eyebrow and greyish-white underparts, far more often heard than seen. Its spring song is one of the most famous bird sounds in the world: a long, rising whistle that bursts into an explosive 'hō-hokekyo!'. In Japan it is the herald of spring, a classic subject of poetry since the Man'yōshū, paired with plum blossom on hanafuda cards, and once kept as a cage bird for its voice; it was even called the 'Japanese nightingale', though it does not sing at night. Squeaking 'nightingale floors' (uguisubari) in Kyoto temples and castles are named after its call.",
+ "deep_dive": {
+  "habitat": "Dense undergrowth: bamboo-grass (sasa) and bamboo thickets, forest edges and clearings, scrub, pine woods, parks and large gardens, from the lowlands to high mountains in summer. In winter it moves to lower ground and stays low in cover, where its dry call is often the only sign of it.",
+  "range": "Resident or a short-distance migrant across Japan, including the Ryukyu and Bonin (Ogasawara) Islands; it breeds north to Hokkaido, Sakhalin and the Kurils, and some birds winter south to southern China and Taiwan. Older sources also included the Manchurian bush warbler of mainland north-east Asia (now H. canturians/borealis, with a different song), so ranges given for 'Cettia diphone' vary. Introduced to O'ahu between 1929 and 1941, it has spread through the main Hawaiian Islands, where its song has changed (Hamao 2015). All recordings used here are from Japan (Hokkaido, Honshu, Kyushu, Okinawa).",
+  "behaviour": "Shy and restless, it creeps through dense cover and rarely sits in the open except when singing from a perch. Feeds on insects and spiders gleaned from leaves and stems. In the breeding season males hold territories and sing persistently from early spring into summer; the species is polygynous, with no lasting pair bond: the female alone builds a domed nest low in thickets and raises the young (Hamao 1992). Nests are often parasitised by the lesser cuckoo.",
+  "voice": "The song opens with a pure whistle that swells or rises, then breaks into a rapid, explosive flourish: 'hōōō... hokekyo'. Each male has his own small set of two to four song patterns, distinct enough that people and sonagrams can tell males apart (Hamao 1993). Males also give a long, accelerating series of 'kekyo-kekyo' notes (the alternative song, in Japanese 'tani-watari', valley-crossing). The call is a short, dry 'chak' or 'tzhik', the only sound heard in winter (the winter call is the 'sasa-naki' of haiku), and excited birds give longer agitated call series. Boesman (2016) found that Japanese birds open with a continuous whistle near 2 kHz and peak at about 3-5 kHz in the second part, unlike the Manchurian bush warbler, which opens with short notes near 1 kHz and rises above 5 kHz. Young birds sing poorly at first and learn the full song by imitating nearby adults. In our recordings the opening whistle sits at about 0.8-1.2 kHz (Okinawa, Hokkaido) to 2.2 kHz (Kanagawa), the explosive end sweeps up to about 3.5-4 kHz, and the song's energy lies mostly between about 1.7 and 3.7 kHz; winter calls are short broadband clicks reaching 6-7 kHz.",
+  "anatomy": "A songbird (order Passeriformes) with the two-sided songbird syrinx; no study of this species' syrinx was found. The fast switch from a slow pure whistle to the rapid, wide sweeps of 'hokekyo' is the kind of transition songbird models produce by a sudden change in muscle tension and air-sac pressure. Plain olive-brown above with a warmer rump, a pale buff-white eyebrow over a dark eye-stripe, greyish-white below with buffish flanks, a fine, slightly upturned bill, and a fairly long, rounded tail. Males are clearly larger than females. Temminck and Schlegel's specimens measured about six inches (Paris inches, about 16 cm) long with a wing of 2.5 inches."
+ },
+ "tags": {
+  "features": [
+   "hō-hokekyo song",
+   "herald of spring",
+   "skulker",
+   "individual song patterns",
+   "valley-crossing song"
+  ],
+  "region": [
+   "Japan",
+   "East Asia",
+   "Hawaii (introduced)"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "Japanese bush warbler - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Japanese_bush_warbler",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "Japanese name uguisu, length 15.5 cm, plumage and bill, habitat (bamboo thickets, lower in winter), Hawaii introduction (O'ahu 1929-41), cultural role (herald of spring, Man'yoshu and Kokin Wakashu, kigo, ume and hanafuda, cage birds, 'Japanese nightingale', uguisubari floors), song transcriptions ('pi pi pi... kekyo kekyo', 'hooo-hokekyo'), young learning by imitation, sasanaki"
+  },
+  {
+   "title": "Boesman, P. (2016) Notes on the vocalizations of Japanese Bush-warbler (Cettia diphone). HBW Alive Ornithological Note 254",
+   "url": "https://doi.org/10.2173/bow-on.100254",
+   "licence": "(c) Lynx / Cornell Lab - facts only, paraphrased",
+   "used_for": "song structure by subspecies (whistle near 2 kHz, second part to 3-5 kHz in cantans/restricta/diphone vs short notes near 1 kHz and >5 kHz in borealis/canturians), alternative song, dry 'tzhik' call"
+  },
+  {
+   "title": "Hamao, S. (1993) Individual identification of male Japanese Bush Warblers Cettia diphone by song. Japanese Journal of Ornithology 41: 1-7",
+   "url": "https://doi.org/10.3838/jjo.41.1",
+   "licence": "(c) Ornithological Society of Japan - facts from the abstract",
+   "used_for": "each of 21 males had a unique repertoire of 2-4 song patterns; males identifiable by ear and sonagram"
+  },
+  {
+   "title": "Hamao, S. (1992) Lack of pair-bond: a polygynous mating system of the Japanese Bush Warbler Cettia diphone. Japanese Journal of Ornithology 40: 51-65",
+   "url": "https://doi.org/10.3838/jjo.40.51",
+   "licence": "(c) Ornithological Society of Japan - facts only (title)",
+   "used_for": "polygynous mating without a pair bond; female-only care"
+  },
+  {
+   "title": "Hamao, S. (2015) Rapid change in song structure in introduced Japanese Bush-Warblers (Cettia diphone) in Hawai'i. Pacific Science 69: 59",
+   "url": "https://doi.org/10.2984/69.1.4",
+   "licence": "(c) University of Hawai'i Press - facts only (title)",
+   "used_for": "song of the Hawaiian population has changed since introduction"
+  },
+  {
+   "title": "Tojo, H. & Nakamura, S. (2021) Adult Lesser Cuckoo Cuculus poliocephalus killing Japanese Bush Warbler Cettia diphone nestlings. Ornithological Science 20: 247-252",
+   "url": "https://doi.org/10.2326/osj.20.247",
+   "licence": "(c) Ornithological Society of Japan - facts only (title)",
+   "used_for": "lesser cuckoo as a brood parasite/predator of uguisu nests"
+  },
+  {
+   "title": "Temminck, C. J. & Schlegel, H. (1844-1850) Fauna Japonica, Aves, text and pl. XIX 'Salicaria cantans'",
+   "url": "https://archive.org/details/faunajaponicasi4sieb",
+   "licence": "Public domain",
+   "used_for": "measurements (about six inches long, wing 2.5 in), plumage (olive-brown, warmer rump, pale eyebrow with dark stripe below, greyish-white underside), variation among about twenty specimens"
+  },
+  {
+   "title": "IOC World Bird List v15.2 (Gill, Rasmussen & Donsker, eds.)",
+   "url": "https://www.worldbirdnames.org/new/ioc-lists/master-list-2/",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy: order Passeriformes, family Cettiidae, Horornis diphone (Kittlitz, 1830), English name Japanese Bush Warbler; Manchurian Bush Warbler treated separately"
+  },
+  {
+   "title": "Horornis diphone - GBIF Backbone Taxonomy",
+   "url": "https://www.gbif.org/species/8351644",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "authority (Kittlitz, 1830)"
+  },
+  {
+   "title": "Xeno-canto recordings listed in sources.json (own measurements)",
+   "url": "https://xeno-canto.org/species/Horornis-diphone",
+   "licence": "recordings CC BY-NC-SA; measurements are our own",
+   "used_for": "opening whistle 0.8-2.2 kHz by region, explosive ending to ~3.5-4 kHz, song energy ~1.7-3.7 kHz, winter calls broadband to 6-7 kHz"
+  }
+ ]
+}

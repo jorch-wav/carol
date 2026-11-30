@@ -1,0 +1,86 @@
+{
+ "id": "canary",
+ "common_name": "Atlantic canary",
+ "scientific_name": "Serinus canaria",
+ "family": "Fringillidae (finches)",
+ "range": "Canary Islands, Madeira and the Azores; introduced to Midway Atoll",
+ "overview": "The wild ancestor of the cage-bird canary is a small, streaky finch of the Atlantic islands, about 10-12 cm long and 15 g. Wild males are not canary-yellow but yellow-green: a yellowish face, forehead and breast, grey-green upperparts streaked with dark brown, a dull yellow rump and a whitish lower belly; females are duller and greyer. It is common in gardens, orchards, vineyards and pine woods on the Canary Islands, Madeira and the Azores, and is a symbol of the Canary Islands. Its song is a long, silvery, twittering run of trills and phrases. Tamed island birds were carried to Europe from the 1500s, and the domestic canary later became one of the main subjects of birdsong research, including the first physical model of how a songbird makes its song.",
+ "deep_dive": {
+  "habitat": "Semi-open country with scattered small trees: orchards, copses, vineyards, gardens and parks (it nests even in town gardens, such as those of Funchal), the edges of laurel forest and the Canary Island pine woods, and dry scrub. From sea level to about 760 m on Madeira, 1,100 m in the Azores and over 1,500 m on the Canaries.",
+  "range": "Endemic to Macaronesia: the Canary Islands (common on Tenerife, La Gomera, La Palma and El Hierro, local on Gran Canaria, rare on Lanzarote and Fuerteventura), Madeira (including Porto Santo and the Desertas) and all the Azores. Roughly 80,000-90,000 pairs in the Canaries, 30,000-60,000 in the Azores and 4,000-5,000 on Madeira. Introduced to Midway Atoll in 1911, where it persists; a Bermuda population died out by the 1960s. All recordings used here are wild birds from Tenerife, Gran Canaria, Madeira and the Azores.",
+  "behaviour": "Gregarious: it feeds in flocks on the ground or in low plants, mostly on small seeds of weeds, grasses and figs, plus other plant material and small insects, and in the Azores it was once a pest of flax crops. Pairs often nest close together, each defending a small territory. The female builds a neat cup of plant down, grass and moss, usually 3-4 m up in a small tree, and lays 3-5 pale blue-green, spotted eggs, incubating them alone for 13-14 days while the male sings nearby; the young leave the nest after about 15-17 days, and pairs raise 2-3 (Bolle said up to 4) broods a year. Its flight is bounding, like a linnet's.",
+  "voice": "The male's song is a long, rapid, silvery twitter built from phrases: each phrase repeats one syllable many times as a trill, then the bird switches to another, much like the domestic canary's song and like the songs of its close relatives the European serin and citril finch. Bolle (via Dresser) found the wild bird's song similar in character to the cage bird's but less rich. Calls include short contact and flight notes, an alarm call and the young birds' begging. Studies of domestic canaries show that the song is sung mostly by the left side of the syrinx, with some syllables on the right or both (Hartley & Suthers 1990), that each syllable is separated by a 'mini-breath', and that females prefer fast, wide-band 'sexy' syllables made by switching between the low-pitched left and the high-pitched right side (Suthers et al. 2012). In our wild recordings the song sits mostly at about 2-6 kHz, loudest near 4-5 kHz; begging calls are arched harmonic notes with a fundamental near 2.2 kHz, and flight/display calls run from about 1.5 kHz up.",
+  "anatomy": "A songbird (order Passeriformes) with the two-sided songbird syrinx, one sound source at the top of each bronchus. In canaries the left side mostly makes the lower notes and the right side the higher ones, and the bird breathes in briefly between syllables (mini-breaths, Hartley & Suthers 1989). Its short, conical, fleshy-brown finch bill cracks small seeds. The wild bird is about 10% larger and less contrasted than the European serin, with shorter wings. Dresser's adult male from Orotava, Tenerife, measured about 5 in (13 cm) long with a 2.9 in (7.4 cm) wing. Juveniles are brown and streaked."
+ },
+ "tags": {
+  "features": [
+   "wild ancestor of the cage canary",
+   "trilled song phrases",
+   "model bird of birdsong physics",
+   "two-sided singer",
+   "island endemic"
+  ],
+  "region": [
+   "Canary Islands",
+   "Madeira",
+   "Azores",
+   "Macaronesia"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "Atlantic canary - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Atlantic_canary",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "names, taxonomy (Fringilla canaria Linnaeus 1758; Serinus Koch 1816; monotypic; closest relative the European serin), size (10-12 cm, ~15 g), plumage of male, female and juvenile, song likened to serin and citril finch, distribution by island, population estimates, habitat and altitudes, introductions (Midway, Bermuda), nesting, clutch, incubation, fledging, broods, diet"
+  },
+  {
+   "title": "Dresser, H. E. (1871-1881) A History of the Birds of Europe, vol. III, Canary (Serinus canarius), text and pl. 172",
+   "url": "https://archive.org/details/historyofbirdsof13dres",
+   "licence": "Public domain",
+   "used_for": "adult male measurements (Orotava, Tenerife), plumage description, Bolle's notes on habitat, nesting in gardens, clutch of 5, incubation by the female, 3-4 broods, wild song similar to but less rich than the domestic bird's, linnet-like flight; Godman on flocks and flax damage in the Azores"
+  },
+  {
+   "title": "Hartley, R. S. & Suthers, R. A. (1990) Lateralization of syringeal function during song production in the canary. J. Neurobiol. 21: 1236-1248",
+   "url": "https://doi.org/10.1002/neu.480210808",
+   "licence": "(c) Wiley - facts from the abstract, paraphrased",
+   "used_for": "two sound sources; most syllables sung by the left side, some by the right or both"
+  },
+  {
+   "title": "Hartley, R. S. & Suthers, R. A. (1989) Airflow and pressure during canary song: direct evidence for mini-breaths. J. Comp. Physiol. A 165: 15-26",
+   "url": "https://doi.org/10.1007/BF00613795",
+   "licence": "(c) Springer - facts only (title)",
+   "used_for": "mini-breaths between syllables"
+  },
+  {
+   "title": "Suthers, R. A., Vallet, E. & Kreutzer, M. (2012) Bilateral coordination and the motor basis of female preference for sexual signals in canary song. J. Exp. Biol. 215: 2950-2959",
+   "url": "https://doi.org/10.1242/jeb.071944",
+   "licence": "(c) The Company of Biologists - facts from the abstract, paraphrased",
+   "used_for": "'sexy' A-syllables: fast, wide-band, two notes on opposite sides; left side low, right side high; mini-breaths and pulsatile expiration"
+  },
+  {
+   "title": "Gardner, T., Cecchi, G., Magnasco, M., Laje, R. & Mindlin, G. B. (2001) Simple motor gestures for birdsongs. Phys. Rev. Lett. 87: 208101",
+   "url": "https://doi.org/10.1103/PhysRevLett.87.208101",
+   "licence": "(c) American Physical Society - facts from the abstract",
+   "used_for": "physical model of the syrinx reproducing canary song from simple, smooth driving gestures"
+  },
+  {
+   "title": "IOC World Bird List v15.2 (Gill, Rasmussen & Donsker, eds.)",
+   "url": "https://www.worldbirdnames.org/new/ioc-lists/master-list-2/",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy: order Passeriformes, family Fringillidae, Serinus canaria (Linnaeus, 1758), English name Atlantic Canary"
+  },
+  {
+   "title": "Serinus canaria - GBIF Backbone Taxonomy",
+   "url": "https://www.gbif.org/species/2494303",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "authority (Linnaeus, 1758)"
+  },
+  {
+   "title": "Xeno-canto recordings listed in sources.json (own measurements)",
+   "url": "https://xeno-canto.org/species/Serinus-canaria",
+   "licence": "recordings CC BY-NC-SA; measurements are our own",
+   "used_for": "song energy about 2-6 kHz, loudest near 4-5 kHz; begging-call fundamental near 2.2 kHz; flight calls from about 1.5 kHz"
+  }
+ ]
+}

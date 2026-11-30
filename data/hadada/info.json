@@ -1,0 +1,57 @@
+{
+ "id": "hadada",
+ "common_name": "Hadada Ibis",
+ "scientific_name": "Bostrychia hagedash",
+ "family": "Threskiornithidae (Ibises and spoonbills)",
+ "range": "Africa south of the Sahara, from Senegal and Ethiopia to the Cape",
+ "overview": "The hadada (or hadeda) ibis is a big, olive-grey-brown ibis, about 76 cm long, named after its call: an extremely loud 'haa-haa-haa-de-dah' given as birds fly out from their roost trees at dawn and back at dusk. It has stout dark legs, a long down-curved bill and a thin pale 'moustache' stripe across the cheek, and its wing coverts shine green or purple in the light. Once a bird of riverside woodland, it has spread with planted trees and irrigation and is now a familiar, noisy neighbour in parks, gardens and golf courses across much of Africa, especially South Africa.",
+ "deep_dive": {
+  "habitat": "Open grassland, savanna and wetland edges with trees for roosting and nesting, and increasingly towns: lawns, school fields, parks, golf courses and large gardens. It needs moist, soft soil to probe for food, but is less tied to water than most ibises.",
+  "range": "Widespread in Africa south of the Sahara, from Senegal and Gambia east to Sudan, Ethiopia and Somalia and south to the Cape. In southern Africa its range grew about two and a half times during the 20th century as trees were planted in once treeless country. It is resident, with some nomadic moves during droughts. Three subspecies: pale, short-billed hagedash south of the Zambezi, larger nilotica in the east and darker, glossier brevirostris in the west.",
+  "behaviour": "Groups roost in trees and fly out in the morning and back in the evening with great regularity, calling loudly. It probes lawns and soft ground with its long bill for earthworms, beetle and moth larvae, insects, millipedes, spiders, snails and small lizards, finding hidden prey with sensory pits near the bill tip, which makes it welcome on bowling and golf greens. Pairs are monogamous and nest alone, not in colonies: a twig platform in a tree fork holds 3-4 eggs, incubated by both parents for about 26 days; the young fledge at about 33 days. Urban birds judge where people are looking before deciding to flee.",
+  "voice": "Very loud. The flight call is the famous 'haa-haa-haa-de-dah', often from several birds at once; a single drawn-out 'haaa' is given from the roost, and a low growl as a contact call while feeding. In our recordings the calls are braying harmonic stacks with a low fundamental (about 300-500 Hz) and many overtones, strongest near 1.4-1.6 kHz and reaching 4-5 kHz.",
+  "anatomy": "A non-songbird (order Pelecaniformes), so it has a tracheobronchial syrinx with a vibrating membrane on each side and few syrinx muscles. No ibis syrinx study was found, and whether hadadas call with the bill open is not described. The bill is long, decurved and grey-black, with a red ridge on the base of the upper mandible in the breeding season; the toes also flush red then. The wing coverts get their sheen from microstructures in the feathers."
+ },
+ "tags": {
+  "features": [
+   "loud flight call",
+   "dawn and dusk caller",
+   "urban adapter",
+   "probing bill",
+   "iridescent wings"
+  ],
+  "region": [
+   "Africa",
+   "Sub-Saharan Africa",
+   "South Africa",
+   "East Africa",
+   "West Africa"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "Hadada ibis - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hadada_ibis",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "name, size, plumage, breeding colours, subspecies, range and its 20th-century expansion, habitat, diet, sensory bill pits, roosting, breeding, voice (haa-haa-de-dah, roost 'haaa', foraging growl), gaze sensitivity, status"
+  },
+  {
+   "title": "Horsbrugh, B. (1912) The Game-Birds & Water-Fowl of South Africa. London: Witherby & Co. (Internet Archive cu31924001576226)",
+   "url": "https://archive.org/details/cu31924001576226/page/n301/mode/1up",
+   "licence": "public domain - facts only",
+   "used_for": "plate and synonymy (Tantalus hagedash Latham 1790, Hagedashia hagedash)"
+  },
+  {
+   "title": "IOC World Bird List v15.1 (Gill, Donsker & Rasmussen, eds) - Ibises, spoonbills, herons, Hamerkop, Shoebill, pelicans",
+   "url": "https://www.worldbirdnames.org/new/bow/pelicans/",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy (Threskiornithidae; Bostrychia hagedash (Latham, 1790)), range 'AF: widespread'"
+  },
+  {
+   "title": "Riede, T., Eliason, C. M., Miller, E. H., Goller, F. & Clarke, J. A. (2016) Coos, booms, and hoots: the evolution of closed-mouth vocal behavior in birds. Evolution 70: 1734-1746. doi:10.1111/evo.12988",
+   "url": "https://doi.org/10.1111/evo.12988",
+   "licence": "facts only",
+   "used_for": "closed-mouth calls are near-pure tones (contrast with the hadada's harmonic-rich brays)"
+  }
+ ]
+}

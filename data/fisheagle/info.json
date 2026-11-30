@@ -1,0 +1,57 @@
+{
+ "id": "fisheagle",
+ "common_name": "African Fish Eagle",
+ "scientific_name": "Icthyophaga vocifer",
+ "family": "Accipitridae (Hawks and eagles)",
+ "range": "Africa south of the Sahara, wherever there is open fresh water or an estuary",
+ "overview": "The African fish eagle is a big sea eagle, 63-75 cm long with a wingspan of about 2-2.4 m, and its ringing 'weee-ah, hyo-hyo-hyo' carried over lakes and rivers is, for many people, the sound of Africa itself. Adults are unmistakable: snow-white head, breast and tail, chestnut belly and shoulders, black wings and a bare yellow face; females are clearly larger than males. It is the national bird of Malawi, Namibia, Zambia and Zimbabwe and appears on the flags or arms of Zimbabwe, Zambia, Malawi, Namibia and South Sudan. The French explorer Levaillant named it 'le Vocifer', the loud one, for its calling, which survives in its scientific name.",
+ "deep_dive": {
+  "habitat": "Any large open water with fish and good perches: lakes, reservoirs and dams, large rivers, swamps and marshes, and coastal lagoons and river mouths, from rainforest to the edges of the Namib desert. It is absent from dry country without surface water.",
+  "range": "Most of Africa south of the Sahara, from Senegal to Ethiopia and south to the Cape, with strongholds such as Lake Victoria, the Rift Valley lakes, Lake Malawi, the Okavango Delta and the Orange River. Resident; young birds wander. Its closest relative is the Madagascar fish eagle. The IOC list (from v13.2) places both in the genus Icthyophaga rather than Haliaeetus, following a genetic study (Mindell et al. 2018).",
+  "behaviour": "Hunts mainly from a perch, swooping down to snatch fish of about 0.2-1 kg from near the surface with its talons, which have rough spiny soles (spicules) for gripping; a fish too heavy to lift may be paddled ashore with the wings. It also takes waterbirds, including flamingos, plus small reptiles, frogs and carrion, and often steals prey from herons, storks, pelicans and ospreys. Pairs probably mate for life and keep two or more big stick nests in tall trees, reusing them until they reach 2 m across. One to three eggs are incubated for 42-45 days, mostly by the female; chicks fledge at 70-75 days.",
+  "voice": "The famous call is a loud, ringing 'weee-ah, hyo-hyo-hyo' (also written 'heee-ah, heeah-heea'), given perched or in flight; pairs often call together, the male's voice shriller than the female's. In our recordings each call starts with a long note and runs into quick arched yelps, with a fundamental of about 1-1.7 kHz and clear overtones at two and three times that. Young birds beg with thinner, higher notes (about 2.5-3.7 kHz).",
+  "anatomy": "A non-songbird (order Accipitriformes): like other raptors it has a tracheobronchial syrinx with a vibrating membrane on each side and few syrinx muscles. No fish-eagle syrinx study was found. The hooked bill is dark with a yellow cere; the face is bare yellow skin and the eyes dark brown. The toes carry spicules for holding slippery fish."
+ },
+ "tags": {
+  "features": [
+   "ringing duet",
+   "national bird (Malawi, Namibia, Zambia, Zimbabwe)",
+   "fish hunter",
+   "kleptoparasite",
+   "open-mouth caller"
+  ],
+  "region": [
+   "Africa",
+   "Sub-Saharan Africa",
+   "East Africa",
+   "Southern Africa",
+   "West Africa"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "African fish eagle - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/African_fish_eagle",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "size, sexual size difference, plumage, voice ('weee-ah, hyo-hyo', male shriller), range and habitat, diet, spicules, kleptoparasitism, breeding, national bird and heraldry, Levaillant's name, relationship to the Madagascar fish eagle"
+  },
+  {
+   "title": "Levaillant, F. (1799) Histoire naturelle des oiseaux d'Afrique, vol. I, 'Le Vocifer, No. 4' (Internet Archive histoirenaturell01leva)",
+   "url": "https://archive.org/details/histoirenaturell01leva",
+   "licence": "public domain - facts only",
+   "used_for": "origin of the name 'Vocifer' (from the bird's loud cries); plate"
+  },
+  {
+   "title": "IOC World Bird List v15.1 (Gill, Donsker & Rasmussen, eds) - Hoatzin, New World vultures, Secretarybird, raptors",
+   "url": "https://www.worldbirdnames.org/new/bow/raptors/",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy (Accipitridae; Icthyophaga vocifer (Daudin, 1800); moved from Haliaeetus in v13.2 after Mindell et al. 2018)"
+  },
+  {
+   "title": "Syrinx (bird anatomy) - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Syrinx_(bird_anatomy)",
+   "licence": "CC BY-SA 4.0 (paraphrased)",
+   "used_for": "tracheobronchial syrinx of non-songbirds"
+  }
+ ]
+}

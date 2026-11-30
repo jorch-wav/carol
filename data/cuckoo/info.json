@@ -1,0 +1,69 @@
+{
+ "id": "cuckoo",
+ "common_name": "Common Cuckoo",
+ "scientific_name": "Cuculus canorus",
+ "family": "Cuculidae (cuckoos)",
+ "overview": "The common cuckoo is the bird that gave the whole cuckoo family, and the cuckoo clock, its name: the male's two-note 'cuck-oo' is one of the best-known bird sounds in the world, and in Europe its first call is a traditional sign of spring. It is a slim, long-tailed, long-winged bird, blue-grey above with a barred white belly, so like a sparrowhawk in shape and pattern that small birds treat it as one. Some females, and many young birds, are a rusty 'hepatic' colour instead. The cuckoo is a brood parasite: the female lays each egg in another bird's nest, and the newly hatched cuckoo chick heaves the host's eggs and chicks out over the rim. The female has a completely different call, a loud, liquid bubbling trill.",
+ "deep_dive": {
+  "habitat": "Almost any open or semi-open country with enough host nests and hairy caterpillars: reedbeds, marshes, moorland, heath, farmland with hedges, open woodland and forest edges, from sea level to the tree line. Males call from exposed perches such as treetops, posts and wires.",
+  "range": "A summer visitor that breeds across almost all of Europe and Asia, from Ireland, Portugal and North Africa to Kamchatka and Japan, north to the Arctic tree line. It winters in Africa south of the Sahara. Four subspecies are recognised. Birds arrive in Europe in April and many adults leave again by July, the young following in August and September. In England numbers fell by about two-thirds between 1995 and 2015, while in Scotland they rose.",
+  "behaviour": "Feeds mainly on large insects, especially the hairy caterpillars that most birds avoid. A female watches potential hosts from a perch, then slips in to lay one egg in seconds, often removing a host egg. More than 100 host species are known; each female specialises on one host (her 'gens'), such as reed warblers, meadow pipits, dunnocks or redstarts, and her eggs often mimic that host's eggs in colour and pattern. The chick hatches after 11-13 days, evicts the host's eggs and young, and makes a rapid begging call that sounds like a whole brood of host chicks, which persuades its foster parents to bring enough food (Davies et al. 1998). Adults never see their parents; young cuckoos migrate to Africa alone, weeks after the adults.",
+  "voice": "The male's song is the familiar 'cuck-oo': two soft, hooting notes, the first higher than the second, repeated about once a second in runs of 10-20 with short rests. In our recordings the first note sits at about 600-680 Hz and the second at about 500-550 Hz, nearly pure tones with weak harmonics; the interval is close to a minor or major third and is said to widen as the season goes on. Excited males stutter ('cuck-cuck-oo') or add a third note, and give a gruff, laughing 'gowk' or 'wah-wah-wah' near females. The female's call is quite different: a fast, bubbling or chuckling trill of 'pupupupu' notes lasting about 2 seconds, with a fundamental at about 1.2-2.2 kHz and strong harmonics, often given in flight. Males respond strongly to it, so the two calls are often heard together.",
+  "anatomy": "Not a songbird: cuckoos (order Cuculiformes) have a simpler syrinx where the windpipe meets the bronchi, with few muscles. A recent study filmed calling males and found that the common cuckoo gives the first 'cuck' with the beak slightly open and the second 'oo' with the beak closed, its throat visibly swelling while it calls (Meshcheryagina & Opaev 2021). A broad survey of closed-mouth calling, however, coded the common cuckoo as an open-mouth caller (Riede et al. 2016). The bill is short and slightly down-curved, with a yellow base and gape; the feet are zygodactyl, two toes forward and two back."
+ },
+ "tags": {
+  "features": [
+   "two-note 'cuck-oo'",
+   "female bubbling call",
+   "brood parasite",
+   "hawk mimic",
+   "long-distance migrant"
+  ],
+  "region": [
+   "Europe",
+   "North Africa",
+   "Western Asia",
+   "East Asia",
+   "winters in Africa"
+  ]
+ },
+ "range": "Breeds across Europe and Asia from Ireland and North Africa to Japan; winters in Africa (and some in southern Asia)",
+ "facts_sources": [
+  {
+   "title": "Common cuckoo - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Common_cuckoo",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "description, rufous morph, hawk mimicry, subspecies, range and migration timing, UK trends, diet, brood parasitism, gentes and egg mimicry, chick eviction, song pattern and widening interval, female bubbling call, name origin, folklore"
+  },
+  {
+   "title": "Cuckoo - RSPB bird guide",
+   "url": "https://www.rspb.org.uk/birds-and-wildlife/cuckoo",
+   "licence": "(c) RSPB - facts only, paraphrased",
+   "used_for": "identification, habitats, hosts, early departure of adults"
+  },
+  {
+   "title": "Meshcheryagina, S. G. & Opaev, A. (2021) Previously unknown behavior in parasitic cuckoo females: male-like vocalization during migratory activity. Avian Research 12: 10. doi:10.1186/s40657-021-00246-9",
+   "url": "https://doi.org/10.1186/s40657-021-00246-9",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "common cuckoo male: first note with the beak open, second with the beak closed; throat enlarges while calling; closed-mouth calling favours low frequencies"
+  },
+  {
+   "title": "Riede, T., Eliason, C. M., Miller, E. H., Goller, F. & Clarke, J. A. (2016) Coos, booms, and hoots: the evolution of closed-mouth vocal behavior in birds. Evolution 70: 1734-1746. doi:10.1111/evo.12988",
+   "url": "https://doi.org/10.1111/evo.12988",
+   "licence": "facts only",
+   "used_for": "survey Table S3 codes Cuculus canorus as open-mouth only (body mass 117 g); closed-mouth calling is mostly found in large birds"
+  },
+  {
+   "title": "Davies, N. B., Kilner, R. M. & Noble, D. G. (1998) Nestling cuckoos, Cuculus canorus, exploit hosts with begging calls that mimic a brood. Proceedings of the Royal Society B 265: 673-678. doi:10.1098/rspb.1998.0346",
+   "url": "https://doi.org/10.1098/rspb.1998.0346",
+   "licence": "facts only",
+   "used_for": "chick's begging call mimics a whole brood of host chicks"
+  },
+  {
+   "title": "IOC World Bird List - Common Cuckoo (World Bird Names)",
+   "url": "https://www.worldbirdnames.com/bird/common-cuckoo",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy (Cuculidae; Cuculus canorus Linnaeus, 1758)"
+  }
+ ]
+}

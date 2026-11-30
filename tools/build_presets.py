@@ -17,21 +17,29 @@ COLLECTIONS = {
     'Palearctic': ['robin', 'pigeon'],
     'Nearctic': ['cardinal'],
     'Neotropics': ['quetzal'],
+    'Afrotropics': [],
 }
 COLLECTION_INFO = {
     'Australasia': {'region': 'Australia, New Guinea, New Zealand', 'about': 'Birds of Australia and its neighbours, from the garden to the bush. Plates by John Gould, The Birds of Australia.'},
     'Palearctic': {'region': 'Europe, North Africa, North Asia', 'about': 'Native to Europe, North Africa and northern Asia (the rock dove now lives wild in cities worldwide). Plates by John Gould, The Birds of Great Britain.'},
     'Nearctic': {'region': 'North America', 'about': 'Native to North America. Plate by John James Audubon, The Birds of America.'},
+    'Afrotropics': {'region': 'Africa south of the Sahara', 'about': 'Native to Africa south of the Sahara.'},
     'Neotropics': {'region': 'Central and South America', 'about': 'Native to Central and South America. Plate by John Gould, A Monograph of the Trogonidae.'},
 }
 # IOC sequence (approximate, for the orders and families Carol has; unknown ones sort last, by name)
 ORDER_SEQ = ['Struthioniformes', 'Casuariiformes', 'Galliformes', 'Anseriformes', 'Caprimulgiformes', 'Podargiformes', 'Apodiformes',
-             'Cuculiformes', 'Columbiformes', 'Gruiformes', 'Charadriiformes', 'Accipitriformes', 'Strigiformes', 'Trogoniformes',
+             'Cuculiformes', 'Columbiformes', 'Gruiformes', 'Charadriiformes', 'Gaviiformes', 'Pelecaniformes', 'Accipitriformes', 'Strigiformes', 'Trogoniformes',
              'Bucerotiformes', 'Coraciiformes', 'Piciformes', 'Falconiformes', 'Psittaciformes', 'Passeriformes']
-FAMILY_SEQ = ['Podargidae', 'Columbidae', 'Burhinidae', 'Strigidae', 'Trogonidae', 'Alcedinidae', 'Cacatuidae', 'Psittaculidae',
+FAMILY_SEQ = ['Podargidae', 'Cuculidae', 'Columbidae', 'Burhinidae', 'Laridae', 'Gaviidae', 'Threskiornithidae', 'Accipitridae',
+              'Strigidae', 'Trogonidae', 'Alcedinidae', 'Cacatuidae', 'Psittacidae', 'Psittaculidae', 'Cotingidae', 'Tyrannidae',
               'Menuridae', 'Maluridae', 'Meliphagidae', 'Psophodidae', 'Pachycephalidae', 'Colluricinclidae', 'Artamidae',
-              'Rhipiduridae', 'Corvidae', 'Petroicidae', 'Muscicapidae', 'Cardinalidae']
-FAMILY_NAMES = {'Podargidae': 'Frogmouths', 'Columbidae': 'Pigeons and doves', 'Burhinidae': 'Stone-curlews', 'Strigidae': 'Owls',
+              'Rhipiduridae', 'Corvidae', 'Petroicidae', 'Cettiidae', 'Mimidae', 'Turdidae', 'Muscicapidae', 'Estrildidae',
+              'Fringillidae', 'Icteridae', 'Cardinalidae']
+FAMILY_NAMES = {'Psittacidae': 'New World and African parrots', 'Tyrannidae': 'Tyrant flycatchers',
+                'Icteridae': 'New World blackbirds and grackles', 'Cuculidae': 'Cuckoos', 'Laridae': 'Gulls and terns', 'Gaviidae': 'Loons', 'Threskiornithidae': 'Ibises and spoonbills',
+                'Accipitridae': 'Hawks and eagles', 'Cotingidae': 'Cotingas', 'Cettiidae': 'Bush warblers', 'Mimidae': 'Mockingbirds and thrashers',
+                'Turdidae': 'Thrushes', 'Estrildidae': 'Waxbills and grass finches', 'Fringillidae': 'Finches',
+                'Podargidae': 'Frogmouths', 'Columbidae': 'Pigeons and doves', 'Burhinidae': 'Stone-curlews', 'Strigidae': 'Owls',
                 'Trogonidae': 'Trogons and quetzals', 'Alcedinidae': 'Kingfishers', 'Cacatuidae': 'Cockatoos', 'Psittaculidae': 'Old World parrots',
                 'Menuridae': 'Lyrebirds', 'Maluridae': 'Fairywrens', 'Meliphagidae': 'Honeyeaters', 'Psophodidae': 'Whipbirds',
                 'Pachycephalidae': 'Whistlers and shrike-thrushes', 'Colluricinclidae': 'Shrike-thrushes', 'Artamidae': 'Butcherbirds, magpies, currawongs and woodswallows',
@@ -510,7 +518,8 @@ ENDEMIC = {'currawong', 'greenrosella', 'duskyrobin', 'yellowwattlebird', 'tui'}
 AREA_NAMES = {'TAS': 'Tasmania', 'VIC': 'Victoria', 'NSW': 'NSW & ACT', 'QLD': 'Queensland', 'SA': 'South Australia',
               'WA': 'Western Australia', 'NT': 'Northern Territory', 'NZ': 'New Zealand', 'NG': 'New Guinea',
               'EU': 'Europe', 'NAF': 'North Africa', 'WAS': 'Western Asia', 'US': 'USA', 'CA': 'Canada', 'MX': 'Mexico',
-              'CAM': 'Central America', 'HI': 'Hawaii', 'WORLD': 'cities worldwide'}
+              'CAM': 'Central America', 'HI': 'Hawaii', 'SAM': 'South America', 'EAS': 'East Asia', 'AFR': 'Africa',
+              'MAC': 'Canary Islands, Madeira, Azores', 'WORLD': 'cities worldwide'}
 AUS = ['QLD', 'NSW', 'VIC', 'TAS', 'SA', 'WA', 'NT']
 
 
@@ -526,6 +535,47 @@ RANGE_TEXT = {
     'blackcockatoo': 'South-eastern Australia: central Queensland to south-east South Australia, Tasmania',
     'helmeted': 'South-eastern Australia (the helmeted form only at Yellingbo, Victoria)',
 }
+
+
+# Birds added from 2026-11-30 on keep their entries in tools/birds/<id>_presets.py (they append to COLLECTIONS and
+# update CALL_TYPES, LOOKS, TAXONOMY, SCIENCE_BIRD, MODEL_NOTES, AREAS, ...), so several can be added at once.
+import glob as _glob  # noqa: E402
+for _f in sorted(_glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'birds', '*_presets.py'))):
+    exec(open(_f).read())
+BIRDS = [b for bs in COLLECTIONS.values() for b in bs]
+COLL_OF = {b: c for c, bs in COLLECTIONS.items() for b in bs}
+
+
+# Browsing by sound (the bird menu's SOUND view): what each bird mostly sounds like; a bird can be in several groups.
+# whistle = whistles & flutes, warble = warbles & trills, bell = bells & rings, coo = coos & hoots, wail = wails & cries,
+# scream = screams & squawks, chatter = laughs, chatter & chirps, mimic = mimics
+SOUND = {
+    'frogmouth': ['coo'], 'curlew': ['wail'], 'boobook': ['coo'], 'kookaburra': ['chatter'], 'cockatoo': ['scream'],
+    'gangang': ['scream'], 'galah': ['scream'], 'blackcockatoo': ['wail', 'scream'], 'budgie': ['warble', 'chatter'],
+    'greenrosella': ['whistle', 'chatter'], 'rosella': ['whistle', 'chatter'], 'lorikeet': ['scream', 'chatter'],
+    'lyrebird': ['mimic', 'warble', 'whistle'], 'fairywren': ['warble'], 'wattlebird': ['chatter', 'scream'],
+    'yellowwattlebird': ['scream'], 'helmeted': ['chatter', 'whistle'], 'bellminer': ['bell'], 'tui': ['bell', 'warble', 'mimic'],
+    'whipbird': ['whistle'], 'shrikethrush': ['whistle'], 'whistler': ['whistle'], 'butcherbird': ['whistle'],
+    'magpie': ['warble', 'whistle'], 'currawong': ['bell', 'wail'], 'wagtail': ['warble', 'chatter'], 'raven': ['wail'],
+    'duskyrobin': ['whistle'], 'zebrafinch': ['chatter'], 'cuckoo': ['coo'], 'pigeon': ['coo'], 'gull': ['chatter', 'wail'],
+    'tawnyowl': ['coo'], 'blackbird': ['whistle', 'warble'], 'robin': ['warble'], 'nightingale': ['warble', 'whistle'],
+    'canary': ['warble'], 'loon': ['wail'], 'hawk': ['scream'], 'woodthrush': ['whistle', 'bell'], 'cardinal': ['whistle'],
+    'quetzal': ['whistle', 'chatter'], 'piha': ['whistle'], 'uguisu': ['whistle'], 'mockingbird': ['mimic', 'warble'],
+    'hadada': ['chatter', 'wail'], 'fisheagle': ['wail'],
+    'zanate': ['whistle', 'chatter', 'scream'], 'housefinch': ['warble'], 'incadove': ['coo'], 'rbrobin': ['warble', 'whistle'],
+    'thrasher': ['whistle', 'warble'], 'monkparakeet': ['scream', 'chatter'], 'kingbird': ['scream', 'chatter'], 'wwdove': ['coo'],
+}
+# A first tap that always impresses: the menu's "Famous voices" group
+FAMOUS = ['nightingale', 'lyrebird', 'kookaburra', 'loon', 'cuckoo', 'tui', 'woodthrush', 'piha', 'magpie', 'mockingbird', 'tawnyowl', 'zanate']
+SUBOSCINE = {'Cotingidae', 'Tyrannidae'}   # perching birds with a simpler syrinx and inborn songs
+
+
+def voice_group(bid, t, body):
+    """How the bird makes its sound (the menu's VOICE view)."""
+    if body == 'dove': return 'closed'
+    if body == 'parrot': return 'tongue'
+    if body == 'songbird': return 'simple' if t.get('family') in SUBOSCINE else 'twovoice'
+    return 'open'
 
 
 def range_line(bid):
@@ -628,7 +678,7 @@ def build(bid):
             'body': preset['body'], 'tags': preset['tags'], 'collection': preset['collection'],
             'family_name': FAMILY_NAMES.get(t.get('family'), t.get('family')), 'tax': list(tax_key(t))[:2],
             'image': preset['image'], 'image_caption': caption, 'match': fit['match']['total'],
-            'areas': AREAS.get(bid, []), 'introduced': INTRODUCED.get(bid, []), 'endemic': bid in ENDEMIC, 'range': range_line(bid),
+            'areas': AREAS.get(bid, []), 'introduced': INTRODUCED.get(bid, []), 'endemic': bid in ENDEMIC, 'range': range_line(bid), 'voice': voice_group(bid, t, preset.get('body')), 'sound': SOUND.get(bid, []), 'famous': bid in FAMOUS,
             'plates': [{'image': p['image'], 'caption': p['caption'], 'artist': p['artist'], 'year': p['year']} for p in plates]}
 
 
@@ -644,7 +694,7 @@ def main():
     coll_rank = {c: i for i, c in enumerate(COLLECTIONS)}
     birds = sorted((v for v in old.values() if v['id'] in COLL_OF),
                    key=lambda b: (coll_rank[b['collection']], tax_key(TAXONOMY.get(b['id'], {}))))
-    colls = [dict(name=c, count=sum(1 for b in birds if b['collection'] == c), cover=bs[0], **COLLECTION_INFO.get(c, {}))
+    colls = [dict(name=c, count=sum(1 for b in birds if b['collection'] == c), cover=next(b['id'] for b in birds if b['collection'] == c), **COLLECTION_INFO.get(c, {}))
              for c, bs in COLLECTIONS.items() if any(b['collection'] == c for b in birds)]
     json.dump({'collections': colls, 'birds': birds, 'area_names': AREA_NAMES}, open(idx_path, 'w'), indent=1)
 

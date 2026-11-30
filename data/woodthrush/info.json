@@ -1,0 +1,84 @@
+{
+ "id": "woodthrush",
+ "common_name": "Wood thrush",
+ "scientific_name": "Hylocichla mustelina",
+ "family": "Turdidae (thrushes)",
+ "overview": "The wood thrush is a plump, medium-sized thrush of the eastern North American forest: warm cinnamon-brown on the crown and nape, duller olive-brown on the back, wings and tail, and white below with bold, round dark spots on the breast and flanks. A white eye-ring and pink legs complete it; males and females look alike. It is the only species in its genus. Its song is often called the most beautiful in North America: a soft 'bup-bup', a ringing flute-like phrase written 'ee-oh-lay', then a ventriloquial trill in which the male sings two notes at once, a one-bird duet. It is the official bird of the District of Columbia.",
+ "deep_dive": {
+  "habitat": "Breeds in mature deciduous and mixed forest, especially moist upland woods with tall trees (often over 16 m), a fairly open forest floor with leaf litter, damp soil and a moderately dense shrub layer, often near running water. It can nest in woodlots as small as about 0.4 ha, but small fragments bring more nest predators and brown-headed cowbird parasitism. In winter it lives in lowland tropical forest, preferring wetter areas.",
+  "range": "Breeds across eastern North America, from south-eastern Canada (Manitoba, Ontario, Nova Scotia) south to northern Florida and west to the Missouri River and the eastern Great Plains. A night-time migrant, it winters from southern Mexico to Panama, mostly in Atlantic and Pacific lowlands. No subspecies are recognised. All recordings used here come from the breeding range in the USA and Canada.",
+  "behaviour": "Mostly solitary. Forages on the forest floor, flipping leaves with its bill for soil invertebrates and larvae, and turns to lipid-rich fruit after breeding and before migration. Pairs are monogamous for the season; the female builds a cup of dead leaves, grass and mud in a fork of a shrub or sapling and lays 2-4 pale blue eggs, incubating them for about 13 days; chicks fledge after 12-15 days, and about half of all pairs raise two broods. Males sing most intensely just before sunrise and again at dusk, from high perches early in the season. When a nest is threatened, adults flick wings and tail, raise the crown and may dive at the intruder. The species has declined by about half since 1966, a symbol of the decline of eastern forest songbirds.",
+  "voice": "Only the male sings. Each song has three parts: two to six soft, low 'bup' notes audible only close by, a loud flute-like phrase ('ee-oh-lay'), and a trill-like ending of rapid, non-harmonic pairs of notes sung at the same time, which gives the song its ethereal sound. Each male has a repertoire of phrase variants and tends to sing them in a regular order (Whitney 1985). Calls: the 'bup-bup' or 'pit-pit-pit' call, louder, higher and faster when the bird is agitated, a 'tut-tut', and a buzzy 'heeh' flight call at night. In our recordings most song energy lies between about 1.5 and 8 kHz: the 'bup' notes near 1.5-2 kHz, the flute phrase mostly at 2-4 kHz (median about 2.8 kHz), and the terminal trills as dense stacks of simultaneous tones from about 4 to 9 kHz. In one song (XC1013065) two steady tones about 2.65 and 3.2 kHz, not harmonics of each other, overlap for about a fifth of a second. The agitated 'pit' volleys are short broadband down-sweeps from about 9 kHz to below 2 kHz, mostly between 2.5 and 6 kHz.",
+  "anatomy": "A songbird (order Passeriformes), so it has the songbird tracheobronchial syrinx with a sound source on each side, where the windpipe splits into the two bronchi; each side has its own muscles and nerves and can be driven independently. The Smithsonian Migratory Bird Center describes the wood thrush song as a one-bird duet sung with two voices at once, and the simultaneous non-harmonic tones in its trills fit that, but no wood thrush syrinx recording (airflow or muscle activity) was found. Size about 18-21.5 cm long, wingspan 30-40 cm, 48-72 g; wing chord 9.6-11.6 cm, bill 1.6-2 cm, tarsus 2.8-3.3 cm. Slightly smaller than an American robin and distinctly larger than the Catharus thrushes. Juveniles resemble adults with extra spots on the back, neck and wing coverts."
+ },
+ "range": "Breeds in eastern North America; winters from southern Mexico to Panama",
+ "tags": {
+  "features": [
+   "two-voice singer",
+   "flute-like song",
+   "internal duet",
+   "spotted breast",
+   "forest thrush"
+  ],
+  "region": [
+   "North America",
+   "Central America"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "Wood thrush - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Wood_thrush",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "overview, plumage, measurements (length, wingspan, mass, wing chord, bill, tarsus), three-part song, two notes at once, calls (bup, tut, nocturnal heeh), breeding and wintering range, habitat, diet, foraging, nest defence, breeding biology, decline since 1966, DC state bird, taxonomy history (Turdus mustelinus Gmelin 1789; Hylocichla Baird 1864; monotypic)"
+  },
+  {
+   "title": "Deinlein, M. (1998) A \"Sing\"-ular Sensation. Smithsonian's National Zoo & Conservation Biology Institute, Migratory Bird Center",
+   "url": "https://nationalzoo.si.edu/node/9490",
+   "licence": "(c) Smithsonian Institution - facts only, paraphrased",
+   "used_for": "the song as a one-bird duet, two voices at once from the two independently controlled sides of the syrinx"
+  },
+  {
+   "title": "BirdNote (2018) How Thrushes Produce Those Ethereal, Flute-Like Songs (Audubon)",
+   "url": "https://audubon.org/news/how-thrushes-produce-those-ethereal-flute-songs",
+   "licence": "(c) BirdNote / National Audubon Society - facts only",
+   "used_for": "thrushes voicing notes independently and simultaneously from each half of the syrinx"
+  },
+  {
+   "title": "Whitney, C. L. (1985) Serial order in wood thrush song. Animal Behaviour 33: 1250-1265",
+   "url": "https://doi.org/10.1016/s0003-3472(85)80185-8",
+   "licence": "(c) Elsevier - cited only",
+   "used_for": "males sing their song variants in a regular order"
+  },
+  {
+   "title": "Borror, D. J. & Reese, C. R. (1956) Vocal gymnastics in wood thrush songs. Ohio Journal of Science 56(3): 177-182",
+   "url": "https://kb.osu.edu/items/04c0f9b0-f8c0-53eb-962f-5e5a78965d80",
+   "licence": "Ohio Journal of Science (OSU Knowledge Bank) - cited only",
+   "used_for": "early spectrographic study of the wood thrush song and its parts (cited for history; full text not read)"
+  },
+  {
+   "title": "Syrinx (bird anatomy) - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Syrinx_(bird_anatomy)",
+   "licence": "CC BY-SA 4.0 (paraphrased)",
+   "used_for": "songbird tracheobronchial syrinx with two sound sources"
+  },
+  {
+   "title": "Hylocichla mustelina - GBIF Backbone Taxonomy",
+   "url": "https://www.gbif.org/species/2490872",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy (Passeriformes, Turdidae; authority Gmelin 1789)"
+  },
+  {
+   "title": "IOC World Bird List v15.2 (Gill, Rasmussen & Donsker, eds.)",
+   "url": "https://www.worldbirdnames.org/new/ioc-lists/master-list-2/",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy: order Passeriformes, family Turdidae, Hylocichla mustelina (Gmelin, 1789), English name Wood Thrush"
+  },
+  {
+   "title": "Xeno-canto recordings listed in sources.json (own measurements)",
+   "url": "https://xeno-canto.org/species/Hylocichla-mustelina",
+   "licence": "recordings CC BY-NC-SA; measurements are our own",
+   "used_for": "song energy about 1.5-8 kHz (median about 2.8 kHz), bup notes 1.5-2 kHz, flute phrase 2-4 kHz, trills 4-9 kHz; overlapping 2.65 + 3.2 kHz tones in XC1013065; pit volleys 9 to <2 kHz, mostly 2.5-6 kHz"
+  }
+ ]
+}

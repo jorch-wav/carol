@@ -1,0 +1,102 @@
+{
+ "id": "zebrafinch",
+ "common_name": "Australian zebra finch",
+ "scientific_name": "Taeniopygia castanotis",
+ "family": "Estrildidae (waxbills and grass finches)",
+ "range": "Most of mainland Australia away from the cool, humid south and the wettest tropical coasts; introduced to Puerto Rico and Portugal",
+ "overview": "A tiny, sociable grass finch of inland Australia, under 15 cm long, grey above with a red-orange bill, red eyes and orange legs. Both sexes have a black and white 'tear-drop' stripe below the eye and a zebra-barred black and white rump and tail. The male adds chestnut cheek patches (Gould named it the Chestnut-eared Finch), a finely barred grey throat, a black breast band and chestnut flanks spotted with white. Flocks of a dozen to hundreds keep up a constant nasal 'beep', 'meep' or 'tet' chatter. Because it breeds so readily in captivity, it is the world's most studied songbird: the lab bird of birdsong science, used to study how young males learn their fathers' songs.",
+ "deep_dive": {
+  "habitat": "Dry grassland with scattered trees and shrubs, open grassy woodland, saltbush and spinifex country, usually within reach of water such as creeks, dams and cattle troughs. Also farmland and rice fields. It needs to drink often in hot weather and gathers in bushes beside waterholes before dropping down to drink in a group.",
+  "range": "Found over about three-quarters of mainland Australia, in every mainland state and territory, but mostly in the arid and semi-arid interior; it avoids the cool, humid south-east and south-west corners, Tasmania and some of the wet tropical north, and reaches the coast only along the dry west. Birds of the far north may move inland in the wet season. Introduced to Puerto Rico and Portugal. The closely related Sunda zebra finch (T. guttata) lives in the Lesser Sunda Islands; the two were treated as one species until BirdLife split them in 2016 and the IOC in 2022. All recordings used here are wild birds in Australia.",
+  "behaviour": "Very social: it feeds, drinks, roosts and nests in flocks, from about ten birds to several hundred, and thousands may gather at water. Feeds mostly on the ground on fallen and half-ripe grass seeds, plus insects such as ants and termites, especially when feeding young. Pairs bond for life. Breeding is opportunistic, set off by rain, and the birds nest in loose colonies, often several nests in one thorny shrub: the male brings nearly all the grass and the female builds a domed nest with a side tunnel. Both parents incubate 2-8 (usually 5) eggs for 14-16 days; young fledge at about 17-18 days and can breed at only 70-80 days old, one of the fastest-maturing birds known. Wild birds live about 2-5 years. It drinks by sucking water with the bill still in it, unlike most birds, and copes with extreme heat by panting and resting through the hottest hours.",
+  "voice": "Both sexes call: a loud, nasal 'beep', 'meep' or 'tet', given constantly by flocks to keep in touch, plus softer 'tet' notes between mates, alarm, begging and nest calls. A study of more than 8,000 calls of domesticated birds (Elie & Theunissen 2016) covered contact, pair-bond, alarm, distress, begging and aggressive calls, and found the types are told apart mainly by the shape of the spectrum and how tonal or noisy the call is, not by pitch. The male's distance call is learned, shorter and more frequency-modulated; the female's is unlearned, longer and lower (Simpson & Vicario 1990). Only males sing: a few introductory notes, then a short, fixed 'motif' of about 0.5-1 s, repeated several times, mixing harmonic stacks, buzzy noisy notes and the distance call; each male copies his father or tutor during a sensitive period and his song then stays fixed for life. In our wild recordings the calls are harmonic stacks with a fundamental of about 570-590 Hz and partials from about 1 kHz to 6-7 kHz, loudest near 2.5-4.5 kHz.",
+  "anatomy": "A songbird (order Passeriformes) with the two-sided songbird syrinx where the windpipe divides into the bronchi. The zebra finch syrinx is the best-mapped of any bird: Düring et al. (2013) built a 3D 'morphome' of its cartilages, bones and muscles, and found a skeleton built for low weight plus a cartilage that may let the bird set pitch and loudness separately. Its vocal muscles are among the fastest known (Elemans et al. 2008), and excised syrinxes from a wide range of birds vibrate by the same myoelastic-aerodynamic principle as the human larynx (Elemans et al. 2015). Other features: a stout, conical seed-cracking bill (red in males, orange in females), body length about 10 cm (under 15 cm) and weight about 12 g. Juveniles are like females but with a black bill and no clear face markings."
+ },
+ "tags": {
+  "features": [
+   "lab bird of birdsong science",
+   "learned song (males only)",
+   "nasal 'beep' calls",
+   "flocking",
+   "harmonic stacks"
+  ],
+  "region": [
+   "Australia",
+   "inland Australia"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "Australian zebra finch - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Australian_zebra_finch",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "overview (most studied captive passerine), taxonomy (Amadina castanotis Gould 1837; split by BirdLife 2016, IOC 2022), distribution (~75% of the mainland, arid areas, introduced Puerto Rico and Portugal), habitat, wet-season movements, lifespan, calls ('beep', 'meep', 'oi', 'a-ha'), song learning and crystallisation, only males sing, breeding (colonies, clutch 2-8, incubation 14-16 days, fledging 17-18 days), diet, drinking method, heat tolerance, male/female differences"
+  },
+  {
+   "title": "Zebra finch (genus Taeniopygia) - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Zebra_finch",
+   "licence": "CC BY-SA 4.0 (paraphrased)",
+   "used_for": "genus history (Reichenbach 1862; type Amadina castanotis), Sunda vs Australian species differences, 2-3 year wild lifespan, song dialects"
+  },
+  {
+   "title": "Zebra Finch - BirdLife Australia bird profile",
+   "url": "https://birdlife.org.au/bird-profiles/zebra-finch/",
+   "licence": "(c) BirdLife Australia - facts only, paraphrased",
+   "used_for": "size (< 15 cm), plumage of male, female and juvenile, habitat, states, flock sizes, diet, nest building roles, pair bond, maturity at 70-80 days, IUCN Least Concern"
+  },
+  {
+   "title": "Gould, J. (1848) The Birds of Australia, vol. III, text to pl. 87 'Chestnut-eared Finch' (Amadina castanotis)",
+   "url": "https://archive.org/details/birdsAustraliav3Goul",
+   "licence": "Public domain",
+   "used_for": "historical name Chestnut-eared Finch, Gould's plumage description (red irides, reddish-orange bill and feet), small flocks on grassy plains, ground feeding on grass seeds"
+  },
+  {
+   "title": "Elie, J. E. & Theunissen, F. E. (2016) The vocal repertoire of the domesticated zebra finch: a data-driven approach to decipher the information-bearing acoustic features of communication signals. Animal Cognition 19: 285-315",
+   "url": "https://doi.org/10.1007/s10071-015-0933-6",
+   "licence": "(c) Springer - facts from the abstract, paraphrased",
+   "used_for": "more than 8000 calls recorded; call categories separated by spectral shape and pitch saliency, not by fundamental frequency; formant-like peaks from source and vocal-tract control"
+  },
+  {
+   "title": "Simpson, H. B. & Vicario, D. S. (1990) Brain pathways for learned and unlearned vocalizations differ in zebra finches. J. Neurosci. 10: 1541-1556",
+   "url": "https://doi.org/10.1523/JNEUROSCI.10-05-01541.1990",
+   "licence": "(c) Society for Neuroscience - facts only",
+   "used_for": "male distance call learned, female distance call unlearned"
+  },
+  {
+   "title": "Düring, D. N. et al. (2013) The songbird syrinx morphome: a three-dimensional, high-resolution, interactive morphological map of the zebra finch vocal organ. BMC Biology 11: 1",
+   "url": "https://doi.org/10.1186/1741-7007-11-1",
+   "licence": "CC BY 2.0 (abstract paraphrased)",
+   "used_for": "3D syrinx map; light syringeal skeleton; cartilage that may uncouple frequency and amplitude control"
+  },
+  {
+   "title": "Elemans, C. P. H., Mead, A. F., Rome, L. C. & Goller, F. (2008) Superfast vocal muscles control song production in songbirds. PLoS ONE 3: e2581",
+   "url": "https://doi.org/10.1371/journal.pone.0002581",
+   "licence": "CC BY 4.0 (paraphrased)",
+   "used_for": "superfast syringeal muscles"
+  },
+  {
+   "title": "Elemans, C. P. H. et al. (2015) Universal mechanisms of sound production and control in birds and mammals. Nature Communications 6: 8978",
+   "url": "https://doi.org/10.1038/ncomms9978",
+   "licence": "CC BY 4.0 (paraphrased)",
+   "used_for": "myoelastic-aerodynamic sound production in the excised syrinx"
+  },
+  {
+   "title": "IOC World Bird List v15.2 (Gill, Rasmussen & Donsker, eds.)",
+   "url": "https://www.worldbirdnames.org/new/ioc-lists/master-list-2/",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy: order Passeriformes, family Estrildidae, Taeniopygia castanotis (Gould, 1837), English name Australian Zebra Finch"
+  },
+  {
+   "title": "Taeniopygia castanotis - GBIF Backbone Taxonomy",
+   "url": "https://www.gbif.org/species/4845808",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "authority (Gould, 1837); GBIF still lists it under T. guttata castanotis"
+  },
+  {
+   "title": "iNaturalist recordings listed in sources.json (own measurements)",
+   "url": "https://www.inaturalist.org/taxa/14110",
+   "licence": "recordings CC BY-NC; measurements are our own",
+   "used_for": "call fundamental about 570-590 Hz (partial spacing), partials about 1 to 6-7 kHz, loudest near 2.5-4.5 kHz"
+  }
+ ]
+}

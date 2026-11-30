@@ -1,0 +1,63 @@
+{
+ "id": "gull",
+ "common_name": "European Herring Gull",
+ "scientific_name": "Larus argentatus",
+ "family": "Laridae (Gulls and terns)",
+ "range": "Coasts and inland waters of north-western Europe, Iceland to north-west Russia; many winter further south and west",
+ "overview": "The European herring gull is the big, noisy 'seagull' of northern European coasts and towns: up to about 66 cm long, with a white head and body, pale silvery-grey back and wings, and black wingtips dotted with white 'mirrors'. The heavy yellow bill carries a red spot near the tip, the eye is pale yellow inside a ring of bare skin, and the legs are pink. Young birds are mottled brown and take about four years to reach adult plumage. Its laughing call is a sound of the seaside, and since the 1920s many pairs have moved from cliffs onto town rooftops. Despite seeming common, it has declined steeply in Britain and is on the UK Red List.",
+ "deep_dive": {
+  "habitat": "Rocky and sandy coasts, cliffs, islands, harbours and estuaries, and increasingly inland: rubbish tips, fields, reservoirs, lakes and towns. Urban colonies on rooftops have grown in many British cities, helped by street lighting, food waste and safe, warm nest sites.",
+  "range": "Breeds along the coasts of north-western Europe from Iceland, Britain, Ireland and western France through the Low Countries and the Baltic to Scandinavia and north-west Russia. Birds in Britain, Ireland, France and around the North Sea are mostly resident; northern and eastern birds move south-west in winter. Two forms are named: the larger Scandinavian argentatus and the western argenteus. The American herring gull of North America was once lumped with it and is now treated by the IOC as a separate species (Larus smithsonianus), as are the Vega, Caspian and yellow-legged gulls.",
+  "behaviour": "An opportunist omnivore: it eats fish, crabs, shellfish, starfish, worms, eggs and chicks of other birds, carrion and human food waste, which can make up half its diet. It drops shellfish onto rocks to break them, and 'paddles' its feet on grass to bring earthworms to the surface. Flocks keep a loose pecking order. Pairs often stay together for life and defend their nest fiercely, swooping at people who come too close. Usually three eggs are laid on a ledge or roof; both parents incubate for about 28-30 days, and chicks peck the red bill spot to make the parent bring up food. The oldest known bird lived 49 years.",
+  "voice": "Very vocal. The best-known call is the territorial 'long call', a loud, laughing series that starts with the head bowed and ends with it thrown back, bill wide open. Alarm is a yelping or laughing 'ha-ha-ha' (also written 'kek-kek-kek'); there is also a low barking anxiety call, a single 'kyow' and a drawn-out 'mew' given by the male in courtship. Young birds, and females courting a male, beg with a repeated thin, high 'peep' while flicking the head. In our recordings the adult calls are rich harmonic stacks with the fundamental at about 1-1.5 kHz and overtones up to 4-6 kHz; the juvenile's begging notes sit higher, about 3-4.5 kHz.",
+  "anatomy": "Not a songbird: like other shorebirds (order Charadriiformes), gulls have a tracheobronchial syrinx, where the windpipe meets the two bronchi, with a vibrating membrane on each side and far fewer muscles than a songbird's syrinx. No herring-gull syrinx study was found, so how the two sides share the work is not known. The bill is long, heavy and slightly hooked; glands above the eyes remove salt, so the bird can drink seawater."
+ },
+ "tags": {
+  "features": [
+   "laughing long call",
+   "colonial nester",
+   "urban rooftop nester",
+   "scavenger",
+   "open-mouth caller"
+  ],
+  "region": [
+   "Europe",
+   "British Isles",
+   "Iceland",
+   "Scandinavia",
+   "North Sea and Baltic coasts"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "European herring gull - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/European_herring_gull",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "size, plumage, subspecies, related split species, range and migration, diet, foot paddling, voice (long call posture, alarm and anxiety calls, begging 'peep'), courtship mew call, breeding, lifespan 49 years, urban colonies"
+  },
+  {
+   "title": "Herring Gull - RSPB bird guide",
+   "url": "https://www.rspb.org.uk/birds-and-wildlife/herring-gull",
+   "licence": "(c) RSPB - facts only, paraphrased",
+   "used_for": "identification, UK Red List status and declines, move to urban rooftops from the 1920s, lifelong pair bonds, nest defence"
+  },
+  {
+   "title": "IOC World Bird List v15.1 (Gill, Donsker & Rasmussen, eds) - master list",
+   "url": "https://www.worldbirdnames.org/new/bow/gulls/",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy (Laridae; Larus argentatus Pontoppidan, 1763), English name European Herring Gull after the split of L. smithsonianus, breeding range"
+  },
+  {
+   "title": "Tinbergen, N. (1960) Comparative studies of the behaviour of gulls (Laridae): a progress report. Behaviour 15: 1-69. doi:10.1163/156853960X00098",
+   "url": "https://doi.org/10.1163/156853960X00098",
+   "licence": "facts only",
+   "used_for": "long call and other display calls of gulls (general)"
+  },
+  {
+   "title": "Syrinx (bird anatomy) - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Syrinx_(bird_anatomy)",
+   "licence": "CC BY-SA 4.0 (paraphrased)",
+   "used_for": "tracheobronchial syrinx of non-songbirds; songbirds have more syringeal muscles"
+  }
+ ]
+}

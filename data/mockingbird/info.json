@@ -1,0 +1,72 @@
+{
+ "id": "mockingbird",
+ "common_name": "Northern mockingbird",
+ "scientific_name": "Mimus polyglottos",
+ "family": "Mimidae (mockingbirds and thrashers)",
+ "overview": "The northern mockingbird is a slim, long-tailed grey songbird of gardens, parks and open country: grey above, whitish below, with blackish wings and tail that flash big white patches and white outer tail feathers in flight. Males and females look alike. It is North America's best-known mimic: its scientific name means 'many-tongued mimic', and a male sings long runs of repeated phrases, many of them copied from other birds, frogs, dogs, squeaky wheels and car alarms, often by night in spring. It is the state bird of five US states and fiercely defends its nest, even against hawks, cats and people.",
+ "deep_dive": {
+  "habitat": "Open areas with scattered shrubs and trees: suburbs, parks, gardens and mowed lawns in the east; desert scrub and chaparral in the west. Forages on short grass; avoids dense forest. Mostly stays in the same habitat all year.",
+  "range": "Breeds from the Maritime Provinces of south-eastern Canada west to southern Oregon and south through almost all of the USA (except the northern Plains and Pacific Northwest), the Greater Antilles and most of Mexico to Oaxaca and Veracruz. Mostly resident; northern birds may move south in winter. It spread north in the 19th and 20th centuries. Introduced to Hawaii in the 1920s and to several other islands. Three subspecies (polyglottos in the east, leucopterus in the west, orpheus in the Caribbean). Our recordings are from the USA.",
+  "behaviour": "An omnivore: insects, spiders and earthworms in the breeding season, then mostly fruit and berries in autumn and winter. While foraging it often opens its wings in two jerky steps, flashing the white patches; why is debated. Males set up territories in spring and dispute boundaries in a hopping 'boundary dance'. Both sexes build a twig nest 1-3 m up in a shrub; the female lays 3-5 pale blue-green, brown-blotched eggs and incubates them for 11-14 days, and pairs raise 2-4 broods a year. Nest defence is bold: neighbours join in mobbing predators, and mockingbirds recognise and attack individual people who have threatened their nest.",
+  "voice": "Both sexes sing, the female more quietly and mostly when the male is away. Males sing from late January into summer and again in autumn, often at night. The song is a long, varied run of phrases, each usually repeated several times before the bird moves on; repertoires hold about 43-203 song types depending on region, and a male keeps adding to his repertoire through life. Much of it is mimicry of other species (Carolina wren, cardinal, titmouse, blue jay, flicker, American robin and many more), of frogs, dogs and crickets, and of machines. It has four recognised calls: a 'hew' call at nest predators and during chases, a harsh 'chat' (given year-round when disturbed) and 'chatburst' (autumn territory defence), a nest-relief call and a begging call. In our recordings most song energy lies between about 1.9 and 5.3 kHz (median about 2.6-3.1 kHz), with steep sweeps and copied notes reaching 9-10 kHz; phrases are typically repeated 3-6 times before the next. The harsh 'chat' calls are noisy broadband bursts from about 2 to 8-9 kHz, and one call type is a harmonic down-slur from about 2 to 1.5 kHz with partials up to 10 kHz.",
+  "anatomy": "A songbird (order Passeriformes) with the two-sided songbird syrinx. It is one of the few species whose syrinx has been monitored during song: when it copies another bird accurately it also copies that bird's use of the left and right sides (Zollinger & Suthers 2004), and some sounds that look like two simultaneous voices can come from one side alone, through the nonlinear dynamics of its vibrating labia (Zollinger et al. 2008). Size 20.5-28 cm including a tail almost as long as the body; wingspan 31-38 cm; 40-58 g, males slightly larger. Wing chord 10-12 cm, tail 10-13.4 cm, bill 1.6-1.9 cm, tarsus 2.9-3.4 cm. Iris pale yellow to greenish yellow; bill black. Juveniles have streaked backs, spotted breasts and greyish eyes."
+ },
+ "range": "South-eastern Canada and the USA to southern Mexico and the Greater Antilles; introduced to Hawaii",
+ "tags": {
+  "features": [
+   "mimic",
+   "repeated phrases",
+   "night singer",
+   "huge repertoire",
+   "two-sided syrinx studied"
+  ],
+  "region": [
+   "North America",
+   "Caribbean"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "Northern mockingbird - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Northern_mockingbird",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "overview, plumage, measurements, range and range expansion, introductions, subspecies, habitat, diet, wing-flashing, breeding, nest defence and recognition of people, song (both sexes, season, repertoire 43-203 types, mimicry models), the four calls (hew, chat/chatburst, nest relief, begging), state bird, taxonomy history (Turdus polyglottos Linnaeus 1758)"
+  },
+  {
+   "title": "Zollinger, S. A. & Suthers, R. A. (2004) Motor mechanisms of a vocal mimic: implications for birdsong production. Proc. R. Soc. B 271: 483-491",
+   "url": "https://doi.org/10.1098/rspb.2003.2598",
+   "licence": "(c) The Royal Society - abstract paraphrased",
+   "used_for": "accurate copies use the model species' syringeal motor pattern; deviations give predictable differences"
+  },
+  {
+   "title": "Zollinger, S. A., Riede, T. & Suthers, R. A. (2008) Two-voice complexity from a single side of the syrinx in northern mockingbird Mimus polyglottos vocalizations. J. Exp. Biol. 211: 1978-1991",
+   "url": "https://doi.org/10.1242/jeb.014092",
+   "licence": "(c) The Company of Biologists - abstract paraphrased",
+   "used_for": "nonlinear phenomena (frequency jumps, subharmonics, biphonation, chaos) from one side of the syrinx; bilateral chaotic calls; coupling between the two sides"
+  },
+  {
+   "title": "Suthers, R. A., Goller, F. & Hartley, R. S. (1994) Motor dynamics of song production by mimic thrushes. J. Neurobiol. 25: 917-936",
+   "url": "https://doi.org/10.1002/neu.480250803",
+   "licence": "(c) Wiley - abstract paraphrased",
+   "used_for": "in brown thrashers and grey catbirds (Mimidae) the two syrinx sides alternate and sometimes sound together, seldom harmonically related; right side higher"
+  },
+  {
+   "title": "Mimus polyglottos - GBIF Backbone Taxonomy",
+   "url": "https://www.gbif.org/species/5231677",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy (Passeriformes, Mimidae; authority Linnaeus 1758)"
+  },
+  {
+   "title": "IOC World Bird List v15.2 (Gill, Rasmussen & Donsker, eds.)",
+   "url": "https://www.worldbirdnames.org/new/ioc-lists/master-list-2/",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy: order Passeriformes, family Mimidae, Mimus polyglottos (Linnaeus, 1758), English name Northern Mockingbird"
+  },
+  {
+   "title": "Xeno-canto recordings listed in sources.json (own measurements)",
+   "url": "https://xeno-canto.org/species/Mimus-polyglottos",
+   "licence": "recordings CC BY-NC-SA; measurements are our own",
+   "used_for": "song energy ~1.9-5.3 kHz (median 2.6-3.1 kHz), sweeps to 9-10 kHz, phrase repeats; chat calls broadband ~2-9 kHz; harmonic down-slurred call ~2 -> 1.5 kHz"
+  }
+ ]
+}

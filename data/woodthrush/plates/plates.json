@@ -1,0 +1,26 @@
+[
+  {
+    "file": "plates/wilson-1808.jpg",
+    "raw_file": "plates/raw/Americanornitho1Wils_0044.jp2",
+    "artist": "Alexander Wilson (drawn); engraved by Alexander Lawson",
+    "work": "Alexander Wilson, American Ornithology; or, The Natural History of the Birds of the United States (Philadelphia: Bradford & Inskeep, 1808-1814), 9 vols, folio",
+    "year": "1808",
+    "volume": "I",
+    "plate": "II (lettered '2'; fig. 1 wood thrush)",
+    "name_on_plate": "1. Turdus Melodus, Wood Thrush. 2. Turdus Migratorius, Red-breasted Thrush, or Robin. 3. Sitta Carolinensis, White breasted black-capped Nuthatch. 4. Sitta Varia, Red-bellied-black-capped Nuthatch.",
+    "gould_common_name": "Wood Thrush",
+    "artist_credit_on_plate": "Drawn from Nature by A. Wilson / Engraved by A. Lawson",
+    "artist_died": 1813,
+    "other_artists_died": {
+      "Alexander Lawson (engraver)": 1846
+    },
+    "other_species_on_plate": "fig. 2 American robin (Turdus migratorius), fig. 3 white-breasted nuthatch (Sitta carolinensis), fig. 4 red-breasted nuthatch (Sitta canadensis, lettered Sitta varia)",
+    "copy": "Smithsonian Libraries copy, digitised for the Biodiversity Heritage Library (Internet Archive Americanornitho1Wils)",
+    "source_page_url": "https://archive.org/details/Americanornitho1Wils/page/n43/mode/1up",
+    "source_file_url": "https://archive.org/download/Americanornitho1Wils/Americanornitho1Wils_jp2.zip/Americanornitho1Wils_jp2%2FAmericanornitho1Wils_0044.jp2",
+    "bhl_url": null,
+    "bhl_note": "BHL blocks scripted access, so no BHL page id was looked up",
+    "licence": "Public domain (published 1808; artist died 1813, engraver 1846; BHL/IA: 'no longer under copyright protection')",
+    "processing": "JP2 -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)"
+  }
+]
