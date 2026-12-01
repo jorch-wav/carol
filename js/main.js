@@ -271,7 +271,7 @@ class App {
     const pick = document.createElement('div'); pick.className = 'kn kbtn';
     pick.innerHTML = `<button class="kb-face" title="The bird to morph into">${w ? `<img src="${w.thumb || w.image || ''}" alt="">` : icon('plus')}</button><label>${w ? 'INTO ' + w.name.toUpperCase() : 'PICK A BIRD'}</label>`;
     pick.querySelector('button').onclick = () => this.presets.pick((id) => { this.morphWith = id; ls.set('carol-morph-with', id); this.morphB = null; this.buildPanelKeep(); if (this.morphAmt > 0) this.sendMorph(); }, 'Pick a bird to morph into');
-    const k = new Knob({ key: 'morph', label: 'MORPH', min: 0, max: 1, help: 'Blend this bird\'s body into the other bird\'s: 0 = this bird, 1 = the other one' }, { onChange: (v) => { this.morphAmt = v; this.sendMorph(); } });
+    const k = new Knob({ key: 'morph', label: 'MORPH', min: 0, max: 1, help: 'Blend this bird\'s body into the other bird\'s: 0 = this bird, 1 = the other one' }, { onChange: (v) => { this.morphAmt = v; this.sendMorph(); this.showEdited(); } });
     k.setBird(0); k.setValue(this.morphAmt);
     this.knobs.morph = k;
     const rnd = document.createElement('div'); rnd.className = 'kn kbtn';
@@ -425,11 +425,11 @@ class App {
   }
   /** The reset button sits on the bird's name and only shows once a knob differs from the fitted bird. */
   showEdited() {
-    const n = this.bird ? Object.keys(this.currentTweaks()).length : 0, el = $('resetBtn');
+    const n = (this.bird ? Object.keys(this.currentTweaks()).length : 0) + (this.morphAmt > 0 ? 1 : 0) + (this.scene && this.scene.changes ? this.scene.changes() : 0), el = $('resetBtn');
     if (!el) return;
     const was = !el.hidden;
     el.hidden = n === 0; document.getElementById('birdChip').classList.toggle('edited', n > 0);
-    $('resetN').textContent = n === 1 ? '1 knob changed' : `${n} knobs changed`;
+    $('resetN').textContent = n === 1 ? '1 change' : `${n} changes`;
     $('resetDot').textContent = n > 9 ? '9+' : String(n);
     if (n && !was) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
   }
@@ -437,8 +437,11 @@ class App {
     for (const p of this.defs.params) if (this.knobs[p.key]) { this.knobs[p.key].setValue(this.birdValue(p)); this.setValue(p.key, this.birdValue(p), false); }
     ls.set('carol-tweaks-' + this.bird.id, {});
     if (this.morphAmt) { this.morphAmt = 0; this.knobs.morph && this.knobs.morph.setValue(0); this.sendMorph(); }
+    // the scene too: its birds, knobs and EXPERIMENTAL tools back to normal
+    const sc = this.scene && this.scene.changes() > 0;
+    if (sc) this.scene.resetAll();
     this.showEdited();
-    this.toast('Back to the real ' + this.bird.name.toLowerCase());
+    this.toast('Back to the real ' + this.bird.name.toLowerCase() + (sc ? ', and the scene back to normal' : ''));
   }
   hint(p) {
     const part = Object.entries(PART_INFO).find(([, v]) => v.knobs.includes(p.key));
