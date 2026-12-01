@@ -1,11 +1,11 @@
 // MIDI in and out.
 // In: any keyboard / controller (device + channel filter in Settings), velocity curve, pitch bend,
-//   MIDI learn (any CC -> any knob), MIDI clock (the sequencer can follow it).
+//   MIDI learn (any CC -> any knob), MIDI clock (the tempo can follow it).
 //   Hardware: Korg nanoKEY (K1-K8 = CC 20-27, XY = CC 19) and the Pi's own controls, which
 //   AudioView's CarolMode sends as CCs on channel 16 (same scheme as Chimera):
 //   CC 20-23 quad knobs (relative, 64 ± d) · 24 main encoder (relative) · 25 encoder click
 //   CC 26-29 quad knob presses · CC 40-47 NeoKeys (127 down / 0 up)
-// Out: the notes Carol plays (keys, pads, sequencer) and, optionally, MIDI clock.
+// Out: the notes Carol plays (keys, pads, ARP).
 const CURVES = {
   linear: (v) => v,
   soft: (v) => Math.pow(v, 0.6),      // light touch plays louder
@@ -64,10 +64,7 @@ export class Midi {
     const app = this.app, st = d[0] & 0xf0, ch = d[0] & 0x0f;
     // realtime: clock / start / continue / stop
     if (d[0] >= 0xf8) {
-      if (d[0] === 0xf8) app.seq && app.seq.clockTick();
-      else if (d[0] === 0xfa) app.seq && app.seq.clockStart(false);
-      else if (d[0] === 0xfb) app.seq && app.seq.clockStart(true);
-      else if (d[0] === 0xfc) app.seq && app.seq.clockStop();
+      if (d[0] === 0xf8) app.tempo && app.tempo.clockTick();
       return;
     }
     const hw = ch === 15 && name.includes('Carol-Keys');

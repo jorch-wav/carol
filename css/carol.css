@@ -134,7 +134,7 @@ select { background: #24211e; border: 1px solid #3f3a34; border-radius: 3px; pad
 .pb-rand.on { color: var(--amber-2); border-color: var(--amber); background: #3d2b10; }
 .pb-call b { color: var(--amber-2); }
 .pb-body { height: 214px; padding: 4px 10px 10px; }
-.keys, .pads, .seq { height: 100%; display: none; }
+.keys, .pads { height: 100%; display: none; }
 .keys.on { display: block; position: relative; }
 .pads.on { display: grid; }
 
@@ -392,45 +392,7 @@ body[data-viewsize="full"] .view-hud { bottom: calc(14px + env(safe-area-inset-b
 .pb-perf button.on { color: var(--amber-2); border-color: var(--amber); background: #3d2b10; }
 .rocker.gear { font-size: 20px; padding: 4px 12px; line-height: 1; }
 
-/* ---------------------------------------------------------------- sequencer */
-.seq.on { display: flex; flex-direction: column; gap: 6px; overflow: hidden; }
-.sq-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; flex: 0 0 auto; }
-.sq-top button, .sq-top select { background: #24211e; border: 1px solid #3f3a34; color: var(--label); font-weight: 700; letter-spacing: 1px; padding: 4px 10px; border-radius: 3px; min-height: 32px; font-size: 13px; font-family: inherit; }
-.sq-top select { font-size: 16px; font-weight: 400; }
-.sq-play { min-width: 92px; }
-.sq-play.on { color: var(--amber-2); border-color: var(--amber); background: #3d2b10; }
-.sq-tempo { display: inline-flex; align-items: center; gap: 4px; }
-.sq-bpm { min-width: 44px; text-align: center; font-size: 17px; color: var(--amber-2); }
-.sq-swing { font-size: 12px; letter-spacing: 1px; color: var(--dim); display: inline-flex; align-items: center; gap: 4px; }
-.sq-pats { display: inline-flex; gap: 2px; }
-.sq-pats button.on { color: var(--amber-2); border-color: var(--amber); background: #3d2b10; }
-.sq-sync { color: var(--amber); letter-spacing: 1px; font-size: 11px; }
-.sq-grid { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y; }
-.sq-row { display: grid; grid-template-columns: minmax(110px, 190px) repeat(16, minmax(14px, 1fr)); gap: 3px; min-height: 34px; flex: 1 0 34px; max-height: 64px; }
-.sq-head { display: flex; align-items: center; gap: 6px; background: #1d1b18; border: 1px solid #3f3a34; border-radius: 3px; color: var(--label); padding: 2px 6px 2px 2px; text-align: left; min-width: 0; font-family: inherit; }
-.sq-head img, .sq-head i { width: 26px; height: 30px; object-fit: cover; border-radius: 2px; background: var(--paper); flex: 0 0 auto; }
-.sq-head span { display: flex; flex-direction: column; min-width: 0; }
-.sq-head b { font-size: 12px; letter-spacing: .5px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.3; }
-.sq-head small { font-size: 11px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sq-cell { background: #24211e; border: 1px solid #34302b; border-radius: 3px; padding: 0; min-width: 0; touch-action: manipulation; }
-.sq-cell.beat { background: #2c2824; }
-.sq-cell.soft { background: #7a5520; border-color: #a8772e; }
-.sq-cell.on { background: var(--amber); border-color: var(--amber-2); }
-.sq-cell.now { box-shadow: inset 0 0 0 2px #fff6; }
-.sq-add { align-self: flex-start; background: none; border: 1px dashed #4a443c; color: var(--dim); border-radius: 3px; padding: 6px 14px; letter-spacing: 1px; font-size: 12px; font-family: inherit; }
-#seqEdit { align-items: center; justify-content: center; background: rgba(8,7,6,.6); }
-.se-sheet { width: min(460px, 94vw); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 0 16px 14px; }
-.se-sheet .ll-head { padding: 10px 0; border-bottom: 1px solid var(--line); }
-.se-sheet .field select { background: #24211e; border: 1px solid #3f3a34; color: var(--label); padding: 8px; border-radius: 3px; font-size: 16px; }
-.se-tr { display: inline-flex; gap: 4px; align-items: center; }
-.se-tr button { background: #24211e; border: 1px solid #3f3a34; color: var(--label); border-radius: 3px; padding: 6px 10px; font-family: inherit; }
-.se-tr b { min-width: 34px; text-align: center; color: var(--amber-2); font-size: 16px; }
-.se-sheet .im-actions { gap: 6px; flex-wrap: wrap; }
 @media (max-width: 600px) {
-  .sq-row { grid-template-columns: 74px repeat(16, minmax(12px, 1fr)); gap: 2px; }
-  .sq-head img, .sq-head i { display: none; }
-  .sq-head b { font-size: 10px; } .sq-head small { font-size: 9px; }
-  .sq-top { gap: 4px 6px; } .sq-swing { display: none; }
   .pb-perf button { padding: 6px 8px; }
 }
 
@@ -468,7 +430,6 @@ body.learning .kn.learn-target { outline: 2px solid var(--amber); }
 .ps-list li { position: relative; }
 .ps-del { position: absolute; right: 48px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; font-size: 13px; }
 .learn-bar[hidden], .tour[hidden] { display: none; }
-@media (max-width: 600px) { body.pb-seq .pb-scale, body.pb-seq .pb-perf { display: none; } }
 /* bird menu: search, favourites */
 .ps-head { gap: 10px; }
 #psSearch { flex: 1; min-width: 0; max-width: 360px; background: #24211e; border: 1px solid #3f3a34; border-radius: 4px; color: var(--label); padding: 8px 10px; font-size: 16px; font-family: inherit; }
@@ -770,3 +731,35 @@ body.xy-on.xy-full .pb-body .keys.on { display: none; }
 
 #viewBtn { display: none; }
 
+
+/* ---------------------------------------------------------------- TEMPO and ARP (play bar) */
+.pb-perf .pb-tempo { display: inline-flex; align-items: baseline; gap: 4px; min-width: 70px; justify-content: center; }
+.pb-tempo b { color: var(--amber-2); font-size: 15px; }
+.pb-tempo span { font-size: 10px; letter-spacing: 1px; color: var(--dim); }
+.tempo-pop { position: fixed; z-index: 60; width: 220px; padding: 12px; border: 1px solid #4a4238; border-radius: 8px; background: #1c1916;
+  box-shadow: 0 14px 36px rgba(0,0,0,.75); display: flex; flex-direction: column; gap: 10px; }
+.tempo-pop[hidden] { display: none; }
+.tempo-pop h5 { margin: 0; font: 700 10px/1 var(--font); letter-spacing: 2.5px; color: var(--faint); }
+.tp-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tp-row b { font: 700 30px/1 var(--font); color: var(--amber-2); min-width: 80px; text-align: center; }
+.tp-row button, .tp-tap { min-height: 48px; min-width: 56px; border-radius: 6px; border: 1px solid var(--line); background: linear-gradient(#2a2622, #1e1b18); color: var(--label); font: 700 14px/1 var(--font); letter-spacing: 1.5px; display: flex; align-items: center; justify-content: center; }
+.tp-row .ic { width: 22px; height: 22px; }
+.tempo-pop small { font-size: 12px; color: var(--dim); line-height: 1.35; }
+.pb-arp { display: none; align-items: center; gap: 4px; flex-wrap: wrap; order: 9; }
+body.arp-on .pb-arp { display: flex; }
+.pb-arp span { font: 700 10px/1 var(--font); letter-spacing: 2px; color: var(--amber); margin-right: 4px; }
+.pb-arp i { width: 10px; }
+.pb-arp button { min-height: 34px; padding: 0 10px; border-radius: 4px; border: 1px solid var(--line); background: #1f1d1a; color: var(--dim); font: 700 12px/1 var(--font); letter-spacing: 1px; }
+.pb-arp button.on { border-color: var(--amber); color: var(--amber-2); background: #3d2b10; }
+/* the arpeggiator replaces the scale row's call picker while it's on (the scene doesn't use either) */
+body.pb-scene .pb-arp { display: none; }
+
+/* ---------------------------------------------------------------- MORPH section: a bird to blend into, the knob, RANDOMISE */
+.kn.kbtn .kb-face { width: var(--knob); height: var(--knob); margin: 10px 13px 10px; border-radius: 50%; border: 1px solid #4a4238; background: radial-gradient(circle at 50% 35%, #34302b, #1a1816 70%);
+  color: var(--amber-2); display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 0; box-shadow: 0 3px 0 #0b0a09; }
+.kn.kbtn .kb-face:active { transform: translateY(1px); box-shadow: 0 1px 0 #0b0a09; }
+.kn.kbtn .kb-face img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.kn.kbtn .kb-face .ic { width: 42%; height: 42%; }
+.kn.kbtn label { max-width: calc(var(--knob) + 24px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* phones: ARP's eight options as an even 4 x 2 grid under the scale row */
+@media (max-width: 700px) { body.arp-on .pb-arp { display: grid; grid-template-columns: repeat(4, 1fr); flex-basis: 100%; gap: 4px; } .pb-arp button { padding: 0 4px; } .pb-arp span, .pb-arp i { display: none; } }

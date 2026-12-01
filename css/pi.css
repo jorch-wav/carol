@@ -136,3 +136,17 @@ html.pi .st-body .field { font-size: 18px; }
 html.pi .st-body .field select, html.pi .st-body .field input { min-height: 72px; font-size: 20px; padding: 0 12px; }
 html.pi .st-body h3, html.pi .st-body h4 { font-size: 18px; }
 html.pi .ll-sheet { width: min(1060px, 100%); }
+/* TEMPO and ARP */
+html.pi .pb-perf .pb-tempo { min-width: 110px; }
+html.pi .pb-tempo b { font-size: 24px; }
+html.pi .pb-tempo span { font-size: 14px; }
+html.pi .tempo-pop { width: 330px; padding: 16px; gap: 12px; }
+html.pi .tempo-pop h5 { font-size: 15px; }
+html.pi .tp-row b { font-size: 44px; }
+html.pi .tp-row button, html.pi .tp-tap { min-height: 80px; min-width: 90px; font-size: 20px; }
+html.pi .tp-row .ic { width: 30px; height: 30px; }
+html.pi .tempo-pop small { font-size: 17px; }
+html.pi .pb-arp { order: 7; gap: 8px; }
+html.pi .pb-arp span { font-size: 16px; }
+html.pi .pb-arp button { min-height: 72px; font-size: 18px; padding: 0 14px; }
+html.pi body.arp-on .pb-call { display: none; }

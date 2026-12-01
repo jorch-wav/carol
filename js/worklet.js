@@ -1,5 +1,5 @@
 // Carol AudioWorklet: runs the Rust engine (WebAssembly) on the audio thread.
-// Slot 0 is the bird on screen; more slots (one engine each) let the sequencer's dawn chorus
+// Slot 0 is the bird on screen; more slots (one engine each) let the scene's birds
 // sing several birds at once. Messages may carry `at` (AudioContext time) to land on the beat.
 class CarolProcessor extends AudioWorkletProcessor {
   constructor(opts) {
@@ -13,9 +13,10 @@ class CarolProcessor extends AudioWorkletProcessor {
   instance() {
     const w = new WebAssembly.Instance(this.module, { env: { carol_progress() {} } }).exports;
     w.carol_init(sampleRate);
-    // scene birds (bus 1) go to their own outputs: dry (1) and echo send (2), with a level and an air-absorption
-    // low-pass for distance; everything else is the main output (0)
-    return { w, active: true, pan: 0, bus: 0, gain: 1, g: 1, send: 0, sd: 0, a: 0, z1: 0, z2: 0, peak: 0, held: 0, quietAt: 0 };
+    // scene birds (bus 1) go to their own outputs: dry (1) and echo send (2) through the FX, or dry (3) and echo
+    // send (4) past them (a bird's FX button off), with a level and an air-absorption low-pass for distance;
+    // everything else is the main output (0)
+    return { w, active: true, pan: 0, bus: 0, gain: 1, g: 1, send: 0, sd: 0, a: 0, z1: 0, z2: 0, peak: 0, held: 0, quietAt: 0, nofx: false };
   }
   slot(s) {
     s = s || 0;
@@ -40,11 +41,12 @@ class CarolProcessor extends AudioWorkletProcessor {
     // a scene bird's place: level, low-pass (Hz; 0 = open) and echo send
     if (m.t === 'space') {
       const sl = this.slots[m.s || 0]; if (!sl) return;
-      sl.bus = 1; sl.gain = m.gain; sl.send = m.send;
+      sl.bus = 1; sl.gain = m.gain; sl.send = m.send; sl.nofx = !!m.nofx;
       sl.a = m.lp > 0 && m.lp < 0.45 * sampleRate ? Math.exp(-2 * Math.PI * m.lp / sampleRate) : 0;
       return;
     }
     if (m.t === 'levels') { this.levelsOn = m.on; return; }
+    if (m.t === 'prof') { this.prof = m.on ? { busy: 0, t0: Date.now(), last: Date.now() } : null; return; }
     // only loading a bird ('body') creates a slot; anything else for a missing slot is dropped
     if (m.t !== 'body' && m.s > 0 && !this.slots[m.s]) return;
     const sl = this.slot(m.s), w = sl.w;
@@ -69,7 +71,8 @@ class CarolProcessor extends AudioWorkletProcessor {
     }
   }
   process(_in, outputs) {
-    const out = outputs[0], dry = outputs[1], wet = outputs[2];
+    const t0 = this.prof ? Date.now() : 0;
+    const out = outputs[0], dry = outputs[1], wet = outputs[2], dry2 = outputs[3], wet2 = outputs[4];
     const n = out[0].length;
     // events due before the end of this block
     const end = currentTime + n / sampleRate;
@@ -77,7 +80,9 @@ class CarolProcessor extends AudioWorkletProcessor {
     const L = out[0], R = out[1] || out[0];
     L.fill(0); if (R !== L) R.fill(0);
     const DL = dry && dry[0], DR = dry && (dry[1] || dry[0]), WL = wet && wet[0], WR = wet && (wet[1] || wet[0]);
+    const NL = dry2 && dry2[0], NR = dry2 && (dry2[1] || dry2[0]), VL = wet2 && wet2[0], VR = wet2 && (wet2[1] || wet2[0]);
     if (DL) { DL.fill(0); DR.fill(0); WL.fill(0); WR.fill(0); }
+    if (NL) { NL.fill(0); NR.fill(0); VL.fill(0); VR.fill(0); }
     for (let s = 0; s < this.slots.length; s++) {
       const sl = this.slots[s]; if (!sl) continue;
       // a scene bird with no call sounding (and its release tail long gone) is silent: skip its engine
@@ -96,12 +101,13 @@ class CarolProcessor extends AudioWorkletProcessor {
         const a = sl.a, b = 1 - a, g0 = sl.g, g1 = sl.gain, s0 = sl.sd, s1 = sl.send;
         const gl = Math.min(1, 1 - sl.pan), gr = Math.min(1, 1 + sl.pan);
         let z1 = sl.z1, z2 = sl.z2, pk = sl.peak;
+        const nf = sl.nofx && NL, oL = nf ? NL : DL, oR = nf ? NR : DR, eL = nf ? VL : WL, eR = nf ? VR : WR;
         for (let i = 0; i < n; i++) {
           let x = buf[i];
           if (a) { z1 = b * x + a * z1; z2 = b * z1 + a * z2; x = z2; }
           const t = i / n, g = g0 + (g1 - g0) * t, sd = s0 + (s1 - s0) * t;
           const y = x * g;
-          DL[i] += y * gl; DR[i] += y * gr; WL[i] += x * sd * gl; WR[i] += x * sd * gr;
+          oL[i] += y * gl; oR[i] += y * gr; eL[i] += x * sd * gl; eR[i] += x * sd * gr;
           const ay = y < 0 ? -y : y; if (ay > pk) pk = ay;
         }
         sl.z1 = z1; sl.z2 = z2; sl.g = g1; sl.sd = s1; sl.peak = pk;
@@ -128,10 +134,81 @@ class CarolProcessor extends AudioWorkletProcessor {
         this.port.postMessage({ scope: new Float32Array(w0.memory.buffer, p, 5 * n).slice(), n });
       }
     }
+    // test hook: how much of the audio thread's time the engines take (Date.now is coarse, but its errors average out)
+    if (this.prof) {
+      const now = Date.now(); this.prof.busy += now - t0;
+      if (now - this.prof.t0 > 1000) { this.port.postMessage({ load: this.prof.busy / (now - this.prof.t0) }); this.prof.busy = 0; this.prof.t0 = now; }
+    }
     return true;
   }
 }
 registerProcessor('carol', CarolProcessor);
+
+// FREEZE: a granular cloud over the scene's last 4 seconds. While not frozen it only records (a copy per block);
+// frozen, it plays short windowed grains read from that buffer around its loudest moment: SIZE (grain length),
+// DENSITY (grains a second), PITCH (playback rate) and SCATTER (how far from that moment, and how wide in stereo).
+// Plain buffer reads, no bird engines, so it costs very little.
+class GrainProcessor extends AudioWorkletProcessor {
+  constructor() {
+    super();
+    this.n = Math.round(sampleRate * 4); this.L = new Float32Array(this.n); this.R = new Float32Array(this.n);
+    this.w = 0; this.frozen = false; this.grains = []; this.acc = 0; this.fade = 0;
+    this.p = { size: 0.4, density: 0.5, pitch: 0, scatter: 0.3 };
+    this.port.onmessage = (e) => {
+      const m = e.data;
+      if (m.p) Object.assign(this.p, m.p);
+      if (m.freeze === true && !this.frozen) { this.frozen = true; this.centre = this.loudest(); this.acc = 1; }
+      if (m.freeze === false) this.frozen = false;
+    };
+  }
+  /** The loudest 50 ms in the buffer: the cloud grows from there, so a freeze never lands on silence. */
+  loudest() {
+    const win = Math.round(sampleRate * 0.05); let best = -1, bi = 0;
+    for (let s = 0; s + win <= this.n; s += win) {
+      let e = 0; for (let i = s; i < s + win; i += 4) { const x = this.L[i], y = this.R[i]; e += x * x + y * y; }
+      if (e > best) { best = e; bi = s; }
+    }
+    return bi + win / 2;
+  }
+  process(inputs, outputs) {
+    const inp = inputs[0], out = outputs[0], OL = out[0], OR = out[1] || out[0], k = OL.length, n = this.n;
+    if (!this.frozen && inp && inp.length) {   // record
+      const IL = inp[0], IR = inp[1] || inp[0];
+      for (let i = 0; i < k; i++) { this.L[this.w] = IL[i]; this.R[this.w] = IR[i]; if (++this.w === n) this.w = 0; }
+    }
+    OL.fill(0); if (OR !== OL) OR.fill(0);
+    if (!this.frozen && !this.grains.length) return true;
+    const p = this.p;
+    if (this.frozen) {   // new grains
+      const rate = 2 + p.density * 58, len = Math.round(sampleRate * 0.02 * Math.pow(25, p.size));
+      this.acc += rate * k / sampleRate;
+      const overlap = Math.max(1, rate * len / sampleRate), amp = 0.8 / Math.sqrt(overlap);
+      while (this.acc >= 1 && this.grains.length < 48) {
+        this.acc -= 1;
+        const pos = this.centre + (Math.random() * 2 - 1) * p.scatter * n * 0.5 - len / 2;
+        const pan = (Math.random() * 2 - 1) * p.scatter;
+        this.grains.push({ t: 0, len, pos: ((pos % n) + n) % n, step: Math.pow(2, p.pitch / 12) * (1 + (Math.random() - 0.5) * 0.01 * p.scatter), gl: amp * Math.min(1, 1 - pan), gr: amp * Math.min(1, 1 + pan) });
+      }
+      if (this.acc > 1) this.acc = 1;
+    }
+    const target = this.frozen ? 1 : 0;
+    for (let gi = this.grains.length - 1; gi >= 0; gi--) {
+      const g = this.grains[gi], L = this.L, R = this.R, len = g.len;
+      for (let i = 0; i < k && g.t < len; i++, g.t++) {
+        const wdw = 0.5 - 0.5 * Math.cos(6.283185307 * g.t / len);
+        let x = g.pos + g.t * g.step; x -= Math.floor(x / n) * n;
+        const i0 = x | 0, fr = x - i0, i1 = i0 + 1 === n ? 0 : i0 + 1;
+        const l = L[i0] + (L[i1] - L[i0]) * fr, r = R[i0] + (R[i1] - R[i0]) * fr;
+        OL[i] += l * wdw * g.gl; if (OR !== OL) OR[i] += r * wdw * g.gr;
+      }
+      if (g.t >= len) this.grains.splice(gi, 1);
+    }
+    // fade the cloud in and out over ~60 ms
+    for (let i = 0; i < k; i++) { this.fade += (target - this.fade) * 0.0005; OL[i] *= this.fade; if (OR !== OL) OR[i] *= this.fade; }
+    return true;
+  }
+}
+registerProcessor('carol-grain', GrainProcessor);
 
 // Recorder tap (after the effects): while on, sends the stereo output to the page in 4096-frame blocks.
 class RecProcessor extends AudioWorkletProcessor {

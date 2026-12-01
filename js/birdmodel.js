@@ -223,7 +223,7 @@ export function compute(body, lookIn, v, tele, t, extra = {}) {
   const tail = [bb[0] + 0.15, bb[1] - B.depth * 0.25, 0], out = [tipU[0] + 0.9, (tipU[1] + lowBase[1]) / 2 - 0.1, 0];
   const sacEnd = body === 'dove' ? [head[0] + hr * 0.05 - 0.2, head[1] - hr * 1.05, 0] : null;
   const start = (side) => [[-bx * 0.4, -by * 0.16, side * bz * 0.36], [-bx * 0.15, -by * 0.1, side * bz * 0.42], [-bx * 0.05, by * 0.42, side * bz * 0.3], [syr[0] - 0.6, syr[1] - 0.05, side * 0.32], [syr[0] - 0.12, syr[1], side * 0.14]];
-  const path = (side, toSac) => [...start(side), ...tr, ...(toSac ? [sacEnd] : [tail, out])];
+  const path = (side, toSac) => [...start(side), ...tr, ...(toSac && sacEnd ? [sacEnd] : [tail, out])];   // a dove's neck-sac air still in flight after switching birds goes out the beak
   const flow = singing ? Math.min(1.6, 0.25 + pLive) : 0.12 + 0.04 * breathe;
   // spawn in step with the flow speed, so the stream stays evenly spread (about 30-60 particles)
   // air only moves while the bird sings; when it stops, what is in the airway fades away
