@@ -21,7 +21,8 @@ export class FX {
     this.dry = g(); this.dsend = g(); this.rsend = g(); this.out = g();
     this.delay = ctx.createDelay(4); this.fb = g();
     this.dtone = ctx.createBiquadFilter(); this.dtone.type = 'lowpass'; this.dtone.frequency.value = 5200;
-    this.conv = ctx.createConvolver();
+    // reverb: computed on the real-time audio thread (worklet.js, carol-verb), never on helper threads
+    this.conv = new AudioWorkletNode(ctx, 'carol-verb', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2], channelCount: 2, channelCountMode: 'explicit' });
     this.lim = ctx.createDynamicsCompressor();
     Object.assign(this.lim, {});
     this.lim.threshold.value = -2; this.lim.knee.value = 0; this.lim.ratio.value = 20; this.lim.attack.value = 0.002; this.lim.release.value = 0.12;
@@ -49,22 +50,9 @@ export class FX {
     ramp(this.dsend.gain, v.fx_dmix);
     ramp(this.rsend.gain, v.fx_rmix * 1.4);
     ramp(this.dry.gain, 1 - 0.35 * Math.max(v.fx_rmix, v.fx_dmix * 0.6));
-    if (newIR) { clearTimeout(this._ir); this._ir = setTimeout(() => { this.conv.buffer = this.impulse(v.fx_rsize); }, newIR === true ? 0 : 150); }
+    if (newIR) this.conv.port.postMessage({ gain: Math.pow(10, (10 * Math.log10(v.fx_rsize * 0.075) + 1.5) / 20), rt60: v.fx_rsize, damp: 0.55, size: 0.8 + 0.25 * Math.min(1, v.fx_rsize / 4), early: [[0.011, 0.35], [0.019, 0.28], [0.029, 0.22], [0.041, 0.16]] });
   }
-  /** A natural-sounding tail: decaying noise, darker as it fades, slightly different per ear. */
-  impulse(sec) {
-    const sr = this.ctx.sampleRate, n = Math.floor(sr * sec), b = this.ctx.createBuffer(2, n, sr);
-    for (let c = 0; c < 2; c++) {
-      const d = b.getChannelData(c); let lp = 0;
-      for (let i = 0; i < n; i++) {
-        const k = i / n, a = Math.pow(1 - k, 2.2) * Math.exp(-3 * k);
-        const x = (Math.random() * 2 - 1) * a;
-        lp += (x - lp) * (0.9 - 0.75 * k);      // high frequencies die away first
-        d[i] = i < sr * 0.004 ? 0 : lp;
-      }
-    }
-    return b;
-  }
+
 }
 
 /** WAV file (16-bit PCM) from planar float channels. */
