@@ -62,15 +62,17 @@ const PLACE_SHORT = { spread: 'STILL', random: 'HOPPING', fly: 'FLY-BY', centre:
 const DEFAULTS = {
   hab: 'tasmania', birds: null, acoustics: 'forest', sound: 'auto', place: 'spread',
   busy: 0.5, space: 0.45, amb: 0.35, width: 0.8, depth: 0.7, natural: true, lab: false, showBirds: true, showSound: true,
-  choir: 'off', grid: 'off', time: 0, ospread: 0, keys: true, ambFx: false, kglide: 0, kvoices: 1, tone: 0,
+  choir: 'off', grid: 'off', time: 0, olo: 0, ohi: 0, keys: true, ambFx: false, kglide: 0, kvoices: 1, tone: 0,
   gsize: 0.4, gdens: 0.5, gpitch: 0, gscat: 0.3, glevel: 1, grev: false, glayer: false,
 };
 const KNOBS = [['busy', 'ACTIVITY', 'How often the birds sing'], ['space', 'ECHO', "How much of the room's echo you hear (the room: ROOM)"],
   ['amb', 'AMBIENCE', 'How loud the background sound is'], ['width', 'WIDTH', 'How far left and right the birds are spread'],
   ['depth', 'DISTANCE', 'How far away the birds are: low = all close, high = some far off (quieter, duller, more echo)']];
 // EXPERIMENTAL knobs: [key, label, help, min, max, centre (double-tap returns there)]
-const LAB_KNOBS = [['time', 'TIME', 'Tape speed: centre is normal, left slows every call and lowers it (to 1/4), right speeds it up and raises it (to 2x)', -1, 1, 0],
-  ['ospread', 'OCTAVES', 'Spreads the flock over octaves: half the birds go up, half go down, further as you turn it (up to one up, two down)', 0, 1, 0]];
+const LAB_KNOBS = [['time', 'TIME', 'Tape speed: centre is normal, left slows every call and lowers it (to 1/4), right speeds it up and raises it (to 2x)', -1, 1, 0]];
+// OCTAVES: the flock spreads evenly between LOW and HIGH (octave steps, 0 at 12 o'clock)
+const OCT_KNOBS = [['olo', 'LOW', 'The lowest octave a bird may be moved to', -2, 2, 0], ['ohi', 'HIGH', 'The highest octave a bird may be moved to', -2, 2, 0]];
+const OCT_LABELS = ['-2', '-1', '0', '+1', '+2'];
 const GRAIN_KNOBS = [['gsize', 'SIZE', 'Grain length: short grains crackle, long ones blur into a wash', 0, 1, 0.4], ['gdens', 'DENSITY', 'Grains a second: sparse sparkles to a dense cloud', 0, 1, 0.5],
   ['gpitch', 'PITCH', 'Grain pitch in semitones: centre is as frozen', -12, 12, 0], ['gscat', 'SCATTER', 'How far grains stray from the frozen moment, and how wide they spread', 0, 1, 0.3],
   ['glevel', 'LEVEL', 'How loud the cloud is', 0, 1.5, 1]];
@@ -84,7 +86,8 @@ export class Scene {
     const old = ls.get('carol-scene', null);
     this.st = Object.assign({}, DEFAULTS, ls.get('carol-scene2', old ? { hab: old.habitat || 'tasmania' } : {}));
     if (this.st.slow && this.st.slow < 1) this.st.time = this.st.slow <= 0.25 ? -1 : -0.5;   // SLOW became TIME
-    for (const k of ['tod', 'run', 'wind', 'rain', 'room', 'answer', 'turns', 'duets', 'mode', 'callback', 'map', 'slow', 'swarm', 'drift', 'flen']) delete this.st[k];   // settings of earlier versions
+    if (this.st.ospread > 0.05) { this.st.olo = -1; this.st.ohi = 1; }   // one OCTAVES knob became LOW and HIGH
+    for (const k of ['tod', 'run', 'wind', 'rain', 'room', 'answer', 'turns', 'duets', 'mode', 'callback', 'map', 'slow', 'swarm', 'drift', 'flen', 'ospread']) delete this.st[k];   // settings of earlier versions
     if (!this.st.birds) this.st.birds = this.habitatBirds(this.st.hab);
     this.mine = ls.get('carol-scenes', []);
     this.playing = false; this.timer = null; this.birds = []; this.nextId = 1; this.sel = -1; this.inflight = [];
@@ -200,6 +203,7 @@ export class Scene {
         ${st.lab ? `<section class="sc-mod sc-lab"><h4>EXPERIMENTAL</h4>
           <div class="sc-labrow">
             <div class="sc-labknobs"></div>
+            <div class="sc-kgroup"><span>OCTAVES</span><div class="sc-octknobs"></div></div>
             <div class="sc-grp"><span>CHOIR</span>${chips('choir', [['off', 'OFF'], ['scale', 'KEY'], ['chords', 'CHORDS']], st.choir)}</div>
             <div class="sc-grp"><span>GRID</span>${chips('grid', [['off', 'OFF'], ['1', '1/4'], ['0.5', '1/8'], ['0.25', '1/16']], st.grid)}</div>
           </div>
@@ -328,8 +332,8 @@ export class Scene {
     el.querySelectorAll('[data-act]').forEach((b) => b.onclick = () => this.act(b.dataset.act));
     el.querySelectorAll('[data-bact]').forEach((b) => b.onclick = () => this.birdAct(b.dataset.bact));
     // knobs (big ones: --knob in carol.css / pi.css)
-    const knob = (box, [key, label, help], get, set, min = 0, max = 1, centre) => {
-      const k = new Knob({ key, label, min, max, help }, { onChange: (v) => set(v) });
+    const knob = (box, [key, label, help], get, set, min = 0, max = 1, centre, labels) => {
+      const k = new Knob({ key, label, min, max, help }, labels ? { onChange: (v) => set(v), steps: labels.length, stepLabels: labels } : { onChange: (v) => set(v) });
       if (centre !== undefined) k.setBird(centre);   // double-tap returns to the centre
       k.setValue(get()); box.appendChild(k.el);
     };
@@ -337,6 +341,8 @@ export class Scene {
     for (const d of KNOBS) knob(kb, d, () => st[d[0]], (v) => { st[d[0]] = v; this.save(); this.apply(d[0]); });
     const lk = el.querySelector('.sc-labknobs');
     if (lk) for (const d of LAB_KNOBS) knob(lk, d, () => st[d[0]], (v) => { st[d[0]] = v; this.save(); if (d[0] === 'time') this.birds.forEach((x) => this.app.audio.setParams({ speed: this.speedOf() }, x.s)); }, d[3], d[4], d[5]);
+    const ok = el.querySelector('.sc-octknobs');
+    if (ok) for (const d of OCT_KNOBS) knob(ok, d, () => st[d[0]], (v) => { st[d[0]] = Math.round(v); this.save(); }, d[3], d[4], d[5], OCT_LABELS);
     const gk = el.querySelector('.sc-grainknobs');
     if (gk) for (const d of GRAIN_KNOBS) knob(gk, d, () => st[d[0]], (v) => { st[d[0]] = v; this.save(); this.grainParams(); }, d[3], d[4], d[5]);
     const kk = el.querySelector('.sc-keyknobs');
@@ -567,9 +573,9 @@ export class Scene {
       (owner.partners ||= []).push(spec); owner.partner = p;
       this.birds.push(p); this.placeBird(p);
     }
-    // OCTAVES: each bird's direction, spread evenly (half the flock goes up, half down), in a mixed-up but fixed order
+    // OCTAVES: each bird's place between LOW (0) and HIGH (1), spread evenly, in a mixed-up but fixed order
     const own = this.birds.filter((x) => x.k >= 0).sort((a, b) => seed(a.id + a.k) - seed(b.id + b.k));
-    own.forEach((x, i) => { x.oct = own.length > 1 ? (i % 2 ? 1 : -1) * (0.35 + 0.65 * (Math.floor(i / 2) + 0.5) / Math.ceil(own.length / 2)) : 0; });
+    own.forEach((x, i) => { x.oct = own.length > 1 ? i / (own.length - 1) : 0.5; });
     for (const x of this.birds) if (x.partnerOf) x.oct = x.partnerOf.oct;
     this.ambience();
     clearInterval(this.timer);
@@ -631,8 +637,8 @@ export class Scene {
     if (want !== undefined) return want;
     const sb = this.st.birds[b.k] || b.spec || {};
     let note = 69 + 12 * Math.log2(c.ref_hz / 440) + (Math.random() - 0.5) * 0.6;
-    const os = this.st.ospread || 0, r = b.oct || 0;
-    note += 12 * Math.round(os * (r < 0 ? 2 * r : 1.5 * r)) + (sb.pitch || 0);   // up to an octave up, two down
+    const lo = Math.min(this.st.olo || 0, this.st.ohi || 0), hi = Math.max(this.st.olo || 0, this.st.ohi || 0);
+    note += 12 * (lo + Math.min(hi - lo, Math.floor((b.oct ?? 0.5) * (hi - lo + 1)))) + (sb.pitch || 0);   // each octave from LOW to HIGH gets its share of birds
     const held = this.app.flock() ? this.app.heldNotes() : [];
     if (held.length) {   // one of the held notes, in the octave nearest the bird's own
       const h = held[Math.floor(Math.random() * held.length)];
