@@ -89,10 +89,10 @@ body.scene-full .pb-body { flex: 1 1 auto; height: auto !important; min-height: 
 .sc-pan { position: absolute; left: 60px; right: 12px; bottom: 4px; height: 2px; border-radius: 1px; background: #2a2622; }
 .sc-pan::after { content: ''; position: absolute; top: -2px; left: calc(50% + var(--pan, 0) * 50% - 3px); width: 6px; height: 6px; border-radius: 50%; background: var(--amber); opacity: .7; transition: left .4s; }
 .sc-bird:not(.on) .sc-pan { display: none; }
-/* MAP */
-.sc-mapmod { display: flex; flex-direction: column; gap: 8px; }
-.sc-map { position: relative; height: 300px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
-.sc-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+/* one bird's options (hold its tile) */
+.sc-bird.sel { outline: 2px solid var(--amber); outline-offset: 1px; }
+.sc-bird { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+.sc-selbar { margin-bottom: 8px; }
 .sc-selbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 8px; border: 1px solid var(--amber); border-radius: 6px; background: #1d1a16; --knob: 48px; }
 .sc-selbar b { font-size: 14px; letter-spacing: 1px; color: var(--amber-2); text-transform: uppercase; margin-right: 6px; }
 .sc-selbar > button { min-height: 44px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--line); background: #1f1d1a; color: var(--dim); font: 700 13px/1 var(--font); }
@@ -133,7 +133,6 @@ body.scene-full .pb-body { flex: 1 1 auto; height: auto !important; min-height: 
   .sc-leds { grid-template-columns: repeat(4, auto); width: 100%; justify-content: space-between; }
   .sc-birds { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
   .sc-bird { font-size: 13px; }
-  .sc-map { height: 240px; }
   .sc-pop { width: min(300px, calc(100vw - 32px)); }
 }
 @media (max-width: 360px) { .sc-knobs { --knob: 36px; } }
@@ -175,7 +174,8 @@ html.pi .sc-bird { min-height: 72px; font-size: 18px; line-height: 1.1; gap: 10p
 html.pi .sc-bird img { width: 60px; height: 60px; }
 html.pi .sc-bird:not(.on) span::after { font-size: 13px; }
 html.pi .sc-pan { left: 76px; }
-html.pi .sc-map { height: 340px; }
+html.pi .sc-bird.sing { box-shadow: none; }   /* glow without the blur: cheaper to paint on the Pi */
+html.pi .sc-bird { transition: none; }
 html.pi .sc-selbar { --knob: 64px; }
 html.pi .sc-selbar b { font-size: 18px; }
 html.pi .sc-selbar > button { min-height: 72px; font-size: 17px; padding: 0 16px; }
