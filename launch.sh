@@ -47,7 +47,7 @@ sleep 1
 PULSE_PROP="application.name=$NODE node.name=$NODE node.description='$NAME' media.name=$NODE" \
 chromium --user-data-dir="$PROFILE" --app="$URL" --class=carol --ozone-platform=wayland \
     --autoplay-policy=no-user-gesture-required --no-first-run --force-device-scale-factor=1 \
-    --disable-features=Translate,MediaRouter --disable-pinch --password-store=basic ${CAROL_DEBUG:+--remote-debugging-port=9226 --remote-debugging-address=127.0.0.1} \
+    --disable-features=Translate,MediaRouter --disable-background-timer-throttling --disable-renderer-backgrounding --disable-backgrounding-occluded-windows --disable-pinch --password-store=basic ${CAROL_DEBUG:+--remote-debugging-port=9226 --remote-debugging-address=127.0.0.1} \
     > "$LOG.log" 2>&1 &
 BROWSER=$!
 echo $BROWSER > "$PIDFILE"

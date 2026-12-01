@@ -1,0 +1,185 @@
+/* SCENE: laid out like a hardware synth's front panel.
+   A strip on top (PLAY, the habitat display with who is singing now, sound / room, PANEL menu, size),
+   then modules: the main section (five big knobs and two switches) is always there; BIRDS, MAP and EXPERIMENTAL
+   are modules you switch on or off from the PANEL menu, which also holds ADD A BIRD, SAVE and SHARE. */
+
+/* where the scene sits: the play bar's body; FULL makes it the whole window under the top bar */
+body.pb-scene .pb-scale, body.pb-scene .pb-oct, body.pb-scene .pb-call { display: none; }
+body.pb-scene .playbar.open { max-height: calc(min(50vh, 470px) + 50px); }
+body.pb-scene .pb-body { height: min(50vh, 470px); }
+body.scene-full .work { display: none; }
+body.scene-full .panel { grid-template-rows: auto minmax(0, 1fr) !important; }
+body.scene-full .playbar { grid-row: 2 !important; height: 100%; max-height: none !important; display: flex; flex-direction: column; min-height: 0; }
+body.scene-full .pb-body { flex: 1 1 auto; height: auto !important; min-height: 0; }
+
+.scene { height: 100%; display: none; }
+.scene.on { display: flex; flex-direction: column; gap: 10px; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
+
+/* LEDs: dark amber when off, glowing when on */
+.scene .led { flex: none; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #3b2a13; box-shadow: inset 0 1px 2px rgba(0,0,0,.7); transition: background .12s, box-shadow .12s; }
+.sc-sw.on > .led, .sc-leds .on > .led { background: #ffb347; box-shadow: 0 0 6px 1px rgba(255,170,60,.7), inset 0 -1px 1px rgba(160,80,0,.5); }
+
+/* ---------------------------------------------------------------- the strip */
+.sc-bar { position: relative; display: flex; align-items: stretch; gap: 10px; flex-wrap: wrap; flex: none; }
+.sc-go { flex: none; min-height: 56px; min-width: 128px; padding: 0 18px; border-radius: 6px; border: 1px solid var(--line); background: linear-gradient(#2c2824, #1f1c19);
+  color: var(--cream, #f1ece2); font: 700 16px/1 var(--font); letter-spacing: 2px; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 2px 0 #0b0a09; }
+.sc-go .ic { width: 18px; height: 18px; }
+.sc-go.on { background: linear-gradient(#4a3413, #34240c); border-color: var(--amber); color: var(--amber-2); }
+/* the display: the habitat (tap for the list), arrows step through them, and who is singing now */
+.sc-lcd { flex: 1 1 320px; min-width: 0; display: flex; align-items: stretch; border-radius: 6px; border: 1px solid #000; background: #120e08;
+  box-shadow: inset 0 2px 8px rgba(0,0,0,.85), 0 1px 0 rgba(255,255,255,.05); }
+.sc-step { flex: none; width: 48px; background: none; border: 0; color: #a8772e; display: flex; align-items: center; justify-content: center; }
+.sc-step:active { color: var(--amber-2); }
+.sc-step .ic { width: 22px; height: 22px; }
+.sc-lcdm { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: 4px 2px; cursor: pointer; }
+.sc-lcdm select { appearance: none; -webkit-appearance: none; background: none; border: 0; padding: 0; min-height: 0; width: 100%; color: #ffbf5e;
+  font: 700 19px/1.15 var(--font); letter-spacing: .5px; text-shadow: 0 0 8px rgba(255,170,60,.35); text-overflow: ellipsis; cursor: pointer; }
+.sc-lcdm select option, .sc-lcdm select optgroup { background: #1d1a17; color: var(--label); font-size: 16px; text-shadow: none; }
+.sc-now { color: #b3823a; font: 700 12px/1.3 var(--font); letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-sels { display: flex; gap: 10px; flex: 0 1 auto; min-width: 0; }
+.sc-sel { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-width: 0; }
+.sc-sel span { font: 700 10px/1 var(--font); letter-spacing: 2px; color: var(--dim); }
+.sc-sel select { color: var(--label); font: 400 15px var(--font); min-height: 38px; max-width: 230px; border-radius: 5px; }
+.sc-tools { display: flex; gap: 8px; margin-left: auto; }
+.sc-b { min-height: 56px; min-width: 56px; padding: 0 14px; border-radius: 6px; border: 1px solid var(--line); background: linear-gradient(#2a2622, #1e1b18); color: var(--dim);
+  font: 700 13px/1 var(--font); letter-spacing: 1.5px; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 2px 0 #0b0a09; }
+.sc-b.on { border-color: var(--amber); color: var(--amber-2); background: linear-gradient(#4a3413, #34240c); }
+.sc-b .ic { width: 20px; height: 20px; }
+/* the PANEL menu */
+.sc-pop { position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; width: 300px; display: flex; flex-direction: column; gap: 6px; padding: 12px;
+  border: 1px solid #4a4238; border-radius: 8px; background: #1c1916; box-shadow: 0 14px 36px rgba(0,0,0,.75); }
+.sc-pop h5 { margin: 4px 2px 2px; font: 700 10px/1 var(--font); letter-spacing: 2.5px; color: var(--faint); }
+.sc-pop h5 + .sc-sw, .sc-pop h5 + .sc-pa { margin-top: 2px; }
+.sc-popc { display: flex; flex-direction: column; gap: 6px; }
+.sc-popc + .sc-popc { margin-top: 10px; }
+.sc-pop .sc-sw, .sc-pa { width: 100%; justify-content: flex-start; }
+.sc-pa { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: 6px; border: 1px solid var(--line); background: #24211d; color: var(--label); font: 700 13px/1 var(--font); letter-spacing: 1.5px; }
+.sc-pa .ic { width: 18px; height: 18px; color: var(--amber); }
+
+/* ---------------------------------------------------------------- modules */
+.sc-body { display: flex; flex-direction: column; gap: 10px; }
+.sc-mod { position: relative; border: 1px solid #3a342c; border-radius: 8px; background: linear-gradient(#1e1b18, #171512); padding: 10px 12px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }
+.sc-mod h4 { margin: 0 0 8px; font: 700 11px/1 var(--font); letter-spacing: 2.5px; color: var(--dim); }
+.sc-mod h4 i { font-style: normal; font-weight: 400; letter-spacing: .5px; color: var(--faint); margin-left: 10px; text-transform: none; }
+/* main: five knobs, then the switches */
+.sc-main { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 12px 4px; }
+.sc-knobs { --knob: 70px; display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-start; }
+.sc-switches { display: flex; flex-direction: column; gap: 10px; padding-left: 16px; border-left: 1px solid #3a342c; align-self: stretch; justify-content: center; }
+.sc-sw { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 16px; border-radius: 6px; border: 1px solid var(--line);
+  background: linear-gradient(#2a2622, #1e1b18); color: var(--label); font: 700 13px/1 var(--font); letter-spacing: 1.5px; box-shadow: 0 2px 0 #0b0a09; white-space: nowrap; }
+.sc-sw:active, .sc-b:active, .sc-go:active { transform: translateY(1px); box-shadow: 0 1px 0 #0b0a09; }
+.sc-placegrp { display: flex; align-items: center; gap: 10px; }
+.sc-leds { display: grid; grid-template-columns: auto auto; gap: 2px 8px; }
+.sc-leds button { display: flex; align-items: center; gap: 7px; background: none; border: 0; padding: 4px 2px; min-height: 26px; color: var(--faint); font: 700 11px/1 var(--font); letter-spacing: 1.2px; white-space: nowrap; }
+.sc-leds button.on { color: var(--amber-2); }
+/* BIRDS: a tile per bird; lit while it sings; tap to mute */
+.sc-birds { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
+.sc-bird { --glow: 0; position: relative; display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 4px 12px 4px 4px; border-radius: 6px; border: 1px solid var(--line);
+  background: #191715; color: var(--faint); font: 700 14px/1.15 var(--font); text-align: left; transition: background .15s, border-color .15s; }
+.sc-bird img { flex: none; width: 44px; height: 44px; border-radius: 4px; object-fit: cover; object-position: center 30%; filter: grayscale(1) brightness(.6); }
+.sc-bird span { flex: 1; min-width: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.sc-bird:not(.on) span { display: block; white-space: nowrap; text-overflow: ellipsis; }
+.sc-bird.on { color: var(--cream, #f1ece2); background: #201d1a; }
+.sc-bird.on img { filter: none; }
+.sc-bird:not(.on) span::after { content: 'MUTED'; display: block; font-size: 10px; letter-spacing: 1.5px; color: var(--faint); margin-top: 2px; }
+.sc-bird.sing { border-color: rgba(242,169,59, calc(.35 + .65 * var(--glow))); background: rgb(calc(32 + 30 * var(--glow)) calc(29 + 15 * var(--glow)) 22);
+  box-shadow: 0 0 calc(4px + 14px * var(--glow)) rgba(242,169,59, calc(.45 * var(--glow))); }
+.sc-bird.sing .led { background: #ffb347; box-shadow: 0 0 calc(3px + 8px * var(--glow)) 1px rgba(255,170,60,.8); }
+.sc-pan { position: absolute; left: 60px; right: 12px; bottom: 4px; height: 2px; border-radius: 1px; background: #2a2622; }
+.sc-pan::after { content: ''; position: absolute; top: -2px; left: calc(50% + var(--pan, 0) * 50% - 3px); width: 6px; height: 6px; border-radius: 50%; background: var(--amber); opacity: .7; transition: left .4s; }
+.sc-bird:not(.on) .sc-pan { display: none; }
+/* MAP */
+.sc-mapmod { display: flex; flex-direction: column; gap: 8px; }
+.sc-map { position: relative; height: 300px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.sc-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+.sc-selbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 8px; border: 1px solid var(--amber); border-radius: 6px; background: #1d1a16; --knob: 48px; }
+.sc-selbar b { font-size: 14px; letter-spacing: 1px; color: var(--amber-2); text-transform: uppercase; margin-right: 6px; }
+.sc-selbar > button { min-height: 44px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--line); background: #1f1d1a; color: var(--dim); font: 700 13px/1 var(--font); }
+.sc-selbar > button.on { border-color: var(--amber); color: var(--amber-2); background: #3d2b10; }
+.sc-birdknobs { display: flex; gap: 4px; margin-left: auto; }
+/* EXPERIMENTAL */
+.sc-lab { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
+.sc-lab h4 { flex-basis: 100%; margin-bottom: 0; }
+.sc-labknobs { --knob: 58px; display: flex; gap: 6px; }
+.sc-grps { display: flex; flex-wrap: wrap; gap: 10px 22px; flex: 1; min-width: 0; }
+.sc-grp { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.sc-grp > span { font: 700 10px/1 var(--font); letter-spacing: 2px; color: var(--amber); margin-right: 6px; }
+.sc-grp button { min-height: 44px; padding: 0 12px; border-radius: 5px; border: 1px solid var(--line); background: #1f1d1a; color: var(--dim); font: 700 13px/1 var(--font); letter-spacing: 1px; }
+.sc-grp button.on { border-color: var(--amber); color: var(--amber-2); background: #3d2b10; }
+.sc-freeze.on { border-color: #9fd3ff !important; color: #cfe9ff !important; background: #1c2c3a !important; }
+.sc-heard { font-size: 13px; color: var(--dim); font-family: "CarolText", serif; margin-left: 6px; }
+
+/* ---------------------------------------------------------------- tablets and phones */
+@media (max-width: 900px) {
+  .sc-main { flex-wrap: wrap; }
+  .sc-switches { flex-direction: row; flex-wrap: wrap; border-left: 0; padding-left: 0; border-top: 1px solid #3a342c; padding-top: 10px; width: 100%; align-items: center; }
+}
+@media (max-width: 700px) {
+  body.pb-scene .pb-body { height: calc(62vh - 96px); }
+  body.pb-scene .playbar.open { max-height: calc(62vh + env(safe-area-inset-bottom)); }
+  .sc-go { min-width: 96px; min-height: 52px; }
+  .sc-lcd { flex: 1 1 calc(100% - 120px); }
+  .sc-sels { flex: 1 1 200px; }
+  .sc-switches { justify-content: flex-start; }
+  .sc-tools { margin-left: 0; align-self: flex-end; }
+  .sc-tools .sc-b { min-height: 44px; min-width: 48px; padding: 0 10px; }
+  .sc-menu span { display: none; }
+  .sc-sels { flex: 1 1 0; } .sc-sel { flex: 1; } .sc-sel select { max-width: none; width: 100%; min-height: 44px; }
+  .sc-main { padding: 8px 6px 4px; }
+  .sc-knobs { --knob: 42px; gap: 0; justify-content: space-between; width: 100%; flex-wrap: nowrap; }
+  .sc-switches { gap: 8px 10px; }
+  .sc-placegrp { display: contents; }
+  .sc-leds { grid-template-columns: repeat(4, auto); width: 100%; justify-content: space-between; }
+  .sc-birds { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .sc-bird { font-size: 13px; }
+  .sc-map { height: 240px; }
+  .sc-pop { width: min(300px, calc(100vw - 32px)); }
+}
+@media (max-width: 360px) { .sc-knobs { --knob: 36px; } }
+@media (min-width: 901px) { .sc-knobs { --knob: 76px; } }
+
+/* ---------------------------------------------------------------- the Pi (5" screen): finger-sized */
+html.pi body.pb-scene .pb-body { height: 400px; }
+html.pi body.pb-scene .playbar.open { max-height: 500px; }
+html.pi .sc-bar { gap: 10px; }
+html.pi .sc-go { min-height: 80px; min-width: 150px; font-size: 22px; }
+html.pi .sc-go .ic { width: 24px; height: 24px; }
+html.pi .sc-lcd { min-height: 80px; }
+html.pi .sc-step { width: 72px; }
+html.pi .sc-step .ic { width: 30px; height: 30px; }
+html.pi .sc-lcdm select { font-size: 26px; }
+html.pi .sc-lcdm select option, html.pi .sc-lcdm select optgroup { font-size: 20px; }
+html.pi .sc-now { font-size: 17px; }
+html.pi .sc-sel span { font-size: 14px; }
+html.pi .sc-sel select { min-height: 52px; font-size: 19px; max-width: 250px; }
+html.pi .sc-b { min-height: 80px; min-width: 80px; font-size: 18px; padding: 0 18px; }
+html.pi .sc-b .ic { width: 28px; height: 28px; }
+html.pi .sc-pop { width: 760px; flex-direction: row; gap: 16px; padding: 16px; }
+html.pi .sc-popc { flex: 1; gap: 8px; }
+html.pi .sc-popc + .sc-popc { margin-top: 0; }
+html.pi .sc-pop h5 { font-size: 15px; }
+html.pi .sc-pop .sc-sw, html.pi .sc-pa { min-height: 72px; font-size: 19px; gap: 16px; }
+html.pi .sc-pa .ic { width: 26px; height: 26px; }
+html.pi .scene .led { width: 14px; height: 14px; }
+html.pi .sc-mod h4 { font-size: 15px; }
+html.pi .sc-main { padding: 6px 16px 2px; }
+html.pi .sc-knobs { --knob: 118px; gap: 4px; }
+html.pi .sc-switches { gap: 12px; }
+html.pi .sc-sw { min-height: 72px; font-size: 19px; padding: 0 18px; }
+html.pi .sc-switches { padding-left: 14px; }
+html.pi .sc-leds { gap: 4px 12px; }
+html.pi .sc-leds button { font-size: 16px; min-height: 36px; }
+html.pi .sc-birds { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+html.pi .sc-bird { min-height: 72px; font-size: 18px; line-height: 1.1; gap: 10px; padding-right: 10px; }
+html.pi .sc-bird img { width: 60px; height: 60px; }
+html.pi .sc-bird:not(.on) span::after { font-size: 13px; }
+html.pi .sc-pan { left: 76px; }
+html.pi .sc-map { height: 340px; }
+html.pi .sc-selbar { --knob: 64px; }
+html.pi .sc-selbar b { font-size: 18px; }
+html.pi .sc-selbar > button { min-height: 72px; font-size: 17px; padding: 0 16px; }
+html.pi .sc-labknobs { --knob: 80px; }
+html.pi .sc-grp > span { font-size: 15px; }
+html.pi .sc-grp button { min-height: 72px; font-size: 17px; padding: 0 16px; }
+html.pi .sc-heard { font-size: 18px; }
