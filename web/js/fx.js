@@ -3,7 +3,7 @@
 export const DELAY_DIVS = [['1/16', 0.25], ['1/8', 0.5], ['1/8.', 0.75], ['1/4', 1], ['1/4.', 1.5], ['1/2', 2]];
 
 export const FX_PARAMS = [
-  { key: 'fx_cut', label: 'FILTER', section: 'FX', min: 150, max: 20000, default: 20000, unit: 'Hz', log: true, help: 'A low-pass filter after the bird: turn it down to darken and soften the sound.' },
+  { key: 'fx_cut', label: 'FILTER', section: 'FX', min: 150, max: 20000, default: 20000, unit: 'Hz', log: true, taper: 0.5, help: 'A low-pass filter after the bird: turn it down to darken and soften the sound.' },
   { key: 'fx_res', label: 'RESONANCE', section: 'FX', min: 0, max: 1, default: 0.1, unit: '', log: false, help: 'Peak at the filter frequency. High values ring.' },
   { key: 'fx_dtime', label: 'DELAY TIME', section: 'FX', min: 0, max: DELAY_DIVS.length - 1, default: 1, unit: '', log: false, steps: DELAY_DIVS.length, stepLabels: DELAY_DIVS.map((d) => d[0]), help: 'Echo time, in step with the tempo (TEMPO on the play bar).' },
   { key: 'fx_fb', label: 'FEEDBACK', section: 'FX', min: 0, max: 0.9, default: 0.35, unit: '', log: false, help: 'How many echoes: each repeat feeds the next.' },

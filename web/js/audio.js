@@ -92,7 +92,7 @@ export class CarolAudio {
   /** The settings knob moves are measured from (the engine emphasises moves away from the bird's own): MORPH moves it. */
   setFit(tension, pressure, s = 0) { this.send({ t: 'fit', tension, pressure, s }); this.send({ t: 'fitsnap', s }); }
   /** Apply knob values (key -> value) to a slot. */
-  setParams(vals, s = 0) { const v = []; for (const [k, x] of Object.entries(vals)) if (this.index[k] !== undefined) v.push([this.index[k], x]); this.send({ t: 'params', v, s }); }
+  setParams(vals, s = 0, at) { const v = []; for (const [k, x] of Object.entries(vals)) if (this.index[k] !== undefined) v.push([this.index[k], x]); this.send(at === undefined ? { t: 'params', v, s } : { t: 'params', v, s, at }); }
   /** Place an extra slot left (-1) to right (+1), optionally at an AudioContext time. Slot 0 stays centred. */
   setPan(s, v, at) { if (s > 0) this.send(at === undefined ? { t: 'pan', s, v } : { t: 'pan', s, v, at }); }
   /** The DRAWN LFO shape (one cycle, values -1..1) for the bird on screen. */
