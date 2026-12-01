@@ -9,22 +9,22 @@
   },
   {
    "name": "Palearctic",
-   "count": 11,
+   "count": 12,
    "cover": "cuckoo",
    "region": "Europe, North Africa, North Asia",
    "about": "Native to Europe, North Africa and northern Asia (the rock dove now lives wild in cities worldwide). Plates by John Gould, The Birds of Great Britain."
   },
   {
    "name": "Nearctic",
-   "count": 12,
+   "count": 16,
    "cover": "incadove",
    "region": "North America",
    "about": "Native to North America. Plate by John James Audubon, The Birds of America."
   },
   {
    "name": "Neotropics",
-   "count": 5,
-   "cover": "quetzal",
+   "count": 7,
+   "cover": "hummingbird",
    "region": "Central and South America",
    "about": "Native to Central and South America. Plate by John Gould, A Monograph of the Trogonidae."
   },
@@ -2323,6 +2323,70 @@
    ]
   },
   {
+   "id": "collareddove",
+   "name": "Eurasian collared dove",
+   "sci": "Streptopelia decaocto",
+   "authority": "(Frivaldszky, 1838)",
+   "order": "Columbiformes",
+   "family": "Columbidae",
+   "body": "dove",
+   "tags": {
+    "features": [
+     "three-note 'coo-COO-coo'",
+     "closed-beak cooer (dove)",
+     "black half-collar",
+     "harsh 'kwurr' flight call",
+     "20th-century colonist of Europe and America",
+     "town bird of Mexico City"
+    ],
+    "region": [
+     "Mexico City (introduced)",
+     "Mexico (introduced)",
+     "USA (introduced)",
+     "Europe",
+     "Asia"
+    ]
+   },
+   "collection": "Palearctic",
+   "family_name": "Pigeons and doves",
+   "tax": [
+    8,
+    2
+   ],
+   "image": "img/collareddove.jpg",
+   "thumb": "img/thumb/collareddove.webp",
+   "image_caption": "J. G. Keulemans, H. E. Dresser, A History of the Birds of Europe, including all the species inhabiting the Western Palaearctic Region, vol. VII, pl. 464: 2. Collared Turtle-Dove. Turtur risorius. (with 1. Isabelline Turtle-Dove. Turtur isabellinus.) (Collared Turtle-Dove)",
+   "match": 84.6,
+   "areas": [
+    "EU",
+    "NAF",
+    "WAS",
+    "EAS",
+    "SAS",
+    "MAC"
+   ],
+   "introduced": [
+    "US",
+    "CA",
+    "MX"
+   ],
+   "endemic": false,
+   "range": "Europe and North Africa to China and India (spread across Europe in the 20th century); introduced to North America, incl. Mexico City, the Caribbean and Japan",
+   "voice": "closed",
+   "sound": [
+    "coo"
+   ],
+   "famous": false,
+   "plates": [
+    {
+     "image": "img/collareddove.jpg",
+     "caption": "J. G. Keulemans, H. E. Dresser, A History of the Birds of Europe, including all the species inhabiting the Western Palaearctic Region, vol. VII, pl. 464: 2. Collared Turtle-Dove. Turtur risorius. (with 1. Isabelline Turtle-Dove. Turtur isabellinus.) (Collared Turtle-Dove)",
+     "artist": "J. G. Keulemans",
+     "year": "1871"
+    }
+   ]
+  },
+  {
    "id": "gull",
    "name": "European Herring Gull",
    "sci": "Larus argentatus",
@@ -3187,6 +3251,70 @@
    ]
   },
   {
+   "id": "blackphoebe",
+   "name": "Black phoebe",
+   "sci": "Sayornis nigricans",
+   "authority": "(Swainson, 1827)",
+   "order": "Passeriformes",
+   "family": "Tyrannidae",
+   "body": "songbird",
+   "tags": {
+    "features": [
+     "squeaky 'tee-hee, tee-hoo' song",
+     "sharp 'tsip' call",
+     "always near water",
+     "mud nest under bridges and eaves",
+     "suboscine (inborn song)",
+     "described from the Valley of Mexico"
+    ],
+    "region": [
+     "Mexico City",
+     "Mexico",
+     "Western USA",
+     "Central America",
+     "Andes"
+    ]
+   },
+   "collection": "Nearctic",
+   "family_name": "Tyrant flycatchers",
+   "tax": [
+    21,
+    17
+   ],
+   "image": "img/blackphoebe.jpg",
+   "thumb": "img/thumb/blackphoebe.webp",
+   "image_caption": "John James Audubon, J. J. Audubon, The Birds of America, from Drawings made in the United States and their Territories, vol. I, pl. 60: Rocky Mountain Flycatcher. (Swamp Oak. Quercus Aquatica.) Male (Rocky Mountain Flycatcher)",
+   "match": 87.3,
+   "areas": [
+    "US",
+    "MX",
+    "CAM",
+    "SAM"
+   ],
+   "introduced": [],
+   "endemic": false,
+   "range": "Western USA and Mexico (incl. the Valley of Mexico) through Central America; Andes from Venezuela to north-western Argentina",
+   "voice": "simple",
+   "sound": [
+    "whistle"
+   ],
+   "famous": false,
+   "plates": [
+    {
+     "image": "img/blackphoebe.jpg",
+     "caption": "John James Audubon, J. J. Audubon, The Birds of America, from Drawings made in the United States and their Territories, vol. I, pl. 60: Rocky Mountain Flycatcher. (Swamp Oak. Quercus Aquatica.) Male (Rocky Mountain Flycatcher)",
+     "artist": "John James Audubon",
+     "year": "1840"
+    },
+    {
+     "image": "img/blackphoebe/audubon-havell-434.jpg",
+     "caption": "John James Audubon (drawing); Robert Havell (engraving), J. J. Audubon, The Birds of America, 6. Rocky Mountain Fly-catcher. Tyrannula nigricans, Swains. 6. Male (Rocky Mountain Fly-catcher)",
+     "artist": "John James Audubon (drawing); Robert Havell (engraving)",
+     "year": "1838"
+    }
+   ]
+  },
+  {
    "id": "kingbird",
    "name": "Cassin's kingbird",
    "sci": "Tyrannus vociferans",
@@ -3239,6 +3367,66 @@
      "caption": "S. F. Baird, J. Cassin & G. N. Lawrence, The Birds of North America, pl. 48: Tyrannus vociferans (Cassin's Flycatcher)",
      "artist": "S. F. Baird",
      "year": "1860"
+    }
+   ]
+  },
+  {
+   "id": "bewickswren",
+   "name": "Bewick's wren",
+   "sci": "Thryomanes bewickii",
+   "authority": "(Audubon, 1827)",
+   "order": "Passeriformes",
+   "family": "Troglodytidae",
+   "body": "songbird",
+   "tags": {
+    "features": [
+     "song repertoire",
+     "trill",
+     "buzzy scold",
+     "learned song",
+     "tail flicker"
+    ],
+    "region": [
+     "Mexico",
+     "North America"
+    ]
+   },
+   "collection": "Nearctic",
+   "family_name": "Wrens",
+   "tax": [
+    21,
+    31
+   ],
+   "image": "img/bewickswren.jpg",
+   "thumb": "img/thumb/bewickswren.webp",
+   "image_caption": "John James Audubon, The Birds of America, vol. I, pl. 18: Bewick's Wren, Troglodytes Bewickii, Aud. Male (Bewick's Wren)",
+   "match": 80.7,
+   "areas": [
+    "CA",
+    "US",
+    "MX"
+   ],
+   "introduced": [],
+   "endemic": false,
+   "range": "South-western Canada and the western USA to southern Mexico (Oaxaca); nearly gone east of the Mississippi",
+   "voice": "twovoice",
+   "sound": [
+    "warble",
+    "whistle"
+   ],
+   "famous": false,
+   "plates": [
+    {
+     "image": "img/bewickswren.jpg",
+     "caption": "John James Audubon, The Birds of America, vol. I, pl. 18: Bewick's Wren, Troglodytes Bewickii, Aud. Male (Bewick's Wren)",
+     "artist": "John James Audubon",
+     "year": "1827"
+    },
+    {
+     "image": "img/bewickswren/audubon-havell-18-nga.jpg",
+     "caption": "John James Audubon, The Birds of America, vol. I, pl. 18: Bewick's Long-tailed Wren, Troglodytes Bewickii (Bewick's Long-tailed Wren)",
+     "artist": "John James Audubon",
+     "year": "1827"
     }
    ]
   },
@@ -3474,6 +3662,115 @@
    ]
   },
   {
+   "id": "goldfinch",
+   "name": "Lesser goldfinch",
+   "sci": "Spinus psaltria",
+   "authority": "(Say, 1822)",
+   "order": "Passeriformes",
+   "family": "Fringillidae",
+   "body": "songbird",
+   "tags": {
+    "features": [
+     "mimic",
+     "twittering warble",
+     "plaintive whistle",
+     "flocking",
+     "city bird"
+    ],
+    "region": [
+     "Mexico",
+     "North America",
+     "Central America",
+     "South America"
+    ]
+   },
+   "collection": "Nearctic",
+   "family_name": "Finches",
+   "tax": [
+    21,
+    38
+   ],
+   "image": "img/goldfinch.jpg",
+   "thumb": "img/thumb/goldfinch.webp",
+   "image_caption": "not lettered on the plate, S. F. Baird, J. Cassin & G. N. Lawrence, The Birds of North America, vol. Atlas: 1. Chrysomitris mexicanus - 2. Spermophila moreletii (Male). 3. Spermophila moreletii (Female) (Mexican Goldfinch)",
+   "match": 91.9,
+   "areas": [
+    "US",
+    "MX",
+    "CAM",
+    "SAM"
+   ],
+   "introduced": [],
+   "endemic": false,
+   "range": "Western USA through Mexico and Central America to Venezuela and Peru",
+   "voice": "twovoice",
+   "sound": [
+    "warble",
+    "mimic"
+   ],
+   "famous": false,
+   "plates": [
+    {
+     "image": "img/goldfinch.jpg",
+     "caption": "not lettered on the plate, S. F. Baird, J. Cassin & G. N. Lawrence, The Birds of North America, vol. Atlas: 1. Chrysomitris mexicanus - 2. Spermophila moreletii (Male). 3. Spermophila moreletii (Female) (Mexican Goldfinch)",
+     "artist": "not lettered on the plate",
+     "year": "1860"
+    }
+   ]
+  },
+  {
+   "id": "towhee",
+   "name": "Canyon towhee",
+   "sci": "Melozone fusca",
+   "authority": "(Swainson, 1827)",
+   "order": "Passeriformes",
+   "family": "Passerellidae",
+   "body": "songbird",
+   "tags": {
+    "features": [
+     "duetter",
+     "chip trill",
+     "ground scratcher",
+     "city bird",
+     "pair for life"
+    ],
+    "region": [
+     "Mexico",
+     "North America"
+    ]
+   },
+   "collection": "Nearctic",
+   "family_name": "New World sparrows and towhees",
+   "tax": [
+    21,
+    39
+   ],
+   "image": "img/towhee.jpg",
+   "thumb": "img/thumb/towhee.webp",
+   "image_caption": "not lettered on the plate, S. F. Baird, J. Cassin & G. N. Lawrence, The Birds of North America, vol. Atlas: Pipilo mesoleucus (Canon Finch)",
+   "match": 79.7,
+   "areas": [
+    "US",
+    "MX"
+   ],
+   "introduced": [],
+   "endemic": false,
+   "range": "Arizona, Colorado, New Mexico and Texas south through the Mexican highlands to Puebla and Oaxaca",
+   "voice": "twovoice",
+   "sound": [
+    "chatter"
+   ],
+   "famous": false,
+   "plates": [
+    {
+     "image": "img/towhee.jpg",
+     "caption": "not lettered on the plate, S. F. Baird, J. Cassin & G. N. Lawrence, The Birds of North America, vol. Atlas: Pipilo mesoleucus (Canon Finch)",
+     "artist": "not lettered on the plate",
+     "year": "1860"
+    }
+   ]
+  },
+  {
    "id": "zanate",
    "name": "Great-tailed grackle",
    "sci": "Quiscalus mexicanus",
@@ -3598,6 +3895,58 @@
      "caption": "Mark Catesby (drawn and etched), Mark Catesby, The Natural History of Carolina, Florida and the Bahama Islands, vol. I: Coccothraustes rubra (The red Bird)",
      "artist": "Mark Catesby (drawn and etched)",
      "year": "1729"
+    }
+   ]
+  },
+  {
+   "id": "hummingbird",
+   "name": "Berylline hummingbird",
+   "sci": "Saucerottia beryllina",
+   "authority": "(Deppe, 1830)",
+   "order": "Apodiformes",
+   "family": "Trochilidae",
+   "body": "kingfisher",
+   "tags": {
+    "features": [
+     "vocal learner",
+     "buzzy calls",
+     "high-pitched song",
+     "territorial at flowers",
+     "non-songbird syrinx"
+    ],
+    "region": [
+     "Mexico",
+     "Central America"
+    ]
+   },
+   "collection": "Neotropics",
+   "family_name": "Hummingbirds",
+   "tax": [
+    6,
+    8
+   ],
+   "image": "img/hummingbird.jpg",
+   "thumb": "img/thumb/hummingbird.webp",
+   "image_caption": "John Gould and Henry Constantine Richter, John Gould, A Monograph of the Trochilidae, or Family of Humming-Birds, 5 vols, vol. V (1861): Amazilia beryllina (Berylline Amazili)",
+   "match": 81.1,
+   "areas": [
+    "MX",
+    "CAM"
+   ],
+   "introduced": [],
+   "endemic": false,
+   "range": "Mexican highlands from Sonora to Chiapas, south to Guatemala, El Salvador and Honduras; rare in south-eastern Arizona",
+   "voice": "open",
+   "sound": [
+    "chatter"
+   ],
+   "famous": false,
+   "plates": [
+    {
+     "image": "img/hummingbird.jpg",
+     "caption": "John Gould and Henry Constantine Richter, John Gould, A Monograph of the Trochilidae, or Family of Humming-Birds, 5 vols, vol. V (1861): Amazilia beryllina (Berylline Amazili)",
+     "artist": "John Gould and Henry Constantine Richter",
+     "year": "1849"
     }
    ]
   },
@@ -3823,6 +4172,65 @@
      "caption": "William Swainson (drawing); engraved by W. H. Lizars, William Swainson, The Natural History of Flycatchers, vol. Ornithology vol. X (Flycatchers), pl. 2: Grey Piha (Grey Piha)",
      "artist": "William Swainson (drawing); engraved by W. H. Lizars",
      "year": "1838"
+    }
+   ]
+  },
+  {
+   "id": "vermilion",
+   "name": "Vermilion flycatcher",
+   "sci": "Pyrocephalus obscurus",
+   "authority": "Gould, 1839",
+   "order": "Passeriformes",
+   "family": "Tyrannidae",
+   "body": "songbird",
+   "tags": {
+    "features": [
+     "male blazing red",
+     "tinkling 'pit-a-see' song",
+     "fluttering song flight",
+     "sings before dawn",
+     "suboscine (inborn song)",
+     "city bird of Mexico City"
+    ],
+    "region": [
+     "Mexico City",
+     "Mexico",
+     "South-western USA",
+     "Central America",
+     "South America"
+    ]
+   },
+   "collection": "Neotropics",
+   "family_name": "Tyrant flycatchers",
+   "tax": [
+    21,
+    17
+   ],
+   "image": "img/vermilion.jpg",
+   "thumb": "img/thumb/vermilion.webp",
+   "image_caption": "W. E. Hitchcock (on stone), J. Cassin, Illustrations of the Birds of California, Texas, Oregon, British and Russian America, pl. 18: Pyrocephalus rubineus. (Bodd.) - 'The Crowned Flycatcher' (The Crowned Flycatcher (Cassin's text: The Scarlet-crowned Flycatcher))",
+   "match": 81.0,
+   "areas": [
+    "US",
+    "MX",
+    "CAM",
+    "SAM"
+   ],
+   "introduced": [],
+   "endemic": false,
+   "range": "South-western USA through Mexico (incl. Mexico City) and parts of Central America; north-western and northern South America",
+   "voice": "simple",
+   "sound": [
+    "whistle",
+    "chatter"
+   ],
+   "famous": false,
+   "plates": [
+    {
+     "image": "img/vermilion.jpg",
+     "caption": "W. E. Hitchcock (on stone), J. Cassin, Illustrations of the Birds of California, Texas, Oregon, British and Russian America, pl. 18: Pyrocephalus rubineus. (Bodd.) - 'The Crowned Flycatcher' (The Crowned Flycatcher (Cassin's text: The Scarlet-crowned Flycatcher))",
+     "artist": "W. E. Hitchcock (on stone)",
+     "year": "1853"
     }
    ]
   },

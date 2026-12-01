@@ -3,6 +3,10 @@
   "calls": 10,
   "fmax": 10000.0
  },
+ "bewickswren": {
+  "calls": 10,
+  "fmax": 12000.0
+ },
  "blackbird": {
   "calls": 10,
   "fmax": 12000.0
@@ -10,6 +14,10 @@
  "blackcockatoo": {
   "calls": 10,
   "fmax": 6500.0
+ },
+ "blackphoebe": {
+  "calls": 10,
+  "fmax": 12000.0
  },
  "boobook": {
   "calls": 10,
@@ -38,6 +46,10 @@
  "cockatoo": {
   "calls": 10,
   "fmax": 9500.0
+ },
+ "collareddove": {
+  "calls": 10,
+  "fmax": 4000.0
  },
  "cuckoo": {
   "calls": 10,
@@ -79,6 +91,10 @@
   "calls": 10,
   "fmax": 12000.0
  },
+ "goldfinch": {
+  "calls": 10,
+  "fmax": 12000.0
+ },
  "greenrosella": {
   "calls": 10,
   "fmax": 12000.0
@@ -100,6 +116,10 @@
   "fmax": 12000.0
  },
  "housefinch": {
+  "calls": 10,
+  "fmax": 12000.0
+ },
+ "hummingbird": {
   "calls": 10,
   "fmax": 12000.0
  },
@@ -219,6 +239,10 @@
   "calls": 10,
   "fmax": 12000.0
  },
+ "towhee": {
+  "calls": 10,
+  "fmax": 12000.0
+ },
  "tui": {
   "calls": 10,
   "fmax": 11000.0
@@ -226,6 +250,10 @@
  "uguisu": {
   "calls": 10,
   "fmax": 11500.0
+ },
+ "vermilion": {
+  "calls": 10,
+  "fmax": 12000.0
  },
  "wagtail": {
   "calls": 10,
