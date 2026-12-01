@@ -625,16 +625,16 @@ export class Scene {
   }
   /** How many calls may sound at once. Each singing bird is a full physical model (~10% of a Pi 5 core) and the
    *  audio thread has one core. The limit adapts: the audio thread reports its load once a second (audio.load);
-   *  while it stays light the limit rises (Pi up to 7, others 16), and it backs off before the sound could break up.
+   *  while it stays light the limit rises (Pi up to 6, others 16), and it backs off before the sound could break up.
    *  (The FREEZE cloud is plain buffer playback, so it doesn't count.) */
   maxVoices() {
-    const pi = document.documentElement.classList.contains('pi'), lo = pi ? 3 : 6, hi = pi ? 7 : 16;
+    const pi = document.documentElement.classList.contains('pi'), lo = pi ? 3 : 6, hi = pi ? 6 : 16;
     if (this.cap == null) this.cap = pi ? 4 : 10;
     const now = performance.now(), load = this.app.audio.load;
     if (load != null && now - (this._capT || 0) > 1000) {
       this._capT = now;
-      if (load > 0.6) this.cap = Math.max(lo, this.cap - 1);
-      else if (load < 0.42 && this.inflight.length >= this.cap - 1) this.cap = Math.min(hi, this.cap + 1);
+      if (load > 0.5) this.cap = Math.max(lo, this.cap - 1);
+      else if (load < 0.33 && this.inflight.length >= this.cap - 1) this.cap = Math.min(hi, this.cap + 1);
     }
     return this.cap;
   }
