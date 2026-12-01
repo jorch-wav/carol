@@ -15,6 +15,10 @@ body.scene-full .pb-body { flex: 1 1 auto; height: auto !important; min-height: 
 
 .scene { height: 100%; display: none; }
 .scene.on { display: flex; flex-direction: column; gap: 10px; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
+/* no empty floor: the panel below the main knobs stretches to the bottom, and the bird tiles grow to fill it */
+.sc-body { flex: 1 0 auto; }
+.sc-birdsmod { flex: 1 0 auto; display: flex; flex-direction: column; }
+.sc-birdsmod .sc-birds { flex: 1; grid-auto-rows: minmax(54px, 1fr); }
 
 /* LEDs: dark amber when off, glowing when on */
 .scene .led { flex: none; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #3b2a13; box-shadow: inset 0 1px 2px rgba(0,0,0,.7); transition: background .12s, box-shadow .12s; }
@@ -67,7 +71,7 @@ body.scene-full .pb-body { flex: 1 1 auto; height: auto !important; min-height: 
 .sc-main { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 12px 4px; }
 /* every scene knob is one size, main and EXPERIMENTAL alike */
 .scene { --knob: 70px; }
-.sc-knobs { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-start; }
+.sc-knobs { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-start; flex: 1; justify-content: space-around; }
 .sc-switches { display: flex; flex-direction: column; gap: 10px; padding-left: 16px; border-left: 1px solid #3a342c; align-self: stretch; justify-content: center; }
 .sc-sw { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 16px; border-radius: 6px; border: 1px solid var(--line);
   background: linear-gradient(#2a2622, #1e1b18); color: var(--label); font: 700 13px/1 var(--font); letter-spacing: 1.5px; box-shadow: 0 2px 0 #0b0a09; white-space: nowrap; }
@@ -117,6 +121,7 @@ body.scene-full .pb-body { flex: 1 1 auto; height: auto !important; min-height: 
 .sc-gap { flex: 0 0 1px; align-self: stretch; background: #3a342c; margin: 0 4px; }
 .sc-freezesw { display: flex; flex-direction: column; gap: 6px; }
 .sc-freezesw .sc-sw { min-height: 40px; justify-content: flex-start; }
+.sc-lab .sc-labrow { justify-content: space-between; }
 .sc-throw.on { border-color: var(--amber); color: var(--amber-2); background: #3d2b10; }
 .sc-throw.on > .led { background: #ffb347; box-shadow: 0 0 8px 2px rgba(255,170,60,.7); }
 .sc-freeze.on > .led { background: #9fd3ff; box-shadow: 0 0 8px 2px rgba(159,211,255,.7); }
@@ -196,7 +201,6 @@ html.pi .sc-leds { gap: 4px 12px; }
 html.pi .sc-leds button { font-size: 16px; min-height: 36px; }
 html.pi .sc-birds { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
 html.pi .sc-bird { min-height: 72px; font-size: 18px; line-height: 1.1; gap: 10px; padding-right: 10px; }
-html.pi .sc-bird img { width: 60px; height: 60px; }
 html.pi .sc-bird:not(.on) span::after { font-size: 13px; }
 html.pi .sc-pan { left: 76px; }
 html.pi .sc-bird.sing { box-shadow: none; }   /* glow without the blur: cheaper to paint on the Pi */
@@ -206,7 +210,11 @@ html.pi .sc-selbar b { font-size: 18px; }
 html.pi .sc-selbar > button { min-height: 72px; font-size: 17px; padding: 0 16px; }
 html.pi .sc-labknobs, html.pi .sc-grainknobs, html.pi .sc-keyknobs, html.pi .sc-toneknobs, html.pi .sc-octknobs { gap: 4px; }
 html.pi .sc-kgroup > span { font-size: 15px; line-height: 20px; top: -11px; }
-html.pi .sc-freezesw .sc-sw { min-height: 64px; }
+html.pi .sc-freezesw .sc-sw { min-height: 56px; font-size: 17px; }
 html.pi .sc-fx { min-height: 44px; font-size: 15px; padding: 0 14px; }
 html.pi .sc-grp > span { font-size: 15px; }
 html.pi .sc-grp button { min-height: 72px; font-size: 17px; padding: 0 16px; }
+/* a bird tile's plate grows with the tile (the tiles stretch to fill the panel) */
+.sc-birdsmod .sc-bird { min-height: 0; overflow: hidden; }
+.sc-birdsmod .sc-bird img { height: 0; min-height: min(calc(100% - 10px), 64px); width: auto; aspect-ratio: 1; }   /* sized by the row, never sizing it */
+html.pi .sc-birdsmod .sc-bird img { min-height: min(calc(100% - 10px), 100px); }
