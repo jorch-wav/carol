@@ -1,0 +1,21 @@
+[
+  {
+    "file": "plates/martinet-pe219.jpg",
+    "raw_file": "plates/raw/Planches_enluminees_9932704503.jpg",
+    "artist": "Francois-Nicolas Martinet (engraving, hand-coloured)",
+    "work": "Georges-Louis Leclerc, comte de Buffon & Edme-Louis Daubenton, Planches enluminees d'histoire naturelle (Paris, 1765-1783)",
+    "year": "1765-1783 (exact livraison not checked)",
+    "volume": null,
+    "plate": "219 (printed top left)",
+    "name_on_plate": "Merle, des Philippines",
+    "gould_common_name": "Merle des Philippines (the common myna, then wrongly thought to come from the Philippines; cf. Brisson's Merula Philippensis, on which Linnaeus based Paradisea tristis)",
+    "artist_credit_on_plate": "none legible on this scan",
+    "artist_died": 1804,
+    "copy": "Biodiversity Heritage Library scan (BHL Flickr 9932704503), via Wikimedia Commons",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Planches_enlumin%C3%A9es_d%27histoire_naturelle_(9932704503).jpg",
+    "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Planches_enlumin%C3%A9es_d%27histoire_naturelle_%289932704503%29.jpg",
+    "bhl_url": "https://www.flickr.com/photos/biodivlibrary/9932704503",
+    "licence": "Public domain (published 1765-1783; Commons: PD-old-70-expired)",
+    "processing": "Commons JPEG (1228x1724) -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)"
+  }
+]

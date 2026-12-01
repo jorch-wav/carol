@@ -1,0 +1,23 @@
+[
+  {
+    "file": "plates/gould-birds-of-europe.jpg",
+    "raw_file": "plates/raw/birdsEuropeIIIGoul_0150.jp2",
+    "artist": "John Gould and Elizabeth Gould",
+    "work": "John Gould, The Birds of Europe (London, 1832-1837), 5 vols, imperial folio",
+    "year": "1832-1837 (issued in parts)",
+    "volume": "III",
+    "plate": "184 (pencilled '184' below the plate; BHL 'Plate 184')",
+    "name_on_plate": "1. HOUSE SPARROW. Pyrgita domestica, (Cuv.)  2. TREE SPARROW. Pyrgita montana, (Cuv.)",
+    "gould_common_name": "House Sparrow (with the Tree Sparrow)",
+    "note": "Shows a male and a female house sparrow and an adult male tree sparrow (Passer montanus)",
+    "artist_credit_on_plate": "Drawn from Nature & on Stone by J. & E. Gould.",
+    "printer_on_plate": "Printed by C. Hullmandel.",
+    "artist_died": 1881,
+    "copy": "Smithsonian Libraries copy, digitised for the Biodiversity Heritage Library (Internet Archive birdsEuropeIIIGoul)",
+    "source_page_url": "https://archive.org/details/birdsEuropeIIIGoul/page/n149/mode/1up",
+    "source_file_url": "https://archive.org/download/birdsEuropeIIIGoul/birdsEuropeIIIGoul_jp2.zip/birdsEuropeIIIGoul_jp2%2FbirdsEuropeIIIGoul_0150.jp2",
+    "bhl_url": "https://www.biodiversitylibrary.org/page/42357414",
+    "licence": "Public domain (published 1832-1837; John Gould died 1881, Elizabeth Gould 1841; BHL/IA: 'no longer under copyright protection')",
+    "processing": "JP2 -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)"
+  }
+]

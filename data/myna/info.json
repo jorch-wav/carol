@@ -1,0 +1,86 @@
+{
+ "id": "myna",
+ "common_name": "Common Myna",
+ "scientific_name": "Acridotheres tristis",
+ "family": "Sturnidae (starlings and mynas)",
+ "range": "Native from Iran and Central Asia through India to Indochina; introduced worldwide",
+ "overview": "The common or Indian myna is the bold brown starling with a black head, a bright yellow bill and legs, and a bare yellow patch of skin behind the eye, which flashes big white wing patches as it flies. In India it lives wherever people do, walking jauntily across lawns, markets and railway platforms, and its noisy roosts are a sound of every town at dusk. In Sanskrit it was the sarika, and also 'kalahapriya', the one who loves to quarrel. People carried it to Mauritius, Australia, New Zealand, South Africa, Hawaii and many other places to eat insect pests, and it thrived: it is now one of only three birds on the IUCN list of the world's 100 worst invasive species, and in Australia it competes with native parrots for nest hollows.",
+ "deep_dive": {
+  "habitat": "Open country with scattered trees, farmland, villages, towns and cities; it does best where people have changed the land, among buildings, lawns and roadsides, and avoids dense forest. Breeds from sea level up to about 3,000 m in the Himalaya. Roosts in tall, dense trees, and in introduced ranges also in roof spaces and under bridges.",
+  "range": "Native from Iran, Afghanistan and the Central Asian republics through Pakistan, India, Nepal, Bhutan, Bangladesh and Sri Lanka to Myanmar, southern China and Indochina. Introduced, mostly to control insects or as escaped cage birds, to Mauritius (18th century), eastern Australia (Victoria from the 1860s, then New South Wales and Queensland; Canberra 1968-71), New Zealand (1870s, now mainly the North Island), South Africa (1902), Hawaii, southern Florida, the Middle East (for example Israel, the Gulf states), many Indian and Pacific Ocean islands, and parts of Europe. Two subspecies: tristis across most of the range and the darker melanosternus of Sri Lanka. Our recordings come from India and Nepal, plus one from Sydney.",
+  "behaviour": "Bold, intelligent and quarrelsome. It walks rather than hops, feeding mainly on the ground on insects (its genus name means 'grasshopper hunter'), worms, spiders, seeds, fruit, nectar and scraps, often following cattle for disturbed insects; it also takes eggs and chicks of other birds. Pairs are thought to stay together for life and defend the area around their nest, which is a messy hole-nest of twigs, roots and rubbish in a tree hollow, wall or roof; it often evicts other hole-nesting birds. Clutches are usually 4-6 turquoise eggs, incubated for 17-18 days; the young fledge at 22-24 days, and pairs often raise two broods. All year it gathers at communal roosts of a few dozen to thousands of birds, sometimes with other mynas, crows, egrets and parakeets.",
+  "voice": "Loud and very varied: croaks, squawks, chirps, clicks, gurgles, mellow whistles, harsh churrs and growls, often delivered while fluffing the feathers and bobbing the head. The territorial song is a long, rambling mix of creaky, rattling, gurgling and bell-like notes, often in intense bursts in the early morning, and pairs sometimes duet. A harsh screech warns of predators. Before roosting, flocks call together in a deafening chorus that can be heard hundreds of metres away. Captive birds can learn to imitate speech. In our recordings most energy lies between about 1.5 and 6 kHz: whistled call notes sit near 2-3 kHz with harmonics to about 6 kHz, gurgling notes are harmonic stacks spread over about 1.4-3.5 kHz, low gurgles start near 0.5-0.6 kHz, alarm rasps are broadband at about 2-5 kHz, and the roost chorus fills about 2-4 kHz. Calls in a busy Indian city have been measured higher in pitch than in a semi-rural area (Gameti & Sengupta 2025).",
+  "anatomy": "A songbird (order Passeriformes) in the starling family, with the two-sided songbird syrinx, each side under separate muscular control; no myna syrinx study was found. About 23-24 cm long; males about 110 g, females about 120-138 g. Brown body, glossy black head and throat, bare yellow skin behind the eye, yellow bill and legs, white patches on the outer wing feathers and underwing, white tail tip. The sexes look alike. Birds in north-western India are paler than those in the south; the Sri Lankan subspecies melanosternus is darker, with a larger yellow face patch."
+ },
+ "tags": {
+  "features": [
+   "varied chatter",
+   "gurgles and whistles",
+   "roost chorus",
+   "city bird",
+   "invasive worldwide"
+  ],
+  "region": [
+   "South Asia",
+   "India",
+   "Southeast Asia",
+   "Introduced: Australia, New Zealand, South Africa, Hawaii"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "Common myna - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Common_myna",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "taxonomy (Paradisea tristis Linnaeus 1766, genus Acridotheres Vieillot 1816 and its meaning), subspecies, Sanskrit names, size and weights, plumage, native and introduced range with dates, IUCN 100 worst invasive species, habitat, altitude, roosting, diet, breeding (clutch, incubation, fledging, pairing for life), voice (croaks, squawks, whistles, warning screeches, communal noise, speech-like abilities)"
+  },
+  {
+   "title": "Acridotheres tristis - Global Invasive Species Database (IUCN SSC Invasive Species Specialist Group)",
+   "url": "https://www.iucngisd.org/gisd/species.php?sc=108",
+   "licence": "(c) IUCN ISSG - facts only, paraphrased",
+   "used_for": "native range countries, introduced locations, territorial song (creaky, rattling, bell-like notes in early-morning bursts), duets, two broods, roost noise"
+  },
+  {
+   "title": "Common Myna - BirdLife Australia bird profile",
+   "url": "https://birdlife.org.au/bird-profiles/common-myna/",
+   "licence": "(c) BirdLife Australia - facts only, paraphrased",
+   "used_for": "voice (mellow whistles to harsh churrs), roosts in roof spaces and bridges, competition with native parrots for hollows, roost noise audible hundreds of metres away"
+  },
+  {
+   "title": "Gameti, A. & Sengupta, S. (2025) A comparative account of calls of common myna in different human-influenced environments. Ecocycles 11: 1-10",
+   "url": "https://doi.org/10.19040/ecocycles.v11i1.465",
+   "licence": "cited from the abstract",
+   "used_for": "calls higher in frequency in a metropolitan area (Ahmedabad) than in a semi-rural one"
+  },
+  {
+   "title": "Hart, L. A., Rogers, A. M. & van Rensburg, B. J. (2020) Common Myna (Acridotheres tristis Linnaeus, 1766). In: Invasive Birds: Global Trends and Impacts (CABI), pp. 25-32",
+   "url": "https://doi.org/10.1079/9781789242065.0025",
+   "licence": "cited by title only (full text not consulted)",
+   "used_for": "further reading on its spread and impacts as an invasive species"
+  },
+  {
+   "title": "Legge, W. V. (1878-1880) A History of the Birds of Ceylon (London)",
+   "url": "https://archive.org/details/historyofbirdsof02legg",
+   "licence": "public domain",
+   "used_for": "the Sri Lankan form melanosternus (plate XXIX)"
+  },
+  {
+   "title": "Acridotheres tristis - GBIF Backbone Taxonomy",
+   "url": "https://www.gbif.org/species/2489005",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy (Passeriformes, Sturnidae; authority Linnaeus 1766)"
+  },
+  {
+   "title": "IOC World Bird List v15.2 (Gill, Rasmussen & Donsker, eds.)",
+   "url": "https://www.worldbirdnames.org/new/ioc-lists/master-list-2/",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy: order Passeriformes, family Sturnidae, Acridotheres tristis (Linnaeus, 1766), English name Common Myna"
+  },
+  {
+   "title": "Xeno-canto recordings listed in sources.json (own measurements)",
+   "url": "https://xeno-canto.org/species/Acridotheres-tristis",
+   "licence": "recordings CC BY-NC-SA; measurements are our own",
+   "used_for": "main energy ~1.5-6 kHz; whistled calls ~2-3 kHz with harmonics to ~6 kHz; gurgles ~1.4-3.5 kHz; low gurgles from ~0.5-0.6 kHz; alarm rasps ~2-5 kHz; roost chorus ~2-4 kHz"
+  }
+ ]
+}

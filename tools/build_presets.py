@@ -680,7 +680,7 @@ def build(bid):
         'info': {'family': info.get('family'), 'overview': info['overview'], 'deep_dive': {k: v for k, v in info['deep_dive'].items() if k != 'indigenous_names'}},
         'sources': {
             'recordings': recs,
-            'image': {'credit': caption + '. ' + img.get('artist_credit_on_plate', '') + ' ' + img.get('copy', ''),
+            'image': {'credit': caption + '. ' + (img.get('artist_credit_on_plate') or '') + ' ' + (img.get('copy') or ''),
                       'url': img.get('source_page_url') or img.get('url'), 'bhl': img.get('bhl_url') or img.get('bhl_page_url'), 'source': 'Scan', 'licence': 'Public domain'},
             'plates': plates,
             'facts': facts, 'science': SCIENCE + SCIENCE_BODY.get(fit['body'], []) + SCIENCE_BIRD.get(bid, []), 'licence_note': licence_note(recs, img),

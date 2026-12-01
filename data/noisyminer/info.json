@@ -1,0 +1,74 @@
+{
+ "id": "noisyminer",
+ "common_name": "Noisy Miner",
+ "scientific_name": "Manorina melanocephala",
+ "family": "Meliphagidae (honeyeaters)",
+ "overview": "The noisy miner is a grey honeyeater with a black crown and cheeks, a bright yellow bill and legs, and a bare yellow patch of skin behind the eye. It lives in noisy gangs across eastern and south-eastern Australia and is one of the most familiar birds of Melbourne's suburbs, parks and street trees. True to its name it hardly ever stops calling: sharp 'pwee-pwee-pwee' alarms, chips and churrs, a dawn chorus before sunrise, and whole-colony uproar whenever a hawk, cat, snake or person comes too close. Its gangs drive most smaller birds out of their patch.",
+ "deep_dive": {
+  "habitat": "Dry, open eucalypt forest and woodland with little or no shrubby understorey, such as box-ironbark and spotted-gum country. It thrives wherever people have opened up the trees: farmland with scattered gums, roadsides, bushland remnants, and suburban parks, golf courses and gardens with tall trees over lawn but few dense shrubs.",
+  "range": "Endemic to eastern and south-eastern Australia: scattered in north Queensland, then widespread through eastern Queensland, New South Wales and Victoria into south-eastern South Australia, plus eastern Tasmania. It is resident all year. Its range has not grown much, but in many places, especially towns and cleared country, it has become far more numerous.",
+  "behaviour": "Lives in colonies of a few dozen to several hundred birds. Males with overlapping home ranges form stable groups ('coteries'), and birds join short-lived gangs to forage, bathe, roost or mob together. It is famously aggressive: the colony mobs predators and chases off nearly every other bird species, sometimes killing small birds, so where noisy miners move in, smaller insect-eaters and honeyeaters disappear. It gleans insects, lerp, honeydew and manna from eucalypt leaves, sips nectar and takes fruit, and feeds on the ground too. It breeds all year; the female builds the cup nest and incubates alone, but up to twenty male helpers feed the chicks.",
+  "voice": "One of the most vocal Australian birds, with a large repertoire of loud, mostly harsh single notes. Two broad-band alarm calls (series of harsh 'churr' notes) are used to mob intruders on the ground and draw others in; a narrow-band alarm of high, slurred whistles warns of hawks and other birds in the air while giving away less of the caller's position. Foraging birds keep up sharp 'chip' notes, fledglings beg with a loud, rising chip repeated about 85-100 times a minute, and a group 'corroboree' display comes with a rapid 'yammer'. Before sunrise colonies sing a dawn song of clear whistled notes in chorus, from about May to January. Field guides render the alarm as a loud 'pwee pwee pwee' or a piping 'pee pee pee'. Birds beside busy roads give louder alarm calls than birds on quiet streets (a Melbourne study). In our recordings the calls are fast up-sweeps starting near 2-3 kHz with strong harmonics to 7-9 kHz, the mobbing churr is a dense pulsed stack on a fundamental near 1.1 kHz, and the dawn-song notes sit near 2.3-2.9 kHz.",
+  "anatomy": "A songbird (order Passeriformes), so it has the songbird tracheobronchial syrinx with a sound source on each side where the windpipe splits, each controlled by its own muscles. (No noisy miner-specific syrinx study was found; this is general songbird anatomy.) It is a mid-sized honeyeater, about 24-28 cm long and 70-80 g, with a short, slightly curved yellow bill; birds are larger in colder parts of the range. Like the other miners it has a bare yellow skin patch behind the eye, which it shows or hides by sleeking or fluffing its feathers during threat displays, and it also snaps its bill when mobbing."
+ },
+ "range": "Eastern and south-eastern Australia, from north Queensland to south-east South Australia and eastern Tasmania",
+ "tags": {
+  "features": [
+   "harsh caller",
+   "alarm caller",
+   "mobbing chorus",
+   "dawn chorus",
+   "colony caller",
+   "city bird"
+  ],
+  "region": [
+   "Eastern Australia",
+   "South-eastern Australia",
+   "Tasmania"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "Noisy miner - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Noisy_miner",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "overview, size, plumage, habitat, range, colonies and coteries, aggression, diet, breeding and helpers, vocal repertoire (alarm types, chip, begging rate, yammer, dawn song), bill snapping, eye-patch displays"
+  },
+  {
+   "title": "Noisy Miner - The Australian Museum",
+   "url": "https://australian.museum/learn/animals/birds/noisy-miner/",
+   "licence": "(c) Australian Museum - facts only, paraphrased",
+   "used_for": "identification, habitat, distribution, 'pwee pwee pwee' and 'pee pee pee' alarm renderings, colonial breeding with male helpers"
+  },
+  {
+   "title": "Lowry, Lill & Wong (2012). How noisy does a noisy miner have to be? Amplitude adjustments of alarm calls in an avian urban 'adapter'. PLoS ONE 7, e29960",
+   "url": "https://doi.org/10.1371/journal.pone.0029960",
+   "licence": "CC BY 4.0 - facts only (abstract)",
+   "used_for": "louder alarm calls beside arterial roads (Melbourne)"
+  },
+  {
+   "title": "John Gould, The Birds of Australia, vol. IV (1848), text to pl. 76, Myzantha garrula, Garrulous Honey-eater",
+   "url": "https://archive.org/details/birdsAustraliav4Goul",
+   "licence": "Public domain",
+   "used_for": "Gould's name and plate; his account of the mobbing 'babbling' troops"
+  },
+  {
+   "title": "Syrinx (bird anatomy) - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Syrinx_(bird_anatomy)",
+   "licence": "CC BY-SA 4.0 (paraphrased)",
+   "used_for": "songbird tracheobronchial syrinx with two independently controlled sides"
+  },
+  {
+   "title": "IOC World Bird List (Gill, Donsker & Rasmussen, eds.), via World Bird Names",
+   "url": "https://www.worldbirdnames.org/new/ioc-lists/master-list-2/",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy: Passeriformes, Meliphagidae, Manorina melanocephala (Latham, 1801), protonym Gracula melanocephala"
+  },
+  {
+   "title": "Xeno-canto recordings listed in sources.json (own measurements)",
+   "url": "https://xeno-canto.org/species/Manorina-melanocephala",
+   "licence": "recordings CC BY-NC-SA; measurements are our own",
+   "used_for": "call up-sweeps from ~2-3 kHz with harmonics to 7-9 kHz; mobbing churr on ~1.1 kHz; dawn-song notes ~2.3-2.9 kHz"
+  }
+ ]
+}

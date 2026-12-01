@@ -1,0 +1,77 @@
+{
+ "id": "spotteddove",
+ "common_name": "Spotted Dove",
+ "scientific_name": "Spilopelia chinensis",
+ "family": "Columbidae (pigeons and doves)",
+ "range": "South and Southeast Asia to China and Taiwan; introduced to Australia (first to Melbourne, 1860s), New Zealand, Hawaii and California",
+ "overview": "A slim, long-tailed dove, about 28-32 cm long and 150-200 g, pinkish-buff below with a grey head, brown upperparts and a broad black half-collar on the back of the neck, finely spotted with white. In flight the tail shows wide white corners. It is a common bird of gardens, farmland and towns across southern and eastern Asia, and was brought to Melbourne in the 1860s; it is now one of the familiar suburban birds of Melbourne, Sydney, Brisbane, Adelaide and Perth, where its soft 'coo-coo-croo' is heard from rooftops and power lines all day.",
+ "deep_dive": {
+  "habitat": "Open woodland, scrub, cultivation, villages, parks and gardens; it is a bird of people's places almost everywhere it lives. In India it prefers the moister regions, leaving drier country to the laughing dove. In Australia it has stayed close to towns and farms rather than spreading into the bush, probably because it depends on the seed and scraps people provide.",
+  "range": "Native from Pakistan, India, Nepal and Sri Lanka through Bangladesh, Myanmar and Indochina to southern and eastern China, Hainan and Taiwan, and south through the Malay Peninsula, the Philippines and the Sunda Islands. Introduced to Australia, first released in Melbourne in the 1860s and later in other cities; it now lives along the east coast from Queensland to Victoria and Tasmania, around Adelaide and Perth, and in many inland towns. Also introduced to New Zealand (released in Auckland in the 1920s; now the northern North Island), to Hawaii, where it is common on every main island and to southern California, where the population has crashed since its peak. Five subspecies are recognised; the Indian and Sri Lankan birds (suratensis and ceylonensis) differ in plumage and voice, and some authors treat them as a separate 'western spotted dove'. The Australian birds came from the eastern forms (chinensis from China and tigrina from Southeast Asia).",
+  "behaviour": "Usually seen alone, in pairs or small groups, walking on the ground to pick up grass and weed seeds, grain, fallen fruit and bird-seed; it sometimes slips into chicken runs and aviaries for feed. It flushes with a loud clatter of wings. In display the male climbs steeply with wing-claps to 30-40 m, then glides down in a long curve with wings and tail spread; on the ground he bows and coos to the female with his spotted collar puffed out. The nest is a flimsy platform of twigs in a shrub, tree fork or on a building, so thin that the two white eggs can be seen from below. Both parents incubate (about 13 days) and feed the young; they fledge after about two weeks, and pairs raise several broods. In southern Australia most breeding is from September to January.",
+  "voice": "The song is a soft, mellow phrase written as 'coo-coo-croo' or 'cocoo, crooor', repeated every few seconds for minutes on end from a perch. In our recordings from China and Thailand each phrase starts with two (sometimes three) short, arched notes, then a longer, rougher 'croo' that falls in pitch and is often followed by a short final note; the fundamental lies at about 0.5-0.95 kHz, and the rough 'croo' carries a stack of harmonics up to about 1.5-2 kHz. Bangkok birds sound much like Chinese ones; a bird in Laos gave two clear arched notes followed by two short, lower ones. Many phrases are labelled 'calls' by recordists, but they are built from the same notes, only softer or shorter. Indian birds add extra 'kroo' notes at the end, which eastern birds do not. Males give a louder version in courtship, and the wings clap loudly in the display flight; neither the clap nor the clatter on take-off is vocal.",
+  "anatomy": "A dove: not a songbird, with a simple syrinx whose thin side membranes vibrate as air is pushed past them. Pigeons and doves are classic 'closed-mouth' callers: they coo with the bill shut, breathing out into the upper oesophagus, which balloons in the neck and filters the sound towards its fundamental (studied in the rock dove and ring dove; Riede et al. 2016 list doves among the closed-mouth vocalisers). The spotted dove's own syrinx has not been studied, but its low, soft coo with the bill closed fits that picture. The eye is orange-red, the bill dark grey, the legs deep pink."
+ },
+ "tags": {
+  "features": [
+   "'coo-coo-croo' song",
+   "closed-beak cooer (dove)",
+   "black half-collar spotted with white",
+   "wing-clapping display flight",
+   "introduced to Melbourne in the 1860s",
+   "suburban bird of Australian cities"
+  ],
+  "region": [
+   "Melbourne",
+   "Eastern Australia",
+   "China",
+   "Southeast Asia",
+   "South Asia",
+   "Hawaii"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "Spotted dove - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Spotted_dove",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "taxonomy (Scopoli 1786, from Sonnerat's description; Spilopelia), five subspecies and their ranges, voice differences of suratensis/ceylonensis, size and weight, plumage, habitat (moister regions in India), display flight with wing claps, nest, eggs, incubation, introductions (Melbourne 1860s with chinensis and tigrina; Hawaii from Canton birds; California collapse; New Zealand)"
+  },
+  {
+   "title": "Spotted Dove - BirdLife Australia bird profile",
+   "url": "https://birdlife.org.au/bird-profiles/spotted-dove/",
+   "licence": "(c) BirdLife Australia - facts only, paraphrased",
+   "used_for": "first introduced to Melbourne in the 1860s, later releases, stays close to towns; diet incl. bird-seed and poultry feed; display flight to 30-40 m; frail nest; breeding mostly Sep-Dec; call 'cocoo, crooor'; young have a grey collar"
+  },
+  {
+   "title": "Spotted dove - New Zealand Birds Online",
+   "url": "https://www.nzbirdsonline.org.nz/species/spotted-dove",
+   "licence": "(c) - facts only, paraphrased",
+   "used_for": "released at Mt Eden, Auckland in the 1920s; NZ range; voice (about 3-s phrase repeated for minutes, louder courtship version); 32 cm, 160 g; deep pink legs, red iris"
+  },
+  {
+   "title": "Temminck, C. J. & Knip, P. (1808-1811) Les Pigeons, vol. I, text to pl. XLIII 'Colombe a nuque perlee' (Columba tigrina)",
+   "url": "https://archive.org/details/pigeons00temm",
+   "licence": "Public domain",
+   "used_for": "the plate; Temminck's specimens from China, Bengal, Java, Timor and Batavia; 'Tourterelle grise de la Chine' of Sonnerat"
+  },
+  {
+   "title": "Riede, T., Eliason, C. M., Miller, E. H., Goller, F. & Clarke, J. A. (2016) Coos, booms, and hoots: the evolution of closed-mouth vocal behavior in birds. Evolution 70: 1734-1746",
+   "url": "https://doi.org/10.1111/evo.12988",
+   "licence": "(c) Wiley - facts from the abstract, paraphrased",
+   "used_for": "closed-mouth calling into an inflating cavity (pigeons and doves), favouring low sounds"
+  },
+  {
+   "title": "Spilopelia chinensis - IOC World Bird List v15.2 and GBIF Backbone Taxonomy",
+   "url": "https://www.gbif.org/species/6101224",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy: Columbidae, Spilopelia chinensis (Scopoli, 1786)"
+  },
+  {
+   "title": "Xeno-canto recordings listed in sources.json (own measurements)",
+   "url": "https://xeno-canto.org/species/Spilopelia-chinensis",
+   "licence": "recordings CC BY-NC-SA; measurements are our own",
+   "used_for": "phrase structure and pitch: fundamental ~0.5-0.95 kHz, rough harmonic 'croo' to ~1.5-2 kHz"
+  }
+ ]
+}

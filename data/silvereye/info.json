@@ -1,0 +1,89 @@
+{
+ "id": "silvereye",
+ "common_name": "Silvereye",
+ "scientific_name": "Zosterops lateralis",
+ "family": "Zosteropidae (white-eyes)",
+ "range": "Eastern, southern and south-western Australia and Tasmania; New Zealand (self-introduced, 1850s), Lord Howe and Norfolk Islands, New Caledonia, Vanuatu, Fiji",
+ "overview": "A tiny, busy bird, 11-13 cm long and only about 10-13 g, olive-green on the head, wings and tail, grey across the back, with a bold ring of white feathers round each eye. Eastern birds have a yellow throat and pale buff flanks; Tasmanian birds, many of which cross Bass Strait each autumn to winter in Victoria and further north, have a grey throat and chestnut flanks. In Melbourne it is a garden regular: small flocks move through shrubs and fruit trees all year, keeping in touch with thin, plaintive calls, and in spring single birds sing a quick, sweet warble from the treetops.",
+ "deep_dive": {
+  "habitat": "Almost any wooded habitat: forest, woodland, heath, coastal scrub, orchards, vineyards, and suburban parks and gardens. It nests close to people, even in garden shrubs and rose bushes, as Gould noticed in Tasmania in the 1830s.",
+  "range": "Australia from Cape York down the east coast and across the south to about Shark Bay in Western Australia, and Tasmania; also Lord Howe and Norfolk Islands, New Zealand, the Chatham Islands, New Caledonia, the Loyalty Islands, Vanuatu and Fiji, with about 17 subspecies. It reached New Zealand on its own, first noticed in 1832 and in large numbers in 1856, probably a migrating flock blown across the Tasman by a storm; New Zealanders call it the waxeye, and its Māori name tauhou means 'stranger' or 'new arrival'. It is protected there as a native bird. Many Tasmanian birds migrate north across Bass Strait in autumn to Victoria, New South Wales and south-east Queensland, so the silvereyes in a Melbourne garden in winter may be Tasmanians; mainland birds also move about, and one population can replace another through the year.",
+  "behaviour": "Restless and sociable: alone, in pairs or small groups when breeding, and in large, chattering flocks in autumn and winter, which migrate at night. It eats insects (aphids, scale insects, caterpillars, spiders), nectar and a great deal of fruit, which makes it unpopular with orchardists and grape growers, though it also eats many pest insects. Pairs are monogamous and defend a small territory; both birds build a neat, deep cup of fine grass, hair and moss bound with spider web, hung in a horizontal fork, and share incubation of the two to four pale blue eggs. Chicks hatch after about 11 days and fledge only 9-11 days later, and a pair can raise two or three broods in a season (September to January).",
+  "voice": "Very vocal. The commonest sound is the flock contact call, a thin, plaintive 'psee' or 'creee'; in our recordings it is a clear note sliding down from about 4.3 to 3.5 kHz. Flying flocks give short 'cli-cli' calls together, and agitated birds give buzzy, pulsed rasps with stacked harmonic bands. The song is a quick, sweet warble of slurred, chirping notes, mostly between about 3 and 5.5 kHz, sung in bursts of a few seconds or in long runs from a treetop, sometimes with imitations of other birds (one of our Tasmanian birds copies a golden whistler). Silvereyes learn their songs but their contact calls are innate; across south-eastern Australia, city silvereyes sing both songs and calls at higher pitch and with slower syllable rates than their country neighbours (Potvin, Parris & Mulder 2011), and urban populations favour particular song syllables (Potvin & Parris 2012). Mates recognise each other by voice (Robertson 1996).",
+  "anatomy": "A songbird (oscine): two independent sound sources, one in each side of its syrinx where the bronchi meet the trachea, worked by intrinsic syringeal muscles, which lets it sing fast slurs and two-voiced notes. Nobody has studied the silvereye's syrinx itself; this is the general songbird picture. The bill is short, fine and pointed, suited to picking insects and to piercing soft fruit and probing flowers. The white eye-ring that gives the family its name is a ring of tiny feathers, not bare skin."
+ },
+ "tags": {
+  "features": [
+   "white eye-ring",
+   "thin 'creee' flock contact calls",
+   "quick, sweet warbling song",
+   "Tasmanian birds winter in Victoria",
+   "reached New Zealand on its own (tauhou)",
+   "city birds sing higher"
+  ],
+  "region": [
+   "Melbourne",
+   "Victoria",
+   "Tasmania",
+   "Eastern Australia",
+   "New Zealand",
+   "Pacific islands"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "Silvereye - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Silvereye",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "size, plumage variation, 17 subspecies and island range, Tasmanian birds migrating north across Bass Strait, night migration, arrival in New Zealand (1832, 1856), Māori name tauhou meaning 'stranger', protected as native in NZ, diet and pest status, breeding dates, clutch, incubation and fledging, Latham 1801 (Sylvia lateralis)"
+  },
+  {
+   "title": "Silvereye - BirdLife Australia bird profile",
+   "url": "https://birdlife.org.au/bird-profiles/silvereye/",
+   "licence": "(c) BirdLife Australia - facts only, paraphrased",
+   "used_for": "eastern, Tasmanian and western plumage forms, thin 'psip' contact call, habitat incl. orchards and gardens, range Cape York to Shark Bay, migration and replacement of populations, flocks in winter, nest of grass and spider web in a horizontal fork, both sexes build and incubate, 2-3 clutches"
+  },
+  {
+   "title": "Silvereye | Tauhou - New Zealand Birds Online",
+   "url": "https://www.nzbirdsonline.org.nz/species/silvereye",
+   "licence": "(c) - facts only, paraphrased",
+   "used_for": "Māori name tauhou, waxeye and blight-bird, 12 cm and 13 g, contact call 'creee', flight call 'cli-cli' given by many birds, quiet liquid warbling song, diet (aphids, fruit, nectar, fat), monogamous territorial pairs, fledging at 9-11 days"
+  },
+  {
+   "title": "Gould, J. (1840-1848) The Birds of Australia, vol. IV, text to pl. 81 'Zosterops dorsalis, Grey-backed Zosterops'",
+   "url": "https://archive.org/details/birdsAustraliav4Goul",
+   "licence": "Public domain",
+   "used_for": "the plate; nests in garden shrubs and rose-trees (Government House garden, New Norfolk, Van Diemen's Land); 'pretty lively song'; regarded as an orchard pest; colonists' name 'White-eye'"
+  },
+  {
+   "title": "Potvin, D. A., Parris, K. M. & Mulder, R. A. (2011) Geographically pervasive effects of urban noise on frequency and syllable rate of songs and calls in silvereyes (Zosterops lateralis). Proc. R. Soc. B 278: 2464-2469",
+   "url": "https://doi.org/10.1098/rspb.2010.2296",
+   "licence": "(c) The Royal Society - facts from the abstract, paraphrased",
+   "used_for": "songs learned, contact calls innate; across 14 paired urban and rural populations in south-eastern Australia, urban birds sang songs and calls higher and with slower syllable rates"
+  },
+  {
+   "title": "Potvin, D. A. & Parris, K. M. (2012) Song convergence in multiple urban populations of silvereyes (Zosterops lateralis). Ecology and Evolution 2: 1977-1984",
+   "url": "https://doi.org/10.1002/ece3.320",
+   "licence": "CC BY - facts from the abstract, paraphrased",
+   "used_for": "urban populations use certain song syllables more often; call repertoires similar between city and country"
+  },
+  {
+   "title": "Robertson, B. C. (1996) Vocal mate recognition in a monogamous, flock-forming bird, the silvereye, Zosterops lateralis. Animal Behaviour 51: 303-311",
+   "url": "https://doi.org/10.1006/anbe.1996.0030",
+   "licence": "(c) Elsevier - cited from its title only (abstract not reachable)",
+   "used_for": "mates recognise each other's calls"
+  },
+  {
+   "title": "Zosterops lateralis - IOC World Bird List v15.2 and GBIF Backbone Taxonomy",
+   "url": "https://www.gbif.org/species/2489396",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy: Zosteropidae, Zosterops lateralis (Latham, 1802 in GBIF; 1801 in Wikipedia/IOC)"
+  },
+  {
+   "title": "Xeno-canto recordings listed in sources.json (own measurements)",
+   "url": "https://xeno-canto.org/species/Zosterops-lateralis",
+   "licence": "recordings CC BY-NC-SA; measurements are our own",
+   "used_for": "contact call sliding ~4.3 to 3.5 kHz; song notes ~3-5.5 kHz; buzzy calls with harmonic bands from ~2.8 kHz"
+  }
+ ]
+}

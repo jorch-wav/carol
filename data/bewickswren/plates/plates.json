@@ -1,0 +1,23 @@
+[
+  {
+    "file": "plates/audubon-havell-18-nga.jpg",
+    "raw_file": "plates/raw/NGA_32159.jpg",
+    "artist": "John James Audubon",
+    "work": "John James Audubon, The Birds of America (London, 1827-1838), Havell double-elephant folio edition, 4 vols",
+    "year": "1827",
+    "volume": "I",
+    "plate": "18 (lettered 'Plate 18'; 'No. 4'), first state",
+    "name_on_plate": "Bewick's Long-tailed Wren, Troglodytes Bewickii",
+    "other_lettering": "'Plant Vulgo Iron Wood'",
+    "gould_common_name": "Bewick's Long-tailed Wren",
+    "artist_credit_on_plate": "Drawn from Nature by John J. Audubon, F.R.S.E. M.W.S. / Engraved by R. Havell, Jun.r",
+    "artist_died": 1851,
+    "other_artists_died": {"Robert Havell Jr. (engraver)": 1878},
+    "copy": "National Gallery of Art, Washington, accession 32159 (Robert Havell after John James Audubon, 1827), via Wikimedia Commons",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Robert_Havell_after_John_James_Audubon,_Bewick%27s_Long-tailed_Wren,_1827,_NGA_32159.jpg",
+    "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Robert_Havell_after_John_James_Audubon%2C_Bewick%27s_Long-tailed_Wren%2C_1827%2C_NGA_32159.jpg",
+    "bhl_url": null,
+    "licence": "Public domain (published 1827; artist died 1851, engraver 1878). The NGA released its digital image under CC0 (open access).",
+    "processing": "NGA 2608x4000 image (already trimmed to the plate), resized to 900 px tall (Lanczos), JPEG quality 85 (tools/make_plate.py)"
+  }
+]
