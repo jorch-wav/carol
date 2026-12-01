@@ -71,12 +71,12 @@ const KNOBS = [['busy', 'ACTIVITY', 'How often the birds sing'], ['space', 'ECHO
 // EXPERIMENTAL knobs: [key, label, help, min, max, centre (double-tap returns there)]
 const LAB_KNOBS = [['time', 'TAPE SPEED', 'Like a tape machine: slower is lower, faster is higher. 1x (12 o\'clock) is normal; down to 1/4 speed, up to 2x', -1, 1, 0, ['1/4', '', '1/2', '', '1x', '', '1.4x', '', '2x']]];
 // OCTAVES: the flock spreads evenly between LOW and HIGH (octave steps, 0 at 12 o'clock)
-const OCT_KNOBS = [['olo', 'LOW', 'The lowest octave a bird may be moved to', -2, 2, 0], ['ohi', 'HIGH', 'The highest octave a bird may be moved to', -2, 2, 0]];
+const OCT_KNOBS = [['olo', 'OCTAVE LOW', 'The lowest octave a bird may be moved to', -2, 2, 0], ['ohi', 'OCTAVE HIGH', 'The highest octave a bird may be moved to', -2, 2, 0]];
 const OCT_LABELS = ['-2', '-1', '0', '+1', '+2'];
 const GRAIN_KNOBS = [['gsize', 'SIZE', 'Grain length: short grains crackle, long ones blur into a wash', 0, 1, 0.4], ['gdens', 'DENSITY', 'Grains a second: sparse sparkles to a dense cloud', 0, 1, 0.5],
   ['gpitch', 'PITCH', 'Grain pitch in semitones: centre is as frozen', -12, 12, 0], ['gscat', 'SCATTER', 'How far grains stray from the frozen moment, and how wide they spread', 0, 1, 0.3],
   ['glevel', 'LEVEL', 'How loud the cloud is', 0, 1.5, 1]];
-const KEY_KNOBS = [['kglide', 'GLIDE', 'Birds slide into the notes you play (seconds)', 0, 1, 0]];
+const KEY_KNOBS = [['kglide', 'GLIDE', 'Birds slide into the notes you play (seconds)', 0, 1, 0], ['kvoices', 'VOICES', 'How many birds answer each key', 1, 3, 1, ['1', '2', '3']]];
 const TONE_KNOBS = [['tone', 'TONE', 'The whole flock darker (left) or brighter and thinner (right); centre is open', -1, 1, 0, ['DARK', '', '', '', '', '', '', '', 'BRIGHT']]];
 
 export class Scene {
@@ -204,24 +204,19 @@ export class Scene {
           <div class="sc-birds"></div></section>` : ''}
         ${st.lab ? `<section class="sc-mod sc-lab"><h4>EXPERIMENTAL</h4>
           <div class="sc-labrow">
-            <div class="sc-labknobs"></div>
-            <div class="sc-kgroup"><span>OCTAVES</span><div class="sc-octknobs"></div></div>
-            <div class="sc-toneknobs"></div>
-            <button class="sc-sw sc-throw${this.echoOn ? ' on' : ''}" title="The flock echoes in time with TEMPO. Tap: on (tap again: off). Hold: only while held."><i class="led"></i><span>TEMPO ECHO</span></button>
-          </div>
-          <div class="sc-labrow">
+            <div class="sc-kgroup sc-kg-row"><span>PITCH</span><div class="sc-labknobs"></div><div class="sc-octknobs"></div></div>
             <div class="sc-kgroup sc-kg-row"><span>KEYS PLAY THE FLOCK</span>
               ${sw('keys', 'KEYS', st.keys, 'Keys and MIDI steer the flock: each key makes a bird sing that note, and held notes or chords set every bird\'s pitch')}
               <div class="sc-keyknobs"></div>
-              <div class="sc-grp"><span>VOICES</span>${chips('kvoices', [['1', '1'], ['2', '2'], ['3', '3']], st.kvoices)}</div>
             </div>
+            <div class="sc-toneknobs"></div>
           </div>
           <div class="sc-labrow">
             <div class="sc-kgroup sc-kg-row"><span>FREEZE</span>
-              <button class="sc-sw sc-freeze${this.frozen ? ' on' : ''}" title="Tap: freeze the last 4 seconds into a cloud of grains (tap again to melt). Hold: frozen only while you hold."><i class="led"></i><span>${this.frozen ? 'FROZEN' : 'FREEZE'}</span></button>
-              <div class="sc-freezesw">${sw('grev', 'REVERSE', st.grev, 'Grains play backwards')}${sw('glayer', 'LAYER', st.glayer, 'The birds keep singing over the cloud')}</div>
+              <div class="sc-freezesw"><button class="sc-sw sc-freeze${this.frozen ? ' on' : ''}" title="Tap: freeze the last 4 seconds into a cloud of grains (tap again to melt). Hold: frozen only while you hold."><i class="led"></i><span>${this.frozen ? 'FROZEN' : 'FREEZE'}</span></button>${sw('grev', 'REVERSE', st.grev, 'Grains play backwards')}${sw('glayer', 'LAYER', st.glayer, 'The birds keep singing over the cloud')}</div>
               <div class="sc-grainknobs"></div>
             </div>
+            <button class="sc-sw sc-throw${this.echoOn ? ' on' : ''}" title="The flock echoes in time with TEMPO. Tap: on (tap again: off). Hold: only while held."><i class="led"></i><span>TEMPO ECHO</span></button>
           </div></section>` : ''}
       </div>`;
     this.wire();
@@ -349,7 +344,7 @@ export class Scene {
     const gk = el.querySelector('.sc-grainknobs');
     if (gk) for (const d of GRAIN_KNOBS) knob(gk, d, () => st[d[0]], (v) => { st[d[0]] = v; this.save(); this.grainParams(); }, d[3], d[4], d[5]);
     const kk = el.querySelector('.sc-keyknobs');
-    if (kk) for (const d of KEY_KNOBS) knob(kk, d, () => st[d[0]], (v) => { st[d[0]] = v; this.save(); }, d[3], d[4], d[5]);
+    if (kk) for (const d of KEY_KNOBS) knob(kk, d, () => st[d[0]], (v) => { st[d[0]] = d[6] ? Math.round(v) : v; this.save(); }, d[3], d[4], d[5], d[6]);
     const tk = el.querySelector('.sc-toneknobs');
     if (tk) for (const d of TONE_KNOBS) knob(tk, d, () => st[d[0]], (v) => { st[d[0]] = v; this.save(); this.setTone(); }, d[3], d[4], d[5], null, d[6]);
     // FREEZE and TEMPO ECHO: a tap latches, a hold is momentary.
@@ -551,7 +546,7 @@ export class Scene {
     const gen = ++this.gen;
     await audio.start().catch(() => {});
     if (!audio.ctx || gen !== this.gen) return;
-    this.graph(); this.setAcoustics(); audio.levelsOn(true);
+    this.graph(); this.setAcoustics(); audio.levelsOn(true); audio.profile(true);   // its load steers maxVoices()
     audio.onDead = (s) => { const b = this.birds.find((x) => x.s === s); if (b) { audio.setParams({ mode: 0, volume: 0.85, speed: this.speedOf() }, s); this.placeBird(b); } };
     this.playing = true; this.render();
     this.birds = []; this.solo = this.solo ?? null;
@@ -614,25 +609,34 @@ export class Scene {
     for (const b of this.birds) {
       if (b.k < 0 || now < b.next) continue;
       const sb = st.birds[b.k]; if (!sb) continue;
-      // the gap to this bird's next call: random (birds don't keep time), shorter with BUSY, far shorter with SWARM
-      const mean = 2.5 + 16 * (1 - st.busy);
-      b.next = now + 0.6 + -Math.log(1 - Math.random()) * mean;
+      // the gap to this bird's next call: random (birds don't keep time). ACTIVITY: from a quiet morning (a call every
+      // ~16 s) through a busy chorus (half way: ~4 s) to an overwhelming wall of birds at the top (~0.3 s)
+      const a = st.busy, mean = 0.25 + 16 * (1 - a) * (1 - a);
+      b.next = now + 0.05 + 0.55 * (1 - a) + -Math.log(1 - Math.random()) * mean;
       if (!sb.on || (this.solo != null && this.solo !== b.k)) continue;
       if (this.inflight.length >= cap) { b.next = now + 0.2 + Math.random() * 0.6; continue; }   // too many at once: try again shortly
       // NATURAL: wait for a gap if someone else is singing (birds really do avoid overlapping)
-      if (st.natural) {
+      if (st.natural) {   // (less and less near the top of ACTIVITY: a crowd stops being polite)
         const busy = this.birds.filter((o) => o !== b && o.busyUntil > now);
-        if (busy.length && Math.random() < 0.8) { b.next = Math.max(...busy.map((o) => o.busyUntil)) + 0.2 + Math.random() * 0.7; continue; }
+        if (busy.length && Math.random() < 0.85 * (1 - a * a * a)) { b.next = Math.max(...busy.map((o) => o.busyUntil)) + 0.2 + Math.random() * 0.7; continue; }
       }
       this.sing(b, now + 0.05);
     }
   }
-  /** How many calls may sound at once. Each singing bird is a full physical model (~10% of a Pi 5 core), and the
-   *  audio thread has one core: past ~5 at once the Pi's sound breaks up. Phones and computers have more headroom.
+  /** How many calls may sound at once. Each singing bird is a full physical model (~10% of a Pi 5 core) and the
+   *  audio thread has one core. The limit adapts: the audio thread reports its load once a second (audio.load);
+   *  while it stays light the limit rises (Pi up to 7, others 16), and it backs off before the sound could break up.
    *  (The FREEZE cloud is plain buffer playback, so it doesn't count.) */
   maxVoices() {
-    const pi = document.documentElement.classList.contains('pi');
-    return pi ? 4 : 10;
+    const pi = document.documentElement.classList.contains('pi'), lo = pi ? 3 : 6, hi = pi ? 7 : 16;
+    if (this.cap == null) this.cap = pi ? 4 : 10;
+    const now = performance.now(), load = this.app.audio.load;
+    if (load != null && now - (this._capT || 0) > 1000) {
+      this._capT = now;
+      if (load > 0.6) this.cap = Math.max(lo, this.cap - 1);
+      else if (load < 0.42 && this.inflight.length >= this.cap - 1) this.cap = Math.min(hi, this.cap + 1);
+    }
+    return this.cap;
   }
   /** The note a call is played at: the bird's own pitch, moved by OCTAVES and its PITCH; then the held keys (KEYS)
    *  ; then TAPE SPEED (slower is lower). A key's own note (want) is played exactly. */
