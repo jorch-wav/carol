@@ -455,7 +455,7 @@ export class Scene {
     this.verb = verb;
     const g = this.g = { dry: G(), conv: verb(), wet: G(0.7), sum: G(), thru: G(1), tap: G(1), gout: G(1) };
     // TONE: a low-pass and a high-pass, open at the centre
-    const F = (type) => { const f = ctx.createBiquadFilter(); f.type = type; f.Q.value = 0.6; return f; };
+    const F = (type) => { const f = ctx.createBiquadFilter(); f.type = type; f.Q.value = -3.01; return f; };
     g.lp = F('lowpass'); g.hp = F('highpass');
     audio.node.connect(g.dry, 1); audio.node.connect(g.conv, 2);
     g.dry.connect(g.sum); g.conv.connect(g.wet).connect(g.sum);
@@ -476,7 +476,7 @@ export class Scene {
     const audio = this.app.audio, ctx = audio.ctx, g = this.g;
     if (!g || g.dry2) return;
     const G = (v = 1) => { const x = ctx.createGain(); x.gain.value = v; return x; };
-    const F = (type) => { const f = ctx.createBiquadFilter(); f.type = type; f.Q.value = 0.6; return f; };
+    const F = (type) => { const f = ctx.createBiquadFilter(); f.type = type; f.Q.value = -3.01; return f; };
     Object.assign(g, { dry2: G(), conv2: this.verb(), wet2: G(0.7), sum2: G(), thru2: G(this.frozen && !this.st.glayer ? 0 : 1), lp2: F('lowpass'), hp2: F('highpass') });
     audio.node.connect(g.dry2, 3); audio.node.connect(g.conv2, 4);
     g.dry2.connect(g.sum2); g.conv2.connect(g.wet2).connect(g.sum2);
