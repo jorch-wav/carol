@@ -82,11 +82,20 @@ export class Scene {
   save() { ls.set('carol-scene2', this.st); }
   hab() { return HABITATS[this.st.hab] || null; }
   have(id) { return this.app.index.some((b) => b.id === id); }
-  /** A habitat's birds: spread across evenly (shuffled), at mixed distances. */
+  /** A habitat's birds scattered over the map: one per cell of a grid, in a mixed-up order, each nudged off-centre
+   *  (fixed per habitat, so a habitat always starts the same way). */
   habitatBirds(k) {
     const h = HABITATS[k]; if (!h) return [];
     const ids = h.birds.filter((id) => !this.app.index || !this.app.index.length || this.have(id));
-    return ids.map((id, i) => ({ id, x: ids.length > 1 ? 0.06 + 0.88 * ((i * 0.618 + 0.13) % 1) : 0.5, y: 0.1 + 0.85 * ((i * 0.381 + 0.27) % 1), vol: 1, pitch: 0, on: true }));
+    const n = ids.length, cols = Math.max(1, Math.ceil(Math.sqrt(n * 1.8))), rows = Math.max(1, Math.ceil(n / cols));
+    let seed = [...k].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) >>> 0;
+    const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+    const cells = [...Array(cols * rows).keys()];
+    for (let i = cells.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [cells[i], cells[j]] = [cells[j], cells[i]]; }
+    return ids.map((id, i) => {
+      const c = cells[i] % cols, r = Math.floor(cells[i] / cols);
+      return { id, x: n > 1 ? 0.04 + 0.92 * (c + 0.2 + 0.6 * rnd()) / cols : 0.5, y: 0.06 + 0.9 * (r + 0.15 + 0.7 * rnd()) / rows, vol: 1, pitch: 0, on: true };
+    });
   }
   /** A habitat as a starting point: its birds and places, its background and its acoustics. Knobs stay as they are. */
   loadHabitat(k) {
@@ -420,8 +429,12 @@ export class Scene {
     // near / far guide lines and you
     c.strokeStyle = 'rgba(241,236,226,.07)'; c.lineWidth = d;
     for (let i = 0; i <= 4; i++) { const [, py] = this.px({ x: 0, y: i / 4 }); c.beginPath(); c.moveTo(m * 0.5, py); c.lineTo(W - m * 0.5, py); c.stroke(); }
-    c.font = `700 ${Math.round(12 * d)}px CarolLabel, sans-serif`; c.fillStyle = 'rgba(241,236,226,.3)'; c.textBaseline = 'top';
+    c.font = `700 ${Math.round((document.documentElement.classList.contains('pi') ? 16 : 12) * d)}px CarolLabel, sans-serif`; c.fillStyle = 'rgba(241,236,226,.35)'; c.textBaseline = 'top';
     c.fillText('FAR', m * 0.5, 6 * d); c.textBaseline = 'bottom'; c.fillText('NEAR', m * 0.5, H - 6 * d);
+    // left and right: where you hear each bird comes from its place across the map (with PLACE: SPREAD, scaled by WIDTH)
+    c.textBaseline = 'middle'; c.save(); c.translate(m * 0.4, H / 2); c.rotate(-Math.PI / 2); c.textAlign = 'center'; c.fillText('LEFT', 0, 0); c.restore();
+    c.save(); c.translate(W - m * 0.4, H / 2); c.rotate(Math.PI / 2); c.textAlign = 'center'; c.fillText('RIGHT', 0, 0); c.restore();
+    if (this.st.place !== 'spread') { c.textAlign = 'right'; c.textBaseline = 'top'; c.fillStyle = 'rgba(242,169,59,.6)'; c.fillText(`LEFT-RIGHT: ${PLACE_SHORT[this.st.place]} (PLACE)`, W - m, 6 * d); c.textAlign = 'left'; }
     const yx = W / 2, yy = H - m * 0.45;
     c.fillStyle = 'rgba(242,169,59,.75)'; c.beginPath(); c.moveTo(yx, yy - 10 * d); c.lineTo(yx - 9 * d, yy + 5 * d); c.lineTo(yx + 9 * d, yy + 5 * d); c.closePath(); c.fill();
     const lv = this.app.audio.levels || [];
