@@ -24,7 +24,7 @@ function steps(app) {
   if (body && body.knobs.every(has)) out.push(body);
   if (b.model_note) out.push({ part: null, text: esc(b.model_note) });
   out.push({ part: null, knobs: ['pressure', 'beak', 'oec'], text: `Watch the knobs while it sings: an <b>amber arc</b> on a knob's rim runs from where you set it to where the call is moving it right now, the breath, the beak, the throat. The knob sets the bird's starting point; the call does the rest, the way the real bird would.` });
-  out.push({ part: null, end: true, text: `Now play: <b>KEYS</b> move the call to any note, <b>PADS</b> play each call as the bird sang it, and <b>SEQ</b> builds patterns, even a dawn chorus with several birds. Every knob on the panel is a real part of the bird.` });
+  out.push({ part: null, end: true, text: `Now play: <b>KEYS</b> move the call to any note, <b>PADS</b> play each call as the bird sang it, and <b>SCENE</b> fills a whole habitat with birds. Every knob on the panel is a real part of the bird.` });
   return out.map((s) => ({ ...s, knobs: (s.knobs || []).filter(has) }));
 }
 

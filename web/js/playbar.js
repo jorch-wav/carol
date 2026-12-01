@@ -1,6 +1,7 @@
-// Play bar: on-screen keys, call pads, scale picker, octave.
+// Play bar: on-screen keys, call pads, scale picker, octave, tempo and the arpeggiator.
 import { icon } from './icons.js';
 import { SCALES, NOTE_NAMES, noteName, scalePCs, inScale } from './scales.js';
+import { ARP_RATES, ARP_MODES } from './tempo.js';
 
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export class PlayBar {
@@ -29,13 +30,11 @@ export class PlayBar {
     this.tab = t;
     document.querySelectorAll('#pbTabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === t));
     this.keysEl.classList.toggle('on', t === 'keys'); this.padsEl.classList.toggle('on', t === 'pads');
-    document.getElementById('seq').classList.toggle('on', t === 'seq');
     document.getElementById('scene').classList.toggle('on', t === 'scene');
-    document.body.classList.toggle('pb-seq', t === 'seq');
     document.body.classList.toggle('pb-scene', t === 'scene');
     // the scene fills the window while it's open (by default on the Pi and phones; the map's button remembers)
     document.body.classList.toggle('scene-full', t === 'scene' && this.app.scene && this.app.scene.wantFull());
-    if (t === 'keys') this.renderKeys(); else if (t === 'pads') this.renderPads(); else if (t === 'scene') this.app.scene && this.app.scene.render(); else this.app.seq && this.app.seq.render();
+    if (t === 'keys') this.renderKeys(); else if (t === 'pads') this.renderPads(); else if (t === 'scene') this.app.scene && this.app.scene.render();
   }
   syncScale() {
     const s = this.app.scale;
@@ -87,6 +86,15 @@ export class PlayBar {
       el.appendChild(k); this.keyEls.set(n, k);
       n++;
     }
+  }
+  /** ARP's options, on the play bar while ARP is on: order and speed. */
+  renderArp() {
+    const el = document.getElementById('pbArp'), a = this.app.arp;
+    document.body.classList.toggle('arp-on', a.on);
+    if (!a.on) { el.innerHTML = ''; return; }
+    el.innerHTML = `<span>ARP</span>${ARP_MODES.map(([k, l]) => `<button data-m="${k}" class="${a.mode === k ? 'on' : ''}">${l}</button>`).join('')}<i></i>${ARP_RATES.map(([k]) => `<button data-r="${k}" class="${a.rate === k ? 'on' : ''}">${k}</button>`).join('')}`;
+    el.querySelectorAll('[data-m]').forEach((b) => b.onclick = () => this.app.setArp({ mode: b.dataset.m }));
+    el.querySelectorAll('[data-r]').forEach((b) => b.onclick = () => this.app.setArp({ rate: b.dataset.r }));
   }
   /** Light a key for hardware input. */
   light(note, on) { const k = this.keyEls && this.keyEls.get(note); if (k) k.classList.toggle('down', on); }
