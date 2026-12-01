@@ -67,7 +67,8 @@ export class Knob {
   }
   drawScale() {
     const s = this.svg; s.innerHTML = '';
-    const n = this.steps || 11;
+    // opts.scale: a continuous knob with its own printed scale (e.g. TAPE SPEED's 1/4 ... 1x ... 2x); '' = a tick only
+    const sc = !this.steps && this.opts.scale, n = this.steps || (sc ? sc.length : 11);
     for (let i = 0; i < n; i++) {
       const u = n === 1 ? 0 : i / (n - 1);
       const a = (-150 + 300 * u - 90) * Math.PI / 180;
@@ -78,7 +79,7 @@ export class Knob {
       s.appendChild(ln);
       const t = document.createElementNS(SVGNS, 'text');
       t.setAttribute('x', 50 + rt * Math.cos(a)); t.setAttribute('y', 50 + rt * Math.sin(a));
-      t.textContent = this.steps ? (this.opts.stepLabels || [])[i] || i : i;
+      t.textContent = this.steps ? (this.opts.stepLabels || [])[i] || i : sc ? sc[i] : i;
       s.appendChild(t);
     }
     this.birdDot = document.createElementNS(SVGNS, 'circle');
