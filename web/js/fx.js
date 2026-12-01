@@ -21,9 +21,9 @@ export class FX {
     this.dry = g(); this.dsend = g(); this.rsend = g(); this.out = g();
     this.delay = ctx.createDelay(4); this.fb = g();
     this.dtone = ctx.createBiquadFilter(); this.dtone.type = 'lowpass'; this.dtone.frequency.value = 5200;
-    // no resonant bump inside the feedback loop: with the default Q (1) the loop gain went just over 1 near 5 kHz at
-    // full FEEDBACK and the echoes grew without end
-    this.dtone.Q.value = 0.5;
+    // no resonant bump inside the feedback loop. Web Audio gives a low-pass's Q in dB: anything above -3 dB peaks near
+    // the cutoff, and at full FEEDBACK (0.9) that pushed the loop gain over 1, so the echoes grew without end.
+    this.dtone.Q.value = -3.01;
     // reverb: computed on the real-time audio thread (worklet.js, carol-verb), never on helper threads
     this.conv = new AudioWorkletNode(ctx, 'carol-verb', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2], channelCount: 2, channelCountMode: 'explicit' });
     this.lim = ctx.createDynamicsCompressor();
