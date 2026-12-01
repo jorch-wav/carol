@@ -15,7 +15,7 @@ class CarolProcessor extends AudioWorkletProcessor {
     w.carol_init(sampleRate);
     // scene birds (bus 1) go to their own outputs: dry (1) and echo send (2), with a level and an air-absorption
     // low-pass for distance; everything else is the main output (0)
-    return { w, active: true, pan: 0, bus: 0, gain: 1, g: 1, send: 0, sd: 0, a: 0, z1: 0, z2: 0, peak: 0 };
+    return { w, active: true, pan: 0, bus: 0, gain: 1, g: 1, send: 0, sd: 0, a: 0, z1: 0, z2: 0, peak: 0, held: 0, quietAt: 0 };
   }
   slot(s) {
     s = s || 0;
@@ -63,9 +63,9 @@ class CarolProcessor extends AudioWorkletProcessor {
         }
         break;
       case 'lfotab': this.f32(w, 0, m.v); w.carol_set_lfo_table(m.v.length); break;
-      case 'on': w.carol_note_on(m.id, m.call, m.note, m.vel); break;
-      case 'off': w.carol_note_off(m.id); break;
-      case 'alloff': w.carol_all_off(); break;
+      case 'on': w.carol_note_on(m.id, m.call, m.note, m.vel); sl.held++; break;
+      case 'off': w.carol_note_off(m.id); sl.held = Math.max(0, sl.held - 1); sl.quietAt = currentTime + 4; break;
+      case 'alloff': w.carol_all_off(); sl.held = 0; sl.quietAt = currentTime + 4; break;
     }
   }
   process(_in, outputs) {
@@ -80,6 +80,8 @@ class CarolProcessor extends AudioWorkletProcessor {
     if (DL) { DL.fill(0); DR.fill(0); WL.fill(0); WR.fill(0); }
     for (let s = 0; s < this.slots.length; s++) {
       const sl = this.slots[s]; if (!sl) continue;
+      // a scene bird with no call sounding (and its release tail long gone) is silent: skip its engine
+      if (s > 0 && sl.bus === 1 && sl.held === 0 && currentTime > sl.quietAt) continue;
       let w = sl.w, p;
       // one engine failing (a trap in the wasm) must not silence everything: give that slot a fresh engine, tell the
       // page (it loads the bird again) and carry on with the others
