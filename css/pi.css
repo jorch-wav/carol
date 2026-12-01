@@ -63,15 +63,6 @@ html.pi .pb-call { font-size: 18px; gap: 12px; }
 html.pi .pb-call button { min-height: 72px; font-size: 20px; padding: 0 16px; }
 html.pi .pb-call .ic { width: 22px; height: 22px; }
 
-/* scene */
-html.pi .sc-top { gap: 12px; }
-html.pi .sc-go { min-height: 80px; min-width: 160px; font-size: 22px; }
-html.pi .sc-sel span { font-size: 16px; }
-html.pi .sc-sel select { min-height: 80px; font-size: 20px; max-width: 320px; }
-html.pi .sc-top .sc-place { min-height: 80px; font-size: 18px; border-radius: 40px; padding: 0 22px; }
-html.pi .sc-knobs { --knob: 70px; }
-html.pi .sc-bird { min-height: 72px; font-size: 18px; }
-html.pi .sc-bird img { width: 52px; height: 52px; }
 
 /* ---------------------------------------------------------------- the bird menu: sidebar + a wall of big cards */
 html.pi #presets { padding: 12px 16px; }
@@ -130,10 +121,6 @@ html.pi .playbar.open { max-height: 356px; }
 html.pi .pb-body { height: 182px; }
 /* the wall: square pictures, so more birds fit on the screen */
 html.pi .ps-card img { aspect-ratio: 1 / 1; }
-/* SCENE doesn't use the keyboard's scale / octave / call row: give the scene that space */
-html.pi body.pb-scene .pb-scale, html.pi body.pb-scene .pb-oct, html.pi body.pb-scene .pb-call { display: none; }
-html.pi body.pb-scene .pb-body { height: 266px; }
-html.pi body.pb-scene .sc-birds { gap: 8px; }
 html.pi .toast { font-size: 20px; padding: 12px 22px; top: 110px; }
 
 /* ---------------------------------------------------------------- Learn and Settings sheets */
@@ -149,14 +136,3 @@ html.pi .st-body .field { font-size: 18px; }
 html.pi .st-body .field select, html.pi .st-body .field input { min-height: 72px; font-size: 20px; padding: 0 12px; }
 html.pi .st-body h3, html.pi .st-body h4 { font-size: 18px; }
 html.pi .ll-sheet { width: min(1060px, 100%); }
-/* the scene on the Pi: finger-sized */
-html.pi body.pb-scene .pb-body { height: 400px; }
-html.pi body.pb-scene .playbar.open { max-height: 500px; }
-html.pi .sc-b, html.pi .sc-grp button, html.pi .sc-selbar > button { min-height: 72px; font-size: 17px; padding: 0 16px; }
-html.pi .sc-b .ic { width: 28px; height: 28px; }
-html.pi .sc-grp > span { font-size: 16px; }
-html.pi .sc-knobs { --knob: 84px; }
-html.pi .sc-labknobs { --knob: 72px; }
-html.pi .sc-selbar { --knob: 64px; }
-html.pi .sc-selbar b { font-size: 18px; }
-html.pi .sc-heard { font-size: 18px; }

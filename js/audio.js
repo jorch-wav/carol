@@ -16,6 +16,7 @@ export class CarolAudio {
     this.tele = new Float32Array(20);
     this.onTele = null;
     this.pending = [];
+    this.slotBird = {};
   }
   /** iPhone/iPad: play through the silent switch, like a music app does. Must run inside a tap. */
   unmuteIOS() {
@@ -56,8 +57,14 @@ export class CarolAudio {
     this.node.port.onmessage = (e) => {
       if (e.data && e.data.scope) { this.scope = e.data; return; }
       if (e.data && e.data.lv) { this.levels = e.data.lv; return; }
+      if (e.data && e.data.err !== undefined) {
+        console.error('Carol engine', e.data.dead !== undefined ? 'slot ' + e.data.dead : '', e.data.err);
+        if (e.data.dead !== undefined && this.slotBird[e.data.dead]) { this.loadBird(this.slotBird[e.data.dead], e.data.dead); this.onDead && this.onDead(e.data.dead); }
+        return;
+      }
       this.tele = e.data; this.onTele && this.onTele(e.data);
     };
+    this.node.onprocessorerror = (e) => console.error('Carol audio stopped', e);
     for (const m of this.pending) this.node.port.postMessage(m);
     this.pending = [];
     if (this.ctx.state !== 'running') await this.ctx.resume().catch(() => {});
@@ -67,6 +74,7 @@ export class CarolAudio {
 
   /** Load a bird into a slot (0 = the bird on screen; 1+ = extra birds for the dawn chorus). */
   loadBird(bird, s = 0) {
+    this.slotBird[s] = bird;
     const m = [];
     m.push({ t: 'alloff', s });
     m.push({ t: 'body', v: BODY_INDEX[bird.body] ?? 0, s });
@@ -88,7 +96,7 @@ export class CarolAudio {
   setSpace(s, gain, lp, send) { if (s > 0) this.send({ t: 'space', s, gain, lp, send }); }
   levelsOn(on) { this.send({ t: 'levels', on }); }
   setLfoTable(v) { this.send({ t: 'lfotab', v: Array.from(v), s: 0 }); }
-  freeSlot(s) { if (s > 0) this.send({ t: 'free', s }); }
+  freeSlot(s) { if (s > 0) { this.send({ t: 'free', s }); delete this.slotBird[s]; } }
   setParam(key, v) { const i = this.index[key]; if (i !== undefined) this.send({ t: 'param', i, v }); }
   noteOn(id, call, note, vel = 0.9, at, s = 0, tag) { this.send({ t: 'on', id, call, note, vel, at, s, tag }); }
   noteOff(id, at, s = 0, tag) { this.send({ t: 'off', id, at, s, tag }); }
