@@ -115,6 +115,10 @@
   "calls": 10,
   "fmax": 10000.0
  },
+ "littlewattlebird": {
+  "calls": 10,
+  "fmax": 12000.0
+ },
  "loon": {
   "calls": 10,
   "fmax": 12000.0
@@ -131,6 +135,10 @@
   "calls": 10,
   "fmax": 7500.0
  },
+ "magpielark": {
+  "calls": 10,
+  "fmax": 10500.0
+ },
  "mockingbird": {
   "calls": 10,
   "fmax": 12000.0
@@ -139,9 +147,21 @@
   "calls": 10,
   "fmax": 10000.0
  },
+ "myna": {
+  "calls": 10,
+  "fmax": 12000.0
+ },
  "nightingale": {
   "calls": 10,
   "fmax": 12000.0
+ },
+ "noisyminer": {
+  "calls": 10,
+  "fmax": 11000.0
+ },
+ "piedcurrawong": {
+  "calls": 10,
+  "fmax": 7500.0
  },
  "pigeon": {
   "calls": 10,
@@ -172,6 +192,22 @@
   "fmax": 12000.0
  },
  "shrikethrush": {
+  "calls": 10,
+  "fmax": 12000.0
+ },
+ "silvereye": {
+  "calls": 10,
+  "fmax": 12000.0
+ },
+ "sparrow": {
+  "calls": 10,
+  "fmax": 12000.0
+ },
+ "spotteddove": {
+  "calls": 10,
+  "fmax": 4000.0
+ },
+ "starling": {
   "calls": 10,
   "fmax": 12000.0
  },
