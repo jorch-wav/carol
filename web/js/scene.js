@@ -88,7 +88,30 @@ export class Scene {
     this.imgs = {}; this.frozen = false; this.singing = []; this.gen = 0; this.menuOpen = false;
     this.ambLayers = {};
   }
-  save() { ls.set('carol-scene2', this.st); }
+  save() { ls.set('carol-scene2', this.st); this.app.showEdited && this.app.showEdited(); }
+  /** The settings RESET TO BIRD puts back (not the habitat, its birds, or which panels show). */
+  normal() {
+    const n = {}; for (const [k, v] of Object.entries(DEFAULTS)) if (!['hab', 'birds', 'lab', 'showBirds', 'showSound'].includes(k)) n[k] = v;
+    n.acoustics = (this.hab() && this.hab().acoustics) || this.st.acoustics; return n;
+  }
+  /** How many scene settings differ from normal (shown on RESET TO BIRD). */
+  changes() {
+    const n = this.normal(), st = this.st;
+    let c = Object.entries(n).filter(([k, v]) => k in st && String(st[k]) !== String(v) && !(typeof v === 'number' && Math.abs(st[k] - v) < 0.004)).length;
+    for (const b of st.birds || []) c += (b.on === false) + ((b.vol ?? 1) !== 1) + ((b.pitch || 0) !== 0) + (b.fx === false);
+    return c + (this.frozen ? 1 : 0) + (this.solo != null ? 1 : 0);
+  }
+  /** RESET TO BIRD: every bird in the scene back to itself, every scene knob and EXPERIMENTAL tool back to normal. */
+  resetAll() {
+    if (this.frozen) this.freeze(false);
+    Object.assign(this.st, this.normal());
+    for (const b of this.st.birds) { b.on = true; b.vol = 1; b.pitch = 0; delete b.fx; }
+    this.solo = null; this.sel = -1;
+    const audio = this.app.audio;
+    this.birds.forEach((x) => audio.setParams({ speed: this.speedOf() }, x.s));
+    this.setAcoustics(); this.placeAll(); this.grainParams(); this.ambience(false, true); this.ambience();
+    this.save(); if (this.el.classList.contains('on')) this.render();
+  }
   hab() { return HABITATS[this.st.hab] || null; }
   have(id) { return this.app.index.some((b) => b.id === id); }
   /** A habitat's birds scattered over the map: one per cell of a grid, in a mixed-up order, each nudged off-centre
@@ -427,6 +450,7 @@ export class Scene {
     r(g.thru.gain, on ? 0 : 1); if (g.thru2) r(g.thru2.gain, on ? 0 : 1);
     g.grain.port.postMessage({ freeze: on });
     this.frozen = on;
+    this.app.showEdited && this.app.showEdited();
   }
   /** One bird's place: where you hear it (WIDTH, BIRDS:), how far (DEPTH: level, dullness), how much echo (SPACE). */
   placeBird(b) {
