@@ -2,14 +2,14 @@
  "collections": [
   {
    "name": "Australasia",
-   "count": 29,
+   "count": 34,
    "cover": "frogmouth",
    "region": "Australia, New Guinea, New Zealand",
    "about": "Birds of Australia and its neighbours, from the garden to the bush. Plates by John Gould, The Birds of Australia."
   },
   {
    "name": "Palearctic",
-   "count": 9,
+   "count": 11,
    "cover": "cuckoo",
    "region": "Europe, North Africa, North Asia",
    "about": "Native to Europe, North Africa and northern Asia (the rock dove now lives wild in cities worldwide). Plates by John Gould, The Birds of Great Britain."
@@ -34,6 +34,13 @@
    "cover": "hadada",
    "region": "Africa south of the Sahara",
    "about": "Native to Africa south of the Sahara."
+  },
+  {
+   "name": "Indomalaya",
+   "count": 2,
+   "cover": "spotteddove",
+   "region": "South and Southeast Asia",
+   "about": "Native to South and Southeast Asia."
   }
  ],
  "birds": [
@@ -1020,6 +1027,62 @@
    ]
   },
   {
+   "id": "littlewattlebird",
+   "name": "Little Wattlebird",
+   "sci": "Anthochaera chrysoptera",
+   "authority": "(Latham, 1801)",
+   "order": "Passeriformes",
+   "family": "Meliphagidae",
+   "body": "songbird",
+   "tags": {
+    "features": [
+     "harsh caller",
+     "cackler",
+     "squeaky notes",
+     "city bird",
+     "nectar feeder"
+    ],
+    "region": [
+     "South-eastern Australia",
+     "Tasmania"
+    ]
+   },
+   "collection": "Australasia",
+   "family_name": "Honeyeaters",
+   "tax": [
+    21,
+    20
+   ],
+   "image": "img/littlewattlebird.jpg",
+   "thumb": "img/thumb/littlewattlebird.webp",
+   "image_caption": "John Gould, The Birds of Australia, vol. IV, pl. 56: Anthoch\u00e6ra mellivora: Vig. & Horsf (Brush Wattle-Bird)",
+   "match": 67.4,
+   "areas": [
+    "QLD",
+    "NSW",
+    "VIC",
+    "TAS",
+    "SA"
+   ],
+   "introduced": [],
+   "endemic": false,
+   "range": "Coastal south-eastern Australia, from south-east Queensland to south-east South Australia and Kangaroo Island, and Tasmania",
+   "voice": "twovoice",
+   "sound": [
+    "chatter",
+    "scream"
+   ],
+   "famous": false,
+   "plates": [
+    {
+     "image": "img/littlewattlebird.jpg",
+     "caption": "John Gould, The Birds of Australia, vol. IV, pl. 56: Anthoch\u00e6ra mellivora: Vig. & Horsf (Brush Wattle-Bird)",
+     "artist": "John Gould",
+     "year": "1840"
+    }
+   ]
+  },
+  {
    "id": "yellowwattlebird",
    "name": "Yellow Wattlebird",
    "sci": "Anthochaera paradoxa",
@@ -1135,6 +1198,64 @@
      "caption": "Henrik Gr\u00f6nvold, Gregory M. Mathews, The Birds of Australia, vol. XI, pl. 536: Lophoptilotis cassidix (Helmeted Honey-eater) [lower figure]; upper figure lettered Lophoptilotis melanops (Yellow-tufted Honey-eater) (Helmeted Honey-eater)",
      "artist": "Henrik Gr\u00f6nvold",
      "year": "1923"
+    }
+   ]
+  },
+  {
+   "id": "noisyminer",
+   "name": "Noisy Miner",
+   "sci": "Manorina melanocephala",
+   "authority": "(Latham, 1801)",
+   "order": "Passeriformes",
+   "family": "Meliphagidae",
+   "body": "songbird",
+   "tags": {
+    "features": [
+     "harsh caller",
+     "alarm caller",
+     "mobbing chorus",
+     "dawn chorus",
+     "colony caller",
+     "city bird"
+    ],
+    "region": [
+     "Eastern Australia",
+     "South-eastern Australia",
+     "Tasmania"
+    ]
+   },
+   "collection": "Australasia",
+   "family_name": "Honeyeaters",
+   "tax": [
+    21,
+    20
+   ],
+   "image": "img/noisyminer.jpg",
+   "thumb": "img/thumb/noisyminer.webp",
+   "image_caption": "John Gould, The Birds of Australia, vol. IV, pl. 76: Myzantha garrula: Vig. & Horsf (Garrulous Honey-eater)",
+   "match": 76.2,
+   "areas": [
+    "QLD",
+    "NSW",
+    "VIC",
+    "TAS",
+    "SA"
+   ],
+   "introduced": [],
+   "endemic": false,
+   "range": "Eastern and south-eastern Australia, from north Queensland to south-east South Australia, and eastern Tasmania",
+   "voice": "twovoice",
+   "sound": [
+    "chatter",
+    "scream"
+   ],
+   "famous": false,
+   "plates": [
+    {
+     "image": "img/noisyminer.jpg",
+     "caption": "John Gould, The Birds of Australia, vol. IV, pl. 76: Myzantha garrula: Vig. & Horsf (Garrulous Honey-eater)",
+     "artist": "John Gould",
+     "year": "1840"
     }
    ]
   },
@@ -1655,6 +1776,64 @@
    ]
   },
   {
+   "id": "piedcurrawong",
+   "name": "Pied Currawong",
+   "sci": "Strepera graculina",
+   "authority": "(Shaw, 1790)",
+   "order": "Passeriformes",
+   "family": "Artamidae",
+   "body": "songbird",
+   "tags": {
+    "features": [
+     "ringing 'curra-wong' call",
+     "wolf-whistle",
+     "city bird",
+     "winter flocks",
+     "yellow eye"
+    ],
+    "region": [
+     "Eastern Australia",
+     "Queensland",
+     "New South Wales",
+     "Victoria",
+     "Lord Howe Island"
+    ]
+   },
+   "collection": "Australasia",
+   "family_name": "Butcherbirds, magpies, currawongs and woodswallows",
+   "tax": [
+    21,
+    24
+   ],
+   "image": "img/piedcurrawong.jpg",
+   "thumb": "img/thumb/piedcurrawong.webp",
+   "image_caption": "John Gould, The Birds of Australia, vol. II, pl. 42: Strepera graculina: Less (Pied Crow-Shrike)",
+   "match": 75.9,
+   "areas": [
+    "QLD",
+    "NSW",
+    "VIC",
+    "SA"
+   ],
+   "introduced": [],
+   "endemic": false,
+   "range": "Eastern Australia from Cape York to western Victoria (recently south-eastern South Australia); Lord Howe Island",
+   "voice": "twovoice",
+   "sound": [
+    "bell",
+    "wail"
+   ],
+   "famous": false,
+   "plates": [
+    {
+     "image": "img/piedcurrawong.jpg",
+     "caption": "John Gould, The Birds of Australia, vol. II, pl. 42: Strepera graculina: Less (Pied Crow-Shrike)",
+     "artist": "John Gould",
+     "year": "1840"
+    }
+   ]
+  },
+  {
    "id": "wagtail",
    "name": "Willie-wagtail",
    "sci": "Rhipidura leucophrys",
@@ -1716,6 +1895,64 @@
      "caption": "Henrik Gr\u00f6nvold, Gregory M. Mathews, The Birds of Australia, vol. IX, pl. 404: Leucocirca tricolor. (Black-and-White Fantail.) (Black-and-White Fantail)",
      "artist": "Henrik Gr\u00f6nvold",
      "year": "1921"
+    }
+   ]
+  },
+  {
+   "id": "magpielark",
+   "name": "Magpie-lark",
+   "sci": "Grallina cyanoleuca",
+   "authority": "(Latham, 1802)",
+   "order": "Passeriformes",
+   "family": "Monarchidae",
+   "body": "songbird",
+   "tags": {
+    "features": [
+     "duetter",
+     "antiphonal duet",
+     "whistler",
+     "mud nest",
+     "city bird"
+    ],
+    "region": [
+     "Australia",
+     "New Guinea"
+    ]
+   },
+   "collection": "Australasia",
+   "family_name": "Monarchs and magpie-larks",
+   "tax": [
+    21,
+    26
+   ],
+   "image": "img/magpielark.jpg",
+   "thumb": "img/thumb/magpielark.webp",
+   "image_caption": "John Gould, The Birds of Australia, vol. II, pl. 54: Grallina Australis (Pied Grallina)",
+   "match": 75.2,
+   "areas": [
+    "QLD",
+    "NSW",
+    "VIC",
+    "SA",
+    "WA",
+    "NT",
+    "NG"
+   ],
+   "introduced": [],
+   "endemic": false,
+   "range": "All of mainland Australia, southern New Guinea and Timor; only a vagrant to Tasmania; introduced to Lord Howe Island",
+   "voice": "twovoice",
+   "sound": [
+    "chatter",
+    "whistle"
+   ],
+   "famous": false,
+   "plates": [
+    {
+     "image": "img/magpielark.jpg",
+     "caption": "John Gould, The Birds of Australia, vol. II, pl. 54: Grallina Australis (Pied Grallina)",
+     "artist": "John Gould",
+     "year": "1840"
     }
    ]
   },
@@ -1824,6 +2061,69 @@
     {
      "image": "img/duskyrobin.jpg",
      "caption": "John Gould, The Birds of Australia, vol. III, pl. 8: Petroica fusca: Gould (Dusky Robin)",
+     "artist": "John Gould",
+     "year": "1840"
+    }
+   ]
+  },
+  {
+   "id": "silvereye",
+   "name": "Silvereye",
+   "sci": "Zosterops lateralis",
+   "authority": "(Latham, 1801)",
+   "order": "Passeriformes",
+   "family": "Zosteropidae",
+   "body": "songbird",
+   "tags": {
+    "features": [
+     "white eye-ring",
+     "thin 'creee' flock contact calls",
+     "quick, sweet warbling song",
+     "Tasmanian birds winter in Victoria",
+     "reached New Zealand on its own (tauhou)",
+     "city birds sing higher"
+    ],
+    "region": [
+     "Melbourne",
+     "Victoria",
+     "Tasmania",
+     "Eastern Australia",
+     "New Zealand",
+     "Pacific islands"
+    ]
+   },
+   "collection": "Australasia",
+   "family_name": "White-eyes",
+   "tax": [
+    21,
+    30
+   ],
+   "image": "img/silvereye.jpg",
+   "thumb": "img/thumb/silvereye.webp",
+   "image_caption": "John Gould, The Birds of Australia, vol. IV, pl. 81: Zosterops dorsalis (Grey-backed Zosterops)",
+   "match": 86.1,
+   "areas": [
+    "QLD",
+    "NSW",
+    "VIC",
+    "TAS",
+    "SA",
+    "WA",
+    "NZ"
+   ],
+   "introduced": [],
+   "endemic": false,
+   "range": "Eastern, southern and south-western Australia, Tasmania (many Tasmanian birds winter in Victoria); New Zealand (self-introduced, 1850s), Lord Howe and Norfolk Islands, New Caledonia, Vanuatu, Fiji",
+   "voice": "twovoice",
+   "sound": [
+    "warble",
+    "chatter"
+   ],
+   "famous": false,
+   "plates": [
+    {
+     "image": "img/silvereye.jpg",
+     "caption": "John Gould, The Birds of Australia, vol. IV, pl. 81: Zosterops dorsalis (Grey-backed Zosterops)",
      "artist": "John Gould",
      "year": "1840"
     }
@@ -2199,6 +2499,81 @@
    ]
   },
   {
+   "id": "starling",
+   "name": "Common Starling",
+   "sci": "Sturnus vulgaris",
+   "authority": "Linnaeus, 1758",
+   "order": "Passeriformes",
+   "family": "Sturnidae",
+   "body": "songbird",
+   "tags": {
+    "features": [
+     "mimicry",
+     "whistles, clicks and rattles",
+     "murmurations",
+     "flock chatter",
+     "harsh alarm"
+    ],
+    "region": [
+     "Europe",
+     "Western Asia",
+     "North Africa (winter)",
+     "introduced: Australia, New Zealand, North America, South Africa, Argentina"
+    ]
+   },
+   "collection": "Palearctic",
+   "family_name": "Starlings and mynas",
+   "tax": [
+    21,
+    32
+   ],
+   "image": "img/starling.jpg",
+   "thumb": "img/thumb/starling.webp",
+   "image_caption": "John Gould and Henry Constantine Richter, John Gould, The Birds of Great Britain, vol. III, pl. 53: Sturnus vulgaris, Linn (Starling)",
+   "match": 82.7,
+   "areas": [
+    "EU",
+    "WAS",
+    "NAF"
+   ],
+   "introduced": [
+    "QLD",
+    "NSW",
+    "VIC",
+    "TAS",
+    "SA",
+    "NZ",
+    "US",
+    "CA",
+    "MX",
+    "SAM",
+    "AFR"
+   ],
+   "endemic": false,
+   "range": "Europe and western Asia, wintering south to North Africa and northern India; introduced to North America, south-eastern Australia and Tasmania (kept out of Western Australia), New Zealand, South Africa and Argentina",
+   "voice": "twovoice",
+   "sound": [
+    "mimic",
+    "warble",
+    "chatter"
+   ],
+   "famous": false,
+   "plates": [
+    {
+     "image": "img/starling.jpg",
+     "caption": "John Gould and Henry Constantine Richter, John Gould, The Birds of Great Britain, vol. III, pl. 53: Sturnus vulgaris, Linn (Starling)",
+     "artist": "John Gould and Henry Constantine Richter",
+     "year": "1862"
+    },
+    {
+     "image": "img/starling/gould-birds-of-europe.jpg",
+     "caption": "John Gould and Elizabeth Gould, John Gould, The Birds of Europe, vol. III, pl. 210: STARLING. Sturnus vulgaris, (Linn.) (Starling)",
+     "artist": "John Gould and Elizabeth Gould",
+     "year": "1832"
+    }
+   ]
+  },
+  {
    "id": "blackbird",
    "name": "Common Blackbird",
    "sci": "Turdus merula",
@@ -2396,6 +2771,84 @@
     {
      "image": "img/nightingale/gould-birds-of-europe.jpg",
      "caption": "John Gould and Elizabeth Gould, John Gould, The Birds of Europe, vol. II, pl. 116: NIGHTINGALE. Philomela luscinia, (Swains.) (Nightingale)",
+     "artist": "John Gould and Elizabeth Gould",
+     "year": "1832"
+    }
+   ]
+  },
+  {
+   "id": "sparrow",
+   "name": "House Sparrow",
+   "sci": "Passer domesticus",
+   "authority": "(Linnaeus, 1758)",
+   "order": "Passeriformes",
+   "family": "Passeridae",
+   "body": "songbird",
+   "tags": {
+    "features": [
+     "chirping 'cheep' calls",
+     "flock chatter",
+     "rattling alarm",
+     "lives with people",
+     "most widespread wild bird"
+    ],
+    "region": [
+     "Europe",
+     "North Africa",
+     "Western Asia",
+     "South and Central Asia",
+     "introduced: Australia, New Zealand, the Americas, southern Africa, Hawaii, cities worldwide"
+    ]
+   },
+   "collection": "Palearctic",
+   "family_name": "Old World sparrows",
+   "tax": [
+    21,
+    37
+   ],
+   "image": "img/sparrow.jpg",
+   "thumb": "img/thumb/sparrow.webp",
+   "image_caption": "John Gould and Henry Constantine Richter, John Gould, The Birds of Great Britain, vol. III, pl. 32: Passer domesticus, Ray (Common or House Sparrow)",
+   "match": 82.1,
+   "areas": [
+    "EU",
+    "NAF",
+    "WAS",
+    "SAS"
+   ],
+   "introduced": [
+    "QLD",
+    "NSW",
+    "VIC",
+    "TAS",
+    "SA",
+    "NZ",
+    "US",
+    "CA",
+    "MX",
+    "CAM",
+    "SAM",
+    "AFR",
+    "HI",
+    "WORLD"
+   ],
+   "endemic": false,
+   "range": "Europe, North Africa and Asia east to Siberia and the Indian subcontinent; introduced to the Americas, southern Africa, eastern and southern Australia (kept out of Western Australia), New Zealand, Hawaii and towns worldwide",
+   "voice": "twovoice",
+   "sound": [
+    "chatter"
+   ],
+   "famous": false,
+   "plates": [
+    {
+     "image": "img/sparrow.jpg",
+     "caption": "John Gould and Henry Constantine Richter, John Gould, The Birds of Great Britain, vol. III, pl. 32: Passer domesticus, Ray (Common or House Sparrow)",
+     "artist": "John Gould and Henry Constantine Richter",
+     "year": "1862"
+    },
+    {
+     "image": "img/sparrow/gould-birds-of-europe.jpg",
+     "caption": "John Gould and Elizabeth Gould, John Gould, The Birds of Europe, vol. III, pl. 184: 1. HOUSE SPARROW. Pyrgita domestica, (Cuv.)  2. TREE SPARROW. Pyrgita montana, (Cuv.) (House Sparrow (with the Tree Sparrow))",
      "artist": "John Gould and Elizabeth Gould",
      "year": "1832"
     }
@@ -3532,6 +3985,147 @@
      "year": "1799"
     }
    ]
+  },
+  {
+   "id": "spotteddove",
+   "name": "Spotted Dove",
+   "sci": "Spilopelia chinensis",
+   "authority": "(Scopoli, 1786)",
+   "order": "Columbiformes",
+   "family": "Columbidae",
+   "body": "dove",
+   "tags": {
+    "features": [
+     "'coo-coo-croo' song",
+     "closed-beak cooer (dove)",
+     "black half-collar spotted with white",
+     "wing-clapping display flight",
+     "introduced to Melbourne in the 1860s",
+     "suburban bird of Australian cities"
+    ],
+    "region": [
+     "Melbourne",
+     "Eastern Australia",
+     "China",
+     "Southeast Asia",
+     "South Asia",
+     "Hawaii"
+    ]
+   },
+   "collection": "Indomalaya",
+   "family_name": "Pigeons and doves",
+   "tax": [
+    8,
+    2
+   ],
+   "image": "img/spotteddove.jpg",
+   "thumb": "img/thumb/spotteddove.webp",
+   "image_caption": "Pauline Knip (n\u00e9e de Courcelles), C. J. Temminck & Pauline Knip, vol. I: None (Colombe \u00e0 nuque perl\u00e9e (Temminck's text: Columba tigrina))",
+   "match": 88.2,
+   "areas": [
+    "SAS",
+    "SEA",
+    "EAS"
+   ],
+   "introduced": [
+    "VIC",
+    "NSW",
+    "QLD",
+    "SA",
+    "WA",
+    "TAS",
+    "NZ",
+    "HI",
+    "US"
+   ],
+   "endemic": false,
+   "range": "South and Southeast Asia to China and Taiwan; introduced to Australia (Melbourne 1860s; now eastern and southern cities, Perth), northern New Zealand, Hawaii and southern California",
+   "voice": "closed",
+   "sound": [
+    "coo"
+   ],
+   "famous": false,
+   "plates": [
+    {
+     "image": "img/spotteddove.jpg",
+     "caption": "Pauline Knip (n\u00e9e de Courcelles), C. J. Temminck & Pauline Knip, vol. I: None (Colombe \u00e0 nuque perl\u00e9e (Temminck's text: Columba tigrina))",
+     "artist": "Pauline Knip (n\u00e9e de Courcelles)",
+     "year": "1808"
+    }
+   ]
+  },
+  {
+   "id": "myna",
+   "name": "Common Myna",
+   "sci": "Acridotheres tristis",
+   "authority": "(Linnaeus, 1766)",
+   "order": "Passeriformes",
+   "family": "Sturnidae",
+   "body": "songbird",
+   "tags": {
+    "features": [
+     "varied chatter",
+     "gurgles and whistles",
+     "roost chorus",
+     "city bird",
+     "invasive worldwide"
+    ],
+    "region": [
+     "South Asia",
+     "India",
+     "Southeast Asia",
+     "Introduced: Australia, New Zealand, South Africa, Hawaii"
+    ]
+   },
+   "collection": "Indomalaya",
+   "family_name": "Starlings and mynas",
+   "tax": [
+    21,
+    32
+   ],
+   "image": "img/myna.jpg",
+   "thumb": "img/thumb/myna.webp",
+   "image_caption": "John Gerrard Keulemans, W. Vincent Legge, A History of the Birds of Ceylon, vol. II (Internet Archive volume; Legge's list of plates places it to face p. 670): Eulabes ptilogenys. Acridotheres melanosternus (Common Myna (Legge's Ceylon form, A. tristis melanosternus))",
+   "match": 75.7,
+   "areas": [
+    "SAS",
+    "WAS",
+    "SEA",
+    "EAS"
+   ],
+   "introduced": [
+    "QLD",
+    "NSW",
+    "VIC",
+    "NZ",
+    "AFR",
+    "HI",
+    "US",
+    "EU"
+   ],
+   "endemic": false,
+   "range": "Iran and Central Asia through the Indian subcontinent to southern China and Indochina; introduced to eastern Australia, New Zealand, South Africa, Hawaii, Florida, the Middle East, many islands and parts of Europe",
+   "voice": "twovoice",
+   "sound": [
+    "chatter",
+    "mimic",
+    "scream"
+   ],
+   "famous": false,
+   "plates": [
+    {
+     "image": "img/myna.jpg",
+     "caption": "John Gerrard Keulemans, W. Vincent Legge, A History of the Birds of Ceylon, vol. II (Internet Archive volume; Legge's list of plates places it to face p. 670): Eulabes ptilogenys. Acridotheres melanosternus (Common Myna (Legge's Ceylon form, A. tristis melanosternus))",
+     "artist": "John Gerrard Keulemans",
+     "year": "1878"
+    },
+    {
+     "image": "img/myna/martinet-pe219.jpg",
+     "caption": "Francois-Nicolas Martinet (engraving, hand-coloured), Georges-Louis Leclerc, comte de Buffon & Edme-Louis Daubenton, Planches enluminees d'histoire naturelle, pl. 219: Merle, des Philippines (Merle des Philippines (the common myna, then wrongly thought to come from the Philippines; cf. Brisson's Merula Philippensis, on which Linnaeus based Paradisea tristis))",
+     "artist": "Francois-Nicolas Martinet (engraving, hand-coloured)",
+     "year": "1765"
+    }
+   ]
   }
  ],
  "area_names": {
@@ -3556,6 +4150,8 @@
   "EAS": "East Asia",
   "AFR": "Africa",
   "MAC": "Canary Islands, Madeira, Azores",
+  "SAS": "South Asia",
+  "SEA": "Southeast Asia",
   "WORLD": "cities worldwide"
  }
 }
