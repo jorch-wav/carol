@@ -289,6 +289,8 @@ class VerbProcessor extends AudioWorkletProcessor {
       OL[i] = (el + (z[0] + z[2] + z[4] + z[6]) * 0.5) * this.gain;
       if (OR !== OL) OR[i] = (er + (z[1] + z[3] + z[5] + z[7]) * 0.5) * this.gain;
     }
+    // never carry a bad sample around the loop forever: if anything went non-finite, clear the reverb
+    if (!Number.isFinite(OL[k - 1]) || !Number.isFinite(z[0])) { for (const l of lines) l.fill(0); z.fill(0); eL.fill(0); eR.fill(0); OL.fill(0); if (OR !== OL) OR.fill(0); }
     return true;
   }
 }
