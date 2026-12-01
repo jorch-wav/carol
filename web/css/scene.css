@@ -105,8 +105,12 @@ body.scene-full .pb-body { flex: 1 1 auto; height: auto !important; min-height: 
 .sc-lab h4 { margin-bottom: 0; }
 .sc-labrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
 .sc-freezerow { border-top: 1px solid #3a342c; padding-top: 8px; }
-.sc-labknobs, .sc-grainknobs, .sc-keyknobs, .sc-toneknobs { display: flex; gap: 10px; flex-wrap: wrap; }
+.sc-labknobs, .sc-grainknobs, .sc-keyknobs, .sc-toneknobs, .sc-octknobs { display: flex; gap: 10px; flex-wrap: wrap; }
 .sc-subrow { border-top: 1px solid #3a342c; padding-top: 8px; }
+/* knobs that belong together: a line around them, their name on it */
+.sc-kgroup { position: relative; border: 1px solid #5a5044; border-radius: 8px; padding: 12px 8px 2px; margin-top: 6px; }
+.sc-kgroup > span { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); padding: 0 8px; background: #1b1916; font: 700 10px/16px var(--font); letter-spacing: 2px; color: var(--amber); white-space: nowrap; }
+.sc-octknobs { display: flex; gap: 6px; }
 .sc-gap { flex: 0 0 1px; align-self: stretch; background: #3a342c; margin: 0 4px; }
 .sc-freezesw { display: flex; flex-direction: column; gap: 6px; }
 .sc-freezesw .sc-sw { min-height: 40px; justify-content: flex-start; }
@@ -151,7 +155,7 @@ body.scene-full .pb-body { flex: 1 1 auto; height: auto !important; min-height: 
   .sc-bird { font-size: 13px; }
   .sc-pop { width: min(300px, calc(100vw - 32px)); }
 }
-@media (max-width: 700px) { .sc-labknobs, .sc-grainknobs, .sc-keyknobs, .sc-toneknobs { flex-wrap: nowrap; gap: 0; } .sc-labrow { gap: 8px 10px; } .sc-gap { display: none; } .sc-freezesw { flex-direction: row; } }
+@media (max-width: 700px) { .sc-labknobs, .sc-grainknobs, .sc-keyknobs, .sc-toneknobs, .sc-octknobs { flex-wrap: nowrap; gap: 0; } .sc-labrow { gap: 8px 10px; } .sc-gap { display: none; } .sc-freezesw { flex-direction: row; } }
 @media (max-width: 360px) { .scene { --knob: 36px; } }
 @media (min-width: 901px) { .scene { --knob: 76px; } }
 
@@ -197,7 +201,8 @@ html.pi .sc-bird { transition: none; }
 html.pi .sc-selbar { --knob: 64px; }
 html.pi .sc-selbar b { font-size: 18px; }
 html.pi .sc-selbar > button { min-height: 72px; font-size: 17px; padding: 0 16px; }
-html.pi .sc-labknobs, html.pi .sc-grainknobs, html.pi .sc-keyknobs, html.pi .sc-toneknobs { gap: 4px; }
+html.pi .sc-labknobs, html.pi .sc-grainknobs, html.pi .sc-keyknobs, html.pi .sc-toneknobs, html.pi .sc-octknobs { gap: 4px; }
+html.pi .sc-kgroup > span { font-size: 15px; line-height: 20px; top: -11px; }
 html.pi .sc-freezesw .sc-sw { min-height: 64px; }
 html.pi .sc-fx { min-height: 44px; font-size: 15px; padding: 0 14px; }
 html.pi .sc-grp > span { font-size: 15px; }
