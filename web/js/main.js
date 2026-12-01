@@ -892,12 +892,20 @@ class App {
   }
   loop() {
     const fps = Number(new URLSearchParams(location.search).get('fps') || 30);
-    let last = performance.now(), acc = 0;
+    let last = performance.now(), acc = 0, active = 0;
+    // light on the Pi: full speed only while something sounds or a finger is on the screen; a slow 12 fps
+    // breathing otherwise; nothing at all while the bird panel is out of sight (hidden, or the scene fills the screen)
+    addEventListener('pointerdown', () => { active = performance.now(); }, true);
+    addEventListener('pointermove', () => { active = performance.now(); }, { capture: true, passive: true });
     const frame = (now) => {
       requestAnimationFrame(frame);
+      if (this.audio.tele && this.audio.tele[0] > 0.5 || this.morph || this.knobGlide) active = now;
+      const hidden = this.viewSize === 'hidden' || document.body.classList.contains('scene-full');
+      const want = hidden ? 4 : now - active < 1500 ? fps : Math.min(fps, 12);
       acc += now - last; const dt = (now - last) / 1000; last = now;
-      if (acc < 1000 / fps - 2) return;
+      if (acc < 1000 / want - 2) return;
       acc = 0;
+      if (hidden) return;
       // the knobs' live arcs: 15 times a second is plenty, and keeps the drawing smooth on the Pi
       if (this.bird && !document.hidden && (this._lk = !this._lk)) this.liveKnobs(this.audio.tele);
       if (!this.bird || this.view === 'plate' || document.hidden) return;
