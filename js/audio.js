@@ -41,8 +41,9 @@ export class CarolAudio {
     await this.ctx.audioWorklet.addModule('js/worklet.js');
     const bytes = await (await fetch('carol.wasm')).arrayBuffer();
     const module = await WebAssembly.compile(bytes);
-    // outputs: 0 = main, 1 = scene birds dry, 2 = scene birds' echo send (the scene's habitat acoustics)
-    this.node = new AudioWorkletNode(this.ctx, 'carol', { numberOfInputs: 0, numberOfOutputs: 3, outputChannelCount: [2, 2, 2], processorOptions: { module } });
+    // outputs: 0 = main, 1 = scene birds dry, 2 = scene birds' echo send (the scene's habitat acoustics),
+    // 3 and 4 = the same for scene birds whose FX button is off (they skip the effects)
+    this.node = new AudioWorkletNode(this.ctx, 'carol', { numberOfInputs: 0, numberOfOutputs: 5, outputChannelCount: [2, 2, 2, 2, 2], processorOptions: { module } });
     // effects, then the speakers; the recorder listens after the effects
     this.fx = new FX(this.ctx);
     this.node.connect(this.fx.input);
@@ -57,6 +58,7 @@ export class CarolAudio {
     this.node.port.onmessage = (e) => {
       if (e.data && e.data.scope) { this.scope = e.data; return; }
       if (e.data && e.data.lv) { this.levels = e.data.lv; return; }
+      if (e.data && e.data.load !== undefined) { this.load = e.data.load; return; }
       if (e.data && e.data.err !== undefined) {
         console.error('Carol engine', e.data.dead !== undefined ? 'slot ' + e.data.dead : '', e.data.err);
         if (e.data.dead !== undefined && this.slotBird[e.data.dead]) { this.loadBird(this.slotBird[e.data.dead], e.data.dead); this.onDead && this.onDead(e.data.dead); }
@@ -87,13 +89,17 @@ export class CarolAudio {
 
     for (const x of m) this.send(x);
   }
+  /** The settings knob moves are measured from (the engine emphasises moves away from the bird's own): MORPH moves it. */
+  setFit(tension, pressure, s = 0) { this.send({ t: 'fit', tension, pressure, s }); this.send({ t: 'fitsnap', s }); }
   /** Apply knob values (key -> value) to a slot. */
   setParams(vals, s = 0) { const v = []; for (const [k, x] of Object.entries(vals)) if (this.index[k] !== undefined) v.push([this.index[k], x]); this.send({ t: 'params', v, s }); }
   /** Place an extra slot left (-1) to right (+1), optionally at an AudioContext time. Slot 0 stays centred. */
   setPan(s, v, at) { if (s > 0) this.send(at === undefined ? { t: 'pan', s, v } : { t: 'pan', s, v, at }); }
   /** The DRAWN LFO shape (one cycle, values -1..1) for the bird on screen. */
   /** A scene bird's place: level, air-absorption low-pass (Hz) and echo send. */
-  setSpace(s, gain, lp, send) { if (s > 0) this.send({ t: 'space', s, gain, lp, send }); }
+  setSpace(s, gain, lp, send, nofx) { if (s > 0) this.send({ t: 'space', s, gain, lp, send, nofx: !!nofx }); }
+  /** Test hook: the worklet reports the share of the audio thread its engines use (audio.load, once a second). */
+  profile(on) { this.send({ t: 'prof', on }); }
   levelsOn(on) { this.send({ t: 'levels', on }); }
   setLfoTable(v) { this.send({ t: 'lfotab', v: Array.from(v), s: 0 }); }
   freeSlot(s) { if (s > 0) { this.send({ t: 'free', s }); delete this.slotBird[s]; } }

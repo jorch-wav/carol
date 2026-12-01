@@ -13,7 +13,7 @@ import { Learn } from './learn.js';
 import { Midi } from './midi.js';
 import { Importer, store } from './importer.js';
 import { scalePCs, snap, degree, homeNote, noteName } from './scales.js';
-import { Sequencer } from './seq.js';
+import { Tempo, ARP_RATES } from './tempo.js';
 import { SettingsUI, loadSettings, saveSettings } from './settings.js';
 import { Tour } from './tour.js';
 import { FX_PARAMS, saveFile } from './fx.js';
@@ -23,6 +23,9 @@ import { XYPad } from './xy.js';
 import { icon, applyIcons } from './icons.js';
 
 const SECTIONS = ['LUNGS', 'SYRINX', 'WINDPIPE', 'THROAT', 'TONGUE', 'BEAK', 'PLAY', 'SHAPE', 'LFO', 'FX'];
+// RANDOMISE: how far (of each knob's range) a body knob may move from the bird; the two that decide whether the
+// syrinx sounds at all stay close, so a random bird still sings
+const RAND_SPREAD = { pressure: 0.12, tension: 0.12, mass: 0.25 };
 // player controls: not part of the bird, so no amber "real bird" dot
 const STEPPED = { mode: ['ONE', 'GATE', 'LOOP', 'SUSTAIN'], vmode: ['POLY', 'MONO', 'LEGATO'], lfo_shape: ['SINE', 'TRI', 'SAW UP', 'SAW DN', 'SQUARE', 'RANDOM', 'DRAWN'] };
 // Order for hardware knob pages and the Korg K1-K8.
@@ -60,7 +63,10 @@ class App {
     this.learn = new Learn(this);
     this.importer = new Importer(this);
     this.midi = new Midi(this);
-    this.seq = new Sequencer(this);
+    this.tempo = new Tempo(this);
+    this.birdCache = {};
+    this.arp = Object.assign({ on: false, mode: 'up', rate: '1/16' }, ls.get('carol-arp', {}), { on: false });
+    this.morphWith = ls.get('carol-morph-with', null); this.morphAmt = 0;
     this.scene = new Scene(this);
     this.xy = new XYPad(this);
     document.getElementById('xyBtn').onclick = () => this.xy.show(!document.body.classList.contains('xy-on'));
@@ -85,7 +91,7 @@ class App {
     this.resize();
     this.wake();
     this.midi.start();
-    setInterval(() => this.rptPump(), 25);
+    setInterval(() => { this.rptPump(); this.arpPump(); }, 25);
     this.loop();
   }
 
@@ -93,7 +99,7 @@ class App {
   wake() {
     const go = async () => {
       try { await this.audio.start(); } catch (e) { console.error(e); }
-      if (this.audio.fx) this.audio.fx.tempo(this.seq.st.bpm);
+      if (this.audio.fx) this.audio.fx.tempo(this.tempo.bpm);
       if (this.audio.running) { $('start').hidden = true; removeEventListener('pointerdown', go, true); removeEventListener('keydown', go, true); }
     };
     addEventListener('pointerdown', go, true); addEventListener('keydown', go, true);
@@ -151,9 +157,15 @@ class App {
     this.showEdited();
     this.playbar.syncScale(); this.playbar.renderPads(); this.playbar.renderCall();
     if (this.learn.openNow) this.learn.show(this.learn.tab);
-    if (this.seq) { this.seq.birdChanged(); }
+    this.morphAmt = 0; this.sendMorph();
     if (this.tour && !this.tour.el.hidden) this.tour.close();
     this.toast(b.name);
+  }
+  /** Any bird's preset (the scene and MORPH use it), fetched once. */
+  async birdData(id) {
+    if (!id || (this.bird && id === this.bird.id)) return this.bird;
+    if (!this.birdCache[id]) this.birdCache[id] = this.userBirds[id] || await (await fetch(`presets/${id}.json`)).json();
+    return this.birdCache[id];
   }
   // ---------------------------------------------------------------- plates (each bird has a small gallery)
   /** A bird's plates (preset or index entry). */
@@ -243,8 +255,63 @@ class App {
       }
       box.appendChild(s);
     }
+    this.buildMorph(box);
     this.markPage();
     this.fitKnobs();
+  }
+  /** MORPH: pick a second bird, and one knob blends this bird's body into that one's; RANDOMISE beside it. */
+  buildMorph(box) {
+    const s = document.createElement('div'); s.className = 'section morph';
+    s.innerHTML = '<h3>MORPH</h3><div class="grid"></div>';
+    const folded = new Set(ls.get('carol-folded', []));
+    s.classList.toggle('collapsed', folded.has('MORPH'));
+    s.querySelector('h3').onclick = () => { const f = new Set(ls.get('carol-folded', [])); f.has('MORPH') ? f.delete('MORPH') : f.add('MORPH'); ls.set('carol-folded', [...f]); s.classList.toggle('collapsed', f.has('MORPH')); this.fitKnobs(); };
+    const g = s.querySelector('.grid'); g.style.gridTemplateRows = 'repeat(3, auto)';
+    const w = this.morphWith && this.index.find((b) => b.id === this.morphWith);
+    const pick = document.createElement('div'); pick.className = 'kn kbtn';
+    pick.innerHTML = `<button class="kb-face" title="The bird to morph into">${w ? `<img src="${w.thumb || w.image || ''}" alt="">` : icon('plus')}</button><label>${w ? 'INTO ' + w.name.toUpperCase() : 'PICK A BIRD'}</label>`;
+    pick.querySelector('button').onclick = () => this.presets.pick((id) => { this.morphWith = id; ls.set('carol-morph-with', id); this.morphB = null; this.buildPanelKeep(); if (this.morphAmt > 0) this.sendMorph(); }, 'Pick a bird to morph into');
+    const k = new Knob({ key: 'morph', label: 'MORPH', min: 0, max: 1, help: 'Blend this bird\'s body into the other bird\'s: 0 = this bird, 1 = the other one' }, { onChange: (v) => { this.morphAmt = v; this.sendMorph(); } });
+    k.setBird(0); k.setValue(this.morphAmt);
+    this.knobs.morph = k;
+    const rnd = document.createElement('div'); rnd.className = 'kn kbtn';
+    rnd.innerHTML = `<button class="kb-face" title="Random body: every body knob jumps somewhere new (RESET TO BIRD undoes it)">${icon('shuffle')}</button><label>RANDOMISE</label>`;
+    rnd.querySelector('button').onclick = () => this.randomise();
+    g.append(pick, k.el, rnd);
+    box.appendChild(s);
+  }
+  /** Rebuild the knob panel but keep every knob where it is. */
+  buildPanelKeep() {
+    const keep = { ...this.values };
+    this.buildPanel();
+    for (const [k, v] of Object.entries(keep)) if (this.knobs[k]) { this.knobs[k].setValue(v); this.values[k] = v; }
+    this.showEdited();
+  }
+  /** The body knobs MORPH blends and RANDOMISE moves: the bird's own settings, not the player controls or effects. */
+  bodyKeys() { return this.defs.params.filter((p) => p.index !== undefined && !PLAYER_KEYS.includes(p.key) && !p.key.startsWith('fx_') && !p.key.startsWith('lfo') && p.bodies.includes(this.bird.body)).map((p) => p.key); }
+  /** Send the blend to the engine: body knobs (and the fitted reference they're measured against) part way to the other bird. */
+  async sendMorph() {
+    if (!this.bird) return;
+    const m = this.morphAmt || 0, A = this.bird.params;
+    let B = null;
+    if (m > 0 && this.morphWith) { B = this.morphB && this.morphB.id === this.morphWith ? this.morphB : (this.morphB = await this.birdData(this.morphWith).catch(() => null)); }
+    const mix = (a, b) => (B && b !== undefined ? a + (b - a) * m : a);
+    const own = {}, now = {};
+    for (const k of this.bodyKeys()) { own[k] = mix(A[k] ?? this.defs.params.find((p) => p.key === k).default, B && B.params[k]); now[k] = mix(this.values[k] ?? own[k], B && B.params[k]); }
+    // the engine measures knob moves from the bird's own settings: give it the blended bird as that reference
+    this.audio.setParams(own); this.audio.setFit(own.tension ?? 0.3, own.pressure ?? 1);
+    if (now.mass !== undefined) now.mass -= this.bendV * (this.settings.bendRange || 2);
+    this.audio.setParams(now);
+    this.morphing = !!B;
+  }
+  /** RANDOMISE: every body knob jumps to a new place near the bird (RESET TO BIRD brings it back). */
+  randomise() {
+    for (const k of this.bodyKeys()) {
+      const kn = this.knobs[k]; if (!kn) continue;
+      const p = kn.p, sp = RAND_SPREAD[k] ?? 0.35, u0 = toNorm(p, this.birdValue(p));
+      kn.setU(u0 + (Math.random() * 2 - 1) * sp, true); kn.flash();
+    }
+    this.toast('Random ' + this.bird.name.toLowerCase() + ': RESET TO BIRD brings it back');
   }
   /** Size the knobs to the space they have: one row of sections on wide screens
    *  (2 or 3 knob rows, whichever gives bigger knobs), stacked sections on a phone. */
@@ -343,6 +410,7 @@ class App {
   setValue(key, v, user) {
     this.values[key] = v;
     if (key.startsWith('fx_')) this.audio.setFx(key, v);
+    if (this.morphing && this.morphB && this.morphAmt > 0 && this.morphB.params[key] !== undefined && this.bodyKeys().includes(key)) v = v + (this.morphB.params[key] - v) * this.morphAmt;
     if (key === 'mass') v = v - this.bendV * (this.settings.bendRange || 2);
     this.audio.setParam(key, v);
     if (user) {
@@ -368,6 +436,7 @@ class App {
   resetToBird() {
     for (const p of this.defs.params) if (this.knobs[p.key]) { this.knobs[p.key].setValue(this.birdValue(p)); this.setValue(p.key, this.birdValue(p), false); }
     ls.set('carol-tweaks-' + this.bird.id, {});
+    if (this.morphAmt) { this.morphAmt = 0; this.knobs.morph && this.knobs.morph.setValue(0); this.sendMorph(); }
     this.showEdited();
     this.toast('Back to the real ' + this.bird.name.toLowerCase());
   }
@@ -410,10 +479,15 @@ class App {
     }
   }
   noteEnd(h) {
-    this.audio.noteOff(h.id); this.audio.unqueue('rpt' + h.id);
+    if (!h.flock && !h.arp) this.audio.noteOff(h.id);
+    this.audio.unqueue('rpt' + h.id);
     if (h.n !== null) this.playbar.light(h.n, false);
-    if (h.out !== undefined) this.midi.noteOut(h.out, 0, false);
+    if (h.out !== undefined && !h.arp) this.midi.noteOut(h.out, 0, false);
   }
+  /** Keys steer the scene's birds (EXPERIMENTAL > KEYS) instead of playing the bird on screen. */
+  flock() { return !!(this.scene && this.scene.playing && this.scene.st.lab && this.scene.st.keys); }   // only while EXPERIMENTAL is on the panel
+  /** Notes held now (keys, MIDI, HOLD), lowest first. */
+  heldNotes() { return [...this.held.values(), ...this.latched.values()].map((h) => h.n).filter((n) => n !== null && n !== undefined).sort((a, b) => a - b); }
   releaseLatched() { for (const h of this.latched.values()) this.noteEnd(h); this.latched.clear(); }
   press(src, note, vel, isTouch, rawNote) {
     if (!this.bird) return;
@@ -423,11 +497,15 @@ class App {
     const n = snap(note, this.pcs());
     const id = this.nextId++;
     const call = this.keyCall();
-    const h = { id, n, call, note: this.tune(n), vel, out: n };
+    const flock = this.flock();
+    const h = { id, n, call, note: this.tune(n), vel, out: n, flock, arp: this.arp.on };
     this.held.set(src, h);
-    this.audio.noteOn(id, call, h.note, vel);
-    this.midi.noteOut(n, vel, true);
-    if (this.rpt) h.next = this.audio.now + this.rptPeriod();
+    // ARP plays held keys one at a time (arpPump); with the scene following the keys, they steer the flock instead
+    if (!this.arp.on) {
+      if (flock) this.scene.keyDown(n, vel); else this.audio.noteOn(id, call, h.note, vel);
+      this.midi.noteOut(n, vel, true);
+    }
+    if (this.rpt && !this.arp.on) h.next = this.audio.now + this.rptPeriod();
     if (!isTouch) this.playbar.light(n, true);
     this.lastNote = n;
   }
@@ -448,8 +526,8 @@ class App {
     if (!replacing && this.holding()) { h.next = undefined; this.latched.set(src + ':' + h.id, h); return; }
     this.noteEnd(h);
   }
-  /** Call repeater: while a key or pad is held, retrigger its call in time with the sequencer tempo. */
-  rptPeriod() { const q = { '1/4': 1, '1/8': 0.5, '1/8T': 1 / 3, '1/16': 0.25 }[this.settings.rptRate] || 0.5; return 60 / (this.seq.st.bpm || 100) * q; }
+  /** Call repeater: while a key or pad is held, retrigger its call in time with the tempo. */
+  rptPeriod() { const q = { '1/4': 1, '1/8': 0.5, '1/8T': 1 / 3, '1/16': 0.25 }[this.settings.rptRate] || 0.5; return 60 / (this.tempo.bpm || 100) * q; }
   rptPump() {
     if (!this.rpt || !this.audio.ctx) return;
     const now = this.audio.now, per = this.rptPeriod();
@@ -458,12 +536,57 @@ class App {
       if (h.next < now) h.next = now + 0.01;
       while (h.next < now + 0.1) {
         const id = this.nextId++;
+        if (h.flock) { this.scene.keyDown(h.n, h.vel, h.next); h.next += per; continue; }
         this.audio.noteOn(id, h.call, h.note, h.vel, h.next, 0, 'rpt' + h.id);
         this.audio.noteOff(id, h.next + per * 0.9, 0, 'rpt' + h.id);
         if (h.out !== undefined) { this.midi.noteOut(h.out, h.vel, true, h.next); this.midi.noteOut(h.out, 0, false, h.next + per * 0.9); }
         h.next += per;
       }
     }
+  }
+  // ---------------------------------------------------------------- ARP: held keys one at a time, in time
+  setArp(o) {
+    Object.assign(this.arp, o); ls.set('carol-arp', { mode: this.arp.mode, rate: this.arp.rate });
+    if (o.on !== undefined) {
+      $('arpBtn').classList.toggle('on', this.arp.on); this.audio.unqueue('arp');
+      this.arpNext = null; this.arpI = -1;
+      // keys already down: switch them over (no hanging notes)
+      for (const h of this.held.values()) { if (!h.flock && !h.arp) this.audio.noteOff(h.id); h.arp = this.arp.on; h.next = undefined; }
+    }
+    this.playbar.renderArp();
+  }
+  arpPeriod() { return 60 / (this.tempo.bpm || 100) * ((ARP_RATES.find((r) => r[0] === this.arp.rate) || ARP_RATES[3])[1]); }
+  arpPump() {
+    if (!this.arp.on || !this.audio.ctx) return;
+    const notes = this.heldNotes(), now = this.audio.now;
+    if (!notes.length) { this.arpNext = null; this.arpI = -1; this.arpDir = 1; return; }
+    const per = this.arpPeriod();
+    if (this.arpNext === null || this.arpNext < now) this.arpNext = now + 0.02;
+    while (this.arpNext < now + 0.1) {
+      const n = this.arpStep(notes), at = this.arpNext, vel = 0.85;
+      if (this.flock()) this.scene.keyDown(n, vel, at);
+      else {
+        const id = this.nextId++;
+        this.audio.noteOn(id, this.keyCall(), this.tune(n), vel, at, 0, 'arp');
+        this.audio.noteOff(id, at + per * 0.85, 0, 'arp');
+      }
+      this.midi.noteOut(n, vel, true, at); this.midi.noteOut(n, 0, false, at + per * 0.85);
+      const light = n; setTimeout(() => { this.playbar.light(light, true); setTimeout(() => this.playbar.light(light, false), per * 700); }, Math.max(0, (at - now) * 1000));
+      this.arpNext += per;
+    }
+  }
+  /** The next note: UP, DOWN, UP-DOWN (no repeated ends) or RANDOM. */
+  arpStep(notes) {
+    const k = notes.length, m = this.arp.mode;
+    if (m === 'random') { let i = Math.floor(Math.random() * k); if (k > 1 && i === this.arpI) i = (i + 1) % k; this.arpI = i; return notes[i]; }
+    if (m === 'down') { this.arpI = this.arpI <= 0 || this.arpI >= k ? k - 1 : this.arpI - 1; return notes[this.arpI]; }
+    if (m === 'updown' && k > 1) {
+      this.arpDir = this.arpDir || 1;
+      let i = this.arpI + this.arpDir;
+      if (i >= k) { this.arpDir = -1; i = k - 2; } else if (i < 0) { this.arpDir = 1; i = 1; }
+      this.arpI = Math.max(0, Math.min(k - 1, i)); return notes[this.arpI];
+    }
+    this.arpI = (this.arpI + 1) % k; return notes[this.arpI];
   }
   // ---------------------------------------------------------------- record, program change, preset files
   async toggleRec() {
@@ -510,13 +633,12 @@ class App {
   /** MIDI "all notes off" (CC 123): release every MIDI note still down, the normal way (the call plays its ending;
    *  HOLD and the sustain pedal still apply). The Pi's keys bridge sends it whenever the last key comes up. */
   allNotesOff() { for (const src of [...this.held.keys()]) if (src.startsWith('midi')) this.release(src); }
-  panic() { this.audio.allOff(); this.held.clear(); this.latched.clear(); this.seq && this.seq.stop(); }
+  panic() { this.audio.allOff(); this.audio.unqueue('arp'); this.held.clear(); this.latched.clear(); }
   bend(b) { this.bendV = b; this.setValue('mass', this.values.mass ?? 0, false); }
   // ---------------------------------------------------------------- settings, MIDI learn
   settingsChanged(k) {
     if (['midiIn', 'midiOut'].includes(k) && this.midi.acc) this.midi.bind();
-    if (k === 'sync' && this.seq.playing) this.seq.stop();
-    if (k === 'sync') this.seq.renderTransport();
+    if (k === 'sync') this.tempo.show();
     if (k === 'prefArtist') this.showPlate();
   }
   setLearning(on) {
@@ -644,6 +766,7 @@ class App {
     $('setBtn').onclick = () => this.settingsUI.open();
     $('holdBtn').onclick = () => this.setHold(!this.hold);
     $('rptBtn').onclick = () => this.setRpt(!this.rpt);
+    $('arpBtn').onclick = () => this.setArp({ on: !this.arp.on });
     $('recBtn').onclick = () => this.toggleRec();
     $('learnDone').onclick = () => this.setLearning(false);
     $('saveMineBtn').onclick = () => this.saveMyPreset().then(() => this.presets.el.hidden || this.presets.render());
@@ -685,7 +808,7 @@ class App {
       const map = 'awsedftgyhujkolp;'; const i = map.indexOf(e.key);
       if (i >= 0 && !e.repeat) this.press('kb' + e.key, this.keyCentre() - 7 + i, 0.85, false);
       if (e.key === 'Escape') { this.presets.close(); this.learn.close(); this.settingsUI.close(); this.tour.close(); this.setLearning(false); this.setViewSize(''); }
-      if (e.key === ' ' && e.target === document.body) { e.preventDefault(); this.seq.toggle(); }
+      if (e.key === ' ' && e.target === document.body) { e.preventDefault(); this.scene.playing ? this.scene.stop() : this.scene.start(); }
     });
     addEventListener('keyup', (e) => this.release('kb' + e.key));
   }

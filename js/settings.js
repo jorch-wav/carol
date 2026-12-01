@@ -53,14 +53,14 @@ export class SettingsUI {
       ${learn.length ? `<ul class="st-list">${learn.map(([cc, k]) => { const [, ch, n] = cc.split(':'); return `<li><span>CC ${n} <small>ch ${Number(ch) + 1}</small> → <b>${esc(label(k))}</b></span><button class="x" data-unlearn="${esc(cc)}" aria-label="Remove">${icon('close')}</button></li>`; }).join('')}</ul>` : '<p class="st-note">No links yet.</p>'}
 
       <h2>MIDI out</h2>
-      <p>Send what Carol plays (keys, pads and sequencer) as notes to another synth or a DAW.</p>
+      <p>Send what Carol plays (keys, pads and ARP) as notes to another synth or a DAW.</p>
       <label class="field">Send to ${sel('stOut', [['', 'Nowhere (off)'], ...outs], s.midiOut)}</label>
       <label class="field">Channel ${sel('stOutCh', Array.from({ length: 16 }, (_, i) => [i + 1, 'Channel ' + (i + 1)]), s.outCh)}</label>
       <label class="check"><input type="checkbox" id="stOutNotes" ${s.outNotes ? 'checked' : ''}> Send notes</label>
-      <label class="check"><input type="checkbox" id="stOutClock" ${s.outClock ? 'checked' : ''}> Send MIDI clock while the sequencer plays (when Carol leads)</label>
+      <label class="check"><input type="checkbox" id="stOutClock" ${s.outClock ? 'checked' : ''}> Send MIDI clock at Carol's tempo (when Carol leads)</label>
 
       <h2>Tempo</h2>
-      <label class="field">Sequencer follows ${sel('stSync', [['off', 'Its own tempo'], ['audioview', 'AudioView (the Pi’s shared tempo, PLAY / STOP)'], ['midi', 'Incoming MIDI clock']], s.sync)}</label>
+      <label class="field">Tempo follows ${sel('stSync', [['off', 'Its own tempo (the TEMPO button)'], ['audioview', 'AudioView (the Pi’s shared tempo)'], ['midi', 'Incoming MIDI clock']], s.sync)}</label>
 
       <h2>Tuning and playing</h2>
       <label class="field">Concert pitch (A4) ${sel('stA4', [[432, '432 Hz'], [435, '435 Hz'], [438, '438 Hz'], [440, '440 Hz (standard)'], [442, '442 Hz'], [443, '443 Hz'], [444, '444 Hz']], s.a4)}</label>

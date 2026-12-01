@@ -5,7 +5,7 @@ export const DELAY_DIVS = [['1/16', 0.25], ['1/8', 0.5], ['1/8.', 0.75], ['1/4',
 export const FX_PARAMS = [
   { key: 'fx_cut', label: 'FILTER', section: 'FX', min: 150, max: 20000, default: 20000, unit: 'Hz', log: true, help: 'A low-pass filter after the bird: turn it down to darken and soften the sound.' },
   { key: 'fx_res', label: 'RESONANCE', section: 'FX', min: 0, max: 1, default: 0.1, unit: '', log: false, help: 'Peak at the filter frequency. High values ring.' },
-  { key: 'fx_dtime', label: 'DELAY TIME', section: 'FX', min: 0, max: DELAY_DIVS.length - 1, default: 1, unit: '', log: false, steps: DELAY_DIVS.length, stepLabels: DELAY_DIVS.map((d) => d[0]), help: 'Echo time, in step with the sequencer tempo.' },
+  { key: 'fx_dtime', label: 'DELAY TIME', section: 'FX', min: 0, max: DELAY_DIVS.length - 1, default: 1, unit: '', log: false, steps: DELAY_DIVS.length, stepLabels: DELAY_DIVS.map((d) => d[0]), help: 'Echo time, in step with the tempo (TEMPO on the play bar).' },
   { key: 'fx_fb', label: 'FEEDBACK', section: 'FX', min: 0, max: 0.9, default: 0.35, unit: '', log: false, help: 'How many echoes: each repeat feeds the next.' },
   { key: 'fx_dmix', label: 'DELAY MIX', section: 'FX', min: 0, max: 1, default: 0, unit: '', log: false, help: 'How loud the echoes are. 0 = no delay.' },
   { key: 'fx_rsize', label: 'REVERB SIZE', section: 'FX', min: 0.3, max: 8, default: 2.4, unit: 's', log: true, help: 'Length of the reverb tail, from a small room to a gorge.' },
@@ -30,6 +30,8 @@ export class FX {
     this.filter.connect(this.dsend); this.dsend.connect(this.delay); this.delay.connect(this.dtone); this.dtone.connect(this.fb); this.fb.connect(this.delay); this.dtone.connect(this.out);
     this.filter.connect(this.rsend); this.rsend.connect(this.conv); this.conv.connect(this.out);
     this.out.connect(this.lim);
+    // past the effects, straight to the limiter: the ambience (by default) and scene birds with their FX off
+    this.post = g(); this.post.connect(this.lim);
     this.output = this.lim;
     this.v = Object.fromEntries(FX_PARAMS.map((p) => [p.key, p.default]));
     this.bpm = 100;
