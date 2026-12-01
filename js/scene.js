@@ -3,7 +3,7 @@
 // ANSWER (birds take turns, reply, duet) and MOVEMENT (still, hopping, fly-by, centre). Each bird has its own hidden
 // spot (left-right and near-far, scattered when the habitat loads); WIDTH and DISTANCE scale those spots for all birds.
 // BIRDS tiles light up while a bird sings (tap = mute, hold = solo / volume / pitch / remove). EXPERIMENTAL holds the
-// stranger tools: swarm, mutate, slow, choir, grid, freeze and whistle (call back).
+// stranger tools: swarm, mutate, slow, choir, grid and freeze.
 // The background sounds are made from filtered noise in the browser, so there is never a bird in them.
 // The scene's birds use engine slots SLOT0.. on their own outputs (worklet outputs 1 and 2): their distance (level,
 // air absorption, echo) and the room's echo and FREEZE apply to them only.
@@ -60,7 +60,7 @@ const PLACE_SHORT = { spread: 'STILL', random: 'HOPPING', fly: 'FLY-BY', centre:
 const DEFAULTS = {
   hab: 'tasmania', birds: null, acoustics: 'forest', sound: 'auto', place: 'spread',
   busy: 0.5, space: 0.45, amb: 0.35, width: 0.8, depth: 0.7, natural: true, lab: false, showBirds: true, showSound: true,
-  choir: 'off', grid: 'off', slow: 1, swarm: 0, drift: 0, flen: 2, callback: false,
+  choir: 'off', grid: 'off', slow: 1, swarm: 0, drift: 0, flen: 2,
 };
 const KNOBS = [['busy', 'ACTIVITY', 'How often the birds sing'], ['space', 'ECHO', "How much of the room's echo you hear (the room: ROOM)"],
   ['amb', 'AMBIENCE', 'How loud the background sound is'], ['width', 'WIDTH', 'How far left and right the birds are spread'],
@@ -74,11 +74,11 @@ export class Scene {
     this.el = document.getElementById('scene');
     const old = ls.get('carol-scene', null);
     this.st = Object.assign({}, DEFAULTS, ls.get('carol-scene2', old ? { hab: old.habitat || 'tasmania' } : {}));
-    for (const k of ['tod', 'run', 'wind', 'rain', 'room', 'answer', 'turns', 'duets', 'mode']) delete this.st[k];   // the earlier map-only version's settings
+    for (const k of ['tod', 'run', 'wind', 'rain', 'room', 'answer', 'turns', 'duets', 'mode', 'callback', 'map']) delete this.st[k];   // the earlier map-only version's settings
     if (!this.st.birds) this.st.birds = this.habitatBirds(this.st.hab);
     this.mine = ls.get('carol-scenes', []);
     this.playing = false; this.timer = null; this.birds = []; this.nextId = 1; this.sel = -1; this.inflight = [];
-    this.imgs = {}; this.frozen = false; this.heard = ''; this.singing = []; this.gen = 0; this.menuOpen = false;
+    this.imgs = {}; this.frozen = false; this.singing = []; this.gen = 0; this.menuOpen = false;
     this.ambLayers = {};
   }
   save() { ls.set('carol-scene2', this.st); }
@@ -141,7 +141,7 @@ export class Scene {
           <h5>ON THE PANEL</h5>
           ${sw('showSound', 'AMBIENCE AND ROOM', st.showSound, 'The background sound and room pickers')}
           ${sw('showBirds', 'BIRDS', st.showBirds, 'A tile per bird: lights up when it sings; tap to mute, hold for more')}
-          ${sw('lab', 'EXPERIMENTAL', st.lab, 'Swarm, mutate, slow, choir, grid, freeze, whistle')}
+          ${sw('lab', 'EXPERIMENTAL', st.lab, 'Swarm, mutate, slow, choir, grid, freeze')}
           </div><div class="sc-popc"><h5>THIS SCENE</h5>
           <button class="sc-pa" data-act="add">${icon('plus')}<span>ADD A BIRD</span></button>
           <button class="sc-pa" data-act="save">${icon('download')}<span>SAVE SCENE</span></button>
@@ -171,7 +171,6 @@ export class Scene {
             <div class="sc-grp"><span>CHOIR</span>${chips('choir', [['off', 'OFF'], ['scale', 'KEY'], ['chords', 'CHORDS']], st.choir)}</div>
             <div class="sc-grp"><span>GRID</span>${chips('grid', [['off', 'OFF'], ['1', '1/4'], ['0.5', '1/8'], ['0.25', '1/16']], st.grid)}</div>
             <div class="sc-grp"><span>FREEZE</span><button class="sc-freeze${this.frozen ? ' on' : ''}" data-act="freeze">${this.frozen ? 'FROZEN' : 'FREEZE'}</button>${chips('flen', [['1', '1s'], ['2', '2s'], ['4', '4s']], st.flen)}</div>
-            <div class="sc-grp"><span>WHISTLE</span><button class="${st.callback ? 'on' : ''}" data-tog="callback" title="Whistle a note: the bird nearest your pitch answers, at your pitch">${st.callback ? 'LISTENING' : 'OFF'}</button>${this.heard ? `<i class="sc-heard">${esc(this.heard)}</i>` : ''}</div>
           </div></section>` : ''}
       </div>`;
     this.wire();
@@ -275,9 +274,8 @@ export class Scene {
     });
     el.querySelectorAll('[data-tog]').forEach((b) => b.onclick = () => {
       const k = b.dataset.tog; st[k] = !st[k]; this.save();
-      if (k === 'callback') this.listen(st.callback);
       // a hidden panel never leaves the sound changed without a way to see why
-      if (k === 'lab' && !st.lab) { if (this.frozen) this.freeze(false); if (st.callback) { st.callback = false; this.listen(false); this.save(); } }
+      if (k === 'lab' && !st.lab) { if (this.frozen) this.freeze(false); }
       if (k === 'natural' && this.playing) { this.restart(); return; }
       this.render();
     });
@@ -501,7 +499,7 @@ export class Scene {
     const step = 60 / this.bpm() * Number(this.st.grid);
     return Math.ceil(t / step) * step;
   }
-  /** The note a call is played at: the bird's own pitch (or your whistle's), then CHOIR, SLOW, PITCH. */
+  /** The note a call is played at: the bird's own pitch, then CHOIR, SLOW, PITCH. */
   noteFor(b, c, want) {
     const sb = this.st.birds[b.k] || b.spec || {};
     let note = want ?? (69 + 12 * Math.log2(c.ref_hz / 440) + (Math.random() - 0.5) * 0.6);
@@ -573,53 +571,6 @@ export class Scene {
       const vals = {}; for (const key of DRIFT_KEYS) if (b.data.params[key] !== undefined) vals[key] = b.data.params[key];
       b.drift = {}; this.app.audio.setParams(vals, b.s);
     }
-  }
-
-  // ---------------------------------------------------------------- CALL BACK: whistle and they answer
-  async listen(on) {
-    if (!on) { if (this.mic) { clearInterval(this.mic.timer); this.mic.stream.getTracks().forEach((t) => t.stop()); this.mic = null; } this.heard = ''; return; }
-    const audio = this.app.audio;
-    try {
-      if (!this.playing) await this.start();
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: false } });
-      const ctx = audio.ctx, src = ctx.createMediaStreamSource(stream), an = ctx.createAnalyser();
-      an.fftSize = 4096; an.smoothingTimeConstant = 0.2; src.connect(an);
-      const bins = new Float32Array(an.frequencyBinCount), hz = ctx.sampleRate / an.fftSize;
-      const lo = Math.floor(450 / hz), hi = Math.ceil(8000 / hz);
-      let seg = [], quiet = 0;
-      const timer = setInterval(() => {
-        an.getFloatFrequencyData(bins);
-        let pk = lo; for (let i = lo; i < hi; i++) if (bins[i] > bins[pk]) pk = i;
-        const sorted = Array.from(bins.subarray(lo, hi)).sort((a, b) => a - b), med = sorted[sorted.length >> 1];
-        // ignore while the birds sing (or just did), so they don't answer themselves through the speakers
-        const lv = audio.levels || [], loud = this.birds.some((b) => (lv[b.s] || 0) > 0.01) || audio.now < (this.lastSing || 0) + 1.2;
-        const tonal = !loud && bins[pk] > -62 && bins[pk] - med > 28;
-        if (tonal) { seg.push(pk * hz); quiet = 0; } else if (seg.length) {
-          if (++quiet > 2) {
-            if (seg.length >= 4) this.answer(seg.sort((a, b) => a - b)[seg.length >> 1]);
-            seg = []; quiet = 0;
-          }
-        }
-      }, 40);
-      this.mic = { stream, timer };
-      this.heard = 'Listening: whistle a note.'; this.render();
-    } catch (e) {
-      this.st.callback = false; this.save(); this.heard = 'No microphone: ' + (e && e.message ? e.message : 'not allowed');
-      this.render();
-    }
-  }
-  answer(f) {
-    const audio = this.app.audio;
-    const cands = this.birds.filter((b) => b.k >= 0 && this.st.birds[b.k] && this.st.birds[b.k].on);
-    if (!cands.length) return;
-    const pitchOf = (b) => { const cs = b.data.calls; return cs.reduce((s, c) => s + Math.log2(c.ref_hz), 0) / cs.length; };
-    cands.sort((a, b) => Math.abs(pitchOf(a) - Math.log2(f)) - Math.abs(pitchOf(b) - Math.log2(f)));
-    const b = cands[Math.random() < 0.7 ? 0 : Math.min(1, cands.length - 1)];
-    const want = 69 + 12 * Math.log2(f / 440);
-    this.sing(b, audio.now + 0.4 + Math.random() * 0.6, want);
-    const name = (this.app.index.find((x) => x.id === b.id) || {}).name || b.id;
-    this.heard = `Heard ${(f / 1000).toFixed(2)} kHz: the ${name.toLowerCase()} answers.`;
-    const p = this.el.querySelector('.sc-heard'); if (p) p.textContent = this.heard;
   }
 
   // ---------------------------------------------------------------- background sounds: the habitat's, plus weather

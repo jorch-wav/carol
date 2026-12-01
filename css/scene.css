@@ -108,7 +108,6 @@ body.scene-full .pb-body { flex: 1 1 auto; height: auto !important; min-height: 
 .sc-grp button { min-height: 44px; padding: 0 12px; border-radius: 5px; border: 1px solid var(--line); background: #1f1d1a; color: var(--dim); font: 700 13px/1 var(--font); letter-spacing: 1px; }
 .sc-grp button.on { border-color: var(--amber); color: var(--amber-2); background: #3d2b10; }
 .sc-freeze.on { border-color: #9fd3ff !important; color: #cfe9ff !important; background: #1c2c3a !important; }
-.sc-heard { font-size: 13px; color: var(--dim); font-family: "CarolText", serif; margin-left: 6px; }
 
 /* ---------------------------------------------------------------- tablets and phones */
 @media (max-width: 900px) {
@@ -182,4 +181,3 @@ html.pi .sc-selbar > button { min-height: 72px; font-size: 17px; padding: 0 16px
 html.pi .sc-labknobs { --knob: 80px; }
 html.pi .sc-grp > span { font-size: 15px; }
 html.pi .sc-grp button { min-height: 72px; font-size: 17px; padding: 0 16px; }
-html.pi .sc-heard { font-size: 18px; }
