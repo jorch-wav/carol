@@ -1,6 +1,6 @@
 // SCENE tab: a soundscape you play like a synth. Pick a habitat as a realistic starting point (its birds, how sound
 // carries there, its background), then tweak freely with the knobs: ACTIVITY, ECHO, AMBIENCE, WIDTH, DISTANCE, plus
-// ANSWER (birds take turns, reply, duet) and MOVEMENT (still, hopping, fly-by, centre). Each bird has its own hidden
+// CALL AND RESPONSE (birds take turns, reply, duet) and MOVEMENT (still, hopping, fly-by, centre). Each bird has its own hidden
 // spot (left-right and near-far, scattered when the habitat loads); WIDTH and DISTANCE scale those spots for all birds.
 // BIRDS tiles light up while a bird sings (tap = mute, hold = solo / volume / pitch / remove). EXPERIMENTAL holds the
 // stranger tools: TIME (tape speed), OCTAVES (spread the flock over octaves), KEYS (the keyboard steers the flock),
@@ -62,17 +62,20 @@ const PLACE_SHORT = { spread: 'STILL', random: 'HOPPING', fly: 'FLY-BY', centre:
 const DEFAULTS = {
   hab: 'tasmania', birds: null, acoustics: 'forest', sound: 'auto', place: 'spread',
   busy: 0.5, space: 0.45, amb: 0.35, width: 0.8, depth: 0.7, natural: true, lab: false, showBirds: true, showSound: true,
-  choir: 'off', grid: 'off', time: 0, ospread: 0, keys: true, ambFx: false,
-  gsize: 0.4, gdens: 0.5, gpitch: 0, gscat: 0.3,
+  choir: 'off', grid: 'off', time: 0, ospread: 0, keys: true, ambFx: false, kglide: 0, kvoices: 1, tone: 0,
+  gsize: 0.4, gdens: 0.5, gpitch: 0, gscat: 0.3, glevel: 1, grev: false, glayer: false,
 };
 const KNOBS = [['busy', 'ACTIVITY', 'How often the birds sing'], ['space', 'ECHO', "How much of the room's echo you hear (the room: ROOM)"],
   ['amb', 'AMBIENCE', 'How loud the background sound is'], ['width', 'WIDTH', 'How far left and right the birds are spread'],
   ['depth', 'DISTANCE', 'How far away the birds are: low = all close, high = some far off (quieter, duller, more echo)']];
 // EXPERIMENTAL knobs: [key, label, help, min, max, centre (double-tap returns there)]
 const LAB_KNOBS = [['time', 'TIME', 'Tape speed: centre is normal, left slows every call and lowers it (to 1/4), right speeds it up and raises it (to 2x)', -1, 1, 0],
-  ['ospread', 'OCTAVES', 'Spreads the birds over octaves, some lower, some higher, like a choir', 0, 1, 0]];
+  ['ospread', 'OCTAVES', 'Spreads the flock over octaves: half the birds go up, half go down, further as you turn it (up to one up, two down)', 0, 1, 0]];
 const GRAIN_KNOBS = [['gsize', 'SIZE', 'Grain length: short grains crackle, long ones blur into a wash', 0, 1, 0.4], ['gdens', 'DENSITY', 'Grains a second: sparse sparkles to a dense cloud', 0, 1, 0.5],
-  ['gpitch', 'PITCH', 'Grain pitch in semitones: centre is as frozen', -12, 12, 0], ['gscat', 'SCATTER', 'How far grains stray from the frozen moment, and how wide they spread', 0, 1, 0.3]];
+  ['gpitch', 'PITCH', 'Grain pitch in semitones: centre is as frozen', -12, 12, 0], ['gscat', 'SCATTER', 'How far grains stray from the frozen moment, and how wide they spread', 0, 1, 0.3],
+  ['glevel', 'LEVEL', 'How loud the cloud is', 0, 1.5, 1]];
+const KEY_KNOBS = [['kglide', 'GLIDE', 'Birds slide into the notes you play (seconds)', 0, 1, 0]];
+const TONE_KNOBS = [['tone', 'TONE', 'The whole flock darker (left) or brighter and thinner (right); centre is open', -1, 1, 0]];
 
 export class Scene {
   constructor(app) {
@@ -109,7 +112,7 @@ export class Scene {
     this.solo = null; this.sel = -1;
     const audio = this.app.audio;
     this.birds.forEach((x) => audio.setParams({ speed: this.speedOf() }, x.s));
-    this.setAcoustics(); this.placeAll(); this.grainParams(); this.ambience(false, true); this.ambience();
+    this.setAcoustics(); this.setTone(); this.placeAll(); this.grainParams(); this.ambience(false, true); this.ambience();
     this.save(); if (this.el.classList.contains('on')) this.render();
   }
   hab() { return HABITATS[this.st.hab] || null; }
@@ -182,7 +185,7 @@ export class Scene {
         <section class="sc-mod sc-main">
           <div class="sc-knobs"></div>
           <div class="sc-switches">
-            ${sw('natural', 'ANSWER', st.natural, 'Birds take turns, answer each other and sing duets')}
+            ${sw('natural', 'CALL AND RESPONSE', st.natural, 'Birds take turns, answer each other and sing duets')}
             <div class="sc-placegrp">
               <button class="sc-sw sc-place" title="How the birds move left and right. Tap to change."><span>MOVEMENT</span></button>
               <div class="sc-leds">${Object.entries(PLACE_SHORT).map(([k, v]) => `<button data-place="${k}" class="${st.place === k ? 'on' : ''}" title="${esc(PLACES[k])}"><i class="led"></i>${v}</button>`).join('')}</div>
@@ -197,12 +200,20 @@ export class Scene {
         ${st.lab ? `<section class="sc-mod sc-lab"><h4>EXPERIMENTAL</h4>
           <div class="sc-labrow">
             <div class="sc-labknobs"></div>
-            ${sw('keys', 'KEYS', st.keys, 'Keys and MIDI steer the flock: each key makes a bird sing that note, and held notes or chords set every bird\'s pitch')}
             <div class="sc-grp"><span>CHOIR</span>${chips('choir', [['off', 'OFF'], ['scale', 'KEY'], ['chords', 'CHORDS']], st.choir)}</div>
             <div class="sc-grp"><span>GRID</span>${chips('grid', [['off', 'OFF'], ['1', '1/4'], ['0.5', '1/8'], ['0.25', '1/16']], st.grid)}</div>
           </div>
+          <div class="sc-labrow sc-subrow">
+            ${sw('keys', 'KEYS', st.keys, 'Keys and MIDI steer the flock: each key makes a bird sing that note, and held notes or chords set every bird\'s pitch')}
+            <div class="sc-keyknobs"></div>
+            <div class="sc-grp"><span>VOICES</span>${chips('kvoices', [['1', '1'], ['2', '2'], ['3', '3']], st.kvoices)}</div>
+            <i class="sc-gap"></i>
+            <div class="sc-toneknobs"></div>
+            <button class="sc-sw sc-throw" title="Hold: the flock echoes, in time with TEMPO; let go and the echoes fade"><i class="led"></i><span>THROW</span></button>
+          </div>
           <div class="sc-labrow sc-freezerow">
-            <button class="sc-sw sc-freeze${this.frozen ? ' on' : ''}" data-act="freeze" title="Freeze the last 4 seconds into a cloud of grains; the live birds wait"><i class="led"></i><span>${this.frozen ? 'FROZEN' : 'FREEZE'}</span></button>
+            <button class="sc-sw sc-freeze${this.frozen ? ' on' : ''}" title="Tap: freeze the last 4 seconds into a cloud of grains (tap again to melt). Hold: frozen only while you hold."><i class="led"></i><span>${this.frozen ? 'FROZEN' : 'FREEZE'}</span></button>
+            <div class="sc-freezesw">${sw('grev', 'REVERSE', st.grev, 'Grains play backwards')}${sw('glayer', 'LAYER', st.glayer, 'The birds keep singing over the cloud')}</div>
             <div class="sc-grainknobs"></div>
           </div></section>` : ''}
       </div>`;
@@ -301,7 +312,7 @@ export class Scene {
     el.querySelectorAll('[data-place]').forEach((b) => b.onclick = () => setPlace(b.dataset.place));
     el.querySelectorAll('[data-set]').forEach((b) => b.onclick = () => {
       const k = b.dataset.set, v = b.dataset.v;
-      st[k] = v; this.save();
+      st[k] = k === 'kvoices' ? Number(v) : v; this.save();
       this.render();
     });
     el.querySelectorAll('[data-tog]').forEach((b) => b.onclick = () => {
@@ -309,6 +320,8 @@ export class Scene {
       // a hidden panel never leaves the sound changed without a way to see why
       if (k === 'lab' && !st.lab) { if (this.frozen) this.freeze(false); }
       if (k === 'ambFx') this.ambience(false, true);
+      if (k === 'grev') this.grainParams();
+      if (k === 'glayer' && this.frozen) this.freeze(true);
       if (k === 'natural' && this.playing) { this.restart(); return; }
       this.render();
     });
@@ -326,6 +339,26 @@ export class Scene {
     if (lk) for (const d of LAB_KNOBS) knob(lk, d, () => st[d[0]], (v) => { st[d[0]] = v; this.save(); if (d[0] === 'time') this.birds.forEach((x) => this.app.audio.setParams({ speed: this.speedOf() }, x.s)); }, d[3], d[4], d[5]);
     const gk = el.querySelector('.sc-grainknobs');
     if (gk) for (const d of GRAIN_KNOBS) knob(gk, d, () => st[d[0]], (v) => { st[d[0]] = v; this.save(); this.grainParams(); }, d[3], d[4], d[5]);
+    const kk = el.querySelector('.sc-keyknobs');
+    if (kk) for (const d of KEY_KNOBS) knob(kk, d, () => st[d[0]], (v) => { st[d[0]] = v; this.save(); }, d[3], d[4], d[5]);
+    const tk = el.querySelector('.sc-toneknobs');
+    if (tk) for (const d of TONE_KNOBS) knob(tk, d, () => st[d[0]], (v) => { st[d[0]] = v; this.save(); this.setTone(); }, d[3], d[4], d[5]);
+    // FREEZE: a tap latches, a hold is momentary. THROW: echoes while held.
+    const fz = el.querySelector('.sc-freeze');
+    if (fz) {
+      let t0 = 0, wasFrozen = false;
+      fz.onpointerdown = (e) => { e.preventDefault(); try { fz.setPointerCapture(e.pointerId); } catch {} t0 = performance.now(); wasFrozen = this.frozen; if (!wasFrozen) this.freeze(true); fz.classList.add('on'); };
+      fz.onpointerup = fz.onpointercancel = () => {
+        const held = performance.now() - t0 > 400;
+        if (wasFrozen || held) this.freeze(false);   // a hold lets go; a tap on a frozen cloud melts it
+        this.render();
+      };
+    }
+    const th = el.querySelector('.sc-throw');
+    if (th) {
+      th.onpointerdown = (e) => { e.preventDefault(); try { th.setPointerCapture(e.pointerId); } catch {} this.throwFx(true); th.classList.add('on'); };
+      th.onpointerup = th.onpointercancel = () => { this.throwFx(false); th.classList.remove('on'); };
+    }
     const bk = el.querySelector('.sc-birdknobs'), sb = st.birds[this.sel];
     if (bk && sb) {
       knob(bk, ['vol', 'VOLUME', 'This bird\'s level'], () => sb.vol, (v) => { sb.vol = v; this.save(); this.placeSel(); }, 0, 1.5);
@@ -413,14 +446,21 @@ export class Scene {
     if (this.g || !ctx) return;
     const G = (v = 1) => { const x = ctx.createGain(); x.gain.value = v; return x; };
     const g = this.g = { dry: G(), conv: ctx.createConvolver(), wet: G(0.7), sum: G(), thru: G(1), tap: G(1), gout: G(1) };
+    // TONE: a low-pass and a high-pass, open at the centre
+    const F = (type) => { const f = ctx.createBiquadFilter(); f.type = type; f.Q.value = 0.6; return f; };
+    g.lp = F('lowpass'); g.hp = F('highpass');
     audio.node.connect(g.dry, 1); audio.node.connect(g.conv, 2);
     g.dry.connect(g.sum); g.conv.connect(g.wet).connect(g.sum);
-    g.sum.connect(g.thru).connect(audio.fx.input);
-    g.sum.connect(g.tap);
+    g.sum.connect(g.lp).connect(g.hp);
+    g.hp.connect(g.thru).connect(audio.fx.input);
+    g.hp.connect(g.tap);
+    // THROW: while held, the flock feeds a tempo-synced echo (dotted 1/8) that rings on after you let go
+    g.tsend = G(0); g.tdel = ctx.createDelay(2); g.tfb = G(0.55); g.ttone = F('lowpass'); g.ttone.frequency.value = 4200;
+    g.hp.connect(g.tsend).connect(g.tdel); g.tdel.connect(g.ttone).connect(g.tfb).connect(g.tdel); g.ttone.connect(audio.fx.input);
     g.grain = new AudioWorkletNode(ctx, 'carol-grain', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2], channelCount: 2, channelCountMode: 'explicit' });
     g.tap.connect(g.grain).connect(g.gout).connect(audio.fx.input);
     this.grainParams();
-    this.setAcoustics();
+    this.setAcoustics(); this.setTone();
     if (this.st.birds.some((b) => b.fx === false)) this.needNoFx();
   }
   /** The second chain, for birds whose FX button is off. */
@@ -428,14 +468,35 @@ export class Scene {
     const audio = this.app.audio, ctx = audio.ctx, g = this.g;
     if (!g || g.dry2) return;
     const G = (v = 1) => { const x = ctx.createGain(); x.gain.value = v; return x; };
-    Object.assign(g, { dry2: G(), conv2: ctx.createConvolver(), wet2: G(0.7), sum2: G(), thru2: G(this.frozen ? 0 : 1) });
+    const F = (type) => { const f = ctx.createBiquadFilter(); f.type = type; f.Q.value = 0.6; return f; };
+    Object.assign(g, { dry2: G(), conv2: ctx.createConvolver(), wet2: G(0.7), sum2: G(), thru2: G(this.frozen && !this.st.glayer ? 0 : 1), lp2: F('lowpass'), hp2: F('highpass') });
     audio.node.connect(g.dry2, 3); audio.node.connect(g.conv2, 4);
     g.dry2.connect(g.sum2); g.conv2.connect(g.wet2).connect(g.sum2);
-    g.sum2.connect(g.thru2).connect(audio.fx.post);
-    g.sum2.connect(g.tap);
+    g.sum2.connect(g.lp2).connect(g.hp2);
+    g.hp2.connect(g.thru2).connect(audio.fx.post);
+    g.hp2.connect(g.tap); g.hp2.connect(g.tsend);
+    this.setTone();
     this.setAcoustics();
   }
-  grainParams() { if (this.g) this.g.grain.port.postMessage({ p: { size: this.st.gsize, density: this.st.gdens, pitch: this.st.gpitch, scatter: this.st.gscat } }); }
+  grainParams() {
+    if (!this.g) return;
+    this.g.grain.port.postMessage({ p: { size: this.st.gsize, density: this.st.gdens, pitch: this.st.gpitch, scatter: this.st.gscat, reverse: !!this.st.grev } });
+    this.g.gout.gain.setTargetAtTime(this.st.glevel ?? 1, this.app.audio.ctx.currentTime, 0.05);
+  }
+  /** TONE: left closes a low-pass (20 kHz down to 400 Hz), right opens a high-pass (up to 3 kHz). */
+  setTone() {
+    const g = this.g; if (!g) return;
+    const t = this.st.tone || 0, now = this.app.audio.ctx.currentTime;
+    const lp = t < 0 ? 20000 * Math.pow(400 / 20000, -t) : 20000, hp = t > 0 ? 20 * Math.pow(3000 / 20, t) : 20;
+    for (const [f, v] of [[g.lp, lp], [g.lp2, lp], [g.hp, hp], [g.hp2, hp]]) if (f) f.frequency.setTargetAtTime(v, now, 0.03);
+  }
+  /** THROW: send the flock into the echo while held. */
+  throwFx(on) {
+    if (!this.g) { this.graph(); if (!this.g) return; }
+    const g = this.g, now = this.app.audio.ctx.currentTime;
+    if (on) g.tdel.delayTime.setValueAtTime(Math.min(1.9, 60 / this.bpm() * 0.75), now);
+    g.tsend.gain.setTargetAtTime(on ? 1 : 0, now, 0.015);
+  }
   setAcoustics() {
     if (!this.g) return;
     const ctx = this.app.audio.ctx, a = this.st.acoustics in ACOUSTICS ? this.st.acoustics : 'forest', ir = impulse(ctx, a);
@@ -447,7 +508,8 @@ export class Scene {
   freeze(on) {
     if (!this.g) { this.graph(); if (!this.g) return; }
     const ctx = this.app.audio.ctx, t = ctx.currentTime, g = this.g, r = (p, v) => { p.cancelScheduledValues(t); p.setValueAtTime(p.value, t); p.linearRampToValueAtTime(v, t + 0.05); };
-    r(g.thru.gain, on ? 0 : 1); if (g.thru2) r(g.thru2.gain, on ? 0 : 1);
+    const mute = on && !this.st.glayer;   // LAYER: the birds keep singing over the cloud
+    r(g.thru.gain, mute ? 0 : 1); if (g.thru2) r(g.thru2.gain, mute ? 0 : 1);
     g.grain.port.postMessage({ freeze: on });
     this.frozen = on;
     this.app.showEdited && this.app.showEdited();
@@ -505,6 +567,10 @@ export class Scene {
       (owner.partners ||= []).push(spec); owner.partner = p;
       this.birds.push(p); this.placeBird(p);
     }
+    // OCTAVES: each bird's direction, spread evenly (half the flock goes up, half down), in a mixed-up but fixed order
+    const own = this.birds.filter((x) => x.k >= 0).sort((a, b) => seed(a.id + a.k) - seed(b.id + b.k));
+    own.forEach((x, i) => { x.oct = own.length > 1 ? (i % 2 ? 1 : -1) * (0.35 + 0.65 * (Math.floor(i / 2) + 0.5) / Math.ceil(own.length / 2)) : 0; });
+    for (const x of this.birds) if (x.partnerOf) x.oct = x.partnerOf.oct;
     this.ambience();
     clearInterval(this.timer);
     this.timer = setInterval(() => this.tick(), 100);
@@ -529,7 +595,7 @@ export class Scene {
     // the audio device was suspended (another app took it, the screen slept...): wake it up
     if (audio.ctx && audio.ctx.state !== 'running' && performance.now() - (this._resumeT || 0) > 2000) { this._resumeT = performance.now(); audio.ctx.resume().catch(() => {}); }
     this.inflight = this.inflight.filter((x) => x > now);
-    if (this.frozen) return;   // the cloud plays; the birds wait (and cost nothing)
+    if (this.frozen && !st.glayer) return;   // the cloud plays; the birds wait (and cost nothing)
     const cap = this.maxVoices();
     for (const b of this.birds) {
       if (b.k < 0 || now < b.next) continue;
@@ -566,7 +632,7 @@ export class Scene {
     const sb = this.st.birds[b.k] || b.spec || {};
     let note = 69 + 12 * Math.log2(c.ref_hz / 440) + (Math.random() - 0.5) * 0.6;
     const os = this.st.ospread || 0, r = b.oct || 0;
-    note += 12 * Math.round(os * (r < 0 ? 2.4 * r : 1.4 * r)) + (sb.pitch || 0);
+    note += 12 * Math.round(os * (r < 0 ? 2 * r : 1.5 * r)) + (sb.pitch || 0);   // up to an octave up, two down
     const held = this.app.flock() ? this.app.heldNotes() : [];
     if (held.length) {   // one of the held notes, in the octave nearest the bird's own
       const h = held[Math.floor(Math.random() * held.length)];
@@ -577,7 +643,7 @@ export class Scene {
   }
   /** KEYS: a key (or an ARP step, or RPT) makes the bird nearest that note sing it, now. */
   keyDown(n, vel = 0.85, at) {
-    if (!this.playing || this.frozen) return;
+    if (!this.playing || (this.frozen && !this.st.glayer)) return;
     const now = this.app.audio.now, t = Math.max(now + 0.02, at || 0);
     const pitchOf = (b) => { const cs = b.data.calls; return 69 + 12 * cs.reduce((s, c) => s + Math.log2(c.ref_hz / 440), 0) / cs.length; };
     const free = this.birds.filter((b) => b.k >= 0 && this.st.birds[b.k] && this.st.birds[b.k].on && (this.solo == null || this.solo === b.k));
@@ -587,8 +653,10 @@ export class Scene {
     pool.sort((a, b) => Math.abs(pitchOf(a) - n) - Math.abs(pitchOf(b) - n));
     const b = pool[Math.min(pool.length - 1, Math.floor(Math.random() * Math.min(3, pool.length)))];
     this.inflight = this.inflight.filter((x) => x > now);
-    if (this.inflight.length >= this.maxVoices()) return;
-    this.sing(b, t, n, vel);
+    // VOICES: one to three birds answer each key (different birds, never past the voice limit)
+    const n2 = Math.min(this.st.kvoices || 1, pool.length);
+    const chosen = [b, ...pool.filter((x) => x !== b).slice(0, n2 - 1)];
+    for (const x of chosen) { if (this.inflight.length >= this.maxVoices()) break; this.sing(x, t + (x === b ? 0 : 0.01 + Math.random() * 0.04), n, vel); }
   }
   choirKey() {
     const sc = this.app.scale || { type: 'pentatonic', root: 0 };
@@ -618,6 +686,9 @@ export class Scene {
       b.pan = p1;
     }
     if (st.place === 'random' || st.place === 'fly') setTimeout(() => this.showPans(), 60);
+    // GLIDE: only for notes the keys play (the birds' own calls jump as they really do)
+    const gl = want !== undefined ? (st.kglide || 0) : 0;
+    if (gl !== (b.glide || 0)) { audio.setParams({ glide: gl }, b.s, at - 0.005); b.glide = gl; }
     audio.noteOn(id, ci, this.app.tune(note), vel ?? 0.55 + 0.4 * Math.random(), at, b.s, 'scene');
     audio.noteOff(id, at + dur + 0.2, b.s, 'scene');
     b.busyUntil = at + dur; b.lastCi = ci;

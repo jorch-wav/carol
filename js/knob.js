@@ -1,12 +1,15 @@
 // Chunky Minimoog-style knob: touch/mouse drag, wheel, double-tap = back to the bird's value.
 const SVGNS = 'http://www.w3.org/2000/svg';
 
+// taper (optional, < 1): spends more of the knob's turn at the top of its range (the FX filter: birds live high,
+// so its middle should still let a bird through)
 export function toNorm(p, v) {
-  if (p.log) return Math.log(v / p.min) / Math.log(p.max / p.min);
-  return (v - p.min) / (p.max - p.min);
+  const u = p.log ? Math.log(v / p.min) / Math.log(p.max / p.min) : (v - p.min) / (p.max - p.min);
+  return p.taper ? Math.pow(Math.max(0, u), 1 / p.taper) : u;
 }
 export function fromNorm(p, u) {
   u = Math.min(1, Math.max(0, u));
+  if (p.taper) u = Math.pow(u, p.taper);
   if (p.log) return p.min * Math.pow(p.max / p.min, u);
   return p.min + (p.max - p.min) * u;
 }

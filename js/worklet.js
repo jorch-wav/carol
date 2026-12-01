@@ -153,7 +153,7 @@ class GrainProcessor extends AudioWorkletProcessor {
     super();
     this.n = Math.round(sampleRate * 4); this.L = new Float32Array(this.n); this.R = new Float32Array(this.n);
     this.w = 0; this.frozen = false; this.grains = []; this.acc = 0; this.fade = 0;
-    this.p = { size: 0.4, density: 0.5, pitch: 0, scatter: 0.3 };
+    this.p = { size: 0.4, density: 0.5, pitch: 0, scatter: 0.3, reverse: false };
     this.port.onmessage = (e) => {
       const m = e.data;
       if (m.p) Object.assign(this.p, m.p);
@@ -187,7 +187,10 @@ class GrainProcessor extends AudioWorkletProcessor {
         this.acc -= 1;
         const pos = this.centre + (Math.random() * 2 - 1) * p.scatter * n * 0.5 - len / 2;
         const pan = (Math.random() * 2 - 1) * p.scatter;
-        this.grains.push({ t: 0, len, pos: ((pos % n) + n) % n, step: Math.pow(2, p.pitch / 12) * (1 + (Math.random() - 0.5) * 0.01 * p.scatter), gl: amp * Math.min(1, 1 - pan), gr: amp * Math.min(1, 1 + pan) });
+        const st = Math.pow(2, p.pitch / 12) * (1 + (Math.random() - 0.5) * 0.01 * p.scatter);
+        // REVERSE: each grain reads backwards, from its far end
+        const p0 = p.reverse ? pos + len * st : pos;
+        this.grains.push({ t: 0, len, pos: ((p0 % n) + n) % n, step: p.reverse ? -st : st, gl: amp * Math.min(1, 1 - pan), gr: amp * Math.min(1, 1 + pan) });
       }
       if (this.acc > 1) this.acc = 1;
     }
