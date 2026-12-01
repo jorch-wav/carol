@@ -64,7 +64,7 @@ export class Tempo {
     this.pop.style.top = (r.top - h - 10 > 8 ? r.top - h - 10 : r.bottom + 10) + 'px';
   }
   show() {
-    this.btn.innerHTML = `<b>${this.label()}</b><span>BPM</span>`;
+    this.btn.innerHTML = `<span>TEMPO</span><b>${this.label()}</b>`;
     if (this.pop.hidden) return;
     const follow = this.sync() !== 'off';
     this.pop.innerHTML = `<h5>TEMPO</h5>

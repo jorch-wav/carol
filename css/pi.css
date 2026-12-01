@@ -137,8 +137,8 @@ html.pi .st-body .field select, html.pi .st-body .field input { min-height: 72px
 html.pi .st-body h3, html.pi .st-body h4 { font-size: 18px; }
 html.pi .ll-sheet { width: min(1060px, 100%); }
 /* TEMPO and ARP */
-html.pi .pb-perf .pb-tempo { min-width: 110px; }
-html.pi .pb-tempo b { font-size: 24px; }
+html.pi .pb-perf .pb-tempo { min-width: 110px; gap: 6px; }
+html.pi .pb-tempo b { font-size: 28px; }
 html.pi .pb-tempo span { font-size: 14px; }
 html.pi .tempo-pop { width: 330px; padding: 16px; gap: 12px; }
 html.pi .tempo-pop h5 { font-size: 15px; }
