@@ -99,15 +99,23 @@ body.scene-full .pb-body { flex: 1 1 auto; height: auto !important; min-height: 
 .sc-selbar > button.on { border-color: var(--amber); color: var(--amber-2); background: #3d2b10; }
 .sc-birdknobs { display: flex; gap: 4px; margin-left: auto; }
 /* EXPERIMENTAL */
-.sc-lab { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
-.sc-lab h4 { flex-basis: 100%; margin-bottom: 0; }
-.sc-labknobs { --knob: 58px; display: flex; gap: 6px; }
-.sc-grps { display: flex; flex-wrap: wrap; gap: 10px 22px; flex: 1; min-width: 0; }
+.sc-lab { display: flex; flex-direction: column; gap: 8px; }
+.sc-lab h4 { margin-bottom: 0; }
+.sc-labrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+.sc-freezerow { border-top: 1px solid #3a342c; padding-top: 8px; }
+.sc-labknobs, .sc-grainknobs { --knob: 58px; display: flex; gap: 6px; flex-wrap: wrap; }
+.sc-freeze.on > .led { background: #9fd3ff; box-shadow: 0 0 8px 2px rgba(159,211,255,.7); }
 .sc-grp { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 .sc-grp > span { font: 700 10px/1 var(--font); letter-spacing: 2px; color: var(--amber); margin-right: 6px; }
 .sc-grp button { min-height: 44px; padding: 0 12px; border-radius: 5px; border: 1px solid var(--line); background: #1f1d1a; color: var(--dim); font: 700 13px/1 var(--font); letter-spacing: 1px; }
 .sc-grp button.on { border-color: var(--amber); color: var(--amber-2); background: #3d2b10; }
 .sc-freeze.on { border-color: #9fd3ff !important; color: #cfe9ff !important; background: #1c2c3a !important; }
+/* buttons that latch like a hardware switch: pressed in when on */
+.sc-press, .sc-fx { box-shadow: 0 2px 0 #0b0a09; }
+.sc-press.on, .sc-fx.on { box-shadow: inset 0 2px 5px rgba(0,0,0,.7); transform: translateY(1px); }
+.sc-fx { margin-left: 8px; min-height: 26px; padding: 0 8px; border-radius: 4px; border: 1px solid var(--line); background: #1f1d1a; color: var(--dim); font: 700 10px/1 var(--font); letter-spacing: 1.5px; vertical-align: middle; }
+.sc-fx.on { border-color: var(--amber); color: var(--amber-2); background: #3d2b10; }
+.sc-sel span { display: flex; align-items: center; }
 
 /* ---------------------------------------------------------------- tablets and phones */
 @media (max-width: 900px) {
@@ -134,6 +142,7 @@ body.scene-full .pb-body { flex: 1 1 auto; height: auto !important; min-height: 
   .sc-bird { font-size: 13px; }
   .sc-pop { width: min(300px, calc(100vw - 32px)); }
 }
+@media (max-width: 700px) { .sc-labknobs, .sc-grainknobs { --knob: 44px; flex-wrap: nowrap; gap: 0; } .sc-freezerow { gap: 8px 10px; } }
 @media (max-width: 360px) { .sc-knobs { --knob: 36px; } }
 @media (min-width: 901px) { .sc-knobs { --knob: 76px; } }
 
@@ -178,6 +187,7 @@ html.pi .sc-bird { transition: none; }
 html.pi .sc-selbar { --knob: 64px; }
 html.pi .sc-selbar b { font-size: 18px; }
 html.pi .sc-selbar > button { min-height: 72px; font-size: 17px; padding: 0 16px; }
-html.pi .sc-labknobs { --knob: 80px; }
+html.pi .sc-labknobs, html.pi .sc-grainknobs { --knob: 80px; }
+html.pi .sc-fx { min-height: 44px; font-size: 15px; padding: 0 14px; }
 html.pi .sc-grp > span { font-size: 15px; }
 html.pi .sc-grp button { min-height: 72px; font-size: 17px; padding: 0 16px; }
