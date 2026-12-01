@@ -53,10 +53,11 @@ export const ACOUSTICS = {
   city: { name: 'City', hf: 0.8, wet: 0.75 },
 };
 export const PLACES = { spread: 'Spread out', random: 'New spot each call', fly: 'Flying past', centre: 'Centre' };
+const PLACE_SHORT = { spread: 'SPREAD', random: 'HOPPING', fly: 'FLYING PAST', centre: 'CENTRE' };
 
 const DEFAULTS = {
   hab: 'tasmania', birds: null, acoustics: 'forest', sound: 'auto', place: 'spread',
-  busy: 0.5, space: 0.45, amb: 0.35, width: 0.8, depth: 0.7, natural: true, map: false, lab: false,
+  busy: 0.5, space: 0.45, amb: 0.35, width: 0.8, depth: 0.7, natural: true, map: false, lab: false, showBirds: true, showSound: true,
   choir: 'off', grid: 'off', slow: 1, swarm: 0, drift: 0, flen: 2, callback: false,
 };
 const KNOBS = [['busy', 'BUSY', 'How often the birds sing'], ['space', 'SPACE', "How much of the room's echo you hear"],
@@ -75,7 +76,7 @@ export class Scene {
     if (!this.st.birds) this.st.birds = this.habitatBirds(this.st.hab);
     this.mine = ls.get('carol-scenes', []);
     this.playing = false; this.timer = null; this.birds = []; this.nextId = 1; this.sel = -1; this.inflight = [];
-    this.imgs = {}; this.frozen = false; this.heard = '';
+    this.imgs = {}; this.frozen = false; this.heard = ''; this.singing = []; this.gen = 0; this.menuOpen = false;
     this.ambLayers = {};
   }
   save() { ls.set('carol-scene2', this.st); }
@@ -105,58 +106,121 @@ export class Scene {
     }).join('') + (this.mine.length ? `<optgroup label="My scenes">${this.mine.map((m, i) => `<option value="my:${i}"${st.hab === 'my:' + i ? ' selected' : ''}>${esc(m.name)}</option>`).join('')}</optgroup>` : '')
       + (st.hab === 'custom' ? '<option value="custom" selected>Your own mix</option>' : '');
     const sb = st.map && this.sel >= 0 && st.birds[this.sel];
-    const sbName = sb ? (this.app.index.find((b) => b.id === sb.id) || {}).name || sb.id : '';
+    const sbName = sb ? this.nameOf(sb.id) : '';
     const full = document.body.classList.contains('scene-full');
+    const nOn = st.birds.filter((b) => b.on).length;
+    const sw = (k, label, on, help) => `<button class="sc-sw${on ? ' on' : ''}" data-tog="${k}" title="${esc(help)}"><i class="led"></i><span>${label}</span></button>`;
     el.innerHTML = `
-      <div class="sc-top">
-        <button class="sc-go${this.playing ? ' on' : ''}">${icon(this.playing ? 'stop' : 'play')} ${this.playing ? 'STOP' : 'START'}</button>
-        <label class="sc-sel sc-hab"><span>HABITAT</span><select class="sc-scenes">${scenes}</select></label>
-        <label class="sc-sel"><span>SOUND</span><select class="sc-amb"><option value="auto"${st.sound === 'auto' ? ' selected' : ''}>Habitat's own: ${esc(AMBIENCES[(this.hab() && this.hab().amb) || 'breeze'])}</option>${Object.entries(AMBIENCES).map(([k, v]) => `<option value="${k}"${st.sound === k ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></label>
-        <label class="sc-sel"><span>ROOM</span><select class="sc-room">${Object.entries(ACOUSTICS).map(([k, a]) => `<option value="${k}"${st.acoustics === k ? ' selected' : ''}>${a.name}</option>`).join('')}</select></label>
-        <button class="sc-place on" title="Where the birds are, left to right. Tap to change.">BIRDS: ${esc(PLACES[st.place] || PLACES.spread)}</button>
-        <div class="sc-btns">
-          <button class="sc-b${st.natural ? ' on' : ''}" data-tog="natural" title="Birds answer each other, take turns and sing duets">NATURAL</button>
-          <button class="sc-b${st.map ? ' on' : ''}" data-tog="map" title="Drag each bird where you want it">MAP</button>
-          <button class="sc-b${st.lab ? ' on' : ''}" data-tog="lab" title="Swarm, drift, slow, choir, grid, freeze, whistle">EXPERIMENTAL</button>
-          <button class="sc-b" data-act="add" title="Add any bird to the scene">+ BIRD</button>
-          <button class="sc-b" data-act="save" title="Keep this scene">SAVE</button>
-          <button class="sc-b" data-act="share" title="Copy a link to this scene">SHARE</button>
-          <button class="sc-b sc-exp" title="Fill the window / back">${icon(full ? 'shrink' : 'expand')}</button>
+      <div class="sc-bar">
+        <button class="sc-go${this.playing ? ' on' : ''}">${icon(this.playing ? 'stop' : 'play')}<span>${this.playing ? 'STOP' : 'PLAY'}</span></button>
+        <div class="sc-lcd">
+          <button class="sc-step" data-step="-1" title="Previous habitat">${icon('prev')}</button>
+          <label class="sc-lcdm"><select class="sc-scenes" aria-label="Habitat">${scenes}</select><small class="sc-now">${esc(this.lcdText())}</small></label>
+          <button class="sc-step" data-step="1" title="Next habitat">${icon('next')}</button>
         </div>
+        ${st.showSound ? `<div class="sc-sels">
+          <label class="sc-sel"><span>SOUND</span><select class="sc-amb"><option value="auto"${st.sound === 'auto' ? ' selected' : ''}>${esc(AMBIENCES[(this.hab() && this.hab().amb) || 'breeze'])} (habitat)</option>${Object.entries(AMBIENCES).map(([k, v]) => `<option value="${k}"${st.sound === k ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></label>
+          <label class="sc-sel"><span>ROOM</span><select class="sc-room">${Object.entries(ACOUSTICS).map(([k, a]) => `<option value="${k}"${st.acoustics === k ? ' selected' : ''}>${a.name}</option>`).join('')}</select></label>
+        </div>` : ''}
+        <div class="sc-tools">
+          <button class="sc-b sc-menu${this.menuOpen ? ' on' : ''}" title="Choose what is on the panel; add a bird, save, share">${icon('sliders')}<span>PANEL</span></button>
+          <button class="sc-b sc-exp" title="${full ? 'Smaller' : 'Fill the screen'}">${icon(full ? 'shrink' : 'expand')}</button>
+        </div>
+        ${this.menuOpen ? `<div class="sc-pop"><div class="sc-popc">
+          <h5>ON THE PANEL</h5>
+          ${sw('showSound', 'SOUND AND ROOM', st.showSound, 'The background sound and room pickers')}
+          ${sw('showBirds', 'BIRDS', st.showBirds, 'A tile per bird: lights up when it sings, tap to mute')}
+          ${sw('map', 'MAP', st.map, 'Drag each bird where you want it')}
+          ${sw('lab', 'EXPERIMENTAL', st.lab, 'Swarm, drift, slow, choir, grid, freeze, whistle')}
+          </div><div class="sc-popc"><h5>THIS SCENE</h5>
+          <button class="sc-pa" data-act="add">${icon('plus')}<span>ADD A BIRD</span></button>
+          <button class="sc-pa" data-act="save">${icon('download')}<span>SAVE SCENE</span></button>
+          <button class="sc-pa" data-act="share">${icon('next')}<span>SHARE LINK</span></button>
+        </div></div>` : ''}
       </div>
-      ${st.lab ? `<div class="sc-lab">
-        <div class="sc-labknobs"></div>
-        <div class="sc-grp"><span>SLOW</span>${chips('slow', [['1', '1x'], ['0.5', '1/2'], ['0.25', '1/4']], st.slow)}</div>
-        <div class="sc-grp"><span>CHOIR</span>${chips('choir', [['off', 'OFF'], ['scale', 'KEY'], ['chords', 'CHORDS']], st.choir)}</div>
-        <div class="sc-grp"><span>GRID</span>${chips('grid', [['off', 'OFF'], ['1', '1/4'], ['0.5', '1/8'], ['0.25', '1/16']], st.grid)}</div>
-        <div class="sc-grp"><span>FREEZE</span><button class="sc-freeze${this.frozen ? ' on' : ''}" data-act="freeze">${this.frozen ? 'FROZEN' : 'FREEZE'}</button>${chips('flen', [['1', '1s'], ['2', '2s'], ['4', '4s']], st.flen)}</div>
-        <div class="sc-grp"><span>WHISTLE</span><button class="${st.callback ? 'on' : ''}" data-tog="callback" title="Whistle a note: the bird nearest your pitch answers, at your pitch">${st.callback ? 'LISTENING' : 'OFF'}</button>${this.heard ? `<i class="sc-heard">${esc(this.heard)}</i>` : ''}</div>
-      </div>` : ''}
-      <div class="sc-mid">
-        <div class="sc-knobs"></div>
-        ${st.map ? `<div class="sc-mapwrap">
+      <div class="sc-body">
+        <section class="sc-mod sc-main">
+          <div class="sc-knobs"></div>
+          <div class="sc-switches">
+            ${sw('natural', 'NATURAL', st.natural, 'Birds answer each other, take turns and sing duets')}
+            <div class="sc-placegrp">
+              <button class="sc-sw sc-place" title="Where the birds are, left to right. Tap to change."><span>PLACE</span></button>
+              <div class="sc-leds">${Object.entries(PLACE_SHORT).map(([k, v]) => `<button data-place="${k}" class="${st.place === k ? 'on' : ''}" title="${esc(PLACES[k])}"><i class="led"></i>${v}</button>`).join('')}</div>
+            </div>
+          </div>
+        </section>
+        ${st.showBirds ? `<section class="sc-mod sc-birdsmod"><h4>BIRDS <i>${nOn} of ${st.birds.length} singing</i></h4><div class="sc-birds"></div></section>` : ''}
+        ${st.map ? `<section class="sc-mod sc-mapmod"><h4>MAP <i>drag a bird; tap twice to hear it</i></h4>
           ${sb ? `<div class="sc-selbar"><b>${esc(sbName)}</b>
             <button data-bact="sing">SING</button><button data-bact="mute" class="${sb.on ? '' : 'on'}">${sb.on ? 'MUTE' : 'MUTED'}</button><button data-bact="solo" class="${this.solo === this.sel ? 'on' : ''}">SOLO</button><button data-bact="del">REMOVE</button>
             <div class="sc-birdknobs"></div></div>` : ''}
-          <div class="sc-map"><canvas></canvas></div></div>`
-        : '<div class="sc-birds"></div>'}
+          <div class="sc-map"><canvas></canvas></div></section>` : ''}
+        ${st.lab ? `<section class="sc-mod sc-lab"><h4>EXPERIMENTAL</h4>
+          <div class="sc-labknobs"></div>
+          <div class="sc-grps">
+            <div class="sc-grp"><span>SLOW</span>${chips('slow', [['1', '1x'], ['0.5', '1/2'], ['0.25', '1/4']], st.slow)}</div>
+            <div class="sc-grp"><span>CHOIR</span>${chips('choir', [['off', 'OFF'], ['scale', 'KEY'], ['chords', 'CHORDS']], st.choir)}</div>
+            <div class="sc-grp"><span>GRID</span>${chips('grid', [['off', 'OFF'], ['1', '1/4'], ['0.5', '1/8'], ['0.25', '1/16']], st.grid)}</div>
+            <div class="sc-grp"><span>FREEZE</span><button class="sc-freeze${this.frozen ? ' on' : ''}" data-act="freeze">${this.frozen ? 'FROZEN' : 'FREEZE'}</button>${chips('flen', [['1', '1s'], ['2', '2s'], ['4', '4s']], st.flen)}</div>
+            <div class="sc-grp"><span>WHISTLE</span><button class="${st.callback ? 'on' : ''}" data-tog="callback" title="Whistle a note: the bird nearest your pitch answers, at your pitch">${st.callback ? 'LISTENING' : 'OFF'}</button>${this.heard ? `<i class="sc-heard">${esc(this.heard)}</i>` : ''}</div>
+          </div></section>` : ''}
       </div>`;
     this.wire();
     if (st.map) { this.cv = el.querySelector('canvas'); this.ctx2 = this.cv.getContext('2d'); this.sizeMap(); this.loop(); }
-    else { this.cv = null; this.renderChips(); }
+    else this.cv = null;
+    this.renderChips();
+    this.meter();
   }
-  /** One chip per bird: tap to turn it on or off; the dot shows where you hear it. */
+  nameOf(id) { return (this.app.index.find((b) => b.id === id) || {}).name || id; }
+  /** The display's second line: who is singing now (or why nothing is). */
+  lcdText() {
+    if (!this.playing) return 'Press PLAY';
+    if (this.frozen) return 'FROZEN: tap FREEZE to melt';
+    const now = this.app.audio.now, ks = [...new Set(this.singing.filter((x) => x.from <= now && x.until > now).map((x) => x.k))];
+    if (ks.length) return ks.slice(-2).map((k) => this.nameOf((this.st.birds[k] || {}).id)).join('  +  ');
+    if (!this.st.birds.some((b) => b.on)) return 'All birds muted';
+    return this.solo != null && this.st.birds[this.solo] ? 'SOLO: ' + this.nameOf(this.st.birds[this.solo].id) : 'Between calls';
+  }
+  /** One tile per bird: tap to mute or unmute; it lights up while the bird sings; the dot shows where you hear it. */
   renderChips() {
     const bl = this.el.querySelector('.sc-birds'); if (!bl) return;
     this.st.birds.forEach((sb, k) => {
       const b = this.app.index.find((x) => x.id === sb.id); if (!b) return;
       const btn = document.createElement('button');
       btn.className = 'sc-bird' + (sb.on ? ' on' : ''); btn.dataset.k = k;
-      btn.innerHTML = `<img src="${esc(b.thumb || b.image)}" alt=""><span>${esc(b.name)}</span><i class="sc-pan"></i>`;
-      btn.onclick = () => { sb.on = !sb.on; this.save(); btn.classList.toggle('on', sb.on); };
+      btn.innerHTML = `<img src="${esc(b.thumb || b.image)}" alt=""><span>${esc(b.name)}</span><i class="led"></i><i class="sc-pan"></i>`;
+      btn.onclick = () => {
+        sb.on = !sb.on; this.save(); btn.classList.toggle('on', sb.on);
+        const h = this.el.querySelector('.sc-birdsmod h4 i'); if (h) h.textContent = `${this.st.birds.filter((x) => x.on).length} of ${this.st.birds.length} singing`;
+      };
       bl.appendChild(btn);
     });
     this.showPans();
+  }
+  /** While the scene is on screen and playing: light the singing birds' tiles and name them on the display. */
+  meter() {
+    if (this._mraf) return;
+    const frame = () => {
+      this._mraf = null;
+      if (!this.el.classList.contains('on') || !this.playing) { this.el.querySelectorAll('.sc-bird.sing').forEach((t) => t.classList.remove('sing')); const n = this.el.querySelector('.sc-now'); if (n) n.textContent = this.lcdText(); return; }
+      const now = this.app.audio.now, lv = this.app.audio.levels || [];
+      this.singing = this.singing.filter((x) => x.until > now - 0.2);
+      const glow = {};
+      for (const b of this.birds) {
+        const k = b.k >= 0 ? b.k : b.partnerOf ? b.partnerOf.k : -1; if (k < 0) continue;
+        const g = clamp((lv[b.s] || 0) / (0.12 * (b.gain || 0.5) + 1e-4), 0, 1);
+        glow[k] = Math.max(glow[k] || 0, g);
+      }
+      for (const x of this.singing) if (x.from <= now && x.until > now) glow[x.k] = Math.max(glow[x.k] || 0, 0.35);
+      this.el.querySelectorAll('.sc-bird').forEach((t) => {
+        const g = glow[t.dataset.k] || 0;
+        t.classList.toggle('sing', g > 0.05); t.style.setProperty('--glow', g.toFixed(2));
+      });
+      const n = this.el.querySelector('.sc-now'), txt = this.lcdText();
+      if (n && n.textContent !== txt) n.textContent = txt;
+      this._mraf = requestAnimationFrame(frame);
+    };
+    this._mraf = requestAnimationFrame(frame);
   }
   showPans() {
     for (const b of this.birds) {
@@ -169,13 +233,24 @@ export class Scene {
     const el = this.el, st = this.st;
     el.querySelector('.sc-go').onclick = () => (this.playing ? this.stop() : this.start());
     el.querySelector('.sc-exp').onclick = () => this.expand(!document.body.classList.contains('scene-full'));
-    el.querySelector('.sc-scenes').onchange = (e) => this.pickScene(e.target.value);
-    el.querySelector('.sc-amb').onchange = (e) => { st.sound = e.target.value; this.save(); this.ambience(); };
-    el.querySelector('.sc-room').onchange = (e) => { st.acoustics = e.target.value; this.save(); this.setAcoustics(); this.placeAll(); };
-    el.querySelector('.sc-place').onclick = () => {
-      const ks = Object.keys(PLACES); st.place = ks[(ks.indexOf(st.place) + 1) % ks.length];
-      this.save(); this.placeAll(); this.render(); this.app.toast('Birds: ' + PLACES[st.place]);
-    };
+    const sel = el.querySelector('.sc-scenes');
+    sel.onchange = (e) => this.pickScene(e.target.value);
+    el.querySelectorAll('.sc-step').forEach((b) => b.onclick = () => {
+      const opts = [...sel.options].filter((o) => o.value !== 'custom'); if (!opts.length) return;
+      const i = opts.findIndex((o) => o.value === sel.value);
+      this.pickScene(opts[(i + Number(b.dataset.step) + opts.length) % opts.length].value);
+    });
+    el.querySelector('.sc-menu').onclick = (e) => { e.stopPropagation(); this.menuOpen = !this.menuOpen; this.render(); };
+    if (this.menuOpen && !this._menuClose) {   // a tap anywhere else closes the PANEL menu
+      this._menuClose = (e) => { if (!e.target.closest('.sc-pop, .sc-menu')) { this.menuOpen = false; document.removeEventListener('pointerdown', this._menuClose, true); this._menuClose = null; this.render(); } };
+      document.addEventListener('pointerdown', this._menuClose, true);
+    }
+    const amb = el.querySelector('.sc-amb'), room = el.querySelector('.sc-room');
+    if (amb) amb.onchange = (e) => { st.sound = e.target.value; this.save(); this.ambience(); };
+    if (room) room.onchange = (e) => { st.acoustics = e.target.value; this.save(); this.setAcoustics(); this.placeAll(); };
+    const setPlace = (p) => { st.place = p; this.save(); this.placeAll(); this.render(); };
+    el.querySelector('.sc-place').onclick = () => { const ks = Object.keys(PLACES); setPlace(ks[(ks.indexOf(st.place) + 1) % ks.length]); };
+    el.querySelectorAll('[data-place]').forEach((b) => b.onclick = () => setPlace(b.dataset.place));
     el.querySelectorAll('[data-set]').forEach((b) => b.onclick = () => {
       const k = b.dataset.set, v = b.dataset.v;
       st[k] = ['slow', 'flen'].includes(k) ? Number(v) : v; this.save();
@@ -186,6 +261,9 @@ export class Scene {
     el.querySelectorAll('[data-tog]').forEach((b) => b.onclick = () => {
       const k = b.dataset.tog; st[k] = !st[k]; this.save();
       if (k === 'callback') this.listen(st.callback);
+      // a hidden panel never leaves the sound changed without a way to see why
+      if (k === 'lab' && !st.lab) { if (this.frozen) this.freeze(false); if (st.callback) { st.callback = false; this.listen(false); this.save(); } }
+      if (k === 'map' && !st.map) { this.solo = null; this.sel = -1; }
       if (k === 'natural' && this.playing) { this.restart(); return; }
       this.render();
     });
@@ -233,6 +311,7 @@ export class Scene {
     if (v.startsWith('my:')) { const m = this.mine[Number(v.slice(3))]; if (m) { Object.assign(this.st, JSON.parse(JSON.stringify(m.st)), { hab: v }); this.sel = -1; this.save(); this.setAcoustics(); this.restart(); } }
   }
   act(a) {
+    if (this.menuOpen && a !== 'freeze') { this.menuOpen = false; if (this._menuClose) { document.removeEventListener('pointerdown', this._menuClose, true); this._menuClose = null; } this.render(); }
     if (a === 'add') {
       if (this.st.birds.length >= MAXBIRDS) { this.app.toast(`Up to ${MAXBIRDS} birds in a scene`); return; }
       this.app.presets.pick((id) => {
@@ -403,7 +482,7 @@ export class Scene {
     if (st.place === 'spread') b.pan = clamp((pos.x - 0.5) * 2 * st.width, -1, 1);
     else if (st.place === 'centre') b.pan = 0;
     else if (b.pan === undefined) b.pan = 0;
-    audio.setPan(b.s, b.pan);
+    audio.setPan(b.s, b.pan); b.gain = gain;
     audio.setSpace(b.s, gain, lp >= 18000 ? 0 : lp, send);
   }
   placeAll() { for (const b of this.birds) this.placeBird(b); this.showPans(); }
@@ -411,9 +490,12 @@ export class Scene {
 
   async start() {
     const app = this.app, audio = app.audio;
+    if (this.playing) this.stop(true);
+    const gen = ++this.gen;
     await audio.start().catch(() => {});
-    if (!audio.ctx) return;
+    if (!audio.ctx || gen !== this.gen) return;
     this.graph(); this.setAcoustics(); audio.levelsOn(true);
+    audio.onDead = (s) => { const b = this.birds.find((x) => x.s === s); if (b) { audio.setParams({ mode: 0, volume: 0.85, speed: this.speedOf() }, s); this.placeBird(b); } };
     this.playing = true; this.render();
     this.birds = []; this.solo = this.solo ?? null;
     const specs = this.st.birds.map((sb, k) => ({ k, sb }));
@@ -430,7 +512,7 @@ export class Scene {
     let s = SLOT0;
     const load = async (id) => { const data = await app.seq.birdData(id).catch(() => null); return data; };
     for (const { k, sb } of specs) {
-      const data = await load(sb.id); if (!data || !this.playing) continue;
+      const data = await load(sb.id); if (gen !== this.gen) return; if (!data) continue;
       audio.loadBird(data, s); audio.setParams({ mode: 0, volume: 0.85, speed: this.speedOf() }, s);
       const b = { k, s: s++, data, id: sb.id, next: audio.now + 0.5 + Math.random() * 3, busyUntil: 0, drift: {} };
       this.birds.push(b); this.placeBird(b);
@@ -443,12 +525,13 @@ export class Scene {
       this.birds.push(p); this.placeBird(p);
     }
     this.ambience();
+    clearInterval(this.timer);
     this.timer = setInterval(() => this.tick(), 100);
     this.render();
   }
   stop(quiet) {
     const audio = this.app.audio;
-    this.playing = false;
+    this.playing = false; this.gen++; this.singing = [];
     clearInterval(this.timer); this.timer = null;
     audio.unqueue('scene');
     for (const b of this.birds) { audio.allOff(b.s); audio.setPan(b.s, 0); audio.freeSlot(b.s); }
@@ -462,6 +545,8 @@ export class Scene {
   // ---------------------------------------------------------------- who sings when
   tick() {
     const audio = this.app.audio, now = audio.now, st = this.st;
+    // the audio device was suspended (another app took it, the screen slept...): wake it up
+    if (audio.ctx && audio.ctx.state !== 'running' && performance.now() - (this._resumeT || 0) > 2000) { this._resumeT = performance.now(); audio.ctx.resume().catch(() => {}); }
     this.inflight = this.inflight.filter((x) => x > now);
     if (st.drift > 0.02) this.driftStep();
     const swarm = st.swarm, cap = document.documentElement.classList.contains('pi') ? 12 : 24;
@@ -526,7 +611,8 @@ export class Scene {
     if (st.place === 'random' || st.place === 'fly') setTimeout(() => this.showPans(), 60);
     audio.noteOn(id, ci, this.app.tune(note), 0.55 + 0.4 * Math.random() * (1 - 0.5 * st.swarm), at, b.s, 'scene');
     audio.noteOff(id, at + dur + 0.2, b.s, 'scene');
-    b.busyUntil = at + dur; b.lastCi = ci; this.inflight.push(at + dur + 0.3); this.lastSing = at + dur;
+    b.busyUntil = at + dur; b.lastCi = ci;
+    { const k = b.k >= 0 ? b.k : b.partnerOf ? b.partnerOf.k : -1; if (k >= 0) { this.singing.push({ k, from: at, until: at + dur }); if (this.singing.length > 64) this.singing.shift(); } } this.inflight.push(at + dur + 0.3); this.lastSing = at + dur;
     const now = audio.now;
     // DUETS: the partner joins in, alternating or overlapping
     if (st.natural && b.partner && Math.random() < 0.85) { b.partner.lastCi = ci; this.sing(b.partner, at + Math.min(dur * 0.6, 0.15 + Math.random() * 0.8)); }

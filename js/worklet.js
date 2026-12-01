@@ -8,7 +8,7 @@ class CarolProcessor extends AudioWorkletProcessor {
     this.slots = [this.instance()];
     this.queue = [];
     this.n = 0;
-    this.port.onmessage = (e) => this.post(e.data);
+    this.port.onmessage = (e) => { try { this.post(e.data); } catch (err) { this.port.postMessage({ err: String(err && err.message || err) }); } };
   }
   instance() {
     const w = new WebAssembly.Instance(this.module, { env: { carol_progress() {} } }).exports;
@@ -80,8 +80,14 @@ class CarolProcessor extends AudioWorkletProcessor {
     if (DL) { DL.fill(0); DR.fill(0); WL.fill(0); WR.fill(0); }
     for (let s = 0; s < this.slots.length; s++) {
       const sl = this.slots[s]; if (!sl) continue;
-      const w = sl.w;
-      const p = w.carol_process(n);
+      let w = sl.w, p;
+      // one engine failing (a trap in the wasm) must not silence everything: give that slot a fresh engine, tell the
+      // page (it loads the bird again) and carry on with the others
+      try { p = w.carol_process(n); } catch (err) {
+        try { sl.w = this.instance().w; } catch { this.slots[s] = null; }
+        this.port.postMessage({ dead: s, err: String(err && err.message || err) });
+        continue;
+      }
       const buf = new Float32Array(w.memory.buffer, p, n);
       if (sl.bus === 1 && DL) {
         // a scene bird: distance low-pass (two one-poles), level and send glide over the block (no zipper)
@@ -111,7 +117,7 @@ class CarolProcessor extends AudioWorkletProcessor {
       this.port.postMessage({ lv });
     }
     for (let c = 2; c < out.length; c++) out[c].set(L);
-    if (++this.n % 6 === 0) {
+    if (++this.n % 6 === 0 && this.slots[0]) {
       const w0 = this.slots[0].w, t = w0.carol_telemetry();
       this.port.postMessage(new Float32Array(w0.memory.buffer, t, 20).slice());
       // the WAVE view's scope: the loudest voice at each stage (only while that view is open)
