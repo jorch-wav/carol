@@ -21,6 +21,9 @@ export class FX {
     this.dry = g(); this.dsend = g(); this.rsend = g(); this.out = g();
     this.delay = ctx.createDelay(4); this.fb = g();
     this.dtone = ctx.createBiquadFilter(); this.dtone.type = 'lowpass'; this.dtone.frequency.value = 5200;
+    // no resonant bump inside the feedback loop: with the default Q (1) the loop gain went just over 1 near 5 kHz at
+    // full FEEDBACK and the echoes grew without end
+    this.dtone.Q.value = 0.5;
     // reverb: computed on the real-time audio thread (worklet.js, carol-verb), never on helper threads
     this.conv = new AudioWorkletNode(ctx, 'carol-verb', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2], channelCount: 2, channelCountMode: 'explicit' });
     this.lim = ctx.createDynamicsCompressor();
@@ -33,7 +36,14 @@ export class FX {
     this.out.connect(this.lim);
     // past the effects, straight to the limiter: the ambience (by default) and scene birds with their FX off
     this.post = g(); this.post.connect(this.lim);
-    this.output = this.lim;
+    // last line of defence after the limiter (which lets peaks through): a soft clip that is clean below 0.8 and never
+    // passes 1, so nothing can ever reach the speakers too loud
+    this.safe = ctx.createWaveShaper(); this.safe.oversample = 'none';
+    const n = 2048, c = new Float32Array(n);
+    for (let i = 0; i < n; i++) { const x = (i / (n - 1)) * 4 - 2, a = Math.abs(x); c[i] = Math.sign(x) * (a <= 0.8 ? a : Math.min(1, 0.8 + 0.2 * Math.tanh((a - 0.8) / 0.2))); }
+    this.safe.curve = c;
+    this.lim.connect(this.safe);
+    this.output = this.safe;
     this.v = Object.fromEntries(FX_PARAMS.map((p) => [p.key, p.default]));
     this.bpm = 100;
     this.apply(true);
