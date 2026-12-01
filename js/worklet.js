@@ -16,7 +16,7 @@ class CarolProcessor extends AudioWorkletProcessor {
     // scene birds (bus 1) go to their own outputs: dry (1) and echo send (2) through the FX, or dry (3) and echo
     // send (4) past them (a bird's FX button off), with a level and an air-absorption low-pass for distance;
     // everything else is the main output (0)
-    return { w, active: true, pan: 0, bus: 0, gain: 1, g: 1, send: 0, sd: 0, a: 0, z1: 0, z2: 0, peak: 0, held: 0, quietAt: 0, nofx: false };
+    return { w, active: true, pan: 0, pg: 0, bus: 0, gain: 1, g: 1, send: 0, sd: 0, a: 0, z1: 0, z2: 0, peak: 0, held: 0, quietAt: 0, nofx: false };
   }
   slot(s) {
     s = s || 0;
@@ -99,13 +99,15 @@ class CarolProcessor extends AudioWorkletProcessor {
       if (sl.bus === 1 && DL) {
         // a scene bird: distance low-pass (two one-poles), level and send glide over the block (no zipper)
         const a = sl.a, b = 1 - a, g0 = sl.g, g1 = sl.gain, s0 = sl.sd, s1 = sl.send;
-        const gl = Math.min(1, 1 - sl.pan), gr = Math.min(1, 1 + sl.pan);
+        // pan glides across the block too (a jump would tick)
+        const p0 = sl.pg, p1 = sl.pan, l0 = Math.min(1, 1 - p0), r0 = Math.min(1, 1 + p0), dl = Math.min(1, 1 - p1) - l0, dr = Math.min(1, 1 + p1) - r0;
+        sl.pg = p1;
         let z1 = sl.z1, z2 = sl.z2, pk = sl.peak;
         const nf = sl.nofx && NL, oL = nf ? NL : DL, oR = nf ? NR : DR, eL = nf ? VL : WL, eR = nf ? VR : WR;
         for (let i = 0; i < n; i++) {
           let x = buf[i];
           if (a) { z1 = b * x + a * z1; z2 = b * z1 + a * z2; x = z2; }
-          const t = i / n, g = g0 + (g1 - g0) * t, sd = s0 + (s1 - s0) * t;
+          const t = i / n, g = g0 + (g1 - g0) * t, sd = s0 + (s1 - s0) * t, gl = l0 + dl * t, gr = r0 + dr * t;
           const y = x * g;
           oL[i] += y * gl; oR[i] += y * gr; eL[i] += x * sd * gl; eR[i] += x * sd * gr;
           const ay = y < 0 ? -y : y; if (ay > pk) pk = ay;
@@ -189,7 +191,10 @@ class GrainProcessor extends AudioWorkletProcessor {
         const pan = (Math.random() * 2 - 1) * p.scatter;
         const st = Math.pow(2, p.pitch / 12) * (1 + (Math.random() - 0.5) * 0.01 * p.scatter);
         // REVERSE: each grain reads backwards, from its far end
-        const p0 = p.reverse ? pos + len * st : pos;
+        let p0 = p.reverse ? pos + len * st : pos;
+        // keep clear of the seam where the newest sound meets the oldest (crossing it would click)
+        const span = len * st + 2, lo = p.reverse ? p0 - span : p0, gap = ((this.w - lo) % n + n) % n;
+        if (gap < span) p0 -= span - gap + 1;
         this.grains.push({ t: 0, len, pos: ((p0 % n) + n) % n, step: p.reverse ? -st : st, gl: amp * Math.min(1, 1 - pan), gr: amp * Math.min(1, 1 + pan) });
       }
       if (this.acc > 1) this.acc = 1;
@@ -232,3 +237,59 @@ class RecProcessor extends AudioWorkletProcessor {
   }
 }
 registerProcessor('carol-rec', RecProcessor);
+
+// Reverb that runs here, on the real-time audio thread: early reflections (a multi-tap delay) and a late tail from an
+// 8-line feedback delay network (Hadamard mixing, a low-pass in each line so highs die first). It replaces the
+// browser's ConvolverNode, whose long impulses are partly computed on ordinary-priority helper threads: on a busy
+// Pi those fall behind and crackle. Messages: { rt60 (s), damp (0..1), size (line lengths), early: [[t s, gain]...] }.
+// gain matches the loudness of the normalised convolution reverbs it replaced. Silent in for a while: it stops computing.
+class VerbProcessor extends AudioWorkletProcessor {
+  constructor() {
+    super();
+    const base = [1031, 1327, 1523, 1777, 1949, 2131, 2381, 2617];
+    this.base = base; this.N = 8; this.maxLen = 4096 * 4;
+    this.lines = base.map(() => new Float32Array(this.maxLen)); this.w = 0; this.z = new Float32Array(8);
+    this.eL = new Float32Array(Math.ceil(sampleRate * 1.6)); this.eR = new Float32Array(this.eL.length); this.ew = 0;
+    this.quiet = 0; this.v = new Float32Array(8);
+    this.set({ rt60: 1.5, damp: 0.5, size: 1, early: [] });
+    this.port.onmessage = (e) => this.set(e.data);
+  }
+  set(m) {
+    this.p = Object.assign(this.p || {}, m);
+    const p = this.p, sr = sampleRate;
+    this.len = this.base.map((b) => Math.min(this.maxLen - 1, Math.round(b * p.size * sr / 48000)));
+    this.fb = this.len.map((L) => Math.pow(10, -3 * L / (Math.max(0.1, p.rt60) * sr)));
+    this.damp = Math.min(0.95, Math.max(0, p.damp));
+    this.taps = (p.early || []).map(([t, g], i) => ({ dL: Math.min(this.eL.length - 1, Math.round(t * sr)), dR: Math.min(this.eL.length - 1, Math.round(t * 1.07 * sr)), g, x: i % 2 ? -1 : 1 }));
+    this.hold = Math.round((p.rt60 + 1.6) * sr); this.gain = p.gain ?? 1;
+  }
+  process(inputs, outputs) {
+    const inp = inputs[0], out = outputs[0], OL = out[0], OR = out[1] || out[0], k = OL.length;
+    const IL = inp && inp[0], IR = inp && (inp[1] || inp[0]);
+    let energy = 0;
+    if (IL) for (let i = 0; i < k; i += 8) energy += IL[i] * IL[i] + IR[i] * IR[i];
+    if (energy > 1e-10) this.quiet = 0; else this.quiet += k;
+    if (this.quiet > this.hold) { OL.fill(0); if (OR !== OL) OR.fill(0); return true; }
+    const lines = this.lines, len = this.len, fb = this.fb, d = this.damp, z = this.z, M = this.maxLen, s8 = 0.35355339;
+    const eL = this.eL, eR = this.eR, E = eL.length, taps = this.taps;
+    const v = this.v;
+    for (let i = 0; i < k; i++) {
+      const xl = IL ? IL[i] : 0, xr = IR ? IR[i] : 0;
+      eL[this.ew] = xl; eR[this.ew] = xr;
+      // early reflections
+      let el = 0, er = 0;
+      for (const t of taps) { const a = this.ew - t.dL, b = this.ew - t.dR; el += eL[a < 0 ? a + E : a] * t.g; er += eR[b < 0 ? b + E : b] * t.g * t.x; }
+      if (++this.ew === E) this.ew = 0;
+      // late tail: read each line, damp, then mix (fast 8-point Hadamard) and write back with the input
+      for (let j = 0; j < 8; j++) { let r = this.w - len[j]; if (r < 0) r += M; const y = lines[j][r]; z[j] = y + d * (z[j] - y); v[j] = z[j] * fb[j]; }
+      for (let h = 1; h < 8; h <<= 1) for (let a = 0; a < 8; a += h << 1) for (let b = a; b < a + h; b++) { const x = v[b], y = v[b + h]; v[b] = x + y; v[b + h] = x - y; }
+      const inL = xl * 0.6, inR = xr * 0.6;
+      for (let j = 0; j < 8; j++) lines[j][this.w] = v[j] * s8 + (j & 1 ? inR : inL);
+      if (++this.w === M) this.w = 0;
+      OL[i] = (el + (z[0] + z[2] + z[4] + z[6]) * 0.5) * this.gain;
+      if (OR !== OL) OR[i] = (er + (z[1] + z[3] + z[5] + z[7]) * 0.5) * this.gain;
+    }
+    return true;
+  }
+}
+registerProcessor('carol-verb', VerbProcessor);
