@@ -25,7 +25,12 @@ export class PlayBar {
     this.setTab('keys');
   }
   toggle() { this.open(!this.el.classList.contains('open')); }
-  open(on) { this.el.classList.toggle('open', on); document.body.classList.toggle('pb-open', on); setTimeout(() => this.app.resize(), 280); }
+  open(on) {
+    this.el.classList.toggle('open', on); document.body.classList.toggle('pb-open', on);
+    // the full-screen scene only while the play bar is open: the handle always minimises it (the scene keeps playing)
+    document.body.classList.toggle('scene-full', on && this.tab === 'scene' && !!this.app.scene && this.app.scene.wantFull());
+    setTimeout(() => this.app.resize(), 280);
+  }
   setTab(t) {
     this.tab = t;
     document.querySelectorAll('#pbTabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === t));
@@ -33,7 +38,7 @@ export class PlayBar {
     document.getElementById('scene').classList.toggle('on', t === 'scene');
     document.body.classList.toggle('pb-scene', t === 'scene');
     // the scene fills the window while it's open (by default on the Pi and phones; the map's button remembers)
-    document.body.classList.toggle('scene-full', t === 'scene' && this.app.scene && this.app.scene.wantFull());
+    document.body.classList.toggle('scene-full', t === 'scene' && this.el.classList.contains('open') && this.app.scene && this.app.scene.wantFull());
     if (t === 'keys') this.renderKeys(); else if (t === 'pads') this.renderPads(); else if (t === 'scene') this.app.scene && this.app.scene.render();
   }
   syncScale() {
