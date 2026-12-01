@@ -1,0 +1,22 @@
+[
+  {
+    "file": "plates/audubon-havell-434.jpg",
+    "raw_file": "plates/raw/434_Rocky_Mountain_Fly-catcher_3840px.jpg",
+    "artist": "John James Audubon (drawing); Robert Havell (engraving)",
+    "work": "J. J. Audubon, The Birds of America (London: the author, 1827-1838), double elephant folio, hand-coloured engravings with aquatint",
+    "year": "1838",
+    "volume": null,
+    "plate": "CCCCXXXIV (434), No. 87; the black phoebe is fig. 6 (bottom)",
+    "name_on_plate": "6. Rocky Mountain Fly-catcher. Tyrannula nigricans, Swains. 6. Male",
+    "other_lettering": "the same plate shows 1. Little Tyrant Fly-catcher (Tyrannula pusilla), 2. Small-headed Fly-catcher (Muscicapa minuta), 3. Blue Mountain Warbler (Sylvia montana), 4. Bartram's Vireo (Vireo bartrami), 5. Short-legged Pewee (Muscicapa phoebe)",
+    "gould_common_name": "Rocky Mountain Fly-catcher",
+    "artist_credit_on_plate": "Drawn from Nature by J. J. Audubon, F.R.S. F.L.S.; Engraved, Printed and Coloured by Robt. Havell, 1838.",
+    "artist_died": 1851,
+    "copy": "University of Pittsburgh copy, via Wikimedia Commons (3840 px rendering of the full-size scan)",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:434_I._Little_Tyrant_Fly-catcher_-_2._Small-headed_Fly-catcher_-_3._Blue_Mountain_Warbler_-_4._Bartran%27s_Vireo_-_5._Short-legged_Pewee_-_6._Rocky_Mountain_Fly-catcher.jpg",
+    "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/434_I._Little_Tyrant_Fly-catcher_-_2._Small-headed_Fly-catcher_-_3._Blue_Mountain_Warbler_-_4._Bartran%27s_Vireo_-_5._Short-legged_Pewee_-_6._Rocky_Mountain_Fly-catcher.jpg",
+    "bhl_url": null,
+    "licence": "Public domain (published 1838; Audubon died 1851, Havell 1878; Wikimedia Commons: PD-old-100)",
+    "processing": "Commons 3840 px JPEG, cropped to the plate mark (box 1060,1420,2780,4140), resized to 900 px tall (Lanczos), JPEG quality 85 (tools/make_plate.py)"
+  }
+]

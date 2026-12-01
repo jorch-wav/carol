@@ -1,0 +1,72 @@
+{
+ "id": "bewickswren",
+ "common_name": "Bewick's wren",
+ "scientific_name": "Thryomanes bewickii",
+ "family": "Troglodytidae (wrens)",
+ "overview": "Bewick's wren, called cucarachero colinegro, chivirin cola oscura or saltapared cola larga in Spanish, is a small, restless brown wren of scrub, gardens and dry open woodland, and a common voice of the parks and leafy streets of Mexico City. It is grey-brown to warm brown above and pale grey-white below, with a long white eyebrow and a long tail barred with black and edged white at the corners, which it flicks and fans as it moves. Males sing loud, varied songs: a few buzzes or clicks, then a sweet slurred note and a fast trill, with each male owning many versions. Both sexes give harsh, buzzy scolds. It is the only species in its genus, and was named by Audubon in 1827 after his friend, the English wood engraver Thomas Bewick.",
+ "deep_dive": {
+  "habitat": "Thickets, brush piles, hedgerows, scrubby hillsides, chaparral and open dry woodland, often near streams; also parks, gardens and farmyards, where it nests in sheds, garages and nest boxes. Drier country than the house wren. In the Valley of Mexico it lives in lava-field scrub (Pedregal de San Angel), parks, woods and gardens up to about 2,900 m.",
+  "range": "Resident from south-western Canada (southern British Columbia) through the western and south-central USA to central and southern Mexico (Baja California and the northern and central highlands south to Oaxaca, western Puebla and west-central Veracruz). Once widespread east of the Mississippi, it has almost vanished there, probably pushed out by house wrens that destroy its nests. Fifteen subspecies, two extinct (on San Clemente Island and Guadalupe Island); central Mexican birds belong to the 'mexicanus' group. Least Concern. Our recordings are all from Mexico City.",
+  "behaviour": "Hunts insects, their eggs and spiders by gleaning bark and leaves, mostly below 3 m, and on the ground; it can hang upside down under a twig, and in winter adds seeds and visits feeders. Pairs are monogamous and forage together in the breeding season. The male starts the nest in a hole, crevice or nest box, a cup of twigs and plant material lined with feathers, and the female joins in; she lays 5-7 white eggs spotted brown, and there are often two broods a year. Outside the breeding season birds live alone.",
+  "voice": "Very vocal. Males sing to attract a mate and hold a territory: a song of two or three parts, often a few buzzy or clicking notes, a clear slurred note and then a fast trill. A male may sing up to about 22 variations of his song, learned from neighbouring males rather than from his father, so songs differ from area to area; western birds sing more complex songs than those of the south-west. Both sexes give short calls while foraging and a harsh, buzzy scold when alarmed. In our Mexico City recordings the songs use notes at about 2.5-7 kHz (most energy 3.5-5.5 kHz): steep down-slurs from about 7-8 kHz, buzzy harmonic notes starting near 2.5 kHz and trills of 6-10 notes; the calls are dry clicks and rasping broadband buzzes spread over about 2-9 kHz.",
+  "anatomy": "A songbird (order Passeriformes) with the two-sided songbird syrinx; no syrinx study of this species was found. In one of our recordings (XC382222) each down-slur from about 6.5 to 3.5 kHz is overlaid by a second, separate sweep at about 6-10 kHz that does not follow it as a harmonic would, probably the two sides of the syrinx sounding at once. Length about 13-14 cm, wingspan about 18 cm, mass 8-12 g. Long, slender, slightly down-curved bill; long, mobile tail."
+ },
+ "range": "South-western Canada and the western USA to southern Mexico (Oaxaca); now nearly gone east of the Mississippi",
+ "tags": {
+  "features": [
+   "song repertoire",
+   "trill",
+   "buzzy scold",
+   "learned song",
+   "tail flicker"
+  ],
+  "region": [
+   "Mexico",
+   "North America"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "Bewick's wren - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bewick%27s_wren",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "description, measurements, naming by Audubon after Thomas Bewick, monotypic genus, subspecies (15, two extinct), range and eastern decline, house wren competition, habitat, feeding, breeding, calls, song structure and learning from neighbours, geographic song variation, status"
+  },
+  {
+   "title": "Thryomanes bewickii - Wikipedia (Spanish)",
+   "url": "https://es.wikipedia.org/wiki/Thryomanes_bewickii",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "Spanish names (cucarachero colinegro, saltapared cola larga, chivirin cola oscura, saltapared tepetatero); Mexican range (to Oaxaca, western Puebla and west-central Veracruz; 26 states); nesting in buildings; mexicanus group"
+  },
+  {
+   "title": "IOC World Bird List v15.2, multilingual names (Gill, Rasmussen & Donsker, eds.)",
+   "url": "https://www.worldbirdnames.org/new/ioc-lists/master-list-2/",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy (Passeriformes, Troglodytidae, Thryomanes bewickii), English name Bewick's Wren, Spanish name Cucarachero colinegro"
+  },
+  {
+   "title": "Thryomanes bewickii (Audubon, 1827) - GBIF Backbone Taxonomy",
+   "url": "https://www.gbif.org/species/2493843",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy and authority"
+  },
+  {
+   "title": "Miller, A. H. (1941) Behavior of the Bewick Wren. The Condor 43: 81-99",
+   "url": "https://doi.org/10.2307/1364411",
+   "licence": "(c) Cooper Ornithological Society - cited by title only",
+   "used_for": "further reading on behaviour (not paraphrased)"
+  },
+  {
+   "title": "Fish, W. R. (1953) A method for the objective study of bird song and its application to the analysis of Bewick Wren songs. The Condor 55: 250-257",
+   "url": "https://doi.org/10.2307/1365036",
+   "licence": "(c) Cooper Ornithological Society - cited by title only",
+   "used_for": "further reading on song structure (not paraphrased)"
+  },
+  {
+   "title": "Xeno-canto recordings listed in sources.json (own measurements)",
+   "url": "https://xeno-canto.org/species/Thryomanes-bewickii",
+   "licence": "recordings CC BY-NC-SA; measurements are our own",
+   "used_for": "song notes ~2.5-7 kHz (most energy 3.5-5.5 kHz), down-slurs from ~7-8 kHz, buzzy harmonic notes from ~2.5 kHz, trills; calls and scolds broadband ~2-9 kHz; probable two-voice down-slurs (XC382222)"
+  }
+ ]
+}

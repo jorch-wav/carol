@@ -1,0 +1,90 @@
+{
+ "id": "hummingbird",
+ "common_name": "Berylline hummingbird",
+ "scientific_name": "Saucerottia beryllina",
+ "family": "Trochilidae (hummingbirds)",
+ "overview": "The berylline hummingbird, called amazilia berilina, colibri berilo or colibri colicastana in Spanish, is a mid-sized emerald hummingbird of Mexican highland woods and scrub that also lives in parks and gardens, including in Mexico City. It glitters green on the head, throat and breast, turns bronze to purplish on the rump, and has a coppery-rufous tail and a big chestnut patch in the wings that flashes when it flies. The bill is black above and pinkish below with a dark tip. It is a bold, aggressive bird that defends flowering trees and shrubs against other hummingbirds with hard, buzzy 'dzzzir' calls, and sings a high, slightly gruff twittering song. Hummingbirds are one of only three bird groups known to learn their songs, with songbirds and parrots.",
+ "deep_dive": {
+  "habitat": "Mostly dry, open landscapes in foothills and highlands: oak and pine-oak woodland, forest edges, scrub, deciduous and thorn forest, gallery forest, plantations and suburban parks and gardens, from near sea level to the submontane zone, most commonly at 500-1,800 m but higher in the Valley of Mexico.",
+  "range": "Western and southern Mexico from Sonora and Chihuahua south along the Pacific slope and interior highlands (Sierra Madre Occidental, Trans-Mexican Volcanic Belt, Sierra Madre del Sur, Chiapas) through Guatemala and El Salvador to central Honduras; a rare visitor and occasional breeder in south-eastern Arizona, and has strayed to New Mexico and western Texas. Mostly resident, with some seasonal shifts in altitude; northern birds move south in winter. Five subspecies. Least Concern, about two million adults. Our recordings are from Mexico City, the State of Mexico, Morelos and Oaxaca.",
+  "behaviour": "Drinks nectar from a wide range of native and introduced flowers at all heights, with a liking for red flowers, and catches small insects and spiders by sallying from a perch or picking them from webs. Often joins other hummingbirds at flowering trees, but dominates most of them and defends feeding territories. The female builds a small, solid cup of plant fibres bound with spider silk and covered with lichens, on a horizontal branch up to 15 m high, and raises two young alone; they fledge about 20 days after hatching. In Oaxaca it breeds from June to October.",
+  "voice": "The song is a variable series of high, slightly gruff twittering notes after a few thin, lisping introductory notes, written as 'ssi kirr-i-rr kirr-i-rr' or 'sssi-ir sssiir chit-chit-chit'. Calls include a hard, buzzy 'dzzzzir' or 'drrzzzt' and a more liquid 'dzzzzrrt' that may be repeated, plus thin chips in flight and buzzy chatters when chasing rivals. Hummingbird songs are learned: young Anna's hummingbirds raised alone sang abnormal songs (Baptista & Schuchmann 1990), and hummingbird brains have song nuclei like those of songbirds and parrots (Jarvis et al. 2000). In our recordings the calls are short, fast, down-swept harmonic notes, often in bursts of three, with a fundamental near 1.8-3 kHz and partials reaching 14-16 kHz, plus rapid pulse trains; the songs are steady series of high notes, each a fast down-sweep from about 12 to 7 kHz with a buzzy tail, and in Oaxaca a sweep from about 9 to 2 kHz followed by a buzzy burst near 8-10 kHz.",
+  "anatomy": "Hummingbirds (order Apodiformes, with swifts) are not songbirds, but their syrinx has evolved songbird-like features: it is two-sided, with several pairs of its own muscles, a sturdy tympanum and extra cartilages, and sound comes from airflow-driven vibration of labia and membranes. Unusually, it sits up in the neck instead of inside the chest, and the windpipe is short for the bird's size (Riede & Olson 2020; Monte et al. 2020 for the black jacobin). No study of this species' syrinx exists. Length 8-10 cm, mass about 4.4 g (males) and 4.0 g (females); bill 18.5-21 mm, straight."
+ },
+ "range": "Mexican highlands from Sonora to Chiapas, south to Guatemala, El Salvador and Honduras; rare in south-eastern Arizona",
+ "tags": {
+  "features": [
+   "vocal learner",
+   "buzzy calls",
+   "high-pitched song",
+   "territorial at flowers",
+   "non-songbird syrinx"
+  ],
+  "region": [
+   "Mexico",
+   "Central America"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "Berylline hummingbird - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Berylline_hummingbird",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "taxonomy (Amazilia to Saucerottia), subspecies, habitat and altitude, description and measurements, movements and US records, feeding and territoriality, breeding, song and call descriptions (quoted there from a field guide), status and population"
+  },
+  {
+   "title": "Saucerottia beryllina - Wikipedia (Spanish)",
+   "url": "https://es.wikipedia.org/wiki/Saucerottia_beryllina",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "Spanish names (amazilia berilina, amazilia berilia, colibri colicastana, colibri de berilo, colibri berilo); range to central Honduras; 25 Mexican states and mountain ranges; bill length; preference for red flowers; described by Deppe 1830 as Trochilus beryllinus"
+  },
+  {
+   "title": "Riede, T. & Olson, C. R. (2020) The vocal organ of hummingbirds shows convergence with songbirds. Scientific Reports 10: 2007",
+   "url": "https://doi.org/10.1038/s41598-020-58843-5",
+   "licence": "CC BY 4.0 - abstract paraphrased",
+   "used_for": "syrinx in the neck, bipartite with songbird-like muscles, tympanum and cartilages; labia and membranes vibrate in the airflow (heliox test); short upper vocal tract"
+  },
+  {
+   "title": "Monte, A., Cerwenka, A. F., Ruthensteiner, B., Gahr, M. & During, D. N. (2020) The hummingbird syrinx morphome: a detailed three-dimensional description of the black jacobin's vocal organ. BMC Zoology 5: 7",
+   "url": "https://doi.org/10.1186/s40850-020-00057-3",
+   "licence": "CC BY 4.0 - abstract paraphrased",
+   "used_for": "syrinx outside the chest cavity, complex intrinsic muscles, ossicles in the medial membranes; hummingbirds as one of three avian vocal-learner groups"
+  },
+  {
+   "title": "Baptista, L. F. & Schuchmann, K.-L. (1990) Song learning in the Anna hummingbird (Calypte anna). Ethology 84: 15-26",
+   "url": "https://doi.org/10.1111/j.1439-0310.1990.tb00781.x",
+   "licence": "(c) Wiley - abstract paraphrased",
+   "used_for": "hummingbird song is learned; isolated young sing abnormal songs"
+  },
+  {
+   "title": "Jarvis, E. D. et al. (2000) Behaviourally driven gene expression reveals song nuclei in hummingbird brain. Nature 406: 628-632",
+   "url": "https://doi.org/10.1038/35020570",
+   "licence": "(c) Nature Publishing Group - cited by title and main finding",
+   "used_for": "hummingbirds have forebrain song nuclei"
+  },
+  {
+   "title": "J. Gould, A Monograph of the Trochilidae, vol. V, text to the plate 'Amazilia beryllina'",
+   "url": "https://archive.org/details/monographTrochi5Goul",
+   "licence": "Public domain",
+   "used_for": "plate colours (chestnut wing bases and vent, purplish-bronze tail, lower mandible flesh-coloured with black tip); the plant (Maxillaria warreana)"
+  },
+  {
+   "title": "IOC World Bird List v15.2, multilingual names (Gill, Rasmussen & Donsker, eds.)",
+   "url": "https://www.worldbirdnames.org/new/ioc-lists/master-list-2/",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy (Apodiformes, Trochilidae, Saucerottia beryllina), English name Berylline Hummingbird, Spanish name Amazilia berilina"
+  },
+  {
+   "title": "Saucerottia beryllina (Deppe, 1830) - GBIF Backbone Taxonomy",
+   "url": "https://www.gbif.org/species/5788537",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy and authority (Amazilia beryllina listed as a synonym)"
+  },
+  {
+   "title": "Xeno-canto recordings listed in sources.json (own measurements)",
+   "url": "https://xeno-canto.org/species/Saucerottia-beryllina",
+   "licence": "recordings CC BY-NC-SA; measurements are our own",
+   "used_for": "calls: harmonic notes f0 ~1.8-3 kHz with partials to 14-16 kHz, pulse trains; songs: down-sweeps ~12 to 7 kHz with buzzy tails, Oaxaca song sweep ~9 to 2 kHz plus buzz ~8-10 kHz"
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "id": "towhee",
+ "common_name": "Canyon towhee",
+ "scientific_name": "Melozone fusca",
+ "family": "Passerellidae (New World sparrows and towhees)",
+ "overview": "The canyon towhee, called rascador viejita, rascador pardo or toqui pardo in Spanish, is a plain, long-tailed, earth-brown sparrow of dry scrub, canyons and towns, and one of the most familiar birds of Mexico City gardens, parks and car parks. It has a buffy throat edged with a necklace of dark streaks, often a dark spot in the middle of the breast, cinnamon under the tail and, in the north of its range, a rufous cap; birds of central Mexico have a plain brown crown. It scratches for food on the ground with both feet at once and is very sedentary: pairs usually stay together on the same patch all year, perhaps for life. Its song is a fast, ringing run of chip notes, its call a sharp 'chud-up' or 'chip', and mates greet each other with a squealing, chattering duet.",
+ "deep_dive": {
+  "habitat": "Brushy dry country: desert foothills, canyons, rocky slopes, chaparral, pinyon-juniper and oak scrub; avoids closed forest and open desert. Common around houses, gardens, parks and car parks, including in large cities. In the Valley of Mexico it lives from lava-field scrub and city streets to volcano slopes.",
+  "range": "Resident from Arizona, southern Colorado, New Mexico and western Texas south through the Mexican highlands (from Sonora, Chihuahua and Coahuila) to the Trans-Mexican Volcanic Belt and the Mixteca of Puebla and north-western Oaxaca, mostly away from the coasts. Until 1989 it was lumped with the California towhee as the 'brown towhee'; DNA studies support treating them as separate species. Least Concern. Our recordings are from Mexico City and the State of Mexico, plus two duet recordings from Arizona.",
+  "behaviour": "Feeds on the ground or in low scrub, scratching the soil and leaf litter with a double-footed hop; eats mostly seeds in winter and insects in summer, plus some berries, and in towns picks insects off car grilles and hides under parked cars. The nest is a bulky cup of twigs, grass and bark strips 1-4 m up in a small tree, dense shrub or cactus. The female alone incubates the usual 3-4 pale blue eggs, spotted dark, for about 11 days; both parents feed the young, almost entirely on insects, and pairs may raise two or three broods a year.",
+  "voice": "The song is a fast series of chip-like notes, a musical 'chili-chili-chili', sung by the male from a perch; the usual call is a clear 'chud-up' or a single sharp 'chip', given by both sexes. When mates meet they give a loud, squealing, chattering duet (described by xeno-canto recordists in Arizona as a 'pair reunion' or 'interaction' duet). Its voice differs clearly from that of the California towhee, once thought the same species. In our recordings the song notes are fast down-sweeps from about 6 to 2.5 kHz with overtones to about 9 kHz, repeated 3-12 times; some songs mix pure arched notes near 3-4 kHz with high hooked notes near 6-9 kHz; the chips are short, sharp harmonic stacks with a fundamental near 1.8 kHz and partials to about 9 kHz; in the duets, squeals at about 7-9.5 kHz ride over dense chatter.",
+  "anatomy": "A songbird (order Passeriformes) with the two-sided songbird syrinx; no syrinx study of this species was found. Length about 19-25 cm, of which the tail is 8-11 cm; mass 36.5-67 g (average about 45 g); wing chord 8.2-10.1 cm, bill 1.4-1.7 cm, tarsus 2.3-2.7 cm. Short, conical seed-eater's bill; sexes alike."
+ },
+ "range": "Arizona, Colorado, New Mexico and Texas south through the Mexican highlands to Puebla and Oaxaca",
+ "tags": {
+  "features": [
+   "duetter",
+   "chip trill",
+   "ground scratcher",
+   "city bird",
+   "pair for life"
+  ],
+  "region": [
+   "Mexico",
+   "North America"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "Canyon towhee - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Canyon_towhee",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "measurements, plumage (rufous cap except in central Mexico), range, habitat, split from California towhee (1989), ground feeding, car parks"
+  },
+  {
+   "title": "Melozone fusca - Wikipedia (Spanish)",
+   "url": "https://es.wikipedia.org/wiki/Melozone_fusca",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "Spanish names (rascador viejita, rascador pardo, toqui pardo, arroyero, tarengo); necklace of dark spots; common in city parks and gardens; Mexican range to the Trans-Mexican Volcanic Belt and the Mixteca of Puebla and Oaxaca"
+  },
+  {
+   "title": "Canyon Towhee - Audubon Guide to North American Birds",
+   "url": "https://www.audubon.org/field-guide/bird/canyon-towhee",
+   "licence": "(c) National Audubon Society - facts paraphrased",
+   "used_for": "song 'chili-chili' and call 'chud-up'; voice unlike California towhee; habitat; double-footed scratching; nest site and materials; clutch 3-4, female incubates about 11 days; 2-3 broods; diet; pairs together year-round, possibly for life"
+  },
+  {
+   "title": "Marshall, J. T. (1964) Voice in communication and relationships among brown towhees. The Condor 66: 345-356",
+   "url": "https://doi.org/10.2307/1365427",
+   "licence": "(c) Cooper Ornithological Society - opening text (via OpenAlex) paraphrased",
+   "used_for": "brown towhees feed by scratching with both feet, nest in bushes or low trees, are very sedentary and usually stay paired for life on a permanent territory; canyon and California towhees differ in voice"
+  },
+  {
+   "title": "Zink, R. M. & Dittmann, D. L. (1991) Evolution of brown towhees: mitochondrial DNA evidence. The Condor 93: 98-105",
+   "url": "https://doi.org/10.2307/1368611",
+   "licence": "(c) Cooper Ornithological Society - cited by title only",
+   "used_for": "genetic evidence for the split from the California towhee (via Wikipedia)"
+  },
+  {
+   "title": "IOC World Bird List v15.2, multilingual names (Gill, Rasmussen & Donsker, eds.)",
+   "url": "https://www.worldbirdnames.org/new/ioc-lists/master-list-2/",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy (Passeriformes, Passerellidae, Melozone fusca), English name Canyon Towhee, Spanish name Toqui pardo"
+  },
+  {
+   "title": "Melozone fusca (Swainson, 1827) - GBIF Backbone Taxonomy",
+   "url": "https://www.gbif.org/species/7341622",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy and authority"
+  },
+  {
+   "title": "Xeno-canto recordings listed in sources.json (own measurements; recordists' duet labels)",
+   "url": "https://xeno-canto.org/species/Melozone-fusca",
+   "licence": "recordings CC BY-NC-SA; measurements are our own",
+   "used_for": "song down-sweeps ~6 to 2.5 kHz with overtones to ~9 kHz; arched notes ~3-4 kHz and hooked notes ~6-9 kHz; chips f0 ~1.8 kHz with partials to ~9 kHz; duet squeals ~7-9.5 kHz; pair-reunion duets labelled by recordists (XC816696, XC947327 and others)"
+  }
+ ]
+}

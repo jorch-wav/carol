@@ -1,0 +1,68 @@
+{
+ "id": "goldfinch",
+ "common_name": "Lesser goldfinch",
+ "scientific_name": "Spinus psaltria",
+ "family": "Fringillidae (finches)",
+ "overview": "The lesser goldfinch, called jilguero menor, jilguerito dominico or capita negra in Spanish, is a tiny finch, perhaps the smallest true finch in the world, and a common garden and street-tree bird of Mexico City. Males are bright yellow below with big white flashes in the wings and tail; in most of Mexico, including the capital, their cap and back are glossy black, while far-western birds have green backs. Females are olive above and yellowish below. Small flocks bound through the air giving harsh 'chig chig' calls, and the plaintive, drawn-out 'tee-yee' whistle carries far. The song is a long, sweet, jumbled twitter, often full of imitations of other birds.",
+ "deep_dive": {
+  "habitat": "Almost any open country with trees or shrubs except dense forest: scrub, woodland edges, farmland, riverside thickets, parks and gardens, often close to houses and at feeders and weedy lots with thistles. In the Valley of Mexico it lives from city gardens and university campuses to pine-oak slopes on the volcanoes.",
+  "range": "From Washington and Oregon and the south-western USA (Colorado and Texas westwards) through all of Mexico and Central America to Venezuela, Colombia, Ecuador and Peru; it has spread through the Pacific Northwest in recent decades. Resident in most areas, leaving the colder parts of the USA in winter. Five subspecies are named, though much of the variation is a gradual cline in how black the male's back is. Least Concern. Our recordings are from Mexico City and the State of Mexico.",
+  "behaviour": "Usually in small flocks or loose groups. Eats mostly weed seeds and tree buds, and has been seen eating soil. In temperate areas it nests in summer; in the tropics it seems to breed all year. The cup nest of fine plant material, lichens, rootlets and bark strips sits in a bush or tree, usually 1-2.5 m up or higher; the female lays 3-6 pale bluish-white eggs, which hatch after 12-13 days, and the young leave the nest at 12-14 days.",
+  "voice": "Calls are given often in its bouncing flight: a harsh 'chig chig chig', and a very high, drawn-out whistle that rises from one steady pitch to another ('tee-yee') or falls ('tee-yoo'). The song is a long, rambling warble and twitter, more phrased than that of the American goldfinch, and often borrows the calls of other birds. In our Mexico City recordings the song is a jumble of fast slurred notes, chips, trills and buzzes at about 2.5-8 kHz (most energy 3.5-5 kHz, sweeps up to about 10 kHz); the plaintive whistles are pure tones, level or falling from about 5 to 3.5 kHz; other calls are rising harmonic stacks with a fundamental near 2-3.5 kHz, and the 'chig' notes are short broadband clicks; begging young give rapid harmonic notes near 4-6 kHz.",
+  "anatomy": "A songbird (order Passeriformes) with the two-sided songbird syrinx; no syrinx study of this species was found. Length 9-12 cm, mass 8-11.5 g; wing chord 5.5-7 cm, tail 3.9-4.7 cm, bill 0.9-1.1 cm, tarsus 1.1-1.2 cm. Birds from Mexico southwards are up to a fifth larger than those of the far north-west. Short, conical, dark grey bill."
+ },
+ "range": "Western USA through Mexico and Central America to Venezuela and Peru",
+ "tags": {
+  "features": [
+   "mimic",
+   "twittering warble",
+   "plaintive whistle",
+   "flocking",
+   "city bird"
+  ],
+  "region": [
+   "Mexico",
+   "North America",
+   "Central America",
+   "South America"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "Lesser goldfinch - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lesser_goldfinch",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "size (possibly smallest true finch), measurements and size cline, black- and green-backed males, subspecies, range and spread, habitat, flocks, diet and geophagy, calls ('chig', 'tee-yee'), song with imitations, nesting, clutch, incubation and nestling periods, status"
+  },
+  {
+   "title": "Spinus psaltria - Wikipedia (Spanish)",
+   "url": "https://es.wikipedia.org/wiki/Spinus_psaltria",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "Spanish names (jilguero menor, capita negra, jilguerito dominico, jilguero aliblanco, chinchimbacal, chiruli, chisga); seen in every Mexican state; only black-backed males east of 106 W"
+  },
+  {
+   "title": "IOC World Bird List v15.2, multilingual names (Gill, Rasmussen & Donsker, eds.)",
+   "url": "https://www.worldbirdnames.org/new/ioc-lists/master-list-2/",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy (Passeriformes, Fringillidae, Spinus psaltria), English name Lesser Goldfinch, Spanish name Jilguero menor"
+  },
+  {
+   "title": "Spinus psaltria (Say, 1822) - GBIF Backbone Taxonomy",
+   "url": "https://www.gbif.org/species/5231647",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy and authority"
+  },
+  {
+   "title": "Coutlee, E. L. (1971) Vocalizations in the genus Spinus. Animal Behaviour 19: 556-565",
+   "url": "https://doi.org/10.1016/s0003-3472(71)80112-4",
+   "licence": "(c) Elsevier - cited by title only",
+   "used_for": "further reading on goldfinch calls and songs (not paraphrased)"
+  },
+  {
+   "title": "Xeno-canto recordings listed in sources.json (own measurements)",
+   "url": "https://xeno-canto.org/species/Spinus-psaltria",
+   "licence": "recordings CC BY-NC-SA; measurements are our own",
+   "used_for": "song notes ~2.5-8 kHz (most energy 3.5-5 kHz), sweeps to ~10 kHz; whistles level or falling ~5 to 3.5 kHz; harmonic calls f0 ~2-3.5 kHz; begging ~4-6 kHz"
+  }
+ ]
+}

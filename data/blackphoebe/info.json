@@ -1,0 +1,89 @@
+{
+ "id": "blackphoebe",
+ "common_name": "Black phoebe",
+ "scientific_name": "Sayornis nigricans",
+ "family": "Tyrannidae (tyrant flycatchers)",
+ "range": "Western USA and Mexico (incl. the Valley of Mexico) through Central America and the Andes to north-western Argentina; always near water",
+ "overview": "A neat, sooty-black tyrant flycatcher about 16 cm long and 15-22 g, with a clean white belly that meets the black breast in an upside-down V. It is the mosquero negro of Mexico, and it was described in 1827 from the Mexican plateau, the type locality later fixed as the Valley of Mexico. Wherever there is water and mud it is at home: on stream boulders, canal edges, ponds, park fountains and the walls of buildings and bridges, where it sits upright, dipping and fanning its tail, then darts out to snap an insect over the water. Its thin, squeaky song alternates two phrases, 'tee-hee, tee-hoo' (or 'sisee, sitsew'), and its call is a sharp 'tsip'.",
+ "spanish_names": ["mosquero negro", "mosquero de agua", "tigüín de agua", "febe guardarríos", "viudita de río"],
+ "deep_dive": {
+  "habitat": "Always near water: rocky streams, rivers, lake shores, coastal cliffs, ponds, canals, cattle troughs and fountains in town parks, from sea level up to about 3,000 m. It needs a supply of mud to build its nest, which is probably why its range is patchy. It forages over water, grass and other open ground and also lives along forest streams.",
+  "range": "Resident from south-western Oregon and California south through Baja California, Arizona, New Mexico and south Texas, most of Mexico, and Central America to Panama; then along the mountains of northern Venezuela and down the Andes of Colombia, Ecuador, Peru and Bolivia to north-western Argentina. It migrates less than the other phoebes; only some northern and inland birds move south in winter. Six subspecies in two groups, the black phoebe (nigricans group, North and Central America) and the white-winged phoebe (latirostris group, South America), sometimes treated as separate species. Swainson's type came from the Mexican plateau (later restricted to the Valley of Mexico). Recordings used here come from the State of Mexico (Sierra Morelos park, Toluca), Morelos, Oaxaca and Sinaloa, plus California and Arizona.",
+  "behaviour": "Sits on a low perch near water, constantly lowering and fanning its tail, and sallies out to catch flying insects, often just above the water surface, before returning to the same or another perch; it also picks insects from the ground and water. Its flight is direct, with steady wingbeats. The nest is an open cup of mud pellets mixed with plant fibre, lined with soft material and stuck to a vertical surface under a cliff overhang, a bridge or the eaves of a building. Near the nest the parents call softly to each other; a more complex 'wee' call given when a parent arrives with food usually makes the brooding partner leave the nest, coordinating their care (Ferree et al. 2021).",
+  "voice": "The song is a thin, squeaky pair of alternating phrases, 'tee-hee, tee-hoo' or 'sisee, sitsew', repeated in long series, and is sung by both sexes, though more by males; at dawn it is given in long, fast bouts. The common call is a sharp, downslurred 'tsip' or 'chip', given often while perched or flying out after prey; parents also give a 'wee' call at the nest (Ferree et al. 2021), and young beg with high, thin notes. Like other tyrant flycatchers it is thought to develop its song without learning it: its close relative the eastern phoebe developed normal song even when deafened young (Kroodsma & Konishi 1991). In our recordings the song notes are burry and high, about 4.5-7.5 kHz, and the 'tsip' calls sweep down from about 6 to 3.5 kHz.",
+  "anatomy": "A passerine but not a songbird: tyrant flycatchers are suboscines, with a simpler syrinx and fewer syrinx muscles than oscine songbirds. In the great kiskadee, another tyrant flycatcher, song pitch follows the air-sac pressure and stayed the same after the syrinx muscles were denervated (Amador et al. 2008), so these birds seem to steer their voices with breathing. The black phoebe's own syrinx has not been studied. Sexes look alike; young birds are browner, with cinnamon feather tips and brownish wing bars. Brown eye, black bill, legs and feet; the bill is broad and flat for catching insects."
+ },
+ "tags": {
+  "features": [
+   "squeaky 'tee-hee, tee-hoo' song",
+   "sharp 'tsip' call",
+   "always near water",
+   "mud nest under bridges and eaves",
+   "suboscine (inborn song)",
+   "described from the Valley of Mexico"
+  ],
+  "region": [
+   "Mexico City",
+   "Mexico",
+   "Western USA",
+   "Central America",
+   "Andes"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "Black phoebe - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Black_phoebe",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "size, weight, plumage and inverted-V belly, juveniles, tail wagging, direct flight, 'tee-hee, tee-ho' / 'sisee, sitsew' song by both sexes, Swainson 1827, genus named for Thomas Say, nigricans = blackish, subspecies groups (white-winged phoebe), range, mostly resident, habitat near water, mud for the nest, foraging, mud cup nest under cliffs and bridges"
+  },
+  {
+   "title": "Sayornis nigricans (mosquero negro) - Wikipedia en español",
+   "url": "https://es.wikipedia.org/wiki/Sayornis_nigricans",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "Spanish names by country (mosquero negro in Mexico; mosquero de agua, tigüín de agua, febe guardarríos, viudita de río), original name Tyrannula nigricans, type locality Mexican plateau later restricted to the Valley of Mexico, range south to Catamarca, partial migration, habitats incl. park fountains and cattle troughs, up to 3,000 m"
+  },
+  {
+   "title": "Audubon, J. J. (1840-1844) The Birds of America (octavo edition), vol. I, pl. 60, Rocky Mountain Flycatcher, Muscicapa nigricans; and Audubon/Havell, The Birds of America, pl. 434 (1838), fig. 6, Tyrannula nigricans",
+   "url": "https://digitalcollections.nypl.org/items/510d47d9-725a-a3d9-e040-e00a18064a99",
+   "licence": "Public domain",
+   "used_for": "plates; old English name Rocky Mountain Flycatcher"
+  },
+  {
+   "title": "Ferree, E. D., Sadhu, R., Holland, K. & Wu, O. (2021) Vocal coordination of provisioning in Black Phoebes (Sayornis nigricans). Wilson Journal of Ornithology 133: 318-325",
+   "url": "https://doi.org/10.1676/20-00085",
+   "licence": "(c) Wilson Ornithological Society - facts from the abstract, paraphrased",
+   "used_for": "'wee' call at the nest coordinates brooding and feeding"
+  },
+  {
+   "title": "Wolf, B. O. (2020) Black Phoebe (Sayornis nigricans), version 1.0. Birds of the World, Cornell Lab of Ornithology",
+   "url": "https://doi.org/10.2173/bow.blkpho.01",
+   "licence": "(c) Cornell Lab of Ornithology - cited as the standard species account; text not accessed",
+   "used_for": "reference only"
+  },
+  {
+   "title": "Amador, A., Goller, F. & Mindlin, G. B. (2008) Frequency modulation during song in a suboscine does not require vocal muscles. J. Neurophysiol. 99: 2383-2389",
+   "url": "https://doi.org/10.1152/jn.01002.2007",
+   "licence": "(c) American Physiological Society - facts from the abstract, paraphrased",
+   "used_for": "great kiskadee: pitch follows air-sac pressure, unchanged after denervating the syrinx muscles"
+  },
+  {
+   "title": "Kroodsma, D. E. & Konishi, M. (1991) A suboscine bird (eastern phoebe, Sayornis phoebe) develops normal song without auditory feedback. Animal Behaviour 42: 477-487",
+   "url": "https://doi.org/10.1016/S0003-3472(05)80047-8",
+   "licence": "(c) Elsevier - facts from the title",
+   "used_for": "phoebe song develops without learning"
+  },
+  {
+   "title": "Sayornis nigricans - IOC World Bird List v15.1 and GBIF Backbone Taxonomy",
+   "url": "https://www.gbif.org/species/2483612",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy: Tyrannidae, Sayornis nigricans (Swainson, 1827)"
+  },
+  {
+   "title": "Xeno-canto recordings listed in sources.json (own measurements)",
+   "url": "https://xeno-canto.org/species/Sayornis-nigricans",
+   "licence": "recordings CC BY-NC-SA; measurements are our own",
+   "used_for": "song notes ~4.5-7.5 kHz; 'tsip' calls sweep ~6 to 3.5 kHz"
+  }
+ ]
+}

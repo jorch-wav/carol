@@ -1,0 +1,101 @@
+{
+ "id": "collareddove",
+ "common_name": "Eurasian collared dove",
+ "scientific_name": "Streptopelia decaocto",
+ "family": "Columbidae (pigeons and doves)",
+ "range": "Europe and North Africa to China and India; introduced to North America (incl. Mexico City), the Caribbean and Japan",
+ "overview": "A slim, sandy pinkish-grey dove about 32 cm long and 125-240 g, with a narrow black half-collar edged in white on the back of its neck, a dark red eye, a black bill and short red legs. Its three-note 'coo-COO-coo', with the stress on the middle note, is one of the commonest town sounds of Europe, and it has become one in Mexico too, where it is called the tórtola turca or paloma turca de collar and is treated as an invasive exotic found almost throughout the country, Mexico City included. Its spread is one of the great bird colonisations of the 20th century: from the Balkans it reached Germany in 1945 and Britain in 1952, and after fewer than fifty birds escaped in the Bahamas in 1974 it crossed to Florida and then over most of North America. The species name decaocto is Greek for 'eighteen', after a myth of an underpaid servant girl turned into a dove who still calls out her wage.",
+ "spanish_names": ["tórtola turca", "paloma turca de collar", "paloma habanera", "tórtola de collar"],
+ "deep_dive": {
+  "habitat": "A bird of people: towns, suburbs, parks, gardens, farms and villages with trees, especially where there is spilt grain or bird feeders. Almost every nest is within a kilometre of an inhabited building. In North America it does best in warm suburban and farming country.",
+  "range": "Native to Asia from Turkey to southern China, India and Sri Lanka. In the 20th century it spread by itself across Europe, north to beyond the Arctic Circle in Norway and east to the Urals, and south-west to North Africa and the Canary Islands; it also spread through northern China and probably was introduced to Japan. Escaped birds in the Bahamas (1974) reached Florida around 1982, and it now lives in nearly every US state, southern Canada and Mexico, where Spanish Wikipedia records it practically throughout the country, plus Cuba and other Caribbean islands; it has begun to turn up in South America. The type locality is Plovdiv, Bulgaria. Recordings used here come from Europe (Spain, France, the Netherlands, Sweden) and its native Asian range (Xinjiang, China): no quality-A recordings from Mexico existed, and none at all from Mexico City or central Mexico.",
+  "behaviour": "Usually seen alone or in pairs on roofs, wires and aerials, but gathers in flocks of 10-50, occasionally thousands, at grain. It eats seeds, grain, shoots and some insects, and like other pigeons can drink with its head down, sucking up water. The male's display flight is a steep climb with clattering wings followed by a long circling glide with the wings held down in an inverted V, often with a harsh call on landing. The nest is a flimsy platform of twigs, usually in a tree (conifers preferred) and sometimes on a building. The female lays two white eggs, incubating at night while the male sits by day, for 14-18 days; the young fledge at 15-19 days, fed at first on crop milk. Three or four broods a year are normal, up to six where food lasts all year.",
+  "voice": "The song or 'perch-coo' is a three-element 'coo-COO-coo' (goo-GOO-goo), the middle note longest and stressed, repeated in long bouts from a perch; birds sometimes drop the last note and give two-note coos, more often late in a long bout and more often in lighter birds (Ballintijn & ten Cate 1999). Playback experiments showed that rivals react to the rhythm of the coo: coos missing their first note or with the rhythm changed drew weaker territorial responses (Slabbekoorn & ten Cate 1999). Its coos fall into three types used in different contexts with different displays, the types differing mainly in timing while the fundamental frequency stays very stable (Ballintijn & ten Cate 1999, Bioacoustics). Females coo less, in shorter bouts, at a higher pitch and with more overtones than males (Ballintijn & ten Cate 1997). The other common call is a harsh, nasal 'kwurr' or 'chrrai', given especially in flight just before landing and when excited. In our recordings the coos are almost pure tones at about 0.48-0.6 kHz, while the flight and excitement calls are rich in harmonics, fundamental about 0.55-0.75 kHz with overtones to 3-4 kHz.",
+  "anatomy": "Its syrinx has been studied in detail: it is of the tracheobronchial type, with two pairs of tracheal muscles, a pessulus-like bar and three kinds of membrane, and its form suggests the sound comes from vibrating membranes rather than a whistle (Berkhoudt et al. 1994). The female's syrinx is a smaller copy of the male's, and only males have left and right bronchi of different length and height (Ballintijn & ten Cate 1997). In ring doves, close relatives in the same genus, the coo is made with the bill and nostrils shut: the bird breathes out into its upper oesophagus, which swells into a thin-walled sac, and the trachea and this sac filter away the harmonics of the syrinx sound, leaving a nearly pure tone (Beckers et al. 2003; Riede et al. 2004). The collared dove's coos sound and look the same way, but this has not been filmed in the species itself."
+ },
+ "tags": {
+  "features": [
+   "three-note 'coo-COO-coo'",
+   "closed-beak cooer (dove)",
+   "black half-collar",
+   "harsh 'kwurr' flight call",
+   "20th-century colonist of Europe and America",
+   "town bird of Mexico City"
+  ],
+  "region": [
+   "Mexico City (introduced)",
+   "Mexico (introduced)",
+   "USA (introduced)",
+   "Europe",
+   "Asia"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "Eurasian collared dove - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Eurasian_collared_dove",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "description, size and weight, Frivaldszky 1838, type locality Plovdiv, etymology ('eighteen' myth, 'Turkish dove' names), goo-GOO-goo call and harsh flight call before landing, native range, spread across Europe (Germany 1945, Britain 1952), Bahamas escape 1974 and spread in North America, habitat near people, flocks, drinking, display flight, nest, eggs, incubation, fledging, broods, crop milk"
+  },
+  {
+   "title": "Streptopelia decaocto (tórtola turca) - Wikipedia en español",
+   "url": "https://es.wikipedia.org/wiki/Streptopelia_decaocto",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "Spanish names (tórtola turca, paloma turca de collar, paloma habanera, tórtola de collar), invasive exotic found practically throughout Mexico, Cuba, start of South American records, conifer nest sites, Florida c. 1982"
+  },
+  {
+   "title": "Dresser, H. E. (1871-1881) A History of the Birds of Europe, vol. VII, pl. 464 (J. G. Keulemans), Turtur risorius, Collared Turtle-Dove",
+   "url": "https://archive.org/details/historyofbirdsof17dres",
+   "licence": "Public domain",
+   "used_for": "plate; 19th-century status: in Europe only in Turkey and Bulgaria, living in towns and graveyards"
+  },
+  {
+   "title": "Ballintijn, M. R. & ten Cate, C. (1997) Sex differences in the vocalizations and syrinx of the collared dove (Streptopelia decaocto). The Auk 114: 22-39",
+   "url": "https://doi.org/10.2307/4089062",
+   "licence": "(c) American Ornithological Society - facts from the abstract, paraphrased",
+   "used_for": "female coos higher, more overtones, shorter bouts; female syrinx a reduced copy of the male's; bronchial asymmetry only in males"
+  },
+  {
+   "title": "Ballintijn, M. R. & ten Cate, C. (1999) Acoustic differentiation in the coo-vocalizations of the collared dove. Bioacoustics 10: 1-17",
+   "url": "https://doi.org/10.1080/09524622.1999.9753415",
+   "licence": "(c) Taylor & Francis - facts from the abstract, paraphrased",
+   "used_for": "three coo types by context and display; they differ mainly in timing; fundamental frequency very stable"
+  },
+  {
+   "title": "Ballintijn, M. R. & ten Cate, C. (1999) Variation in number of elements in the perch-coo vocalization of the collared dove (Streptopelia decaocto) and what it may tell about the sender. Behaviour 136: 847-864",
+   "url": "https://doi.org/10.1163/156853999501603",
+   "licence": "(c) Brill - facts from the abstract, paraphrased",
+   "used_for": "two-element coos more common late in bouts and in lighter birds"
+  },
+  {
+   "title": "Slabbekoorn, H. & ten Cate, C. (1999) Collared dove responses to playback: slaves to the rhythm. Ethology 105: 377-391",
+   "url": "https://doi.org/10.1046/j.1439-0310.1999.00420.x",
+   "licence": "(c) Wiley - facts from the abstract, paraphrased",
+   "used_for": "rhythm of the coo drives territorial responses; first element matters most"
+  },
+  {
+   "title": "Berkhoudt, H., Ballintijn, M. R., Nuijens, F. W. & ten Cate, C. (1994) The syrinx of the collared dove (Streptopelia decaocto): structure, inter-individual variation and development. Netherlands Journal of Zoology 45: 455-479",
+   "url": "https://doi.org/10.1163/156854295x00410",
+   "licence": "(c) Brill - facts from the abstract, paraphrased",
+   "used_for": "tracheobronchial syrinx, two pairs of tracheal muscles, membranes, vibrating-membrane sound source"
+  },
+  {
+   "title": "Beckers, Suthers & ten Cate (2003) Pure-tone birdsong by resonance filtering of harmonic overtones. PNAS 100: 7372-7376; Riede, Beckers, Blevins & Suthers (2004) Inflation of the esophagus and vocal tract filtering in ring doves. J. Exp. Biol. 207: 4025-4036",
+   "url": "https://doi.org/10.1073/pnas.1232227100",
+   "licence": "(c) the publishers - facts from the abstracts, paraphrased",
+   "used_for": "Streptopelia doves coo with bill and nostrils shut into an inflated oesophagus that filters out the harmonics"
+  },
+  {
+   "title": "Streptopelia decaocto - IOC World Bird List v15.1 and GBIF Backbone Taxonomy",
+   "url": "https://www.gbif.org/species/2495696",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy: Columbidae, Streptopelia decaocto (Frivaldszky, 1838)"
+  },
+  {
+   "title": "Xeno-canto recordings listed in sources.json (own measurements)",
+   "url": "https://xeno-canto.org/species/Streptopelia-decaocto",
+   "licence": "recordings CC BY-NC-SA; measurements are our own",
+   "used_for": "coos nearly pure at ~0.48-0.6 kHz; flight/excitement calls f0 ~0.55-0.75 kHz with harmonics to 3-4 kHz"
+  }
+ ]
+}

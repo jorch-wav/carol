@@ -1,0 +1,78 @@
+{
+ "id": "magpielark",
+ "common_name": "Magpie-lark",
+ "scientific_name": "Grallina cyanoleuca",
+ "family": "Monarchidae (monarchs and magpie-larks)",
+ "overview": "The magpie-lark, or peewee, is a neat black-and-white bird about the size of a blackbird, seen all over Australia on lawns, sports ovals, roadsides and telephone wires. It is neither a magpie nor a lark but a distant relative of the monarch flycatchers. Pairs stay together for years and sing in duet: one bird calls 'pee-o', the other answers 'wit', so fast and so evenly that it sounds like one bird. Both partners raise and flap their wings as they sing. It builds a bowl-shaped nest of mud.",
+ "deep_dive": {
+  "habitat": "Almost any open country with some bare or short-grassed ground to feed on, mud for the nest and a tree to put it in: farmland, open woodland, the edges of swamps, lakes and creeks, and town parks, ovals, gardens and roadsides. It avoids rainforest and the driest deserts.",
+  "range": "All of mainland Australia except some of the far north-western deserts, plus southern New Guinea and Timor. Only a rare vagrant to Tasmania. Introduced to Lord Howe Island in 1924. Most pairs stay on their territory, but young and non-breeding birds gather in loose, wandering flocks, sometimes of hundreds or thousands, which tend to move north in autumn and winter.",
+  "behaviour": "Walks about on the ground picking up insects and their larvae, earthworms and freshwater invertebrates. Pairs usually mate for life and defend a territory together all year, fearlessly chasing birds far bigger than themselves (magpies, ravens, kookaburras, even eagles) and sometimes swooping people near the nest. They often attack their own reflections in windows, mirrors and car wing-mirrors. Both sexes build the nest, a bowl about 15 cm across made of mud mixed with grass and lined with feathers and grass, on a horizontal branch or a power pole, often near water. Breeding is mostly August to February in the south, or after rain inland; both parents incubate the 3-5 eggs and feed the young, which fledge about three weeks after hatching.",
+  "voice": "Loud, clear and repetitive. Gould (1848) called its natural note 'a peculiarly shrill whining whistle often repeated', and its names peewee and peewit come from the call. Its best-known sound is the pair's antiphonal duet: each partner gives about one note a second, half a second out of step with the other, so that 'pee-o' and 'wit' interlock into one 'pee-o-wit' that is hard to tell from a single bird. Partners lift and spread their wings in time with the notes. Duets are a stronger territorial threat than solo songs: in playback experiments resident pairs answered duets more strongly than solos, and strangers more strongly than familiar neighbours (Hall 2000). Pairs that coordinate their notes more precisely are seen as more formidable (Hall & Magrath 2007). A nesting bird alone can sing both parts itself, as if its mate were there. Single birds also give repeated sharp 'pee-wee' calls and harsher alarm notes. In our recordings (four of nine from Victoria) each note is a short, level or slurred whistle with its main energy at about 2.2-2.6 kHz or near 4.2 kHz, carrying a fast buzz that spreads fine, closely spaced sidebands up to about 8 kHz; a begging juvenile in Adelaide gives harsh, noisy bursts.",
+  "anatomy": "A songbird (order Passeriformes), so it has the songbird tracheobronchial syrinx with a sound source on each side where the windpipe splits, each side under its own muscle control. (No magpie-lark syrinx study was found; this is general songbird anatomy.) It is about 25-30 cm long; males weigh about 64-118 g and females about 70-95 g. The bill is thin and whitish and the iris pale. Males have a black face and throat with a white eyebrow; females have an all-white face and throat; young birds have a white throat and a black stripe through the eye."
+ },
+ "range": "Mainland Australia (only a vagrant to Tasmania), southern New Guinea and Timor; introduced to Lord Howe Island",
+ "tags": {
+  "features": [
+   "duetter",
+   "antiphonal duet",
+   "whistler",
+   "mud nest",
+   "city bird"
+  ],
+  "region": [
+   "Australia",
+   "New Guinea"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "Magpie-lark - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Magpie-lark",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "names, taxonomy (Monarchidae), size and weight, plumage by sex, range, Lord Howe introduction, behaviour, nesting, duet timing (about one note a second, half a second apart), pseudo-duets"
+  },
+  {
+   "title": "Magpie-lark - Birds in Backyards (BirdLife Australia)",
+   "url": "https://www.birdsinbackyards.net/species/Grallina-cyanoleuca",
+   "licence": "(c) BirdLife Australia - facts only, paraphrased",
+   "used_for": "identification, peewee name from the call, habitat, seasonal flocks, ground feeding, mud nest, pair calling alternately while raising and lowering the wings, nest defence"
+  },
+  {
+   "title": "Hall (2000). The function of duetting in magpie-larks: conflict, cooperation, or commitment? Animal Behaviour 60, 667-677",
+   "url": "https://doi.org/10.1006/anbe.2000.1517",
+   "licence": "facts only (abstract)",
+   "used_for": "duets as stronger territorial signals than solos; neighbour recognition by song"
+  },
+  {
+   "title": "Hall & Magrath (2007). Temporal coordination signals coalition quality. Current Biology 17, R406-R407",
+   "url": "https://doi.org/10.1016/j.cub.2007.04.022",
+   "licence": "facts only (title and Wikipedia summary)",
+   "used_for": "precisely coordinated duets signal a stronger pair"
+  },
+  {
+   "title": "John Gould, The Birds of Australia, vol. II (1848), text to pl. 54, Grallina Australis, Pied Grallina",
+   "url": "https://archive.org/details/birdsAustraliav2Goul",
+   "licence": "Public domain",
+   "used_for": "'shrill whining whistle often repeated', mud nest, flight, tame habits"
+  },
+  {
+   "title": "Syrinx (bird anatomy) - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Syrinx_(bird_anatomy)",
+   "licence": "CC BY-SA 4.0 (paraphrased)",
+   "used_for": "songbird tracheobronchial syrinx with two independently controlled sides"
+  },
+  {
+   "title": "IOC World Bird List (Gill, Donsker & Rasmussen, eds.), via World Bird Names",
+   "url": "https://www.worldbirdnames.org/new/ioc-lists/master-list-2/",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy: Passeriformes, Monarchidae, Grallina cyanoleuca (Latham, 1802), protonym Corvus cyanoleucus"
+  },
+  {
+   "title": "Xeno-canto recordings listed in sources.json (own measurements)",
+   "url": "https://xeno-canto.org/species/Grallina-cyanoleuca",
+   "licence": "recordings CC BY-NC-SA; measurements are our own",
+   "used_for": "note frequency ranges"
+  }
+ ]
+}

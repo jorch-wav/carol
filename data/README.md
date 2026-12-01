@@ -857,3 +857,553 @@ Plate public domain (Audubon died 1851). Fit band 600-6000 Hz, open-mouth non-so
 - **Measured** (own spectrograms): rattles broadband ~0.6-7 kHz, strongest ~0.7-1 and 2-3.5 kHz; aggressive notes
   ~1-2 kHz; begging notes ~2.8-3.6 kHz.
 - Facts paraphrased from Wikipedia (CC BY-SA), the Audubon Field Guide, SEMARNAT, GBIF and the IOC list.
+
+## City, Melbourne and Mexico City backyard birds (added 2026-12-01)
+
+Same process and licence rules (entries in `../tools/birds/`). Melbourne / CDMX recordings preferred where good quality-A clips exist.
+
+### Pied currawong (added 2026-12-01, city batch)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| piedcurrawong | 10 | 1173908, 871215, 832717, 754208 (song; 754208 = Lord Howe ssp. *crissalis*); 831892, 512990 (whistles); 580877, 793886 (calls); 541270 (flock calling); 357123 (begging juvenile) | Gould, *The Birds of Australia* vol. II pl. 42, lettered "Strepera graculina: Less.", text heading "Pied Crow-Shrike", IA `birdsAustraliav2Goul` leaf 176, BHL part 312969 |
+
+All xeno-canto, eastern Australia, quality A, CC BY-NC-SA 4.0 (recordists Romuald Mikusek, Sunny Tseng, Nick Talbot,
+Eddy Smith, Sreekar, James Lambert, John Grant, Greg McLachlan). Five clips are urban or suburban: Brisbane (Carindale,
+Chermside Hills, Aspley), Melbourne (Coburg) and Armidale; the rest are from Rockhampton's Mount Archer, Healesville,
+Devils River (Victoria), the Abercrombie River (NSW) and Lord Howe Island. ND, CC BY-SA and CC0 were not used. Plate
+public domain (1840-48). No extra plate. Fit band 450-6000 Hz, songbird body (0).
+
+- **Call types weren't checked by listening.** Grouping is from the recordists' labels plus our spectrograms. The
+  "wolf-whistle" (XC831892) is labelled "subsong" by its recordist; we call it a whistle because the spectrogram shows a
+  pure rising-falling tone (~1 -> 2.75 -> 1.6 kHz) matching published descriptions of the 'wheeo' whistle. XC512990
+  ("flight call, song") is several birds trading arched whistles.
+- **No clip labelled "croak"**, so the deep croaks are missing unless they hide in the song clips. Song and call
+  labels are used loosely on XC; the 'curra-wong' calls sit mostly in the "song" clips.
+- **Busy clips:** XC541270 is a whole flock calling at once (kept as the group type; figbird in background). XC832717
+  has traffic and a little wattlebird behind; XC580877 a noisy miner; XC1173908 a faint steady tone ~6.5 kHz (insect
+  or distant bird). XC754208 was noise-reduced by the recordist.
+- **Dropped after download:** XC168811 (faint calls under a stream's noise), XC1169903 (begging, very dense and loud;
+  XC357123 covers the type), XC1105902 (Atherton Tableland, high noise floor), XC1101054 (very soft subsong clicks).
+  Their mp3/html stay in `raw/`. Many good quality-A clips (Bald Rock, Mount Royal, Binna Burra series) are CC BY-NC-ND
+  and were skipped.
+- Measured: ringing calls f0 ~0.65-0.85 kHz with the 2nd harmonic (~1.2-1.6 kHz) loudest; wolf-whistle ~1-2.75 kHz;
+  arched whistles' loud partial ~1-2.6 kHz; Armidale flock rattle ~1.9-2 kHz; main energy ~1.1-3.5 kHz; begging to ~5 kHz.
+- **Plate:** the BHL/Crossref part title (DOI 10.5962/p.312969) calls it "Great Crow-Shrike"; the plate's own text
+  page heads it "Pied Crow-Shrike", which is used. `bhl_url` from that DOI (BHL blocks scripted access).
+- **Anatomy** is group-level (songbird); no currawong syrinx or voice study was found. Science papers listed are on
+  movements, urban nest predation and the Otway subspecies (titles only, full texts not read).
+- Facts paraphrased from Wikipedia (CC BY-SA), the BirdLife Australia profile, GBIF and the IOC list. GBIF still
+  files it under Cracticidae; IOC (used here) under Artamidae. Indigenous names left out (only second-hand sources found).
+
+### House sparrow (added 2026-12-01)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| sparrow | 11 | 1151381, 1157657, 1167340 (song: repeated 'cheeps'); 1062518, 1082700, 1047611 (chirps / calls); 1086064, 1151083 (flock chatter, group calls at nests); 1082701 (male display with 'chur' rattles); 744180, 122553 (alarm) | Gould, *The Birds of Great Britain* vol. III pl. 32, *Passer domesticus*, Ray (IA `birdsgreatbrita3goul` leaf 134; BHL page 53040679); extra plate in `plates/`: J. & E. Gould, *The Birds of Europe* vol. III pl. 184, "House Sparrow" with the Tree Sparrow (IA `birdsEuropeIIIGoul` leaf 150) |
+
+All xeno-canto, quality A, CC BY-NC-SA (4.0; XC122553 3.0): UK 3 (London, Isles of Scilly), France 2 (Brittany),
+Spain 3, Finland, Poland, Georgia (Batumi). Recordists: Olivier Swift, João Ferreira Tomás, Stanislas Wroza, János Schadl,
+David Darrell-Lambert, Esperanza Poveda, Cureau Hervé, Romuald Mikusek, Ashley Fisher. ND, CC BY-SA and CC0 were not
+used. Both plates are public domain. IOC English name: House Sparrow.
+
+- **Call types weren't checked by listening.** Grouping is from the recordists' labels plus our spectrograms.
+  "Song" here is the male's repeated cheeping; the quiet warbling true song of young birds is not represented. No clip is
+  labelled 'quee' (appeasement) or 'chree' (distress); the curved notes in XC122553 may be the nasal 'quer' alarm.
+- XC1082701 (display) has faint calls of other birds under the sparrows; none are listed as background species.
+- XC1062518 comes from Batumi, Georgia (Caucasus, at the edge of Europe and western Asia).
+- **Dropped after download:** XC151164 (alarm rattles over a high noise floor), XC820872 (3 s, adult alarm mixed with
+  a fledgling), XC1175751 (clean calls, but from the Azores, where the house sparrow was introduced; mainland clips
+  were preferred).
+- Several clean sparrow calls on xeno-canto are CC BY-NC (Olivier Swift XC1156445/1156447); none were needed.
+- **Anatomy** is group-level (songbird); no house-sparrow-specific syrinx study was found.
+- Australian range: established in Queensland, NSW/ACT, Victoria, South Australia and Tasmania; Western Australia
+  destroys any sparrow that arrives. Northern Territory status was not checked, so NT is left out.
+- Facts paraphrased from Wikipedia (CC BY-SA), the RSPB, Elgar (1986) and the IOC list.
+
+### Common starling (added 2026-12-01)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| starling | 10 | 1087374, 1079535, 820073 (song); 804847, 1194292, 990167 (song with mimicry); 836746 (group chorus); 835255 (flock chatter); 723689, 246008 (alarm) | Gould, *The Birds of Great Britain* vol. III pl. 53, *Sturnus vulgaris*, Linn. (IA `birdsgreatbrita3goul` leaf 216; BHL page 53040761); extra plate in `plates/`: J. & E. Gould, *The Birds of Europe* vol. III pl. 210, "Starling" (juvenile, breeding and winter adults; IA `birdsEuropeIIIGoul` leaf 254) |
+
+All xeno-canto, Europe (UK 2, Ireland, France, Netherlands, Sweden, Estonia, Liechtenstein, Croatia, Poland),
+quality A, CC BY-NC-SA 4.0. Recordists: Uku Paal, Andrew McCafferty, Yoann Blanchon, Jorge Leitão, Lennart Jeppsson,
+Paul Kelly, Lee Alder, Simon Oberhofer, Domagoj Tomičić, Jarek Matusiak. ND, CC BY-SA and CC0 were not used. Both
+plates are public domain. IOC English name: Common Starling.
+
+- **Call types weren't checked by listening.** Grouping is from the recordists' labels plus our spectrograms. The
+  copied species in XC804847 and XC990167 are the recordists' identifications; we did not check them.
+- **Noisy clips kept on purpose:** XC1194292 (suburban rooftop, low traffic rumble below the fit band),
+  XC836746 (traffic noise under a group chorus), XC835255 (100+ birds, a dense wall of calls). They stand for the
+  chorus and flock sounds; their notes overlap, so they fit less cleanly than the solo songs.
+- No clip of the snarl, threat or copulation calls, or of a single bird's flight call on its own.
+- **Dropped after download:** XC913145 (short song over a high noise floor), XC842637 (a roost of thousands at sunset:
+  a continuous roar with no separable notes), XC1194460 (faint flight calls, energy mostly wind below 1.5 kHz),
+  XC652355 (starling alarm mobbing a magpie, faint and mixed with the magpie).
+- None of the clips comes from Iberia, Corsica, Sardinia or Sicily, where the similar spotless starling
+  (*Sturnus unicolor*) also lives, so species mix-ups are unlikely.
+- **Anatomy:** the starling syrinx has been studied directly (Uchida et al. 2010, muscle fibres and activation in
+  singing males); the "a third larger in males" figure is from Wikipedia and its source was not checked.
+- Facts paraphrased from Wikipedia (CC BY-SA), the RSPB, Eens (1997), Uchida et al. (2010) and the IOC list.
+
+### Common myna (added 2026-12-01, city batch)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| myna | 10 | 1189835, 464285, 577887 (B) (song); 1094485, 1094486, 816619 (chatter / calling); 187036 (whistled calls); 331552 (alarm); 651854 (B) (roost chorus); 331569 (calls, introduced birds, Sydney) | J. G. Keulemans in W. V. Legge, *A History of the Birds of Ceylon* (1878-80), pl. XXIX, "Eulabes ptilogenys. Acridotheres melanosternus." (the right-hand bird is the Sri Lankan common myna), IA `historyofbirdsof02legg` leaf 60 |
+
+All xeno-canto, CC BY-NC-SA 4.0. **Native range preferred:** nine clips from India and Nepal (Kathmandu, Pune, Bengaluru,
+Durgapur, Bhusawal, Pong Wetland in Himachal Pradesh, Dasada in Gujarat); seven are quality A, two quality B
+(XC577887, XC651854, used because the native quality-A clips had no roost chorus and few clean songs). One quality-A clip
+(XC331569, Earlwood, Sydney) is from introduced Australian birds, kept because it is clean and varied. ND, CC BY-SA and
+CC0 were not used. Recordists: Rojin Maharjan, Rajgopal Patil, Ashwini Bhatia, Srushti Bokil, Sagar Adhurya,
+Lakshmikant Rajaram Neve, Jelle Scharringa, Greg McLachlan. Plate public domain (1878-80; Keulemans died 1912).
+Extra plate: Martinet, Buffon's *Planches enluminées* pl. 219 "Merle, des Philippines" (`plates/`). Fit band
+500-8000 Hz, songbird body (0).
+
+- **Call types weren't checked by listening.** Grouping is from the recordists' labels plus our spectrograms. Three
+  clips are labelled "uncertain" type (XC1094485, XC1094486, XC816619) and grouped as chatter. The myna's song and
+  chatter blur into each other, so Song/Chatter is a loose split.
+- **Mimicry is not covered:** no clip is labelled as mimicry, and none was identified in the spectrograms.
+- **Background:** XC1094485 lists a large-billed crow, XC1094486 a jungle babbler, XC464285 a rose-ringed parakeet;
+  XC331552 has steady ticking (machinery or insects) at a power station; XC1189835 a raised noise floor. XC651854 is
+  30-50 birds at once.
+- **Dropped after download:** XC116708 (Shimla; long, sparse, faint), XC73131, XC73133, XC73134 (Delhi; busy with
+  other species and noise), XC663069 and XC663070 (Mumbai, quality B; alarm and begging under steady insect tones).
+  Their mp3/html stay in `raw/`. No begging clip was kept, so begging calls are missing. Many clean quality-A clips
+  exist from Dubai (introduced birds) but were not needed.
+- Measured: main energy ~1.5-6 kHz; whistled calls ~2-3 kHz with harmonics to ~6 kHz; gurgles ~1.4-3.5 kHz, some
+  from ~0.5-0.6 kHz; alarm rasps ~2-5 kHz; roost chorus ~2-4 kHz.
+- **Plate:** it shows the Sri Lanka hill myna too (left) and the darker Sri Lankan subspecies *melanosternus*
+  (black breast), not the nominate Indian form; both credited. No lettered artist line, only Keulemans' 'JGK'
+  monogram; plate number from Legge's List of Plates. `bhl_url` empty (BHL blocks scripted access). Gould's *Birds of
+  Asia* has no common myna plate (checked via the IA OCR text of all seven volumes); Jerdon's *Illustrations of Indian
+  Ornithology* figures only then-unfigured species and was not checked.
+- **Anatomy** is group-level (songbird); no myna syrinx study was found. Gameti & Sengupta (2025) used from its
+  abstract only.
+- Facts paraphrased from Wikipedia (CC BY-SA), the IUCN Global Invasive Species Database, BirdLife Australia, GBIF and
+  the IOC list. Sanskrit names from Wikipedia; no other local names used.
+
+### Noisy miner (added 2026-12-01, Melbourne batch)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| noisyminer | 10 | 1173624, 1054929, 387136, 1173008 (calls); 1069593 (alarm/scold notes); 740464, 560843 (mobbing chorus); 937183 (fledgling begging); 290092, 355030 (dawn song) | Gould, *The Birds of Australia* vol. IV pl. 76, *Myzantha garrula*, Garrulous Honey-eater (IA `birdsAustraliav4Goul` leaf 316; BHL part 313204) |
+
+All xeno-canto, quality A, CC BY-NC-SA 4.0 (recordists Romuald Mikusek, David Vander Pluym, Chi-Hsuan Shao, Étienne Leroy,
+Eddy Smith, James Lambert, John Westwood, Greg McLachlan). Four clips are from Melbourne (Brighton, Ferntree Gully,
+Carrum Downs, Birdsland Reserve near Belgrave Heights); the rest from Canberra, Wombeyan and Sydney (NSW), Adelaide (SA),
+Triabunna (eastern Tasmania) and one from Brisbane. ND, CC BY-SA and CC0 were not used: most of the clean NSW/Queensland
+clips on xeno-canto (Marc Anderson, Peter Boesman, Patrik Åberg, some James Lambert) are ND. Plate public domain. No
+extra plate.
+
+- **Call types weren't checked by listening.** Grouping is from the recordists' labels (most just say "call") plus our
+  spectrograms.
+- **Dawn song is the weakest type.** XC290092 (Carrum Downs) is labelled "possibly Noisy Miner dawn call" by the
+  recordist; its notes match the repeated phrases in XC355030, but the ID is not certain. XC355030 is a busy Sydney
+  dawn chorus with a New Holland honeyeater and other birds above ~4 kHz. XC290092 has no energy above ~5 kHz (the
+  upload is band-limited).
+- **No whistled hawk alarm.** The narrow-band "aerial predator" alarm (high slurred whistles) is not in any clip used;
+  the clips labelled as such were ND or unclear.
+- **Mobbing:** XC740464 (Adelaide) was high-passed and notch-filtered by the recordist; XC560843 is from Brisbane,
+  taken because the other south-eastern mobbing clips were ND (its subspecies is not given). Both are several birds at once.
+- **Dropped after download:** XC1054902 (byte-identical duplicate of XC1054929), XC1043663 (Sydney; rapid ~1 kHz
+  trills the recordist was unsure about), XC587000 (Brisbane mobbing, same type as XC560843). Their mp3/html stay in
+  `raw/`.
+- XC1173008 (Tasmania, ssp. *leachi*) has faint steady tones from another source at 27-31 s and one broadband burst.
+- Measured: most calls are fast up-sweeps from ~1-3 kHz with harmonics to 7-9 kHz; mobbing churr is a dense stack on
+  ~1.1 kHz; the Canberra scold notes arch from 0.6 to 1.25 kHz; fledgling begging chips rise ~2.5 -> 3.4 kHz; dawn-song
+  notes ~2.3-2.9 kHz. Fit band 500-9000 Hz, songbird body (0).
+- **Indigenous names:** Gould's text records "Cobaygin, Aborigines of New South Wales" without naming the language, so
+  it was not added to info.json.
+- **Anatomy** is group-level (songbird); no noisy miner syrinx study was found.
+- Facts paraphrased from Wikipedia (CC BY-SA), the Australian Museum, Lowry et al. (2012), Gould's text and the IOC list.
+  Papers in SCIENCE_BIRD (Holt et al. 2017; Cunningham & Magrath 2017; Farrow et al. 2020; Lowry et al. 2012) were
+  checked through Crossref; only their titles/abstracts were read.
+
+### Little wattlebird (added 2026-12-01, Melbourne batch)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| littlewattlebird | 10 | 505693, 1062536, 745758, 567794 (song; 745758 labelled "duet, song"); 185970, 871688, 935532, 656886 (calls); 571165 (territorial coughs); 1072340 (fledgling begging) | Gould, *The Birds of Australia* vol. IV pl. 56, *Anthochaera mellivora*, Brush Wattle-Bird (IA `birdsAustraliav4Goul` leaf 236; BHL part 313184) |
+
+All xeno-canto, quality A, CC BY-NC-SA 4.0 (recordists Catherine Clover, Romuald Mikusek, Eddy Smith, Ramit Singal,
+nick talbot, Sunny Tseng). Seven clips are from Victoria: four from greater Melbourne (Merri Creek and Coburg, Knoxfield,
+Mornington) plus Lake Fyans (Grampians), Hordern Vale (Otways) and Bear Gully (Cape Liptrap); one from Adelaide (SA) and
+two from Bakers Beach, northern Tasmania (ssp. *tasmanica*). ND, CC BY-SA and CC0 were not used. Plate public domain
+(lettered "J. & E. Gould delt.", "C. Hullmandel Imp."). No extra plate.
+
+- **Call types weren't checked by listening.** Grouping is from the recordists' labels plus our spectrograms. The
+  field-guide renderings ('fetch-the-gun', 'kook-kook', 'cookay-cok', 'yekkop') are not named in any XC label; they
+  are assumed inside the song/call clips, where cackle bouts alternate with tonal notes.
+- **"Duet":** XC745758 is labelled "duet, song" by the recordist (two birds on powerlines); no published study of
+  duetting in this species was found, so the 'duetter' tag was not given.
+- **Backgrounds:** XC1062536 common bronzewing; XC745758 willie wagtail (a whistle at ~3.5-5 kHz near 7 s) and musk
+  lorikeet, high-passed at 450 Hz by the recordist; XC656886 sulphur-crested cockatoo and little raven; XC935532 has
+  another bird's notes at ~3.5-4.5 kHz (none listed).
+- **Dropped after download:** XC1072016 (French Island, 3.9 s, mostly noise and one burst), XC1176848 (Blue Mountains;
+  song under a high, steady broadband noise floor). Their mp3/html stay in `raw/`.
+- XC571165 is long (3.4 min) and sparse: one harsh cough every few seconds from a territorial bird.
+- Measured: cackles are harmonic stacks on ~0.6 kHz (partials at ~1.19, 1.79, 2.37, 2.95 kHz ...) reaching ~10 kHz;
+  tonal notes f0 ~0.9 kHz with a strong partial at ~1.85 kHz; begging chips rise ~1.2 -> 2.5 kHz. Fit band 450-9000 Hz,
+  songbird body (0).
+- **Indigenous names:** XC505693's remarks give **Yan-Guk** in Woi wurrung (Wurundjeri, Melbourne), translation by
+  Wurundjeri Elder Auntie Gail Smith; recorded in `names_local.json` with that source. Gould's text also records
+  "Goo-gwar-ruck, Aborigines of the coast of New South Wales" (language not named; not added). Cite the names only and
+  seek permission before wider use.
+- **No size/weight source beyond length:** 26-30.5 cm is from Dutch Wikipedia; no weight was found, so none is given.
+- **Anatomy** is group-level (songbird); no wattlebird syrinx study was found, and no paper on its calls (SCIENCE_BIRD
+  is empty). Wolstenholme (1927, *Emu* 26:302-304, "The Little Wattle-Bird") exists (Crossref) but was not read.
+- Facts paraphrased from Wikipedia (English and Dutch, CC BY-SA), Birds in Backyards (BirdLife Australia), Gould's text
+  and the IOC list.
+
+### Magpie-lark (added 2026-12-01, Melbourne batch)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| magpielark | 9 | 953174, 288170 (B), 572289 (duets); 935425, 187500 (B), 1176847, 492088 (calls); 522740 (alarm?); 115519 (B, begging) | Gould, *The Birds of Australia* vol. II pl. 54, *Grallina Australis*, Pied Grallina (male, and female on the mud nest; IA `birdsAustraliav2Goul` leaf 224; BHL part 312981) |
+
+All xeno-canto, CC BY-NC-SA 4.0 except XC115519 (CC BY-NC-SA 3.0); recordists Romuald Mikusek, nick talbot, James Lambert,
+Faustino Hollmann, Toby Esplin, Friends of Black Hill and Morialta Inc. Four clips are from Victoria (East Melbourne,
+Parkville, Cape Otway, Lake Fyans), two from the Adelaide area, one from Sydney and two from Brisbane. ND, CC BY-SA and CC0
+were not used. Plate public domain (lettered "J. Gould and H. C. Richter del et lith.", "C. Hullmandel Imp."). No extra
+plate.
+
+- **Few usable recordings.** 53 of the 68 quality-A magpie-lark clips on xeno-canto are ND, and most of the rest are
+  from Queensland, the Northern Territory or Western Australia. So the set is small (9) and the clips are short
+  (5-9 s, except the 45 s begging clip), and three are quality B (XC288170, XC187500, XC115519, all with a high noise
+  floor or broadband background).
+- **Duets:** only three clips hold the antiphonal duet: XC953174 (Lake Fyans, labelled "song"), XC288170 (Parkville,
+  "a pair calling") and XC572289 (Brisbane, "short duet"). Which partner gives which note is not known. The 'duetter'
+  tag is set in info.json so NATURAL mode pairs two birds.
+- **Call types weren't checked by listening.** Grouping is from the recordists' labels plus our spectrograms. XC522740
+  is labelled "call" with the recordist's "? in alarm"; XC115519 holds begging bursts and calls from different birds.
+- **Dropped after download:** XC446146 (Penrith, 68 s, quality B; many other birds, and part of the mp3 failed to
+  decode), XC597600 (Brisbane, quality B; about six birds plus figbirds, drongos, lorikeets and honeyeaters),
+  XC640437 (Brisbane; another bird's low notes under the calls). Their mp3/html stay in `raw/`.
+- **Backgrounds:** XC522740 has steady insect ticking at ~4.5 kHz; XC492088 was noise-reduced and high-passed at 300 Hz
+  by the recordist.
+- Measured: notes have their main energy at ~2.2-2.6 kHz (Cape Otway) or ~4.2 kHz (Sydney, Adelaide Hills, Brisbane),
+  duet notes ~2.3-4.5 kHz, all with fine, closely spaced sidebands (a fast buzz) up to ~8 kHz. Fit band 1200-8000 Hz,
+  songbird body (0).
+- **Authority:** GBIF and Wikispecies give (Latham, 1802), Wikipedia says Latham described it in 1801; we used 1802.
+- **Indigenous names:** Gould's text records two Western Australian names ("By-yoo-gool-yee-de", lowland; "Dil-a-but",
+  mountain districts); Wikipedia lists Gamilaraay/Yuwaalaraay *barriindjiin* and Dharug *birrarik*. None is from
+  Victoria and none was checked at a primary source, so none was added.
+- **Anatomy** is group-level (songbird); no magpie-lark syrinx study was found. The duet papers in SCIENCE_BIRD (Hall &
+  Magrath 2000, 2007; Hall 2000; Rek & Magrath 2016) were checked through Crossref; only Hall (2000)'s abstract was read.
+- Facts paraphrased from Wikipedia (CC BY-SA), Birds in Backyards (BirdLife Australia), Hall (2000), Gould's text and
+  the IOC list.
+
+### Spotted dove (added 2026-12-01, Melbourne batch)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| spotteddove | 11 | 1002930, 879489, 879491, 877987 (China: Shanghai, Hong Kong, Zhejiang), 1054704 (Bangkok), 681920 (Laos), 186558 (Coburg, Melbourne; B) ('coo-coo-croo' song); 875469 (fast song with wing beats, Shanghai); 999942, 839569, 877988 (soft phrases labelled 'call', Shanghai/Zhejiang) | Pauline Knip, in C. J. Temminck, *Les Pigeons* vol. I (Paris, 1808-1811), pl. XLIII, "Colombe à nuque perlée" (*Columba tigrina* in the text; no printed title on the plate) (IA `pigeons00temm` leaf 251) |
+
+All xeno-canto, CC BY-NC-SA 4.0 (recordists Ray Tsu, Geoff Carey, 小菜鸟, Bo Shunqi, Sam Hambly, Bram Piot, nick
+talbot). Ten are quality A from the **native range** of the eastern forms that were released in Melbourne in the
+1860s (*chinensis*: Shanghai x5, Zhejiang x2, Hong Kong x2; *tigrina*: Bangkok, Vientiane); one, XC186558, is a
+quality-B clip from **Coburg, in Melbourne's northern suburbs** (2011), included as the local voice. ND, CC BY-SA and
+CC0 were not used. Plate public domain (Knip died 1851).
+
+- **Why native recordings:** only 8 non-ND Australian clips exist on xeno-canto, one quality A (Yulara, NT; insect
+  chorus) and the Melbourne ones B/C with traffic. XC1055105 (Brighton, Melbourne; quality B) was downloaded and
+  dropped: the bird is faint under road noise. XC1197935 (Yulara) and XC804383 (Hangzhou; other birds singing over
+  it) were dropped too.
+- **No South Asian clips.** Most quality-A Indian and Sri Lankan clips are ND. Indian birds (*suratensis*, sometimes
+  split as 'western spotted dove') add extra end notes the eastern birds lack; Melbourne's birds are eastern, so the
+  set is eastern only.
+- **Filtered clips:** XC879489 and XC879491 (Hong Kong) were low-passed at 1.5 kHz by the recordist, so the upper
+  harmonics of the rough 'croo' are weaker in them. XC879491 was recorded through roof tiles; a second bird alternates.
+- **'In net':** XC877987 and XC877988 give the recording method as 'in net'; the sound is ordinary coo phrases.
+- **Call types weren't checked by listening.** The 'call' clips look like softer/shorter versions of the song phrase
+  in the spectrogram; the grouping follows the recordists' labels.
+- Measured: phrase = two (or three) short arched notes, then a longer, rough, harmonic-rich 'croo' falling in pitch,
+  often a short final note; fundamental ~0.5-0.95 kHz, harmonics to ~1.5-2 kHz. Fit band 300-1800 Hz, dove body
+  (closed-mouth cooer, like the pigeon).
+- **Anatomy:** no spotted-dove syrinx or neck-sac study exists; the closed-beak model comes from pigeons and ring doves
+  (Goller & Larsen 1997; Riede et al. 2016). Garrett & Walker (Birds of the World) and Jack (1968, Emu) are cited as
+  references only (not read).
+- **Plate:** the plate shows the eastern form (Temminck's *Columba tigrina*, from China, Java, Timor). It paints the
+  feet yellow; live birds' feet are deep pink, which the 3D look uses. A later owner pencilled
+  "Colombe à Nuque Écai[llée]" and "55" on the sheet.
+- Facts paraphrased from Wikipedia (CC BY-SA), BirdLife Australia, NZ Birds Online, Temminck's text and the Riede et al.
+  abstract. No Indigenous name is given (it is an introduced bird in Australia; none found in a citable source).
+
+### Silvereye (added 2026-12-01, Melbourne batch)
+
+| bird | count | ids | plate (Gould, *The Birds of Australia*) |
+|---|---|---|---|
+| silvereye | 10 | 1166620, 935907, 997258, 935524 (B) (Victorian song), 504651, 502716 (Tasmanian song; 502716 with golden whistler mimicry); 935513, 503535 (contact calls); 1163887 (buzzy calls); 603330 (flock calls, Phillip Island) | vol. IV pl. 81, *Zosterops dorsalis*, Grey-backed Zosterops, "J. Gould and H. C. Richter del et lith.", "C. Hullmandel Imp." (IA `birdsAustraliav4Goul` leaf 336; BHL part 313209, checked via its DOI 10.5962/p.313209) |
+
+All xeno-canto, CC BY-NC-SA 4.0 (recordists Romuald Mikusek, Zebedee Muller, Iain Woxvold, Ramit Singal). Seven
+Victorian clips (Wilsons Promontory x2, Phillip Island, Cape Otway, Hordern Vale, Port Fairy, Marysville), six quality A
+and one B (XC935524); three quality A from northern Tasmania (Latrobe, Don, Bakers Beach). The Tasmanian (nominate,
+grey-throated) birds are included on purpose: many cross Bass Strait to winter in Victoria, so they are part of
+Melbourne's winter flocks. ND, CC BY-SA and CC0 were not used. Plate public domain (Gould died 1881, Richter 1902).
+
+- **No clip from Melbourne itself.** The only Melbourne-area non-ND clips were XC1072336 (One Tree Hill, Dandenong
+  Ranges; B, flock very faint, dropped) and XC685701 (Reservoir; B, type 'uncertain', five background species; not
+  downloaded). XC1091171 (Narawntapu, Tas.) was dropped for heavy noise-reduction artefacts.
+- **Noise:** XC997258 (Marysville, the only 'full song' clip) has a faint steady whine at ~6.5 kHz, inside the fit band.
+  XC603330 is a whole flock, several birds at once.
+- **Mimicry:** XC502716 includes golden whistler imitations (rising whistles ~5-7.5 kHz), as the recordist notes.
+- **Call types weren't checked by listening.** 'Buzzy call' (XC1163887) is our name for the pulsed rasps; XC says only
+  'call'. The flight 'cli-cli' call is not separately labelled in any chosen clip.
+- **Urban pitch:** city silvereyes sing and call higher and slower than country birds (Potvin et al. 2011); our clips
+  are mostly from parks and coast, so a Melbourne garden bird may sit slightly higher.
+- Measured: song notes ~3-5.5 kHz (fast slurs), contact call sliding ~4.3 to 3.5 kHz, buzzy calls with harmonic bands
+  from ~2.8 kHz, mimicry to ~7.5 kHz. Fit band 1800-8500 Hz, songbird body.
+- **Extra plates:** none. Buller's 1st edition (1873, IA NHM243352) has a Silver-eye text but no plate was found for
+  it in the scan; the 1888 edition was not checked.
+- **Anatomy:** no silvereye syrinx study exists; the songbird model is general. Robertson (1996), Potvin et al. (2014)
+  and Potvin & Clegg (2015) are cited from their titles only (abstracts not reachable).
+- Facts paraphrased from Wikipedia (CC BY-SA), BirdLife Australia, NZ Birds Online, Gould's text and the abstracts of
+  Potvin et al. (2011) and Potvin & Parris (2012). Māori name tauhou from NZ Birds Online and Wikipedia; no Australian
+  Indigenous name was found in a citable source, so none is given.
+
+### Eurasian collared dove (added 2026-12-01)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| collareddove | 11 | 1142928, 659767, 635436, 890276 (perch-coo song); 918601 (male coos + female answering from the nest); 366103 (nest coos); 726673, 379502, 840250, 800788, 518421 ('kwurr' flight / excitement calls; 726673 also has coos) | H. E. Dresser, *A History of the Birds of Europe* vol. VII (1871-81), pl. 464, fig. 2 "Collared Turtle-Dove, *Turtur risorius*" (fig. 1 is the Isabelline turtle-dove), "J. G. Keulemans lith.", "Hanhart imp." (IA `historyofbirdsof17dres` leaf 82) |
+
+All xeno-canto, quality A, CC BY-NC-SA 4.0 (recordists Christian Bøggild, Olivier Swift, Susanne Kuijpers, Geoff
+Carey, Mats Olsson, Joost van Bruggen, Lars Edenius, Timo Schnabel, Jorge Leitão, David Hammarberg, Sean Ronayne).
+Spain 2, France 2, Netherlands 3, Sweden 3, and one from the native Asian range (Turpan, Xinjiang, China). ND, CC BY-SA
+and CC0 were not used. Plate public domain (Keulemans died 1912).
+
+- **No Mexican clips.** xeno-canto has no quality-A recording from Mexico and nothing at all from Mexico City or
+  central Mexico (the nearest are quality B/C from Nuevo León, Sinaloa, Veracruz, Yucatán, Oaxaca, Baja California).
+  Three Mexican quality-B clips were downloaded and dropped: XC381881 (cicada bands over the coos), XC381882 (faint
+  coos, display wing claps), XC1196190 (Tijuana; traffic rumble dominates). US clips are quality B too. The species
+  is native to the Palearctic, so the preset uses European and Asian birds; the coo is the same three-note song.
+- **Also dropped:** XC621403 (Ireland: songbird chorus over the coos) and XC891811 (Crete: a steady hum at the
+  coo's own pitch runs through the clip).
+- **Call types weren't checked by listening.** Grouping from the recordists' labels plus our spectrograms. 'Kwurr'
+  is the field-guide name for the harsh flight/excitement call (Wikipedia: 'chrrai'); XC800788 is labelled
+  "alarm call, call". XC366103's caller (male or female) is unknown; its nest coos keep more harmonics than perch-coos.
+  XC518421 has another bird's buzzy notes near 1.5 kHz. XC890276 was noise-reduced and high-passed (200 Hz) by the
+  recordist; XC918601 has kitchen sounds in the background.
+- Measured: perch-coos are near-pure tones, f0 ~0.47-0.6 kHz (differs between birds); 'kwurr' calls f0 ~0.55-0.75 kHz
+  with strong harmonics to 3-4 kHz. Fit band 300-3000 Hz, dove body (closed-mouth cooer).
+- **Anatomy:** the collared dove's own syrinx is described (Berkhoudt et al. 1994; Ballintijn & ten Cate 1997, from
+  the abstracts); the closed-beak oesophagus filter comes from ring dove studies (Beckers et al. 2003; Riede et al.
+  2004). Whether the 'kwurr' is given with the bill open is not documented.
+- **Plate name:** Dresser's *Turtur risorius* is this species (wild birds of Turkey, Bulgaria and southern Asia,
+  later named *Streptopelia decaocto*); the name *risoria* now belongs to the domestic Barbary dove. His text says
+  that in 1871-81 it lived in Europe only in Turkey. The paper tint makes the plate look warmer than the bird.
+- **Spanish names** (tórtola turca, paloma turca de collar, paloma habanera, tórtola de collar) from Spanish
+  Wikipedia; stored in info.json `spanish_names` and the overview.
+- Facts paraphrased from Wikipedia (EN, ES; CC BY-SA), Dresser's text and the cited abstracts (OpenAlex/Crossref).
+  The Auk PDF on SORA refused scripted access.
+
+### Vermilion flycatcher (added 2026-12-01)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| vermilion | 11 | 637198, 651852 (song, Oaxaca); 457116 (song, Michoacán); 809466 (song, Tabasco); 898083 (song, Texas); 941805 (call + song, Arizona); 778478 (pre-dawn song, Arizona); 299101 (flight song + bill snaps, Texas); 924238 ('peent' calls, Oaxaca); 383045 ('peent' calls of a female or young, State of Mexico, quality B); 941804 (female calls: 'peent', buzzy trills, bill snaps, wingbeats; Arizona) | J. Cassin, *Illustrations of the Birds of California, Texas, Oregon, British and Russian America* (1853-56; 1862 issue), pl. 18, *Pyrocephalus rubineus*, "The Crowned Flycatcher", "On Stone by Wm. E. Hitchcock", "Lith. Printed & Col'd by J. T. Bowen, Phil." (IA `illustrationsofb00cass` leaf 234) |
+
+All xeno-canto, CC BY-NC-SA 4.0, quality A except XC383045 (B) (recordists Manuel Grosselet, Paul Marvin, Radek
+Grochowski, Richard E. Webster). Mexico 6 (Ciénegas de Lerma, State of Mexico; Zitácuaro, Michoacán; San Agustín
+Etla, San Pablo Etla and Oaxaca de Juárez, Oaxaca; Puerto Ceiba, Tabasco), Texas 2, Arizona 3. ND, CC BY-SA and CC0
+were not used. Plate public domain (1853-56).
+
+- **Central Mexico:** xeno-canto has nothing from Mexico City itself. The nearest quality-A clip is Zitácuaro
+  (Michoacán); XC383045 (Ciénegas de Lerma, State of Mexico, quality B) was kept because it is clean. XC744646
+  (Texcoco, quality B) was too noisy and was dropped. Songs mostly come from the Oaxaca valley (subspecies
+  *mexicanus*, as in Mexico City). The Mexico City birds are well studied (Ríos-Chelén and colleagues).
+- **US clips for rarer types:** pre-dawn song (XC778478), flight song (XC299101) and female calls (XC941804).
+- **Dropped after download:** XC181096 (Morelia fledgling calls, low signal), XC744646 (see above), XC622251
+  (flight song over a steady insect tone and doves), XC622959 (broadband noise bursts), XC782415 (Monte Albán calls,
+  three background species).
+- **Background:** XC809466 has a steady insect band near 6 kHz, XC898083 a faint insect tone near 5 kHz, XC457116
+  another bird's paired notes near 3.5 kHz, XC651852 other birds' buzzy notes. Bill snaps (XC299101, XC941804) and
+  wingbeats (XC941804) are not vocal.
+- **Call types weren't checked by listening.** Grouping from the recordists' labels plus our spectrograms. XC383045
+  is "female or young" per the recordist. The buzzy trill blocks in XC941804 are taken to be the female's 'tjee' call.
+- Measured: song notes ~3-6 kHz (intro pips lowest, trill highest) with harmonics to ~10 kHz; 'peent' calls ~3.5-5.5
+  kHz. Fit band 2500-9000 Hz.
+- **Body:** songbird model (body 0) as for the kingbird and piha, although this is a suboscine: the kiskadee study
+  (Amador et al. 2008) shows pitch driven by air-sac pressure, not syrinx muscles. No syrinx study of this species.
+- **Taxonomy:** IOC follows the 2016 split (Carmi et al.): *P. obscurus* (this bird), *P. rubinus* (scarlet
+  flycatcher, southern South America), *P. nanus* and *P. dubius* (Galápagos). Cassin's plate shows Texas / New Mexico
+  birds under the old name *P. rubineus*; they belong to *P. obscurus*. Hitchcock's life dates are not known to us.
+- **Spanish names** (mosquero cardenal, saca-tu-real, turtupilín) from Spanish Wikipedia; in info.json
+  `spanish_names` and the overview.
+- Facts paraphrased from Wikipedia (EN, ES; CC BY-SA), Cassin's text and the cited abstracts/titles (Crossref,
+  OpenAlex). The Ríos-Chelén et al. 2012 abstract was not available; only its title is used.
+
+### Black phoebe (added 2026-12-01)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| blackphoebe | 10 | 754227 (song, Toluca, State of Mexico); 559241 (song, Sinaloa); 1002899, 875440, 486800 (song, California); 632219 (dawn song, Arizona); 665525, 840765, 1084262 ('tsip' calls, Oaxaca); 325494 (begging juveniles + adult calls, Morelos) | J. J. Audubon, *The Birds of America*, octavo ed. (1840-44), vol. I pl. 60 "Rocky Mountain Flycatcher. (Swamp Oak. Quercus Aquatica.) Male", "Drawn from Nature by J. J. Audubon F.R.S. F.L.S.", "Lith'd Printed & Col'd by J. T. Bowen, Philad'a" (NYPL image 108317, via Wikimedia Commons); extra plate in `plates/`: Havell pl. CCCCXXXIV (1838), fig. 6 *Tyrannula nigricans* (Univ. of Pittsburgh copy via Commons) |
+
+All xeno-canto, quality A, CC BY-NC-SA 4.0 (recordists Manuel Grosselet, Isain Contreras Rodríguez, Ed Pandolfino,
+Paul Marvin, Richard E. Webster). Mexico 6 (Parque Sierra Morelos, Toluca, State of Mexico; Mazatepec, Morelos;
+three Oaxaca sites; Los Mochis, Sinaloa), California 3, Arizona 1. ND, CC BY-SA and CC0 were not used. Both plates
+public domain (Audubon died 1851).
+
+- **Central Mexico covered:** the song comes from Toluca (State of Mexico, quality A) and the begging calls from
+  Morelos; xeno-canto has nothing from Mexico City itself. The species was described from the Mexican plateau, type
+  locality later restricted to the Valley of Mexico. A quality-B song from Ciénegas de Lerma (XC253360) was not used.
+- **Dropped after download:** XC391570 (Tuxtla Gutiérrez 'peek' calls, high noise floor) and XC277742 (Arcata
+  pre-dawn roost calls and song; iPhone recording with strong hiss and rumble).
+- **Background:** XC559241 has a faint steady insect tone near 4.4 kHz; XC875440 another bird's low trills; XC632219
+  other birds lower down and an interval shortened by the recordist.
+- **Call types weren't checked by listening.** Grouping from the recordists' labels plus our spectrograms. The 'wee'
+  call at the nest (Ferree et al. 2021) is not in our set; nor are alarm or chatter calls.
+- Measured: song notes ~4.5-7.5 kHz (burry, harmonics above); 'tsip' calls sweep ~6 to 3.5 kHz; begging notes ~5-6
+  kHz. Fit band 2500-9000 Hz.
+- **Body:** songbird model (body 0) as for the kingbird, piha and vermilion flycatcher, although this is a suboscine
+  (pitch driven by air-sac pressure in the kiskadee; Amador et al. 2008). No syrinx study of this species.
+- **Plates:** Cassin's *Illustrations* does not figure the black phoebe (the *Biologia Centrali-Americana* plates were not checked), so
+  Audubon's are used. His "Rocky Mountain Flycatcher" (*Tyrannula / Muscicapa nigricans*) is this species. The NYPL
+  octavo scan includes the facing text page and a colour chart, cropped off; the plate paper makes the black look
+  browner than the bird.
+- **Spanish names** (mosquero negro in Mexico; mosquero de agua, tigüín de agua, febe guardarríos, viudita de río
+  elsewhere) from Spanish Wikipedia; in info.json `spanish_names` and the overview.
+- Facts paraphrased from Wikipedia (EN, ES; CC BY-SA) and the Ferree et al. abstract. Wolf's Birds of the World
+  account (doi 10.2173/bow.blkpho.01) is cited as the standard reference but was not read (paywalled).
+
+### Bewick's wren (added 2026-12-01, Mexico City batch)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| bewickswren | 11 | 307445, 314413, 324443, 382222, 687852, 872208, 152456 (song); 383784 (calls and song); 687850, 383782 (calls; 383782 buzzy); 977825 (alarm scolds) | J. J. Audubon, *The Birds of America* (Havell) pl. 18 (No. 4, 1827), *Troglodytes bewickii* "Bewick's Wren", male (Univ. of Pittsburgh scan via Commons, a re-lettered later state); extra plate in `plates/`: the first state of the same plate, "Bewick's Long-tailed Wren" (National Gallery of Art copy, accession 32159, via Commons) |
+
+All xeno-canto, all Mexico City (Lomas de Bezares in Miguel Hidalgo, Coyoacán, Viveros de Coyoacán, Ciudad Universitaria /
+REPSA, Pedregal de San Ángel, Xochimilco, Milpa Alta), 2,200-2,900 m, quality A. CC BY-NC-SA 4.0 except XC152456
+(CC BY-NC-SA 3.0). Recordists: Manuel Grosselet (7), Alán Palacios, Alejandro Gama, Matthew L. Brady. ND, CC BY-SA and
+CC0 were not used. Plates public domain (Audubon died 1851, Havell 1878). Fit band 2000-9000 Hz, songbird body (0).
+
+- **Call types weren't checked by listening.** Grouping is from the recordists' labels plus our spectrograms. XC383784 is
+  labelled "call, song" and holds both.
+- **Mostly one recordist, some shared sites:** four clips come from Lomas de Bezares (2016-2017), so some may be the same
+  bird; two from the same day in Coyoacán (2021).
+- **Dropped after download:** XC419035 (UNAM botanical garden; steady background bands near 3 and 5 kHz), XC818087
+  (begging calls, Iztapalapa; noisy, and not a main call type), XC683378 (subsong; not checked, too many clips already).
+  Their mp3/html stay in `raw/`.
+- **Background:** XC314413 lists a house finch and cedar waxwing, XC382222 an Inca dove, XC383782 a canyon towhee,
+  XC977825 an American bushtit (all faint in the spectrograms). XC307445 has quiet chatter of other birds between songs.
+  XC152456 has a raised noise floor below about 2 kHz (outside the fit band).
+- Measured: song notes ~2.5-7 kHz (most energy 3.5-5.5 kHz), down-slurs from ~7-8 kHz, buzzy harmonic notes from ~2.5
+  kHz, trills of 6-10 notes; calls dry clicks and broadband buzzes ~2-9 kHz. In XC382222 a second sweep at 6-10 kHz
+  overlays each down-slur without moving like a harmonic: probably two-voice singing, not verified.
+- **Plate states:** the Pittsburgh copy is lettered "Bewick's Wren, Troglodytes Bewickii, Aud. Male. Iron Wood or Wahoo.
+  Ulmus alata." and "PLATE XVIII"; the 1827 first state (NGA) reads "Bewick's Long-tailed Wren" and "Plate 18". The
+  re-lettering date is not printed. The NGA released its digital image as CC0; the plate itself is public domain.
+  `bhl_url` empty (BHL blocks scripted access).
+- **Anatomy** is group-level (songbird); no Bewick's wren syrinx study was found. Miller (1941) and Fish (1953) are cited
+  by title only (verified on Crossref; not read).
+- Spanish names from Spanish Wikipedia (cucarachero colinegro, saltapared cola larga, chivirín cola oscura, saltapared
+  tepetatero) and the IOC multilingual list v15.2 (Cucarachero colinegro).
+- Facts paraphrased from Wikipedia (English and Spanish, CC BY-SA), the IOC list and GBIF.
+
+### Canyon towhee (added 2026-12-01, Mexico City batch)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| towhee | 10 | 737287, 579549, 419031, 678347, 809119 (dawn), 707931 (song); 459057 (chips); 419032 (flight calls and song); 947327, 816696 (pair-reunion duets, Arizona) | Baird, Cassin & Lawrence, *The Birds of North America*, Atlas (1860), pl. XXIX, *Pipilo mesoleucus* "Cañon Finch", lettered for the Pacific Railroad Surveys (35th parallel), Bowen & Co. lith. (Smithsonian copy, IA `birdsofnorthamer1860bair` leaf 0139) |
+
+Xeno-canto, quality A, CC BY-NC-SA 4.0. Eight clips from Mexico City (Lomas de Bezares, Álvaro Obregón, Tláhuac,
+Parque Las Maravillas in Topilejo) and the State of Mexico (Volcán El Pino), 2,200-3,000 m, by Manuel Grosselet (5),
+Isain Contreras Rodríguez and Alán Palacios. The two duets are from Arizona (Scott Crabtree): xeno-canto has no Mexican
+recording labelled as a duet. ND, CC BY-SA and CC0 were not used. Fit band 1500-9000 Hz, songbird body (0).
+
+- **Call types weren't checked by listening.** Grouping is from the recordists' labels plus our spectrograms.
+- **Duet:** documented here by the recordists' labels ("pair reunion duet", XC816696; "contact calls, followed by two
+  examples of pair reunion call", XC947327; other xeno-canto recordists label "interaction duets" and "squeal duets").
+  Marshall (1964) is the classic study of brown-towhee calls but we could not read it (only its opening text, via
+  OpenAlex, which covers pairing for life, not the duet). The 'duetter' tag rests on the recordings.
+  Only the squeal part of a duet is tonal; the model is one bird, so it can imitate only one voice at a time.
+- **XC816696** has hiss above ~10 kHz (outside the fit band) and the duet is short (about 3 s of a 41 s clip).
+- **Dropped after download:** XC747199 (Laguna de Texcoco; many other birds over the song), XC792659 (Xochimilco; chatter
+  call in a high noise floor). Their mp3/html stay in `raw/`.
+- **Background:** XC419032 lists a Bewick's wren, XC459057 an acorn woodpecker, XC707931 an eastern meadowlark, XC809119
+  a blue-throated mountaingem and song sparrow, XC816696 a cactus wren and Bell's vireo, XC947327 a black-throated
+  sparrow (all faint in the spectrograms).
+- Measured: song notes are steep down-sweeps ~6 to 2.5 kHz with overtones to ~9 kHz, or hooked notes ~2.5-4.5 kHz in fast
+  trills; XC678347 pairs a pure arched note ~3-4 kHz with a separate high hooked note ~6-9 kHz (possibly two-voice, not
+  verified); chips f0 ~1.8 kHz with partials to ~9 kHz; duet squeals ~7-9.5 kHz.
+- **Plate:** the artist is not lettered; Bowen & Co. lithographed it. It shows a northern bird (*mesoleucus*, New Mexico)
+  with a rufous cap; Mexico City birds have a plainer crown. Cassin's *Illustrations* pl. 17 "Pipilo fusca, The Cañon
+  Finch" was considered but not used: its bird, with a rufous throat and no cap, looks like a California towhee (then the
+  same species). Pencilled "Cañon Finch" under the plate cropped out. `bhl_url` empty (BHL blocks scripted access).
+- **Anatomy** is group-level (songbird); no towhee syrinx study was found. Zink & Dittmann (1991) cited by title.
+- Spanish names from Spanish Wikipedia (rascador viejita, rascador pardo, toquí pardo, arroyero, tarengo) and the IOC
+  multilingual list v15.2 (Toquí pardo).
+- Facts paraphrased from Wikipedia (English and Spanish, CC BY-SA), the Audubon field guide, Marshall (1964, opening
+  text), the IOC list and GBIF.
+
+### Lesser goldfinch (added 2026-12-01, Mexico City batch)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| goldfinch | 10 | 678358, 678359, 419038 (with mimicry), 587177 (with imitations), 331908 (song; mostly whistles and 'chig' notes) (song); 428720, 428721 (calls and song); 428724, 587174 (calls: whistles, 'chig' notes, harmonic calls); 755164 (begging) | Baird, Cassin & Lawrence, *The Birds of North America*, Atlas (1860), pl. LIV fig. 1, *Chrysomitris mexicanus* "Mexican Goldfinch" (black-backed male), first issued as Birds pl. XVI of the US and Mexican Boundary Survey; figs. 2-3 are white-collared seedeaters (Smithsonian copy, IA `birdsofnorthamer1860bair` leaf 0239) |
+
+All xeno-canto, quality A, CC BY-NC-SA 4.0: Mexico City (UNAM Botanical Garden, Iztapalapa) and the State of Mexico
+(Nabor Carrillo near Texcoco, Volcán El Pino), 2,200-2,700 m. Recordists: Manuel Grosselet (7), Alán Palacios (2),
+Esaú Toaki Villarreal. ND, CC BY-SA and CC0 were not used. Fit band 1800-10000 Hz, songbird body (0).
+
+- **Call types weren't checked by listening.** Grouping is from the recordists' labels plus our spectrograms. XC331908 is
+  labelled "song" but holds mostly the plaintive whistles and 'chig' notes. Mimicry is per the recordists (XC419038,
+  XC587177); which species are imitated was not identified.
+- **Shared sites:** three clips from Nabor Carrillo on one day (2018-07-24), two from Iztapalapa on one day and two from
+  Volcán El Pino on one day; some are probably the same birds.
+- **Dropped after download:** XC1189704 (Universidad Justo Sierra; bird faint in a high broadband noise floor),
+  XC419997 (Topilejo; many other birds), XC669250 (Toluca; loud insect band at 5-7 kHz). Their mp3/html stay in `raw/`.
+- **Background:** XC587174 and XC587177 list a great-tailed grackle (faint).
+- Measured: song notes ~2.5-8 kHz (most energy 3.5-5 kHz), sweeps to ~10 kHz; whistles level or falling ~5 to 3.5 kHz;
+  harmonic calls f0 ~2-3.5 kHz; 'chig' notes broadband ~2-9 kHz; begging notes ~4-6 kHz.
+- **Plate:** artist and lithographer not lettered. The plate has two other figures (white-collared seedeater, male and
+  female); the whole plate is used, not cropped to fig. 1. Pencilled owner's names below the lettering cropped out.
+  No Audubon or Cassin single-species plate was found quickly (Audubon's octavo pl. 183 "Arkansas Goldfinch" exists but
+  no scan was fetched). `bhl_url` empty (BHL blocks scripted access).
+- **Anatomy** is group-level (songbird); no goldfinch syrinx study was found. Coutlee (1971) cited by title only.
+- Spanish names from Spanish Wikipedia (jilguero menor, cápita negra, jilguerito dominico, jilguero aliblanco and regional
+  names) and the IOC multilingual list v15.2 (Jilguero menor).
+- Facts paraphrased from Wikipedia (English and Spanish, CC BY-SA), the IOC list and GBIF.
+
+### Berylline hummingbird (added 2026-12-01, Mexico City batch)
+
+| bird | count | ids | plate |
+|---|---|---|---|
+| hummingbird | 9 | 382221, 382220 (B), 564274 (song); 678631, 169395, 756935 (calls); 1031179 (flight calls); 333647, 611100 (alarm) | J. Gould, *A Monograph of the Trochilidae* vol. V (1861), *Amazilia beryllina* "Berylline Amazili", three birds, J. Gould and H. C. Richter del. et lith., Hullmandel & Walton imp. (Smithsonian copy, IA `monographTrochi5Goul` leaf 0124) |
+
+All xeno-canto. Mexico City (Lomas de Bezares x2, Tlalpan), State of Mexico (El Seminario, east of the city), Morelos
+(Tepoztlán) and Oaxaca (Jardín Botánico x2, Soledad Etla, Teotitlán del Valle), 1,600-2,500 m. Quality A except XC382220
+(B). CC BY-NC-SA 4.0 except XC169395 (CC BY-NC-SA 3.0). Recordists: Manuel Grosselet (6), Alán Palacios, Esaú Toaki
+Villarreal, Micah Riegner. ND, CC BY-SA and CC0 were not used.
+Fit band 1500-12000 Hz, open-mouth non-songbird body (1).
+
+- **Why not all Mexico City:** xeno-canto has only a handful of berylline hummingbird clips from the Valley of Mexico,
+  most quality B (Xochimilco, Coyoacán, Tlalpan, CU); the A-quality ones are used, plus one B song, and the rest come
+  from Oaxaca and Morelos (same nominate-group highland birds).
+- **Body choice (1, not 0):** Riede & Olson (2020) found a two-sided, songbird-like syrinx with several intrinsic muscle
+  pairs, sitting in the neck, sound from flow-driven labia and membranes, and a short windpipe; Monte et al. (2020)
+  found similar features in the black jacobin. No study shows a songbird-style pitch split between the two sides, which
+  Carol's songbird body assumes. So body 1 (two coupled sources, open mouth) was chosen; this is a judgement, not a
+  measured fact. Bill gape while calling is unknown.
+- **Band:** calls have f0 ~1.8-3 kHz with partials to 14-16 kHz; songs sit at ~7-12 kHz. fmax 12000 matches Carol's
+  12 kHz analysis limit; the top partials are left out.
+- **Call types weren't checked by listening.** Grouping is from the recordists' labels plus our spectrograms. XC382220
+  and XC382221 are from the same place and day (probably one bird), as are XC564274 and XC611100 (same garden, different
+  dates). XC611100 ("alarm call", long harmonic notes) is not from a mist-netted bird per its remarks, unlike the
+  recordist's XC564273/XC611102, which were not used.
+- **Dropped after download:** XC956892 (Oaxaca; steady tonal interference bands at 5-11 kHz), XC334391 (Chiapas; faint,
+  other birds), XC1029627 (Tlaxcala, quality B; "not seen, but it must be this species", lots of other birds). Their
+  mp3/html stay in `raw/`.
+- **Background:** XC333647 has traffic and people (labelled by the recordist) and a Mexican jay; XC382220/1 a house
+  sparrow; XC564274 a tropical kingbird and white-throated towhee; XC678631 a lesser goldfinch; XC756935 a Wilson's
+  warbler and steady insect bands near 4.5 and 7 kHz.
+- **Plate:** no crop; leaf 0122 is the tissue guard. The plate number is read from the OCR of the volume's list of plates
+  and may be off. `bhl_url` empty (BHL blocks scripted access).
+- **Spanish names** from Spanish Wikipedia (amazilia berilina, amazilia berilia, colibrí colicastaña, colibrí de berilo,
+  colibrí berilo) and the IOC multilingual list v15.2 (Amazilia berilina). Genus: IOC 15.2 uses *Saucerottia*.
+- Facts paraphrased from Wikipedia (English and Spanish, CC BY-SA; the song and call descriptions there are quoted from
+  a field guide, so we paraphrase them), Gould's text, the abstracts of Riede & Olson (2020), Monte et al. (2020) and
+  Baptista & Schuchmann (1990), the IOC list and GBIF. Jarvis et al. (2000) is cited by title.

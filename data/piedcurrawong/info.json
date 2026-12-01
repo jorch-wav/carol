@@ -61,9 +61,9 @@
   },
   {
    "title": "Strepera graculina - GBIF Backbone Taxonomy",
-   "url": "https://www.gbif.org/species/2482570",
+   "url": "https://www.gbif.org/species/2489448",
    "licence": "CC BY 4.0 - facts only",
-   "used_for": "taxonomy (Passeriformes, Artamidae; authority Shaw 1790)"
+   "used_for": "taxonomy (authority Shaw 1790; GBIF places it in Cracticidae, which IOC merges into Artamidae)"
   },
   {
    "title": "IOC World Bird List v15.2 (Gill, Rasmussen & Donsker, eds.)",

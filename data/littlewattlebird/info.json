@@ -1,0 +1,72 @@
+{
+ "id": "littlewattlebird",
+ "common_name": "Little Wattlebird",
+ "scientific_name": "Anthochaera chrysoptera",
+ "family": "Meliphagidae (honeyeaters)",
+ "overview": "The little wattlebird is a slim, long-tailed, dark grey-brown honeyeater finely streaked with white, with a rufous patch that flashes in the wings when it flies. Unlike the other wattlebirds it has no wattles at all. It is common in coastal heath, banksia scrub and suburban gardens around Melbourne and along the south-east coast, and it is loud: harsh, guttural cackles and coughs ('fetch-the-gun', 'kook-kook', 'cookay-cok') mixed with squeaky, lilting notes, given while it chases other birds off its flowers.",
+ "deep_dive": {
+  "habitat": "Drier, often scrubby country near the coast: banksia woodland and heath, tea-tree scrub, sandplain heath, eucalypt forest and woodland edges, and thickets of lantana or wild tobacco. It is a common bird of parks and gardens with flowering grevilleas, banksias and other nectar plants.",
+  "range": "Coastal and near-coastal south-eastern Australia, from south-east Queensland through eastern New South Wales and southern Victoria (including Melbourne) to south-east South Australia, plus Kangaroo Island (ssp. halmaturina) and Tasmania (ssp. tasmanica). The western wattlebird of south-west Western Australia was once treated as part of this species but is now separate.",
+  "behaviour": "Bold, active and pugnacious: it attacks and drives other birds away from the part of a tree or shrub where it is feeding. It probes flowers for nectar with a long, brush-tipped tongue, clinging to banksia cones in every position, and also eats insects (some caught in the air), berries and seeds. It feeds alone or in groups. Breeding runs from about June to December; the female builds a loose, untidy cup of twigs lined with bark or other soft material, from near the ground up to about 10-15 m, lays one or two salmon-pink, red-brown spotted eggs and incubates alone, and both parents feed the young. Pairs may raise several broods in a good year.",
+  "voice": "Loud and varied. Field guides describe a strident 'cookay-cok', a raucous 'fetch-the-gun', a mellow, guttural 'yekkop, yekkop', many squeaky, musical, lilting notes, and an alarm 'kwock' or a harsh 'shnairt!'. Gould (1848) wrote that in spring and summer the male perches high and screams out harsh, guttural notes, jerking up its tail, throwing back its head and swelling its throat as if they took great effort, and that his contemporaries likened the sound to someone being sick. Young birds beg with repeated squeaky notes. In our recordings, mostly from Melbourne and elsewhere in Victoria, the cackles are dense, rough harmonic stacks on a fundamental near 0.6 kHz reaching about 10 kHz, the clearer tonal notes have a fundamental near 0.9 kHz, and fledglings beg with a chip rising from about 1.2 to 2.5 kHz.",
+  "anatomy": "A songbird (order Passeriformes), so it has the songbird tracheobronchial syrinx with a sound source on each side where the windpipe splits, each side under its own muscle control. (No wattlebird-specific syrinx study was found; this is general songbird anatomy.) It is the smallest wattlebird, about 26-31 cm long including the long tail, with a long, slightly down-curved black bill and a brush-tipped tongue for nectar. It has no wattles. Adults have a blue-grey eye; young birds are duller, less streaked and brown-eyed."
+ },
+ "range": "Coastal south-eastern Australia, from south-east Queensland to south-east South Australia and Kangaroo Island, and Tasmania",
+ "tags": {
+  "features": [
+   "harsh caller",
+   "cackler",
+   "squeaky notes",
+   "city bird",
+   "nectar feeder"
+  ],
+  "region": [
+   "South-eastern Australia",
+   "Tasmania"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "Little wattlebird - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Little_wattlebird",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "taxonomy and subspecies, habitat, breeding, feeding, call renderings ('cookay-cok', 'fetch the gun', 'yekkop', 'kwock', 'shnairt')"
+  },
+  {
+   "title": "Little Wattlebird - Birds in Backyards (BirdLife Australia)",
+   "url": "https://www.birdsinbackyards.net/species/Anthochaera-chrysoptera",
+   "licence": "(c) BirdLife Australia - facts only, paraphrased",
+   "used_for": "plumage (streaking, rufous wing patch, blue-grey eye), juveniles, habitat, feeding, nesting, multiple broods"
+  },
+  {
+   "title": "Kleine lelhoningeter - Wikipedia (Dutch)",
+   "url": "https://nl.wikipedia.org/wiki/Kleine_lelhoningeter",
+   "licence": "CC BY-SA 4.0 (paraphrased)",
+   "used_for": "length 26-30.5 cm; western wattlebird split"
+  },
+  {
+   "title": "John Gould, The Birds of Australia, vol. IV (1848), text to pl. 56, Anthochaera mellivora, Brush Wattle-Bird",
+   "url": "https://archive.org/details/birdsAustraliav4Goul",
+   "licence": "Public domain",
+   "used_for": "banksia habitat, pugnacity, the male's calling posture (tail jerked up, head thrown back, throat distended), eggs"
+  },
+  {
+   "title": "Syrinx (bird anatomy) - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Syrinx_(bird_anatomy)",
+   "licence": "CC BY-SA 4.0 (paraphrased)",
+   "used_for": "songbird tracheobronchial syrinx with two independently controlled sides"
+  },
+  {
+   "title": "IOC World Bird List (Gill, Donsker & Rasmussen, eds.), via World Bird Names",
+   "url": "https://www.worldbirdnames.org/new/ioc-lists/master-list-2/",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy: Passeriformes, Meliphagidae, Anthochaera chrysoptera (Latham, 1801), protonym Merops chrysoptera; subspecies"
+  },
+  {
+   "title": "Xeno-canto recordings listed in sources.json (own measurements)",
+   "url": "https://xeno-canto.org/species/Anthochaera-chrysoptera",
+   "licence": "recordings CC BY-NC-SA; measurements are our own",
+   "used_for": "call frequency ranges"
+  }
+ ]
+}

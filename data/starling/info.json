@@ -1,0 +1,68 @@
+{
+ "id": "starling",
+ "common_name": "Common Starling",
+ "scientific_name": "Sturnus vulgaris",
+ "family": "Sturnidae (starlings and mynas)",
+ "overview": "The common or European starling is a stocky, short-tailed songbird about 20 cm long that walks briskly over lawns and fields, probing the soil with its sharp bill. In spring it looks black from a distance but close up is glossed purple and green, with a yellow bill and pink legs; after the autumn moult it is covered in white and buff spots and the bill turns dark. Starlings are famous for two things: the vast, swirling evening flocks called murmurations, and a rambling song of whistles, clicks, rattles, wheezes and copied sounds of other birds and machines. Released in Australia, New Zealand, North America, southern Africa and Argentina, it is now one of the most widespread birds in the world.",
+ "deep_dive": {
+  "habitat": "Open country with short grass for feeding and holes for nesting: farmland, pasture, parks, playing fields, gardens, towns and coasts. It nests in tree holes, gaps in buildings, roofs and nest boxes, and roosts in huge numbers in reedbeds, woods, piers and city centres; roosts can hold up to about 1.5 million birds.",
+  "range": "Native to Europe and western Asia east to western Mongolia and north-western China; resident in the west and south of Europe, while northern and eastern birds migrate south-west, some reaching Iberia, North Africa, the Middle East and northern India. Introduced to Australia (Melbourne 1857, later Sydney; now across the south-east, Queensland, Tasmania and Kangaroo Island, but stopped from settling in Western Australia by the Nullarbor and decades of culling), New Zealand (1862 on), North America (about 60 birds in New York's Central Park in 1890, now some 150 million from southern Canada and Alaska south into Mexico), South Africa (1897; now common in the southern Cape), Argentina (Buenos Aires, since 1987), Fiji and some Caribbean islands.",
+  "behaviour": "Highly sociable, above all in autumn and winter. Before dusk flocks gather over roosts and wheel in tight, shifting clouds, each bird matching its nearest neighbours, a defence against falcons and hawks. On the ground starlings feed by pushing the closed bill into the soil and springing it open, using strong jaw-opening muscles, to reach insect larvae hidden in it; they also eat fruit, seeds and scraps. Males claim a nest hole, start a nest and sing at its entrance to attract a female; some males pair with two females. Numbers have fallen sharply in parts of northern and western Europe since the 1980s, probably through a lack of grassland insects for the chicks, and it is on the UK Red List, but it is not globally threatened.",
+  "voice": "The song is a long, varied medley given mainly by males, in bouts that can last a minute or more. A bout usually starts with pure-tone whistles, moves into a variable section of repeated phrases, many of them copied from other birds (curlews, buzzards, lapwings, woodpeckers), from dog barks and car alarms, then runs into series of clicks and ends in a burst of high-pitched notes. Each phrase is repeated a few times before the next. Males with longer bouts and bigger repertoires attract mates sooner (Eens 1997). In our recordings the whistles sit at about 2-6 kHz and the rattles, clicks and high song spread from about 1.5 to 8 kHz. Calls include a harsh, grating 'tcheerr' alarm and a rasping scream, a sharp flight call, threat and snarl calls, and incessant squabbling chatter in feeding and roosting flocks. Captive starlings learn to copy speech, and Mozart kept one that sang a phrase of his Piano Concerto in G (K. 453).",
+  "anatomy": "A songbird (order Passeriformes) with the songbird syrinx: two sound sources, one on each side where the windpipe splits into the bronchi, each with its own muscles. In singing male starlings the syrinx muscles of both sides contain many 'superfast' fibres and can be driven equally fast; the two sides are used for different parts of the sound rather than one side dominating (Uchida et al. 2010). The male's syrinx is about a third larger than the female's. The bill is long, straight and pointed, yellow in the breeding season (blue-grey at the base in males, pink at the base in females) and blackish in winter."
+ },
+ "tags": {
+  "features": [
+   "mimicry",
+   "whistles, clicks and rattles",
+   "murmurations",
+   "flock chatter",
+   "harsh alarm"
+  ],
+  "region": [
+   "Europe",
+   "Western Asia",
+   "North Africa (winter)",
+   "introduced: Australia, New Zealand, North America, South Africa, Argentina"
+  ]
+ },
+ "range": "Europe and western Asia, wintering south to North Africa; introduced to North America, south-eastern Australia, New Zealand, South Africa and Argentina",
+ "facts_sources": [
+  {
+   "title": "Common starling - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Common_starling",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "size, plumage and bill colours, range, migration, introductions (Melbourne 1857, New Zealand 1862, Central Park 1890, Buenos Aires 1987, Western Australia control), habitat, roosts and murmurations, probing ('prying') feeding, nesting and polygyny, song structure, calls, mimicry, larger male syrinx, decline, Mozart's starling"
+  },
+  {
+   "title": "Starling - RSPB bird guide",
+   "url": "https://www.rspb.org.uk/birds-and-wildlife/starling",
+   "licence": "(c) RSPB - facts only, paraphrased",
+   "used_for": "identification, mimicry of other birds and car alarms, winter murmurations, UK Red List status"
+  },
+  {
+   "title": "Eens, M. (1997) Understanding the complex song of the European starling: an integrated ethological approach. Advances in the Study of Behavior 26: 355-434. doi:10.1016/S0065-3454(08)60384-8",
+   "url": "https://doi.org/10.1016/S0065-3454(08)60384-8",
+   "licence": "facts only",
+   "used_for": "song bout structure (whistles, variable and imitated phrases, clicks, high-frequency song), repertoire size and mate attraction"
+  },
+  {
+   "title": "Uchida, A. M., Meyers, R. A., Cooper, B. G. & Goller, F. (2010) Fibre architecture and song activation rates of syringeal muscles are not lateralized in the European starling. Journal of Experimental Biology 213: 1069-1078. doi:10.1242/jeb.038885",
+   "url": "https://doi.org/10.1242/jeb.038885",
+   "licence": "facts only",
+   "used_for": "two independently controlled sound sources; superfast syrinx muscle fibres on both sides; sides used differently but equally fast"
+  },
+  {
+   "title": "Syrinx (bird anatomy) - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Syrinx_(bird_anatomy)",
+   "licence": "CC BY-SA 4.0 (paraphrased)",
+   "used_for": "songbirds have a two-sided tracheobronchial syrinx"
+  },
+  {
+   "title": "IOC World Bird List - Common Starling (World Bird Names)",
+   "url": "https://www.worldbirdnames.com/bird/common-starling",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy (Sturnidae; Sturnus vulgaris Linnaeus, 1758)"
+  }
+ ]
+}

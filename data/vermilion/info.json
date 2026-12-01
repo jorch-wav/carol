@@ -1,0 +1,95 @@
+{
+ "id": "vermilion",
+ "common_name": "Vermilion flycatcher",
+ "scientific_name": "Pyrocephalus obscurus",
+ "family": "Tyrannidae (tyrant flycatchers)",
+ "range": "South-western USA through Mexico (incl. Mexico City) and parts of Central America to north-western South America",
+ "overview": "A sparrow-sized tyrant flycatcher, 13-14 cm long and only 11-14 g, and the great exception in a family of mostly drab birds: the male has a blazing red crown and underparts set against a dark brown mask, back, wings and tail, while the female is grey-brown above with a pale, finely streaked breast washed peach or pink below. In Mexico it is the mosquero cardenal, and also saca-tu-real or turtupilín. It sits on low, open perches near water, pumping its tail, then sallies out to snap insects in the air. The male's tinkling 'pit-pit-pit-pidddrreee' song, often delivered while he flutters high over his territory with crest raised and breast puffed out, is a familiar sound of Mexico City's parks and gardens, where researchers have shown that males sing longer songs in noisier territories.",
+ "spanish_names": ["mosquero cardenal", "saca-tu-real", "turtupilín"],
+ "deep_dive": {
+  "habitat": "Open and semi-open country with scattered trees or shrubs, usually near water: riverside woodland of cottonwood, willow and mesquite, savanna, scrub, desert near water, farmland, and increasingly city parks, cemeteries and golf courses. From sea level up to about 3,000 m.",
+  "range": "From the south-western United States (California to Texas) through almost all of Mexico, Belize, Guatemala, Honduras and Nicaragua, and in north-western and northern South America (Colombia, Venezuela, the Guianas, northern Brazil, Ecuador, Peru, northernmost Chile). Nine subspecies; mexicanus lives from south Texas to central and southern Mexico, including the Valley of Mexico. Northern birds move south in winter. Until 2016 it was lumped with the scarlet flycatcher of southern South America (P. rubinus) and two Galápagos species; a DNA study split them (Carmi et al. 2016) and the IOC list followed. Recordings used here come from the State of Mexico, Michoacán, Oaxaca and Tabasco, plus Texas and Arizona.",
+  "behaviour": "Usually solitary (small groups of up to five in winter), perching on thin twigs, fence wires and bush tops, pumping and fanning its tail, and flying out to catch flies, grasshoppers, beetles and bees in mid-air, mostly within 3 m of the ground. Males defend territories hard, raising the crest, fanning the tail, snapping the bill and chasing rivals. In courtship the male fluffs out his crest and breast, fans his tail and flutters up in flight, singing to the female. The female builds a shallow cup of twigs, fibres and spider silk, often trimmed with lichen, in a horizontal fork, and lays 2-3 (up to 4) whitish eggs with a wreath of brown blotches; she incubates for 13-15 days while the male feeds her, and the young fledge at about 15 days. Two broods a year are usual. The species is socially monogamous, but extra-pair young and egg-dumping in neighbours' nests are common.",
+  "voice": "The male's song has a variable introduction of short 'pit' notes and a fixed ending of about four elements, rising into a tinkling trill: 'pit-pit-pit-pidddrrreee' (Sibley) or 'ching-tink-a-le-tink' (Cornell). The same song, faster and higher, is sung in the display flight ('pt-pt-pre-ee-een'), and males sing long bouts in the dark before dawn. Calls include a sharp 'peent' or 'pees', a more aggressive version between males, and a buzzy trilled 'tjee' from the female; both sexes snap the bill. In a Mexico City population, males whose dawn song bouts were answered with longer playback bouts replied with more calls near the speaker, so bout length carries a threat (Rivera-Cáceres et al. 2011), and males in noisier territories sang longer songs (Ríos-Chelén et al. 2012). As a suboscine it is thought to develop its song without learning it, like the eastern phoebe (Kroodsma & Konishi 1991). In our recordings the song notes lie at about 3-6 kHz with harmonics to about 10 kHz, and the 'peent' calls at about 3.5-5.5 kHz.",
+  "anatomy": "A passerine but not a songbird: tyrant flycatchers are suboscines, with a simpler syrinx and fewer syrinx muscles than oscine songbirds. In the great kiskadee, another tyrant flycatcher, the pitch of the song follows the air-sac pressure and stayed the same after the syrinx muscles' nerve was cut (Amador et al. 2008), so these birds seem to steer their voice with breathing rather than with syrinx muscles. The vermilion flycatcher's own syrinx has not been studied. The red of the male comes from carotenoids in the diet; captive males lose it, which is one reason the species is not kept in aviaries. It has a slight crest that it raises in display, and a broad, flat bill fringed with bristles."
+ },
+ "tags": {
+  "features": [
+   "male blazing red",
+   "tinkling 'pit-a-see' song",
+   "fluttering song flight",
+   "sings before dawn",
+   "suboscine (inborn song)",
+   "city bird of Mexico City"
+  ],
+  "region": [
+   "Mexico City",
+   "Mexico",
+   "South-western USA",
+   "Central America",
+   "South America"
+  ]
+ },
+ "facts_sources": [
+  {
+   "title": "Vermilion flycatcher - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Vermilion_flycatcher",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "size, plumage, dimorphism, Gould 1839 from Beagle specimens, 'fire head' and 'dark' etymology, 2016 split, nine subspecies and their ranges, song descriptions (Sibley, Cornell), song structure, calls, bill snaps, Mexico City noise study, range, habitat to 3,000 m, migration, territorial and courtship behaviour, nest, eggs, incubation, fledging, broods, extra-pair young and brood parasitism, diet and foraging height, carotenoid colour lost in captivity"
+  },
+  {
+   "title": "Pyrocephalus obscurus (mosquero cardenal) - Wikipedia en español",
+   "url": "https://es.wikipedia.org/wiki/Pyrocephalus_obscurus",
+   "licence": "CC BY-SA 4.0 (text paraphrased, not copied)",
+   "used_for": "Spanish names (mosquero cardenal, saca-tu-real, turtupilín), type locality Lima, Peru, Carmi et al. 2016 split adopted by IOC, subspecies mexicanus in central Mexico, range countries"
+  },
+  {
+   "title": "Cassin, J. (1853-1856, issue of 1862) Illustrations of the Birds of California, Texas, Oregon, British and Russian America, pl. 18, Pyrocephalus rubineus, The Crowned Flycatcher",
+   "url": "https://archive.org/details/illustrationsofb00cass",
+   "licence": "Public domain",
+   "used_for": "plate; first US records in Texas (1850) and New Mexico; old names Scarlet-crowned / Crowned Flycatcher"
+  },
+  {
+   "title": "Ríos-Chelén, A. A., Quirós-Guerrero, E., Gil, D. & Macías Garcia, C. (2012) Dealing with urban noise: vermilion flycatchers sing longer songs in noisier territories. Behavioral Ecology and Sociobiology 67: 145-152",
+   "url": "https://doi.org/10.1007/s00265-012-1434-0",
+   "licence": "(c) Springer - facts from the title, paraphrased",
+   "used_for": "longer songs in noisier territories (Mexico City)"
+  },
+  {
+   "title": "Rivera-Cáceres, K., Macías Garcia, C., Quirós-Guerrero, E. & Ríos-Chelén, A. A. (2011) An interactive playback experiment shows song bout size discrimination in the suboscine vermilion flycatcher (Pyrocephalus rubinus). Ethology 117: 1120-1127",
+   "url": "https://doi.org/10.1111/j.1439-0310.2011.01968.x",
+   "licence": "(c) Wiley - facts from the abstract, paraphrased",
+   "used_for": "Mexico City population; dawn song rate rises when females are fertile; bout size; males answer longer bouts with calls"
+  },
+  {
+   "title": "Carmi, O., Witt, C. C., Jaramillo, A. & Dumbacher, J. P. (2016) Phylogeography of the Vermilion Flycatcher species complex. Molecular Phylogenetics and Evolution 102: 152-173",
+   "url": "https://doi.org/10.1016/j.ympev.2016.05.029",
+   "licence": "(c) Elsevier - facts from the title and Wikipedia",
+   "used_for": "split of P. obscurus from P. rubinus and the Galápagos species"
+  },
+  {
+   "title": "Amador, A., Goller, F. & Mindlin, G. B. (2008) Frequency modulation during song in a suboscine does not require vocal muscles. J. Neurophysiol. 99: 2383-2389",
+   "url": "https://doi.org/10.1152/jn.01002.2007",
+   "licence": "(c) American Physiological Society - facts from the abstract, paraphrased",
+   "used_for": "great kiskadee: pitch follows air-sac pressure, unchanged after denervating the syrinx muscles"
+  },
+  {
+   "title": "Kroodsma, D. E. & Konishi, M. (1991) A suboscine bird (eastern phoebe, Sayornis phoebe) develops normal song without auditory feedback. Animal Behaviour 42: 477-487",
+   "url": "https://doi.org/10.1016/S0003-3472(05)80047-8",
+   "licence": "(c) Elsevier - facts from the title",
+   "used_for": "tyrant flycatcher song develops without learning"
+  },
+  {
+   "title": "Pyrocephalus obscurus - IOC World Bird List v15.1 and GBIF Backbone Taxonomy",
+   "url": "https://www.gbif.org/species/8959307",
+   "licence": "CC BY 4.0 - facts only",
+   "used_for": "taxonomy: Tyrannidae, Pyrocephalus obscurus Gould, 1839"
+  },
+  {
+   "title": "Xeno-canto recordings listed in sources.json (own measurements)",
+   "url": "https://xeno-canto.org/species/Pyrocephalus-obscurus",
+   "licence": "recordings CC BY-NC-SA; measurements are our own",
+   "used_for": "song notes ~3-6 kHz with harmonics to ~10 kHz; 'peent' calls ~3.5-5.5 kHz"
+  }
+ ]
+}
