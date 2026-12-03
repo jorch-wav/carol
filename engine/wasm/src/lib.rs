@@ -30,6 +30,7 @@ fn eng() -> &'static mut Engine { unsafe { ENGINE.as_mut().expect("init first") 
     unsafe { let v = &mut SCRATCH[k]; v.clear(); v.resize(n, 0.0); v.as_mut_ptr() }
 }
 #[no_mangle] pub extern "C" fn carol_set_body(b: u32) { eng().body = b as u8; }
+#[no_mangle] pub extern "C" fn carol_set_max_voices(n: u32) { eng().max_voices = n as usize; }
 #[no_mangle] pub extern "C" fn carol_set_param(i: u32, v: f64) { eng().set_param(i as usize, v); }
 #[no_mangle] pub extern "C" fn carol_set_fit(tension: f64, pressure: f64) { let e = eng(); e.fit_tension = tension; e.fit_pressure = pressure; }
 #[no_mangle] pub extern "C" fn carol_clear_calls() { eng().clear_calls(); }

@@ -102,6 +102,8 @@ export class CarolAudio {
   setSpace(s, gain, lp, send, nofx) { if (s > 0) this.send({ t: 'space', s, gain, lp, send, nofx: !!nofx }); }
   /** Test hook: the worklet reports the share of the audio thread its engines use (audio.load, once a second). */
   profile(on) { this.send({ t: 'prof', on }); }
+  /** How many voices a slot's new notes may use (the engine has 6). */
+  setMaxVoices(n, s = 0) { this.send({ t: 'maxv', v: n, s }); }
   levelsOn(on) { this.send({ t: 'levels', on }); }
   setLfoTable(v) { this.send({ t: 'lfotab', v: Array.from(v), s: 0 }); }
   freeSlot(s) { if (s > 0) { this.send({ t: 'free', s }); delete this.slotBird[s]; } }
