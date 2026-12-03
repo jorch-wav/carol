@@ -162,3 +162,15 @@ html.pi .mo-foot p { font-size: 19px; }
 html.pi .mo-rnd { min-height: 80px; font-size: 20px; padding: 0 24px; }
 html.pi .mo-rnd .ic { width: 28px; height: 28px; }
 html.pi .mode-sw button { padding: 0 15px; font-size: 18px; letter-spacing: 1.5px; }
+/* room for the bird's name beside the mode switch */
+html.pi .br-long { display: none; }
+html.pi #viewBtn { min-width: 120px; }
+html.pi .bird-arrows .rocker { min-width: 72px; }
+html.pi .mode-sw button { padding: 0 12px; }
+html.pi .bird-chip { min-width: 180px; }
+/* the name on two lines (the Latin name is in LEARN) so it never shrinks to "AUSTRA..." */
+html.pi .bird-chip i { display: none; }
+html.pi .bird-chip b { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.1; }
+html.pi .bird-chip b { font-size: 19px; letter-spacing: .3px; }
+html.pi .bird-chip img { width: 54px; }
+html.pi .bird-chip { min-width: 200px; }
