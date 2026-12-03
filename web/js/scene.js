@@ -65,7 +65,7 @@ const DEFAULTS = {
   busy: 0.5, space: 0.45, amb: 0.35, width: 0.8, depth: 0.7, natural: true, lab: false, showBirds: true, showSound: true,
   time: 0, olo: 0, ohi: 0, keys: true, ambFx: false, kglide: 0, kvoices: 1, tone: 0,
   gsize: 0.4, gdens: 0.5, gpitch: 0, gscat: 0.3, glevel: 1, grev: false, glayer: false,
-  showFx: true, showAmbK: true, adetail: 0.5, atone: 0, amotion: 1, aspeed: 0, awidth: 1, aroom: 0,
+  showFx: true, showAmbK: true, showVoice: true, voice: {}, ambEdit: {}, fold: { voice: true, ambsyn: true }, adetail: 0.5, atone: 0, amotion: 1, aspeed: 0, awidth: 1, aroom: 0,
 };
 // Three things, three sections: the BIRDS (how much they sing: FLOCK; where they are: POSITION), the AMBIENCE (the
 // background sound) and the ROOM (the place both sound in: its echo, with one send for the birds and one for the
@@ -83,6 +83,12 @@ const GRAIN_KNOBS = [['gsize', 'SIZE', 'Grain length: short grains crackle, long
   ['gpitch', 'PITCH', 'Grain pitch in semitones: centre is as frozen', -12, 12, 0], ['gscat', 'SCATTER', 'How far grains stray from the frozen moment, and how wide they spread', 0, 1, 0.3],
   ['glevel', 'LEVEL', 'How loud the cloud is', 0, 1.5, 1]];
 const KEY_KNOBS = [['kglide', 'GLIDE', 'Birds slide into the notes you play (seconds)', 0, 1, 0], ['kvoices', 'VOICES', 'How many birds answer each key', 1, 3, 1, ['1', '2', '3']]];
+// BIRD VOICE: every scene bird's own fitted voice, pushed the same way (an offset, so they stay different birds)
+const VOICE_KNOBS = [['pressure', 'AIR', 'lungs', 'How hard they blow: louder and brighter, or softer'], ['breath', 'BREATH', 'lungs', 'Hiss of air through the syrinx'],
+  ['turb', 'TURBULENCE', 'lungs', 'Rough, shaky airflow'], ['harsh', 'HARSHNESS', 'lungs', 'Screechy, chaotic vibration'],
+  ['tension', 'TENSION', 'syrinx', 'Tighter: purer whistles; looser: buzzier pulses'], ['two', 'SECOND VOICE', 'syrinx', 'The other side of the syrinx joins in'],
+  ['oec', 'THROAT', 'mouth', 'The throat resonance up or down'], ['beak', 'BEAK', 'mouth', 'Beak more open (brighter) or more closed']];
+const MORE_LESS = ['LESS', '', '', '', '0', '', '', '', 'MORE'];
 // AMBIENCE knobs: shape the background sound (it is all synthesised, see buildAmbience)
 const AMB_KNOBS = [['amb', 'LEVEL', 'How loud the background sound is', 0, 1, 0.35, null, null, 'sound'],
   ['adetail', 'DETAIL', 'The close sounds (leaves, drops, crickets, foam, whistling wind, planes) against the steady bed under them', 0, 1, 0.5, null, null, 'sound'],
@@ -111,13 +117,15 @@ export class Scene {
   save() { ls.set('carol-scene2', this.st); this.app.showEdited && this.app.showEdited(); }
   /** The settings RESET TO BIRD puts back (not the habitat, its birds, or which panels show). */
   normal() {
-    const n = {}; for (const [k, v] of Object.entries(DEFAULTS)) if (!['hab', 'birds', 'lab', 'showBirds', 'showSound', 'showAmbK', 'showFx'].includes(k)) n[k] = v;
+    const n = {}; for (const [k, v] of Object.entries(DEFAULTS)) if (!['hab', 'birds', 'lab', 'showBirds', 'showSound', 'showAmbK', 'showFx', 'showVoice', 'fold'].includes(k)) n[k] = v;
+    n.voice = {}; n.ambEdit = {};   // fresh objects (never the DEFAULTS' own)
     n.acoustics = (this.hab() && this.hab().acoustics) || this.st.acoustics; return n;
   }
   /** How many scene settings differ from normal (shown on RESET TO BIRD). */
   changes() {
     const n = this.normal(), st = this.st;
-    let c = Object.entries(n).filter(([k, v]) => k in st && String(st[k]) !== String(v) && !(typeof v === 'number' && Math.abs(st[k] - v) < 0.004)).length;
+    let c = Object.entries(n).filter(([k, v]) => k in st && typeof v !== 'object' && String(st[k]) !== String(v) && !(typeof v === 'number' && Math.abs(st[k] - v) < 0.004)).length;
+    c += Object.values(st.voice || {}).filter((v) => Math.abs(v) > 0.004).length + Object.values(st.ambEdit || {}).reduce((m, o) => m + Object.keys(o).length, 0);
     for (const b of st.birds || []) c += (b.on === false) + ((b.vol ?? 1) !== 1) + ((b.pitch || 0) !== 0) + (b.fx === false);
     return c + (this.frozen ? 1 : 0) + (this.echoOn ? 1 : 0) + (this.solo != null ? 1 : 0);
   }
@@ -130,8 +138,10 @@ export class Scene {
     this.solo = null; this.sel = -1;
     const audio = this.app.audio;
     this.birds.forEach((x) => audio.setParams({ speed: this.speedOf() }, x.s));
-    this.setAcoustics(); this.setTone(); this.placeAll(); this.grainParams(); this.ambience(false, true); this.ambience();
-    this.save(); if (this.el.classList.contains('on')) this.render();
+    this.setAcoustics(); this.setTone(); this.placeAll(); this.grainParams();
+    this.ambience(true); this.ambience(false, true); this.ambience();   // a fresh background: SYNTH edits gone
+    this.birds.forEach((b) => this.applyVoice(b));
+    this.save(); if (document.body.classList.contains('scene-full')) this.render();
   }
   hab() { return HABITATS[this.st.hab] || null; }
   have(id) { return this.app.index.some((b) => b.id === id); }
@@ -173,6 +183,7 @@ export class Scene {
     const sw = (k, label, on, help) => `<button class="sc-sw${on ? ' on' : ''}" data-tog="${k}" title="${esc(help)}"><i class="led"></i><span>${label}</span></button>`;
     el.innerHTML = `
       <div class="sc-bar">
+        <div class="logo sc-logo">Carol<small>bird synthesiser</small></div>
         <div class="mode-sw">${this.app.modeSwitchHTML()}</div>
         <button class="sc-go${this.playing ? ' on' : ''}">${icon(this.playing ? 'stop' : 'play')}<span>${this.playing ? 'STOP' : 'PLAY'}</span></button>
         <div class="sc-lcd">
@@ -187,6 +198,7 @@ export class Scene {
           <h5>ON THE PANEL</h5>
           ${sw('showBirds', 'BIRDS', st.showBirds, 'A tile per bird: lights up when it sings; tap to mute, hold for more')}
           ${sw('showFx', 'FX', st.showFx, 'The effects: filter, delay and reverb (the same knobs as on the bird panel)')}
+          ${sw('showVoice', 'BIRD VOICE', st.showVoice, 'Reshape every bird\'s voice')}
           ${sw('showAmbK', 'AMBIENCE', st.showAmbK, 'The background sound: pick it and shape it')}
           ${sw('showSound', 'ROOM', st.showSound, 'The place they sound in, and how much echo')}
           ${sw('lab', 'EXPERIMENTAL', st.lab, 'Tape speed, octaves, keys, tone, tempo echo, freeze')}
@@ -208,25 +220,30 @@ export class Scene {
             </div>
           </div>
         </section>
-        ${st.showBirds ? `<section class="sc-mod sc-birdsmod"><h4>BIRDS <i>${nOn} of ${st.birds.length} singing  ·  tap to mute, hold for more</i></h4>
+        ${st.showBirds ? `<section class="sc-mod sc-birdsmod${st.fold.birds ? ' folded' : ''}"><h4 data-fold="birds">BIRDS <i>${nOn} of ${st.birds.length} singing  ·  tap to mute, hold for more</i></h4>
           ${sb ? `<div class="sc-selbar"><b>${esc(sbName)}</b>
             <button data-bact="sing">HEAR IT</button><button data-bact="solo" class="${this.solo === this.sel ? 'on' : ''}">SOLO</button><button data-bact="fx" class="sc-press${sb.fx === false ? '' : ' on'}" title="This bird through the FX (filter, delay, reverb). Off: it skips them.">FX</button><button data-bact="del">REMOVE</button>
             <div class="sc-birdknobs"></div><button data-bact="close">DONE</button></div>` : ''}
           <div class="sc-birds"></div></section>` : ''}
-        ${st.showAmbK ? `<section class="sc-mod sc-ambmod"><div class="sc-modhead"><h4>AMBIENCE <i>the background sound, all synthesised</i></h4>
+        ${st.showVoice ? `<section class="sc-mod sc-voicemod${st.fold.voice ? ' folded' : ''}"><h4 data-fold="voice">BIRD VOICE <i>reshape every bird's voice, starting from its own</i></h4><div class="sc-labrow sc-grouprow">
+          <div class="sc-kgroup sc-kg-row"><span>LUNGS</span><div class="sc-vk" data-g="lungs"></div></div>
+          <div class="sc-kgroup sc-kg-row"><span>SYRINX</span><div class="sc-vk" data-g="syrinx"></div></div>
+          <div class="sc-kgroup sc-kg-row"><span>THROAT AND BEAK</span><div class="sc-vk" data-g="mouth"></div></div></div></section>` : ''}
+        ${st.showAmbK ? `<section class="sc-mod sc-ambmod${st.fold.amb ? ' folded' : ''}"><div class="sc-modhead"><h4 data-fold="amb">AMBIENCE <i>the background sound, all synthesised</i></h4>
           <select class="sc-amb" aria-label="Background sound"><option value="auto"${st.sound === 'auto' ? ' selected' : ''}>${esc(AMBIENCES[(this.hab() && this.hab().amb) || 'breeze'])} (habitat)</option>${Object.entries(AMBIENCES).map(([k, v]) => `<option value="${k}"${st.sound === k ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select>
           <button class="sc-fx${st.ambFx ? ' on' : ''}" data-tog="ambFx" title="Send the background sound through the FX (off: it skips them)">FX</button></div>
           <div class="sc-labrow sc-grouprow">
           <div class="sc-kgroup sc-kg-row"><span>SOUND</span><div class="sc-ambknobs" data-g="sound"></div></div>
-          <div class="sc-kgroup sc-kg-row"><span>MOTION</span><div class="sc-ambknobs" data-g="motion"></div></div></div></section>` : ''}
-        ${st.showSound ? `<section class="sc-mod sc-roommod"><h4>ROOM <i>the place the birds and the ambience sound in</i></h4><div class="sc-labrow sc-grouprow">
+          <div class="sc-kgroup sc-kg-row"><span>MOTION</span><div class="sc-ambknobs" data-g="motion"></div></div></div>
+          <div class="sc-sub${st.fold.ambsyn ? ' folded' : ''}"><h4 data-fold="ambsyn">SYNTH <i>each layer of this sound and its LFOs</i></h4><div class="sc-synth"></div></div></section>` : ''}
+        ${st.showSound ? `<section class="sc-mod sc-roommod${st.fold.room ? ' folded' : ''}"><h4 data-fold="room">ROOM <i>the place the birds and the ambience sound in</i></h4><div class="sc-labrow sc-grouprow">
           <div class="sc-kgroup sc-kg-row sc-rooms"><span>PLACE</span>${Object.entries(ACOUSTICS).map(([k, a]) => `<button class="sc-sw sc-roomb${st.acoustics === k ? ' on' : ''}" data-room="${k}"><i class="led"></i><span>${a.name.toUpperCase()}</span></button>`).join('')}</div>
           <div class="sc-kgroup sc-kg-row"><span>ECHO</span><div class="sc-knobs" data-g="echo"></div><div class="sc-ambknobs" data-g="echo"></div></div></div></section>` : ''}
-        ${st.showFx ? `<section class="sc-mod sc-fxmod"><h4>FX <i>on every bird (a bird's own FX button lets it skip them)</i></h4><div class="sc-labrow sc-grouprow">
+        ${st.showFx ? `<section class="sc-mod sc-fxmod${st.fold.fx ? ' folded' : ''}"><h4 data-fold="fx">FX <i>on every bird (a bird's own FX button lets it skip them)</i></h4><div class="sc-labrow sc-grouprow">
           <div class="sc-kgroup sc-kg-row"><span>FILTER</span><div class="sc-fxknobs" data-g="0"></div></div>
           <div class="sc-kgroup sc-kg-row"><span>DELAY</span><div class="sc-fxknobs" data-g="1"></div></div>
           <div class="sc-kgroup sc-kg-row"><span>REVERB</span><div class="sc-fxknobs" data-g="2"></div></div></div></section>` : ''}
-        ${st.lab ? `<section class="sc-mod sc-lab"><h4>EXPERIMENTAL</h4>
+        ${st.lab ? `<section class="sc-mod sc-lab${st.fold.lab ? ' folded' : ''}"><h4 data-fold="lab">EXPERIMENTAL</h4>
           <div class="sc-labrow">
             <div class="sc-kgroup sc-kg-row"><span>PITCH</span><div class="sc-labknobs"></div><div class="sc-octknobs"></div></div>
             <div class="sc-kgroup sc-kg-row"><span>KEYS PLAY THE FLOCK</span>
@@ -286,7 +303,7 @@ export class Scene {
       this._mraf = null;
       if (t - (this._mt || 0) < 80) { this._mraf = requestAnimationFrame(frame); return; }
       this._mt = t;
-      if (!this.el.classList.contains('on') || !this.playing) { this.el.querySelectorAll('.sc-bird.sing').forEach((t) => t.classList.remove('sing')); const n = this.el.querySelector('.sc-now'); if (n) n.textContent = this.lcdText(); return; }
+      if (!document.body.classList.contains('scene-full') || !this.playing) { this.el.querySelectorAll('.sc-bird.sing').forEach((t) => t.classList.remove('sing')); const n = this.el.querySelector('.sc-now'); if (n) n.textContent = this.lcdText(); return; }
       const now = this.app.audio.now, lv = this.app.audio.levels || [];
       this.singing = this.singing.filter((x) => x.until > now - 0.2);
       const glow = {};
@@ -303,6 +320,7 @@ export class Scene {
       });
       const n = this.el.querySelector('.sc-now'), txt = this.lcdText();
       if (n && n.textContent !== txt) n.textContent = txt;
+      this.drawLfos();
       this._mraf = requestAnimationFrame(frame);
     };
     this._mraf = requestAnimationFrame(frame);
@@ -330,7 +348,7 @@ export class Scene {
       document.addEventListener('pointerdown', this._menuClose, true);
     }
     const amb = el.querySelector('.sc-amb'), room = el.querySelector('.sc-room');
-    if (amb) amb.onchange = (e) => { st.sound = e.target.value; this.save(); this.ambience(); };
+    if (amb) amb.onchange = (e) => { st.sound = e.target.value; this.save(); this.ambience(); this.render(); };
     if (room) room.onchange = (e) => { st.acoustics = e.target.value; this.save(); this.setAcoustics(); this.placeAll(); };
     el.querySelectorAll('[data-room]').forEach((b) => b.onclick = () => { st.acoustics = b.dataset.room; this.save(); this.setAcoustics(); this.placeAll(); this.render(); });
     const setPlace = (p) => { st.place = p; this.save(); this.placeAll(); this.render(); };
@@ -388,6 +406,12 @@ export class Scene {
     }
     const ak = el.querySelector('.sc-ambknobs');
     for (const d of AMB_KNOBS) { const box = el.querySelector(`.sc-ambknobs[data-g="${d[8]}"]`); if (box) knob(box, d, () => st[d[0]], (v) => { st[d[0]] = v; this.save(); if (d[0] === 'amb') this.ambience(); else this.ambShape(); }, d[3], d[4], d[5], null, d[6]); }
+    for (const [key, label, g, help] of VOICE_KNOBS) {
+      const box = el.querySelector(`.sc-vk[data-g="${g}"]`); if (!box) break;
+      knob(box, [key, label, help], () => (st.voice || {})[key] || 0, (v) => { (st.voice ||= {})[key] = v; this.save(); this.birds.forEach((b) => this.applyVoice(b)); }, -1, 1, 0, null, MORE_LESS);
+    }
+    this.buildSynth();
+    el.querySelectorAll('[data-fold]').forEach((h) => h.onclick = () => { const f = (st.fold ||= {}); f[h.dataset.fold] = !f[h.dataset.fold]; this.save(); this.render(); });
     const tk = el.querySelector('.sc-toneknobs');
     if (tk) for (const d of TONE_KNOBS) knob(tk, d, () => st[d[0]], (v) => { st[d[0]] = v; this.save(); this.setTone(); }, d[3], d[4], d[5], null, d[6]);
     // FREEZE and TEMPO ECHO: a tap latches, a hold is momentary.
@@ -628,7 +652,7 @@ export class Scene {
     await audio.start().catch(() => {});
     if (!audio.ctx || gen !== this.gen) return;
     this.graph(); this.setAcoustics(); audio.levelsOn(true); audio.profile(true);   // its load steers maxVoices()
-    audio.onDead = (s) => { const b = this.birds.find((x) => x.s === s); if (b) { audio.setParams({ mode: 0, volume: 0.85, speed: this.speedOf() }, s); this.placeBird(b); } };
+    audio.onDead = (s) => { const b = this.birds.find((x) => x.s === s); if (b) { audio.setParams({ mode: 0, volume: 0.85, speed: this.speedOf() }, s); this.placeBird(b); this.applyVoice(b); } };
     this.playing = true; this.render();
     this.app.renderModes && this.app.renderModes();
     this.birds = []; this.solo = this.solo ?? null;
@@ -649,14 +673,14 @@ export class Scene {
       const data = await load(sb.id); if (gen !== this.gen) return; if (!data) continue;
       audio.loadBird(data, s); audio.setParams({ mode: 0, volume: 0.85, speed: this.speedOf() }, s);
       const b = { k, s: s++, data, id: sb.id, next: audio.now + 0.5 + Math.random() * 3, busyUntil: 0, oct: seed(sb.id + k) * 2 - 1 };
-      this.birds.push(b); this.placeBird(b);
+      this.birds.push(b); this.placeBird(b); this.applyVoice(b);
     }
     for (const { k, spec } of extra) {
       const owner = this.birds.find((x) => x.k === k); if (!owner) continue;
       audio.loadBird(owner.data, s); audio.setParams({ mode: 0, volume: 0.85, speed: this.speedOf() }, s);
       const p = { k: -1, s: s++, data: owner.data, id: spec.id, spec, partnerOf: owner, next: Infinity, busyUntil: 0, oct: owner.oct };
       (owner.partners ||= []).push(spec); owner.partner = p;
-      this.birds.push(p); this.placeBird(p);
+      this.birds.push(p); this.placeBird(p); this.applyVoice(p);
     }
     // OCTAVES: each bird's place between LOW (0) and HIGH (1), spread evenly, in a mixed-up but fixed order
     const own = this.birds.filter((x) => x.k >= 0).sort((a, b) => seed(a.id + a.k) - seed(b.id + b.k));
@@ -786,6 +810,63 @@ export class Scene {
     return now;
   }
   // ---------------------------------------------------------------- background sounds: the habitat's, plus weather
+  /** BIRD VOICE on one scene bird: its own fitted settings, each pushed by the knob (up to half the range either way). */
+  applyVoice(b) {
+    const v = this.st.voice || {}, vals = {};
+    for (const [key] of VOICE_KNOBS) {
+      const p = this.app.defs.params.find((q) => q.key === key); if (!p || !p.bodies.includes(b.data.body)) continue;
+      const own = b.data.params[key] ?? p.default, lo = Math.min(p.min, p.max), hi = Math.max(p.min, p.max);
+      vals[key] = Math.max(lo, Math.min(hi, own + (v[key] || 0) * (hi - lo) * 0.5));
+    }
+    this.app.audio.setParams(vals, b.s);
+  }
+  /** AMBIENCE > SYNTH edits (per sound) on a freshly built background. */
+  applyAmbEdits(a) {
+    const ed = (this.st.ambEdit || {})[a.kind]; if (!ed) return;
+    for (const L of a.layers) {
+      for (const c of L.ctrls) if (ed[c.id] != null) c.param.value = ed[c.id];
+      for (const l of L.lfos) { if (ed[l.id + '.rate'] != null) l.rate = ed[l.id + '.rate']; if (ed[l.id + '.depth'] != null) l.depth = ed[l.id + '.depth']; }
+    }
+  }
+  /** AMBIENCE > SYNTH: a box per layer (level, filter, resonance, pitch) with its LFOs (a screen, RATE, DEPTH). */
+  buildSynth() {
+    const box = this.el.querySelector('.sc-synth'); if (!box || (this.st.fold || {}).ambsyn) return;
+    const a = this.ambLayers && this.ambLayers.base;
+    if (!a) { box.innerHTML = `<p class="sc-note">${this.sound() === 'off' ? 'Silence: pick a sound above.' : 'Press PLAY to open up this sound.'}</p>`; return; }
+    const all = (this.st.ambEdit ||= {}), ed = all[a.kind] || {}, ctx = this.app.audio.ctx;
+    const keep = () => { all[a.kind] = ed; };   // the sound's edits are stored once one is made
+    box.innerHTML = a.layers.map((L, i) => `<div class="sc-kgroup sc-kg-row sc-layer"><span>${esc(L.name)}</span><div class="sc-lk" data-l="${i}"></div>${L.lfos.map((l) => `<div class="sc-lfo"><small>LFO · ${l.what}</small><canvas data-lfo="${l.id}"></canvas><div class="sc-lk" data-lfok="${l.id}"></div></div>`).join('')}</div>`).join('');
+    const mk = (into, p, base, get, set) => { const k = new Knob(p, { onChange: set }); k.setBird(base); k.setValue(get()); into.appendChild(k.el); this.kns.push(k); };
+    a.layers.forEach((L, i) => {
+      const into = box.querySelector(`[data-l="${i}"]`);
+      for (const c of L.ctrls) mk(into, { key: 'ae' + c.id, label: c.label, min: c.min, max: c.max, log: !!c.log, help: c.label }, c.base, () => ed[c.id] ?? c.base,
+        (v) => { ed[c.id] = v; keep(); c.param.setTargetAtTime(v, ctx.currentTime, 0.05); this.save(); });
+      for (const l of L.lfos) {
+        const k2 = box.querySelector(`[data-lfok="${l.id}"]`);
+        mk(k2, { key: 'ar' + l.id, label: 'RATE', min: l.rate0 / 8, max: l.rate0 * 8, log: true, help: 'How fast this LFO moves' }, l.rate0, () => l.rate, (v) => { l.rate = v; ed[l.id + '.rate'] = v; keep(); this.ambShape(); this.save(); });
+        mk(k2, { key: 'ad' + l.id, label: 'DEPTH', min: 0, max: l.depth0 * 3, help: 'How far this LFO moves the sound' }, l.depth0, () => l.depth, (v) => { l.depth = v; ed[l.id + '.depth'] = v; keep(); this.ambShape(); this.save(); });
+      }
+    });
+  }
+  /** The LFO screens: one cycle of each LFO's wave (its height is DEPTH), with a dot riding it. */
+  drawLfos() {
+    const cvs = this.el.querySelectorAll('canvas[data-lfo]'); if (!cvs.length) return;
+    const a = this.ambLayers && this.ambLayers.base, ctx = this.app.audio.ctx; if (!a || !ctx) return;
+    const sp = Math.pow(4, this.st.aspeed ?? 0), sw = this.st.amotion ?? 1;
+    for (const cv of cvs) {
+      const l = a.lfos.find((x) => x.id === cv.dataset.lfo); if (!l) continue;
+      const W = cv.width = cv.clientWidth * 2, H = cv.height = cv.clientHeight * 2, g = cv.getContext('2d');
+      if (!W || !H) continue;
+      const amp = Math.min(1, l.depth / (l.depth0 * 3 || 1) * 3) * (l.rate < 4 ? Math.min(1, sw) : 1) * 0.42;
+      const wave = (ph) => l.type === 'square' ? (ph < 0.5 ? 1 : -1) : l.type === 'sawtooth' ? 2 * ph - 1 : l.type === 'triangle' ? 1 - 4 * Math.abs(ph - 0.5) : Math.sin(2 * Math.PI * ph);
+      g.clearRect(0, 0, W, H); g.strokeStyle = 'rgba(241,236,226,.12)'; g.lineWidth = 1; g.beginPath(); g.moveTo(0, H / 2); g.lineTo(W, H / 2); g.stroke();
+      g.strokeStyle = '#f2a93b'; g.lineWidth = 2.5; g.beginPath();
+      for (let x = 0; x <= W; x += 2) { const y = H / 2 - wave(x / W) * amp * H; x ? g.lineTo(x, y) : g.moveTo(x, y); }
+      g.stroke();
+      const ph = (ctx.currentTime * l.rate * sp) % 1, y = H / 2 - wave(ph) * amp * H;
+      g.fillStyle = '#ffcf7a'; g.beginPath(); g.arc(ph * W, y, 5, 0, 2 * Math.PI); g.fill();
+    }
+  }
   /** The AMBIENCE knobs on the playing background: DETAIL, TONE, SWELL, SPEED, WIDTH and IN THE ROOM. */
   ambShape(rewire) {
     const a = this.ambLayers && this.ambLayers.base, ctx = this.app.audio.ctx; if (!a || !ctx) return;
@@ -815,7 +896,7 @@ export class Scene {
       setTimeout(() => { try { cur.nodes.forEach((n) => n.stop && n.stop()); cur.out.disconnect(); cur.room.disconnect(); } catch {} }, 2500);
       delete this.ambLayers.base;
     }
-    if (kind && !this.ambLayers.base) { const a = buildAmbience(ctx, kind); a.out.connect(this.st.ambFx ? this.app.audio.fx.input : this.app.audio.fx.post); this.ambLayers.base = a; this.ambShape(true); }
+    if (kind && !this.ambLayers.base) { const a = buildAmbience(ctx, kind); a.out.connect(this.st.ambFx ? this.app.audio.fx.input : this.app.audio.fx.post); this.ambLayers.base = a; this.applyAmbEdits(a); this.ambShape(true); this.buildSynth(); }
     const a = this.ambLayers.base;
     if (a) a.out.gain.setTargetAtTime(0.5 * this.st.amb * this.st.amb, ctx.currentTime, 0.3);
   }
@@ -824,8 +905,8 @@ export class Scene {
 /** One background sound, made from noise (nothing recorded, so no birds in it). */
 function buildAmbience(ctx, kind) {
   const out = ctx.createGain(); out.gain.value = 0;
-  const nodes = [], lfos = [];
-  // two layers (the steady bed, the close detail) -> TONE tilt -> WIDTH -> level; a send for IN THE ROOM
+  const nodes = [], lfos = [], layers = [];
+  // two layers (the steady bed, the close detail) -> TONE tilt -> WIDTH -> level; a send for the ROOM's echo
   const bed = ctx.createGain(), det = ctx.createGain(), mix = ctx.createGain();
   const lo = ctx.createBiquadFilter(); lo.type = 'lowshelf'; lo.frequency.value = 250;
   const hi = ctx.createBiquadFilter(); hi.type = 'highshelf'; hi.frequency.value = 2500;
@@ -837,63 +918,75 @@ function buildAmbience(ctx, kind) {
   split.connect(wb[0], 0).connect(merge, 0, 1); split.connect(wb[1], 1).connect(merge, 0, 0);
   merge.connect(out);
   const room = ctx.createGain(); room.gain.value = 0; out.connect(room);
-  const shape = { bed, det, lo, hi, wa, wb, room, lfos };
+  const shape = { bed, det, lo, hi, wa, wb, room, lfos, layers };
+  // Every recipe is built from named LAYERS; the helpers register each layer's controls (level, filter, resonance,
+  // pitch) and its LFOs, so AMBIENCE > SYNTH can show them as knobs and LFO screens.
+  let cur = null;
+  const layer = (name) => { cur = { name, ctrls: [], lfos: [] }; layers.push(cur); return cur; };
+  const ctl = (label, param, min, max, log) => { const c = { id: `${layers.length - 1}.${label}`, label, param, base: param.value, min, max, log }; cur && cur.ctrls.push(c); return c; };
   const src = (buf) => { const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true; s.loopEnd = buf.duration; s.start(0, Math.random() * buf.duration); nodes.push(s); return s; };
-  const filt = (type, f, q = 0.7) => { const b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; return b; };
-  const gain = (v) => { const g = ctx.createGain(); g.gain.value = v; return g; };
-  const lfo = (rate, depth, param, type = 'sine') => { const o = ctx.createOscillator(), g = gain(depth); o.type = type; o.frequency.value = rate; o.connect(g).connect(param); o.start(); nodes.push(o); lfos.push({ o, g, rate, depth }); return o; };
+  const filt = (type, f, q = 0.7) => {
+    const b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q;
+    ctl(type === 'lowpass' ? 'CUTOFF' : type === 'highpass' ? 'LOW CUT' : 'CENTRE', b.frequency, 40, 14000, true);
+    if (type === 'bandpass') ctl('NARROW', b.Q, 0.3, 24, true);
+    return b;
+  };
+  const gain = (v, quiet) => { const g = ctx.createGain(); g.gain.value = v; if (v > 0 && !quiet) ctl('LEVEL', g.gain, 0, Math.max(1, v * 3)); return g; };
+  const cst = (v, param) => { const c = ctx.createConstantSource(); c.offset.value = v; c.connect(param); c.start(); nodes.push(c); ctl('LEVEL', c.offset, 0, Math.max(1, v * 3)); return c; };
+  const lfo = (rate, depth, param, type = 'sine') => {
+    const o = ctx.createOscillator(), g = ctx.createGain(); g.gain.value = depth; o.type = type; o.frequency.value = rate; o.connect(g).connect(param); o.start(); nodes.push(o);
+    const l = { o, g, rate, depth, rate0: rate, depth0: depth, type, id: `${layers.length - 1}.lfo${cur ? cur.lfos.length : 0}`, what: param.maxValue > 100 && param.maxValue < 1e6 ? 'SWEEP' : rate >= 4 ? 'PULSE' : 'SWELL' };
+    lfos.push(l); cur && cur.lfos.push(l); return o;
+  };
   const pink = noiseBuffer(ctx, 'pink'), brown = noiseBuffer(ctx, 'brown'), white = noiseBuffer(ctx, 'white');
   const chain = (s, ...n) => { let x = s; for (const y of n) x = x.connect(y); x.connect(bed); return n[n.length - 1]; };
   const detail = (s, ...n) => { let x = s; for (const y of n) x = x.connect(y); x.connect(det); return n[n.length - 1]; };
   switch (kind) {
     case 'breeze': {   // dark noise rising and falling in slow gusts, plus rustling leaves on top
-      const g = gain(0.55), lp = filt('lowpass', 900); chain(src(pink), lp, g); lfo(0.07, 0.35, g.gain); lfo(0.11, 350, lp.frequency);
-      const leaves = gain(0.07); detail(src(white), filt('highpass', 3500), leaves); lfo(0.13, 0.05, leaves.gain);
+      layer('GUSTS'); const g = gain(0.55), lp = filt('lowpass', 900); chain(src(pink), lp, g); lfo(0.07, 0.35, g.gain); lfo(0.11, 350, lp.frequency);
+      layer('LEAVES'); const leaves = gain(0.07); detail(src(white), filt('highpass', 3500), leaves); lfo(0.13, 0.05, leaves.gain);
       break;
     }
     case 'wind': {   // strong gusts that also whistle (a resonance sliding up and down)
-      const g = gain(0.7), lp = filt('lowpass', 700); chain(src(brown), lp, g); lfo(0.09, 0.5, g.gain); lfo(0.05, 400, lp.frequency);
-      const bp = filt('bandpass', 900, 9), w = gain(0.18); detail(src(white), bp, w); lfo(0.06, 500, bp.frequency); lfo(0.09, 0.15, w.gain);
+      layer('GUSTS'); const g = gain(0.7), lp = filt('lowpass', 700); chain(src(brown), lp, g); lfo(0.09, 0.5, g.gain); lfo(0.05, 400, lp.frequency);
+      layer('WHISTLE'); const bp = filt('bandpass', 900, 9), w = gain(0.18); detail(src(white), bp, w); lfo(0.06, 500, bp.frequency); lfo(0.09, 0.15, w.gain);
       break;
     }
     case 'creek': {   // running water: bands of noise, each wobbling quickly
-      for (const [f, q] of [[500, 1.2], [1200, 1.5], [2600, 2], [4200, 2.5]]) {
-        const bp = filt('bandpass', f, q), g = gain(1.1);
+      for (const [f, q, name] of [[500, 1.2, 'LOW WATER'], [1200, 1.5, 'MID WATER'], [2600, 2, 'SPLASHES'], [4200, 2.5, 'SPRAY']]) {
+        layer(name); const bp = filt('bandpass', f, q), g = gain(1.1);
         (f > 2000 ? detail : chain)(src(pink), bp, g); lfo(5 + Math.random() * 9, 0.75, g.gain); lfo(0.3 + Math.random(), f * 0.25, bp.frequency);
       }
       break;
     }
     case 'rain': {   // a steady hiss of many drops, a soft roar under it, and closer drops on top
-      chain(src(white), filt('bandpass', 4500, 0.6), gain(0.4));
-      chain(src(brown), filt('lowpass', 400), gain(0.6));
-      detail(src(dropsBuffer(ctx, 45, 2500, 6000)), filt('highpass', 1500), gain(0.9));
+      layer('HISS'); chain(src(white), filt('bandpass', 4500, 0.6), gain(0.4));
+      layer('ROAR'); chain(src(brown), filt('lowpass', 400), gain(0.6));
+      layer('DROPS'); detail(src(dropsBuffer(ctx, 45, 2500, 6000)), filt('highpass', 1500), gain(0.9));
       break;
     }
     case 'drizzle': {   // water dripping off leaves after rain, with a little air moving
-      detail(src(dropsBuffer(ctx, 5, 1200, 3800)), gain(1.8));
-      const g = gain(0.4); chain(src(pink), filt('lowpass', 700), g); lfo(0.08, 0.2, g.gain);
+      layer('DRIPS'); detail(src(dropsBuffer(ctx, 5, 1200, 3800)), gain(1.8));
+      layer('AIR'); const g = gain(0.4); chain(src(pink), filt('lowpass', 700), g); lfo(0.08, 0.2, g.gain);
       break;
     }
     case 'surf': {   // waves: a swell every ~8 s, the roar rising and the foam hissing on the break
-      const roar = gain(0.0), lp = filt('lowpass', 500); chain(src(brown), lp, roar);
-      const foam = gain(0.0); detail(src(white), filt('bandpass', 3000, 0.5), foam);
-      const swell = ctx.createConstantSource(); swell.offset.value = 0.45; swell.connect(roar.gain); swell.start(); nodes.push(swell);
-      lfo(0.12, 0.4, roar.gain); lfo(0.12, 300, lp.frequency);
-      const fo = ctx.createConstantSource(); fo.offset.value = 0.08; fo.connect(foam.gain); fo.start(); nodes.push(fo);
-      const o = lfo(0.12, 0.08, foam.gain); o.type = 'sawtooth';
+      layer('ROAR'); const roar = gain(0.0), lp = filt('lowpass', 500); chain(src(brown), lp, roar);
+      cst(0.45, roar.gain); lfo(0.12, 0.4, roar.gain); lfo(0.12, 300, lp.frequency);
+      layer('FOAM'); const foam = gain(0.0); detail(src(white), filt('bandpass', 3000, 0.5), foam);
+      cst(0.08, foam.gain); lfo(0.12, 0.08, foam.gain, 'sawtooth');
       break;
     }
     case 'cicadas': {   // a buzzing band pulsing fast, swelling in and out in slow waves
-      const bp = filt('bandpass', 5200, 4), g = gain(0); detail(src(white), bp, g);
-      const c = ctx.createConstantSource(); c.offset.value = 0.7; c.connect(g.gain); c.start(); nodes.push(c);
-      lfo(180, 0.55, g.gain, 'square'); lfo(0.15, 0.3, g.gain);
-      chain(src(pink), filt('lowpass', 600), gain(0.25));
+      layer('BUZZ'); const bp = filt('bandpass', 5200, 4), g = gain(0); detail(src(white), bp, g);
+      cst(0.7, g.gain); lfo(180, 0.55, g.gain, 'square'); lfo(0.15, 0.3, g.gain);
+      layer('AIR'); chain(src(pink), filt('lowpass', 600), gain(0.25));
       break;
     }
     case 'night': {   // still air and crickets chirping in short pulses
-      const g = gain(0.6); chain(src(pink), filt('lowpass', 450), g); lfo(0.05, 0.2, g.gain);
-      for (const [f, pr, cr] of [[4600, 28, 0.9], [5300, 32, 1.3]]) {
-        const o = ctx.createOscillator(); o.frequency.value = f;
+      layer('AIR'); const g = gain(0.6); chain(src(pink), filt('lowpass', 450), g); lfo(0.05, 0.2, g.gain);
+      for (const [f, pr, cr, name] of [[4600, 28, 0.9, 'CRICKET 1'], [5300, 32, 1.3, 'CRICKET 2']]) {
+        layer(name); const o = ctx.createOscillator(); o.frequency.value = f; ctl('PITCH', o.frequency, 1500, 12000, true);
         const gate = gain(0);
         lfo(pr, 0.02, gate.gain, 'square'); lfo(cr, 0.02, gate.gain, 'square');
         o.connect(gate).connect(det); o.start(); nodes.push(o);
@@ -901,14 +994,14 @@ function buildAmbience(ctx, kind) {
       break;
     }
     case 'town': {   // a far-off low hum of traffic, rising and falling now and then
-      const g = gain(0.6); chain(src(brown), filt('lowpass', 250), g); lfo(0.03, 0.2, g.gain);
-      detail(src(pink), filt('bandpass', 700, 0.8), gain(0.06));
+      layer('HUM'); const g = gain(0.6); chain(src(brown), filt('lowpass', 250), g); lfo(0.03, 0.2, g.gain);
+      layer('TRAFFIC'); detail(src(pink), filt('bandpass', 700, 0.8), gain(0.06));
       break;
     }
     case 'planes': {   // big-city air: moving air and a far traffic hum, and now and then a plane passing over
-      const g = gain(0.5); chain(src(brown), filt('lowpass', 220), g); lfo(0.025, 0.15, g.gain);
-      const air = gain(0.3), lp = filt('lowpass', 1100); chain(src(pink), lp, air); lfo(0.06, 0.15, air.gain); lfo(0.09, 300, lp.frequency);
-      chain(src(pink), filt('bandpass', 650, 0.7), gain(0.05));
+      layer('HUM'); const g = gain(0.5); chain(src(brown), filt('lowpass', 220), g); lfo(0.025, 0.15, g.gain);
+      layer('AIR'); const air = gain(0.3), lp = filt('lowpass', 1100); chain(src(pink), lp, air); lfo(0.06, 0.15, air.gain); lfo(0.09, 300, lp.frequency);
+      layer('TRAFFIC'); chain(src(pink), filt('bandpass', 650, 0.7), gain(0.05));
       // the first plane soon, then one every 1-3 minutes
       const timers = [];
       const next = (wait) => timers.push(setTimeout(() => { flyover(ctx, det); next(60000 + Math.random() * 120000); }, wait));
