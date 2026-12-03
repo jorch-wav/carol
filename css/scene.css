@@ -319,3 +319,21 @@ html.pi .sc-sub > h4 { font-size: 15px; }
 html.pi .sc-volk { --knob: 46px; }
 html.pi .sc-volk .kn label { font-size: 13px; }
 @media (max-width: 700px) { .sc-volk { --knob: 32px; } }
+/* AMBIENCE > SYNTH, second version: CHARACTER row, then the layers; small segmented switches */
+.sc-synth { flex-direction: column; flex-wrap: nowrap; }
+.sc-char { margin-bottom: 4px; }
+.sc-layers { display: flex; flex-wrap: wrap; gap: 14px 12px; }
+.sc-lsw { display: flex; flex-direction: column; gap: 6px; align-self: center; }
+.sc-seg { display: flex; border: 1px solid #45403a; border-radius: 5px; overflow: hidden; align-self: center; }
+.sc-seg button { background: #1f1d1a; border: 0; border-right: 1px solid #45403a; padding: 5px 7px; min-height: 28px; font: 700 10px/1 var(--font); letter-spacing: 1px; color: var(--dim); }
+.sc-seg button:last-child { border-right: 0; }
+.sc-seg button.on { background: #3d2b10; color: var(--amber-2); }
+.sc-lfo .sc-seg button { padding: 4px 5px; min-height: 24px; font-size: 9px; }
+html.pi .sc-seg button { min-height: 44px; padding: 0 10px; font-size: 14px; }
+html.pi .sc-lfo .sc-seg button { min-height: 40px; padding: 0 7px; font-size: 12px; }
+@media (max-width: 700px) { .sc-lsw { flex-direction: row; flex-wrap: wrap; width: 100%; justify-content: center; } .sc-seg button { padding: 6px 6px; } }
+html.pi .sc-synth { --knob: 66px; }
+html.pi .sc-lfo canvas { width: 116px; height: 50px; }
+html.pi .sc-layer { gap: 8px 10px; padding-left: 8px; padding-right: 8px; }
+html.pi .sc-layer .sc-lsw .sc-seg button { padding: 0 7px; font-size: 13px; }
+html.pi .sc-lfo { padding-left: 8px; }
