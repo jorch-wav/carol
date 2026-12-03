@@ -230,3 +230,26 @@ html.pi .sc-sel select { max-width: 190px; }
 .sc-fxknobs { display: flex; gap: 10px; flex-wrap: wrap; justify-content: space-around; }
 @media (max-width: 700px) { .sc-fxknobs { gap: 0; justify-content: space-between; } }
 html.pi .sc-fxknobs { gap: 4px; }
+/* the main section in two boxes: FLOCK (ACTIVITY, CALL AND RESPONSE) and SPACE (WIDTH, DISTANCE, ECHO, MOVEMENT) */
+.sc-main { align-items: stretch; }
+.sc-main .sc-kgroup { margin-top: 8px; }
+.sc-flock { flex: none; }
+.sc-flock .sc-knobs { flex: none; }
+.sc-flock .sc-sw span { text-align: left; line-height: 1.15; }
+.sc-spacegrp { flex: 1; justify-content: space-between; }
+.sc-spacegrp .sc-knobs { flex: 1; }
+/* FX and AMBIENCE: knobs boxed by what they do */
+.sc-grouprow { justify-content: space-between; align-items: stretch; }
+.sc-grouprow .sc-kgroup { flex: 1 1 auto; justify-content: center; }
+.sc-fxknobs, .sc-ambknobs { display: flex; gap: 6px; flex-wrap: nowrap; justify-content: space-around; flex: 1; }
+@media (max-width: 900px) { .sc-main .sc-kgroup { width: 100%; } .sc-flock { justify-content: space-between; } }
+@media (max-width: 700px) {
+  .sc-fxknobs, .sc-ambknobs { gap: 0; } .sc-grouprow { gap: 12px 8px; }
+  .sc-spacegrp .sc-placegrp { display: flex; flex-wrap: wrap; width: 100%; gap: 8px; }
+}
+.sc-main .sc-knobs { flex-wrap: nowrap; }
+.sc-spacegrp .sc-knobs { flex: 0 1 auto; gap: 12px; }
+@media (min-width: 901px) { .sc-main { flex-wrap: nowrap; } }
+html.pi .sc-main .sc-leds { grid-template-columns: auto; gap: 2px; }
+html.pi .sc-spacegrp { gap: 10px 18px; }
+html.pi .sc-flock { gap: 10px 14px; }

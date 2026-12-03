@@ -24,6 +24,27 @@ import { XYPad } from './xy.js';
 import { icon, applyIcons } from './icons.js';
 
 const SECTIONS = ['LUNGS', 'SYRINX', 'WINDPIPE', 'THROAT', 'TONGUE', 'BEAK', 'PLAY', 'SHAPE', 'LFO', 'FX'];
+// Inside a section, knobs that work together sit together (a little gap between groups): the air and the breath,
+// the roughness pair, the labia, the two sides of the syrinx, delay time / feedback / mix, reverb size / mix...
+const GROUPS = {
+  LUNGS: [['pressure', 'breath', 'pulse'], ['turb', 'harsh']],
+  SYRINX: [['tension', 'mass', 'closure'], ['two', 'two_int', 'split', 'coupling']],
+  WINDPIPE: [['trachea', 'echo']],
+  THROAT: [['oec', 'oec_track', 'oec_depth'], ['sac', 'sac_q']],
+  TONGUE: [['tongue_h', 'tongue_p'], ['mouth_q', 'mouth']],
+  BEAK: [['beak', 'beak_track']],
+  PLAY: [['speed', 'sweep'], ['mode', 'volume']],
+  SHAPE: [['attack', 'release'], ['glide', 'vmode']],
+  LFO: [['lfo_rate', 'lfo_shape'], ['vibrato', 'tremolo']],
+  FX: [['fx_cut', 'fx_res'], ['fx_dtime', 'fx_fb', 'fx_dmix'], ['fx_rsize', 'fx_rmix']],
+};
+/** A section's knobs in groups (anything not listed goes in a last group of its own). */
+function grouped(sec, list) {
+  const keys = list.map((p) => p.key), used = new Set();
+  const gs = (GROUPS[sec] || []).map((g) => g.filter((k) => keys.includes(k) && !used.has(k) && used.add(k))).filter((g) => g.length);
+  const rest = keys.filter((k) => !used.has(k)); if (rest.length) gs.push(rest);
+  return gs.map((g) => g.map((k) => list.find((p) => p.key === k)));
+}
 // RANDOMISE: how far (of each knob's range) a body knob may move from the bird; the two that decide whether the
 // syrinx sounds at all stay close, so a random bird still sings
 const RAND_SPREAD = { pressure: 0.12, tension: 0.12, mass: 0.25 };
@@ -246,8 +267,9 @@ class App {
         this.fitKnobs();
       };
       const g = s.querySelector('.grid');
-      g.style.gridTemplateRows = `repeat(${Math.min(3, list.length)}, auto)`;
-      for (const p of list) {
+      for (const grp of grouped(sec, list)) {
+        const gEl = document.createElement('div'); gEl.className = 'kgrp'; gEl.style.gridTemplateRows = `repeat(${Math.min(3, grp.length)}, auto)`; g.appendChild(gEl);
+      for (const p of grp) {
         const k = new Knob(p, {
           steps: p.steps || (STEPPED[p.key] ? STEPPED[p.key].length : 0), stepLabels: p.stepLabels || STEPPED[p.key] || [],
           onChange: (v) => this.setValue(p.key, v, true),
@@ -259,7 +281,8 @@ class App {
         k.setValue(bv);
         this.values[p.key] = bv;
         this.knobs[p.key] = k;
-        g.appendChild(k.el);
+        gEl.appendChild(k.el);
+      }
       }
       box.appendChild(s);
     }
@@ -390,7 +413,7 @@ class App {
     for (const r of [3, 2]) { const kk = Math.floor((H - 36) / r - 64); if (kk >= want) { rows = r; k = kk; break; } }
     k = Math.max(40, Math.min(kmax, k));
     box.style.setProperty('--knob', k + 'px');
-    secs.forEach((s, i) => { if (counts[i]) s.querySelector('.grid').style.gridTemplateRows = `repeat(${Math.min(rows, counts[i])}, auto)`; });
+    secs.forEach((s) => s.querySelectorAll('.kgrp').forEach((g) => { g.style.gridTemplateRows = `repeat(${Math.min(rows, g.children.length)}, auto)`; }));
   }
   /** The chip bar over the knobs: jump to a section; switch between big knobs and see-all. */
   renderKbar() {
@@ -421,14 +444,16 @@ class App {
     if (!box || !box.children.length || this.viewSize === 'big' || this.viewSize === 'full') return;
     const work = document.querySelector('.work');
     const secs = [...box.children].filter((s) => !s.classList.contains('morph'));
-    const counts = secs.map((s) => s.classList.contains('collapsed') ? 0 : s.querySelector('.grid').children.length);
+    const groups = secs.map((s) => s.classList.contains('collapsed') ? [] : [...s.querySelectorAll('.kgrp')].map((g) => g.children.length));
+    const counts = groups.map((g) => g.reduce((a, b) => a + b, 0));
+    const setRows = (rows) => secs.forEach((s) => s.querySelectorAll('.kgrp').forEach((g) => { g.style.gridTemplateRows = `repeat(${Math.min(rows, g.children.length)}, auto)`; }));
     const clamp = (v) => Math.max(40, Math.min(120, Math.floor(v)));
     if (document.body.classList.contains('kstrip')) { this.fitStrip(box, secs, counts); return; }
     if (innerWidth <= 600) {   // phones: stacked sections, 4 (or 5) knobs across
       work.style.gridTemplateColumns = '';
       const per = document.body.classList.contains('pb-open') ? 5 : 4;
       box.style.setProperty('--knob', Math.max(40, Math.min(72, Math.floor((box.clientWidth - 8) / per - 30))) + 'px');
-      secs.forEach((s) => { s.querySelector('.grid').style.gridTemplateRows = ''; });
+      secs.forEach((s) => s.querySelectorAll('.kgrp').forEach((g) => { g.style.gridTemplateRows = ''; }));
       return;
     }
     // Pack sections into lines (they may wrap) and find the biggest knob that fits.
@@ -436,9 +461,9 @@ class App {
     const fits = (W, H, k, rows) => {
       let lineW = 0, lineH = 0, total = 0;
       for (let i = 0; i < counts.length; i++) {
-        const n = counts[i], r = n ? Math.min(rows, n) : 0;
-        const c = n ? Math.ceil(n / r) : 0;
-        const w = Math.max(c * (k + 24) + Math.max(0, c - 1) * 4, 86) + 13;   // knob columns + gaps + padding/border
+        const n = counts[i], r = n ? Math.min(rows, Math.max(...groups[i])) : 0;
+        const c = groups[i].reduce((a, g) => a + Math.ceil(g / Math.min(rows, g)), 0);   // each group packs its own columns
+        const w = Math.max(c * (k + 24) + Math.max(0, c - 1) * 4 + Math.max(0, groups[i].length - 1) * 10, 86) + 13;   // knob columns + gaps + group gaps + padding/border
         const h = (n ? r * (k + 62) : 0) + 34;
         if (lineW + w > W && lineW > 0) { total += lineH; lineW = 0; lineH = 0; }
         lineW += w; lineH = Math.max(lineH, h);
@@ -466,7 +491,7 @@ class App {
     if (!tablet && !hidden) { const cols = `${Math.round(best.vw)}px 1fr`; if (work.style.gridTemplateColumns !== cols) work.style.gridTemplateColumns = cols; }
     if (tablet) work.style.gridTemplateColumns = '';
     box.style.setProperty('--knob', clamp(best.k) + 'px');
-    secs.forEach((s, i) => { if (counts[i]) s.querySelector('.grid').style.gridTemplateRows = `repeat(${Math.min(best.rows, counts[i])}, auto)`; });
+    setRows(best.rows);
   }
   setLfoTable(t) { this.lfoTable = t; ls.set('carol-lfo-table', t.map((x) => +x.toFixed(3))); this.audio.setLfoTable(t); }
   setValue(key, v, user) {
