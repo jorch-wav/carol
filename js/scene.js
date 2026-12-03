@@ -67,9 +67,11 @@ const DEFAULTS = {
   gsize: 0.4, gdens: 0.5, gpitch: 0, gscat: 0.3, glevel: 1, grev: false, glayer: false,
   showFx: true, showAmbK: true, adetail: 0.5, atone: 0, amotion: 1, aspeed: 0, awidth: 1, aroom: 0,
 };
-const KNOBS = [['busy', 'ACTIVITY', 'How often the birds sing'], ['space', 'ECHO', "How much of the room's echo you hear (the room: ROOM)"],
-  ['amb', 'AMBIENCE', 'How loud the background sound is'], ['width', 'WIDTH', 'How far left and right the birds are spread'],
-  ['depth', 'DISTANCE', 'How far away the birds are: low = all close, high = some far off (quieter, duller, more echo)']];
+// the main section: FLOCK (how much they sing) and SPACE (where they are); [key, label, help, group]
+const KNOBS = [['busy', 'ACTIVITY', 'How often the birds sing', 'flock'],
+  ['width', 'WIDTH', 'How far left and right the birds are spread', 'space'],
+  ['depth', 'DISTANCE', 'How far away the birds are: low = all close, high = some far off (quieter, duller, more echo)', 'space'],
+  ['space', 'ECHO', "How much of the room's echo you hear (the room: ROOM)", 'space']];
 // EXPERIMENTAL knobs: [key, label, help, min, max, centre (double-tap returns there)]
 const LAB_KNOBS = [['time', 'TAPE SPEED', 'Like a tape machine: slower is lower, faster is higher. 1x (12 o\'clock) is normal; down to 1/4 speed, up to 2x', -1, 1, 0, ['1/4', '', '1/2', '', '1x', '', '1.4x', '', '2x']]];
 // OCTAVES: the flock spreads evenly between LOW and HIGH (octave steps, 0 at 12 o'clock)
@@ -80,12 +82,13 @@ const GRAIN_KNOBS = [['gsize', 'SIZE', 'Grain length: short grains crackle, long
   ['glevel', 'LEVEL', 'How loud the cloud is', 0, 1.5, 1]];
 const KEY_KNOBS = [['kglide', 'GLIDE', 'Birds slide into the notes you play (seconds)', 0, 1, 0], ['kvoices', 'VOICES', 'How many birds answer each key', 1, 3, 1, ['1', '2', '3']]];
 // AMBIENCE knobs: shape the background sound (it is all synthesised, see buildAmbience)
-const AMB_KNOBS = [['adetail', 'DETAIL', 'The close sounds (leaves, drops, crickets, foam, whistling wind, planes) against the steady bed under them', 0, 1, 0.5],
-  ['atone', 'TONE', 'The background darker (left) or brighter (right)', -1, 1, 0, ['DARK', '', '', '', '', '', '', '', 'BRIGHT']],
-  ['amotion', 'SWELL', 'How much it rises and falls: steady at 0, wild at the top. 12 o\'clock is natural', 0, 2, 1],
-  ['aspeed', 'SPEED', 'How fast it moves, from gusts and waves to cricket chirps. 1x at 12 o\'clock', -1, 1, 0, ['1/4', '', '1/2', '', '1x', '', '2x', '', '4x']],
-  ['awidth', 'WIDTH', 'One point in the middle (left) to all around you (right)', 0, 1.5, 1],
-  ['aroom', 'IN THE ROOM', 'How much of it sounds in the room\'s echo (pick the place with ROOM)', 0, 1, 0]];
+const AMB_KNOBS = [['amb', 'LEVEL', 'How loud the background sound is', 0, 1, 0.35, null, null, 'sound'],
+  ['adetail', 'DETAIL', 'The close sounds (leaves, drops, crickets, foam, whistling wind, planes) against the steady bed under them', 0, 1, 0.5, null, null, 'sound'],
+  ['atone', 'TONE', 'The background darker (left) or brighter (right)', -1, 1, 0, ['DARK', '', '', '', '', '', '', '', 'BRIGHT'], null, 'sound'],
+  ['amotion', 'SWELL', 'How much it rises and falls: steady at 0, wild at the top. 12 o\'clock is natural', 0, 2, 1, null, null, 'motion'],
+  ['aspeed', 'SPEED', 'How fast it moves, from gusts and waves to cricket chirps. 1x at 12 o\'clock', -1, 1, 0, ['1/4', '', '1/2', '', '1x', '', '2x', '', '4x'], null, 'motion'],
+  ['awidth', 'WIDTH', 'One point in the middle (left) to all around you (right)', 0, 1.5, 1, null, null, 'place'],
+  ['aroom', 'IN THE ROOM', 'How much of it sounds in the room\'s echo (pick the place with ROOM)', 0, 1, 0, null, null, 'place']];
 const TONE_KNOBS = [['tone', 'TONE', 'The whole flock darker (left) or brighter and thinner (right); centre is open', -1, 1, 0, ['DARK', '', '', '', '', '', '', '', 'BRIGHT']]];
 
 export class Scene {
@@ -198,9 +201,9 @@ export class Scene {
       </div>
       <div class="sc-body">
         <section class="sc-mod sc-main">
-          <div class="sc-knobs"></div>
-          <div class="sc-switches">
-            ${sw('natural', 'CALL AND RESPONSE', st.natural, 'Birds take turns, answer each other and sing duets')}
+          <div class="sc-kgroup sc-kg-row sc-flock"><span>FLOCK</span><div class="sc-knobs" data-g="flock"></div>
+            ${sw('natural', 'CALL AND<br>RESPONSE', st.natural, 'Birds take turns, answer each other and sing duets')}</div>
+          <div class="sc-kgroup sc-kg-row sc-spacegrp"><span>SPACE</span><div class="sc-knobs" data-g="space"></div>
             <div class="sc-placegrp">
               <button class="sc-sw sc-place" title="How the birds move left and right. Tap to change."><span>MOVEMENT</span></button>
               <div class="sc-leds">${Object.entries(PLACE_SHORT).map(([k, v]) => `<button data-place="${k}" class="${st.place === k ? 'on' : ''}" title="${esc(PLACES[k])}"><i class="led"></i>${v}</button>`).join('')}</div>
@@ -212,8 +215,14 @@ export class Scene {
             <button data-bact="sing">HEAR IT</button><button data-bact="solo" class="${this.solo === this.sel ? 'on' : ''}">SOLO</button><button data-bact="fx" class="sc-press${sb.fx === false ? '' : ' on'}" title="This bird through the FX (filter, delay, reverb). Off: it skips them.">FX</button><button data-bact="del">REMOVE</button>
             <div class="sc-birdknobs"></div><button data-bact="close">DONE</button></div>` : ''}
           <div class="sc-birds"></div></section>` : ''}
-        ${st.showFx ? `<section class="sc-mod sc-fxmod"><h4>FX <i>filter, delay and reverb on every bird (a bird's own FX button lets it skip them)</i></h4><div class="sc-fxknobs"></div></section>` : ''}
-        ${st.showAmbK ? `<section class="sc-mod sc-ambmod"><h4>AMBIENCE <i>${esc(this.sound() === 'off' ? 'Silence: pick a sound above' : AMBIENCES[this.sound()] || '')}</i></h4><div class="sc-ambknobs"></div></section>` : ''}
+        ${st.showFx ? `<section class="sc-mod sc-fxmod"><h4>FX <i>on every bird (a bird's own FX button lets it skip them)</i></h4><div class="sc-labrow sc-grouprow">
+          <div class="sc-kgroup sc-kg-row"><span>FILTER</span><div class="sc-fxknobs" data-g="0"></div></div>
+          <div class="sc-kgroup sc-kg-row"><span>DELAY</span><div class="sc-fxknobs" data-g="1"></div></div>
+          <div class="sc-kgroup sc-kg-row"><span>REVERB</span><div class="sc-fxknobs" data-g="2"></div></div></div></section>` : ''}
+        ${st.showAmbK ? `<section class="sc-mod sc-ambmod"><h4>AMBIENCE <i>${esc(this.sound() === 'off' ? 'Silence: pick a sound above' : AMBIENCES[this.sound()] || '')}</i></h4><div class="sc-labrow sc-grouprow">
+          <div class="sc-kgroup sc-kg-row"><span>SOUND</span><div class="sc-ambknobs" data-g="sound"></div></div>
+          <div class="sc-kgroup sc-kg-row"><span>MOTION</span><div class="sc-ambknobs" data-g="motion"></div></div>
+          <div class="sc-kgroup sc-kg-row"><span>PLACE</span><div class="sc-ambknobs" data-g="place"></div></div></div></section>` : ''}
         ${st.lab ? `<section class="sc-mod sc-lab"><h4>EXPERIMENTAL</h4>
           <div class="sc-labrow">
             <div class="sc-kgroup sc-kg-row"><span>PITCH</span><div class="sc-labknobs"></div><div class="sc-octknobs"></div></div>
@@ -347,8 +356,7 @@ export class Scene {
       k.setValue(get()); box.appendChild(k.el); this.kns.push(k);
     };
     this.kns = [];
-    const kb = el.querySelector('.sc-knobs');
-    for (const d of KNOBS) knob(kb, d, () => st[d[0]], (v) => { st[d[0]] = v; this.save(); this.apply(d[0]); });
+    for (const d of KNOBS) knob(el.querySelector(`.sc-main [data-g="${d[3]}"]`), d, () => st[d[0]], (v) => { st[d[0]] = v; this.save(); this.apply(d[0]); });
     const lk = el.querySelector('.sc-labknobs');
     if (lk) for (const d of LAB_KNOBS) knob(lk, d, () => st[d[0]], (v) => { st[d[0]] = v; this.save(); if (d[0] === 'time') this.birds.forEach((x) => this.app.audio.setParams({ speed: this.speedOf() }, x.s)); }, d[3], d[4], d[5], null, d[6]);
     const ok = el.querySelector('.sc-octknobs');
@@ -361,7 +369,10 @@ export class Scene {
     if (kk) for (const d of KEY_KNOBS) knob(kk, d, () => st[d[0]], (v) => { st[d[0]] = d[6] ? Math.round(v) : v; this.save(); }, d[3], d[4], d[5], d[6]);
     // FX: the same effects as the bird panel's FX section (one set for everything), kept in step with it
     const fk = el.querySelector('.sc-fxknobs');
-    if (fk) for (const p of FX_PARAMS) {
+    const FX_GROUP = { fx_cut: 0, fx_res: 0, fx_dtime: 1, fx_fb: 1, fx_dmix: 1, fx_rsize: 2, fx_rmix: 2 };
+    const FX_SHORT = { fx_cut: 'CUTOFF', fx_dtime: 'TIME', fx_dmix: 'MIX', fx_rsize: 'SIZE', fx_rmix: 'MIX' };   // the box says FILTER / DELAY / REVERB
+    if (fk) for (const p0 of FX_PARAMS) {
+      const p = { ...p0, label: FX_SHORT[p0.key] || p0.label, hwLabel: p0.label };
       const app = this.app;
       const k = new Knob(p, { steps: p.steps || 0, stepLabels: p.stepLabels || [], onChange: (v) => {
         app.setValue(p.key, v, true);
@@ -369,10 +380,10 @@ export class Scene {
         app.showEdited && app.showEdited();
       } });
       k.setBird(p.default); k.setValue(app.values && app.values[p.key] !== undefined ? app.values[p.key] : p.default);
-      fk.appendChild(k.el); this.kns.push(k);
+      el.querySelector(`.sc-fxknobs[data-g="${FX_GROUP[p.key] ?? 2}"]`).appendChild(k.el); this.kns.push(k);
     }
     const ak = el.querySelector('.sc-ambknobs');
-    if (ak) for (const d of AMB_KNOBS) knob(ak, d, () => st[d[0]], (v) => { st[d[0]] = v; this.save(); this.ambShape(); }, d[3], d[4], d[5], null, d[6]);
+    if (ak) for (const d of AMB_KNOBS) knob(el.querySelector(`.sc-ambknobs[data-g="${d[8]}"]`), d, () => st[d[0]], (v) => { st[d[0]] = v; this.save(); if (d[0] === 'amb') this.ambience(); else this.ambShape(); }, d[3], d[4], d[5], null, d[6]);
     const tk = el.querySelector('.sc-toneknobs');
     if (tk) for (const d of TONE_KNOBS) knob(tk, d, () => st[d[0]], (v) => { st[d[0]] = v; this.save(); this.setTone(); }, d[3], d[4], d[5], null, d[6]);
     // FREEZE and TEMPO ECHO: a tap latches, a hold is momentary.
@@ -560,7 +571,7 @@ export class Scene {
     this.hwAt = at; this.hwMark();
     const page = l.slice(at, at + 4), box = this.el.getBoundingClientRect(), r = page[0].el.getBoundingClientRect();
     if (r.top < box.top || r.bottom > box.bottom) { this._hwHold = performance.now(); this.el.scrollBy({ top: r.top - box.top - 50, behavior: 'smooth' }); }
-    this.app.toast('KNOBS: ' + page.map((k) => k.p.label).join(' · '));
+    this.app.toast('KNOBS: ' + page.map((k) => k.p.hwLabel || k.p.label).join(' · '));
   }
   /** The main encoder: scroll the panel (fast turns go further). */
   hwScroll(d) {
