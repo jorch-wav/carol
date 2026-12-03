@@ -1,0 +1,40 @@
+[
+  {
+    "file": "plates/keulemans-onze-vogels.jpg",
+    "raw_file": "plates/raw/Keulemans_Onze_vogels_2_14.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Keulemans_Onze_vogels_2_14.jpg",
+    "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Keulemans_Onze_vogels_2_14.jpg",
+    "processing": "Commons original JPEG -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)",
+    "artist": "John Gerrard Keulemans",
+    "work": "J. G. Keulemans, Onze vogels in huis en tuin (Leiden, 1869-1876), 3 vols",
+    "year": "1873 (per Commons)",
+    "volume": "II",
+    "plate": "14",
+    "artist_died": 1912,
+    "copy": "scan on Wikimedia Commons (File:Keulemans Onze vogels 2 14.jpg)",
+    "licence": "Public domain (published 1873; artist died 1912; Wikimedia Commons: Public domain)",
+    "name_on_plate": "De spotlijster (Dutch caption only; Commons: 'Mimus polyglottis' = Mimus polyglottos)",
+    "gould_common_name": "De spotlijster",
+    "artist_credit_on_plate": "J. G. Keulemans ad nat. / P. W. M. Trap exc."
+  },
+  {
+    "file": "plates/fuertes-birds-of-new-york.jpg",
+    "raw_file": "plates/raw/Birds_of_New_York_Plate_101_7047594233.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Birds_of_New_York_(Plate_101)_(7047594233).jpg",
+    "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Birds_of_New_York_%28Plate_101%29_%287047594233%29.jpg",
+    "original_source_url": "https://www.flickr.com/photos/biodivlibrary/7047594233",
+    "processing": "Commons original JPEG -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py); the scan is only 1205x1654 and keeps a thin strip of the binding at the left edge",
+    "artist": "Louis Agassiz Fuertes",
+    "work": "Elon Howard Eaton, Birds of New York (New York State Museum Memoir 12; Albany: University of the State of New York, 1910-1914), 2 parts",
+    "year": "1914 (per Commons)",
+    "volume": "Part 2 (Memoir 12)",
+    "plate": "101 (lettered 'Plate 101')",
+    "artist_died": 1927,
+    "copy": "Biodiversity Heritage Library scan (Flickr biodivlibrary 7047594233), via Wikimedia Commons",
+    "licence": "Public domain (published 1914 in the USA; artist died 1927; Wikimedia Commons: Public domain)",
+    "name_on_plate": "MOCKINGBIRD Mimus polyglottos polyglottos (Linnaeus) / BROWN THRASHER Toxostoma rufum (Linnaeus) / CATBIRD Dumetella carolinensis (Linnaeus) / All 1/4 nat. size",
+    "gould_common_name": "Mockingbird",
+    "other_species_on_plate": "brown thrasher (Toxostoma rufum) and grey catbird (Dumetella carolinensis); the mockingbird is the top figure",
+    "artist_credit_on_plate": "signed 'Louis Agassiz Fuertes' (lower right)"
+  }
+]

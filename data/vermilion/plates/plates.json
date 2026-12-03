@@ -1,0 +1,48 @@
+[
+  {
+    "file": "plates/gould-beagle.jpg",
+    "raw_file": "plates/raw/Beagle_Birds_Pl_6_8430585122.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:The_zoology_of_the_voyage_of_H.M.S._Beagle_(Birds_Pl._6)_(8430585122).jpg",
+    "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/The_zoology_of_the_voyage_of_H.M.S._Beagle_%28Birds_Pl._6%29_%288430585122%29.jpg",
+    "original_source_url": "https://www.flickr.com/photos/biodivlibrary/8430585122",
+    "processing": "Commons original JPEG (1282x1795) -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)",
+    "artist": "John Gould and Elizabeth Gould (Commons lists both; no artist credit visible on this scan)",
+    "work": "Charles Darwin (ed.), The Zoology of the Voyage of H.M.S. Beagle, Part III: Birds, by John Gould (London: Smith, Elder & Co., 1838-1841)",
+    "year": "1841 (per Commons)",
+    "volume": "Part III (Birds)",
+    "plate": "6 (lettered 'Birds Pl. 6')",
+    "artist_died": 1881,
+    "other_artists_died": {
+      "Elizabeth Gould": 1841
+    },
+    "artist_died_note": "Wikidata: John Gould (1804-1881), Elizabeth Gould (1804-1841)",
+    "copy": "Biodiversity Heritage Library scan (Flickr biodivlibrary 8430585122), via Wikimedia Commons",
+    "licence": "Public domain (published 1838-1841; artists died 1841 and 1881; Wikimedia Commons: Public domain)",
+    "name_on_plate": "Pyrocephalus parvirostris",
+    "gould_common_name": null,
+    "artist_credit_on_plate": "none visible",
+    "note": "Gould's Pyrocephalus parvirostris is the southern South American form, now Pyrocephalus rubinus rubinus. Since the 2016 split this is the scarlet flycatcher (P. rubinus) rather than the northern vermilion flycatcher (P. obscurus); the plate's common name is not printed (gould_common_name left null)"
+  },
+  {
+    "file": "plates/brooks-birds-of-new-mexico.jpg",
+    "raw_file": "plates/raw/birdsnewmexico00bail_n586.jpg",
+    "source_page_url": "https://archive.org/details/birdsnewmexico00bail/page/n586/mode/1up",
+    "source_file_url": "https://archive.org/download/birdsnewmexico00bail/page/n586.jpg",
+    "processing": "IA page image (1949x2917) cropped to the plate and its caption (box 20,120,1880,2680), resized to 900 px tall (Lanczos), JPEG quality 85 (tools/make_plate.py)",
+    "artist": "Allan Brooks",
+    "work": "Florence Merriam Bailey, Birds of New Mexico ([Santa Fe]: New Mexico Department of Game and Fish, 1928)",
+    "year": "1928",
+    "volume": null,
+    "plate": "44 (lettered 'Plate 44'; facing p. 446)",
+    "artist_died": 1946,
+    "artist_died_note": "Wikidata: Allan Brooks (1869-1946)",
+    "copy": "Museums Victoria copy, digitised for the Biodiversity Heritage Library (Internet Archive birdsnewmexico00bail)",
+    "bhl_url": null,
+    "bhl_note": "BHL blocks scripted access, so no BHL page id was looked up",
+    "licence": "Public domain (published 1928 in the USA, US copyright expired 2024; artist died 1946; IA/BHL: 'no longer under copyright protection')",
+    "name_on_plate": "Vermilion Flycatcher / male / female",
+    "gould_common_name": "Vermilion Flycatcher",
+    "artist_credit_on_plate": "signed 'Allan Brooks' (lower right); the book's list of plates also credits Allan Brooks",
+    "note": "Bailey's text heading: 'Vermilion Flycatcher: Pyrocephalus rubinus mexicanus Sclater', the northern form now placed in Pyrocephalus obscurus"
+  }
+]

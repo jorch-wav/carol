@@ -1,0 +1,49 @@
+[
+  {
+    "file": "plates/desmurs-iconographie.jpg",
+    "raw_file": "plates/raw/Iconographieorn00DesMA_0329.jp2",
+    "source_page_url": "https://archive.org/details/Iconographieorn00DesMA/page/n328/mode/1up",
+    "source_file_url": "https://archive.org/download/Iconographieorn00DesMA/Iconographieorn00DesMA_jp2.zip/Iconographieorn00DesMA_jp2%2FIconographieorn00DesMA_0329.jp2",
+    "processing": "JP2 -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)",
+    "artist": "Lucien Alphonse Prévost (painter and lithographer)",
+    "work": "O. Des Murs, Iconographie ornithologique: nouveau recueil général de planches peintes d'oiseaux (Paris, 1845-1849), hand-coloured lithographs",
+    "year": "1845 (IA/BHL date; another Commons copy of this plate is dated 1849)",
+    "volume": null,
+    "plate": "8 ('Pl. 8.' top right; 'Iconographie ornithologique' top left)",
+    "artist_died": 1846,
+    "artist_died_note": "Wikidata Q46497765 (Lucien Alphonse Prévost, 1799-1846)",
+    "copy": "Smithsonian Libraries copy (Internet Archive Iconographieorn00DesMA)",
+    "other_copies": [
+      "https://commons.wikimedia.org/wiki/File:Iconographie_ornithologique_(Pl._8)_(6120020333).jpg",
+      "https://commons.wikimedia.org/wiki/File:Haliaeetus_vocifer_1849.jpg (cropped)"
+    ],
+    "licence": "Public domain (published 1845; artist died 1846; IA: 'Not in copyright')",
+    "name_on_plate": "Haliætus vocifer. (Cuvier.)",
+    "gould_common_name": "Pygargue vocifer",
+    "artist_credit_on_plate": "A. Prévost pinxt et lith. / Lith. de Becquet / O. des Murs dirt"
+  },
+  {
+    "file": "plates/kuhnert-wild-life.jpg",
+    "raw_file": "plates/raw/wildlifeofworldd03lyde_0283.jp2",
+    "source_page_url": "https://archive.org/details/wildlifeofworldd03lyde",
+    "source_file_url": "https://archive.org/download/wildlifeofworldd03lyde/wildlifeofworldd03lyde_jp2.zip/wildlifeofworldd03lyde_jp2%2Fwildlifeofworldd03lyde_0283.jp2",
+    "processing": "JP2 -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)",
+    "artist": "Wilhelm Kuhnert",
+    "work": "R. Lydekker, The Wild Life of the World: a descriptive survey of the geographical distribution of animals (London & New York: F. Warne & Co., 1916), 3 vols, colour plates",
+    "year": "1916",
+    "volume": "III",
+    "plate": "unnumbered colour plate between pp. 160 and 161 (BHL labels it 'Plate 27')",
+    "artist_died": 1926,
+    "artist_died_note": "Wikidata Q315022 (1865-1926)",
+    "copy": "Smithsonian Libraries copy (Internet Archive wildlifeofworldd03lyde)",
+    "bhl_url": "https://www.biodiversitylibrary.org/page/33270342",
+    "other_copies": [
+      "https://commons.wikimedia.org/wiki/File:Wild_life_of_the_world_(Plate_27)_(9133079611).jpg (BHL Flickr scan; Commons tags it CC-BY-2.0 for the scan plus PD-scan/PD-old-70-1923, so the IA scan is used here)"
+    ],
+    "licence": "Public domain (published 1916; artist died 1926)",
+    "name_on_plate": "Giant Heron and Sea Eagle.",
+    "gould_common_name": "Sea Eagle",
+    "common_name_note": "caption only says 'Sea Eagle'; the bird is an African fish eagle (white head and breast, chestnut belly) fighting a Goliath heron, and Commons files the plate under Haliaeetus vocifer",
+    "artist_credit_on_plate": "signed 'W. Kuhnert' lower right"
+  }
+]

@@ -1,0 +1,43 @@
+[
+  {
+    "file": "plates/swainson-zoological-illustrations.jpg",
+    "raw_file": "plates/raw/Zoological_Illustrations_Volume_II_Plate_89.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Zoological_Illustrations_Volume_II_Plate_89.jpg",
+    "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Zoological_Illustrations_Volume_II_Plate_89.jpg",
+    "processing": "Commons original JPEG -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)",
+    "artist": "William Swainson",
+    "work": "William Swainson, Zoological Illustrations, or Original Figures and Descriptions of New, Rare, or Interesting Animals (London, first series 1820-1823), 3 vols",
+    "year": "1821 (Commons dates the plate 1821-02)",
+    "volume": "II",
+    "plate": "89 (number engraved lower left; no name on the plate)",
+    "artist_died": 1855,
+    "copy": "scan on Wikimedia Commons (File:Zoological Illustrations Volume II Plate 89.jpg)",
+    "licence": "Public domain (published 1821; artist died 1855; Wikimedia Commons: Public domain)",
+    "name_on_plate": "none on the plate; Commons gives the text heading 'Psittacus murinus. Grey-breasted Parakeet' (modern name Myiopsitta monachus)",
+    "gould_common_name": "Grey-breasted Parakeet",
+    "artist_credit_on_plate": "none visible",
+    "note": "Psittacus murinus Gmelin is a synonym of the monk parakeet. The plate gives the bird a dark blue crown, which wild monk parakeets do not have (their forehead and crown are grey); identification as on Commons"
+  },
+  {
+    "file": "plates/martinet-planches-enluminees.jpg",
+    "raw_file": "plates/raw/Conurus_monachus_UBA01_IZ18500187_1920px.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Conurus_monachus_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ18500187.tif",
+    "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Conurus_monachus_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ18500187.tif/lossy-page1-1920px-Conurus_monachus_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ18500187.tif.jpg",
+    "full_resolution_url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Conurus_monachus_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ18500187.tif",
+    "processing": "Commons 1920 px JPEG rendition of the 2885x3909 TIFF (34 MB original not downloaded) -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py); the whole sheet is kept, including the dark scan border and the collection's pencilled notes",
+    "artist": "François-Nicolas Martinet",
+    "work": "Buffon & Daubenton, Planches enluminées d'histoire naturelle (Paris, 1765-1783), to accompany Buffon's Histoire naturelle des oiseaux",
+    "year": null,
+    "volume": null,
+    "plate": "768 ('768' at top left, 'Buffon VII pag. 119' at top right; Commons credit 'Buffon VII p. 119 pl. 768')",
+    "artist_died": 1804,
+    "copy": "loose print, Iconographia Zoologica, Special Collections, University of Amsterdam (UBA01 IZ18500187), via Wikimedia Commons",
+    "licence": "Public domain (Planches enluminées 1765-1783; artist died 1804 or earlier; Wikimedia Commons: Public domain)",
+    "name_on_plate": "Perruche à poitrine grise",
+    "gould_common_name": "Perruche à poitrine grise",
+    "other_lettering": "pencilled collection notes below: 'Conurus Kuhl', 'Myiopsitta Bp.', 'Psittacus monachus Bodd. (Monte Video)'",
+    "artist_credit_on_plate": "Martinet (lower left inside the frame)",
+    "note": "Commons dates the print only 'between 1700 and 1880'; the exact issue year of pl. 768 was not looked up (the series ran 1765-1783), so year is null. Boddaert's name Psittacus monachus (1783) is based on this plate. The colouring is a dull yellow-olive, much less green than a live bird",
+    "artist_died_note": "Wikidata gives 1804 (also lists 1800); either way long before 1956"
+  }
+]

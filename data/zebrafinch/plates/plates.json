@@ -1,0 +1,39 @@
+[
+  {
+    "file": "plates/keulemans-onze-vogels.jpg",
+    "raw_file": "plates/raw/Keulemans_Onze_vogels_3_42.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Keulemans_Onze_vogels_3_42.jpg",
+    "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Keulemans_Onze_vogels_3_42.jpg",
+    "processing": "Commons original JPEG -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)",
+    "artist": "John Gerrard Keulemans",
+    "work": "J. G. Keulemans, Onze vogels in huis en tuin (Leiden, 1869-1876), 3 vols",
+    "year": "1876 (vol. III)",
+    "volume": "III",
+    "plate": "42 (Commons file 'Onze vogels 3 42'; no number legible on the plate)",
+    "artist_died": 1912,
+    "copy": "scan on Wikimedia Commons (File:Keulemans Onze vogels 3 42.jpg)",
+    "licence": "Public domain (published 1876; artist died 1912; Commons PD-old-100)",
+    "name_on_plate": "Amadina castanotis (per Commons; Dutch caption only)",
+    "gould_common_name": "De zebra vink",
+    "artist_credit_on_plate": "small credit lines at the plate foot (Keulemans / P. W. M. Trap exc.), faint at checking size"
+  },
+  {
+    "file": "plates/mathews-gronvold.jpg",
+    "raw_file": "plates/raw/birdsaustraliaxiimath_0226.jp2",
+    "copy": "Smithsonian Libraries copy, digitised for the Biodiversity Heritage Library (Internet Archive birdsaustraliaxiimath)",
+    "source_page_url": "https://archive.org/details/birdsaustraliaxiimath/page/n225/mode/1up",
+    "source_file_url": "https://archive.org/download/birdsaustraliaxiimath/birdsaustraliaxiimath_jp2.zip/birdsaustraliaxiimath_jp2%2Fbirdsaustraliaxiimath_0226.jp2",
+    "bhl_url": "https://www.biodiversitylibrary.org/page/57350714",
+    "processing": "JP2 -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)",
+    "artist": "Henrik Grönvold",
+    "work": "Gregory M. Mathews, The Birds of Australia (London: Witherby & Co., 1910-1927), 12 vols + supplements, royal quarto, hand-coloured lithographs",
+    "year": "vol. XII (1925-1927)",
+    "volume": "XII",
+    "plate": "562 (upper figures)",
+    "artist_died": 1940,
+    "licence": "Public domain (published before 1930; artist died 1940; BHL/IA: 'no longer under copyright protection')",
+    "name_on_plate": "Taeniopygia castanotis [with Zonaeginthus oculatus, lower figure]",
+    "gould_common_name": "Chestnut-eared Finch",
+    "artist_credit_on_plate": "'H. Grönvold, del.' / 'Witherby & Co.'"
+  }
+]

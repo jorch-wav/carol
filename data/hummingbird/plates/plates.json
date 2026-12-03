@@ -1,0 +1,41 @@
+[
+  {
+    "file": "plates/pretre-lesson-adult.jpg",
+    "raw_file": "plates/raw/histoirenaturell00le_0281.jp2",
+    "source_page_url": "https://archive.org/details/histoirenaturell00le/page/n278/mode/1up",
+    "source_file_url": "https://archive.org/download/histoirenaturell00le/histoirenaturell00le_jp2.zip/histoirenaturell00le_jp2%2Fhistoirenaturell00le_0281.jp2",
+    "processing": "JP2 (2199x3589) -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)",
+    "artist": "Jean-Gabriel Prêtre",
+    "work": "R. P. Lesson, Histoire naturelle des colibris, suivie d'un supplément à l'Histoire naturelle des oiseaux-mouches (Paris: Arthus Bertrand)",
+    "year": "1830 (Internet Archive date for the volume)",
+    "volume": "Supplément à l'Histoire naturelle des oiseaux-mouches (plates headed 'Ois. mouch. supp.')",
+    "plate": "28 (lettered 'Pl. 28'; text p. 154, '(Pl. XXVIII.) L'Arsinoë, mâle adulte')",
+    "artist_died": 1849,
+    "copy": "Smithsonian Libraries copy, Internet Archive histoirenaturell00le",
+    "licence": "Public domain (published about 1830; Prêtre died 1849)",
+    "name_on_plate": "L'Arsinoë, Adulte (text: Ornismya Arsinoe, Lesson)",
+    "gould_common_name": "Berylline Amazili (Gould's name, which lists Ornismya arsinoe as a synonym); Lesson: L'Arsinoë",
+    "artist_credit_on_plate": "Prêtre pinx. / Rémond impres. / Teillard sculp. / Publié par Arthus Bertrand",
+    "taxon_note": "Mulsant & Verreaux, Histoire naturelle des oiseaux-mouches I (1874), pp. 303-304 (Internet Archive histoirenaturell11874muls), list 'Ornismya Arsinoë, Lesson, Suppl. Hist. Nat. des Ois.-Mouch. p. 154, 156, pl. 28 et 29' under Pyrrhophaena beryllina; Lesson's text says the bird is from Mexico",
+    "artist_died_source": "Wikidata Q15428505 (Jean Gabriel Prêtre, 1768-1849)"
+  },
+  {
+    "file": "plates/pretre-lesson-young.jpg",
+    "raw_file": "plates/raw/histoirenaturell00le_0285.jp2",
+    "source_page_url": "https://archive.org/details/histoirenaturell00le/page/n282/mode/1up",
+    "source_file_url": "https://archive.org/download/histoirenaturell00le/histoirenaturell00le_jp2.zip/histoirenaturell00le_jp2%2Fhistoirenaturell00le_0285.jp2",
+    "processing": "JP2 (2199x3589) -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)",
+    "artist": "Jean-Gabriel Prêtre",
+    "work": "R. P. Lesson, Histoire naturelle des colibris, suivie d'un supplément à l'Histoire naturelle des oiseaux-mouches (Paris: Arthus Bertrand)",
+    "year": "1830 (Internet Archive date for the volume)",
+    "volume": "Supplément à l'Histoire naturelle des oiseaux-mouches (plates headed 'Ois. mouch. supp.')",
+    "plate": "29 (lettered 'Pl. 29'; text p. 156, '(Pl. XXIX.) L'Arsinoë, jeune âge')",
+    "artist_died": 1849,
+    "copy": "Smithsonian Libraries copy, Internet Archive histoirenaturell00le",
+    "licence": "Public domain (published about 1830; Prêtre died 1849)",
+    "name_on_plate": "L'Arsinoë, Jeune (text: Ornismya Arsinoe, Lesson)",
+    "gould_common_name": "Berylline Amazili (Gould's name, which lists Ornismya arsinoe as a synonym); Lesson: L'Arsinoë, jeune âge",
+    "artist_credit_on_plate": "Prêtre pinx. / Rémond impres. / Coutant sculp. / Publié par Arthus Bertrand",
+    "taxon_note": "same species as Pl. 28 (see that entry): Mulsant & Verreaux cite 'pl. 28 et 29' under Pyrrhophaena beryllina"
+  }
+]

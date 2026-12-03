@@ -1,0 +1,42 @@
+[
+  {
+    "file": "plates/baien-kinpu.jpg",
+    "raw_file": "plates/raw/NDL1286915_R0000089.jpg",
+    "source_page_url": "https://dl.ndl.go.jp/info:ndljp/pid/1286915 (image 89)",
+    "source_file_url": "https://dl.ndl.go.jp/api/iiif/1286915/R0000089/full/full/0/default.jpg",
+    "processing": "NDL IIIF full-size JPEG (6144x4096, open album) -> RGB, cropped to the right-hand page (3435,420,5570,3560) to drop the woodpecker page, resized to 900 px tall (Lanczos), JPEG quality 85 (tools/make_plate.py)",
+    "artist": "Mōri Baien",
+    "work": "Mōri Baien, Baien kinpu 梅園禽譜 (manuscript album of bird paintings, preface dated Tenpō 10 = 1839), National Diet Library, call no. 寄別4-2-2-4",
+    "year": "dated on the page 甲午 (1834); album preface 1839",
+    "volume": null,
+    "plate": "NDL image 89, right-hand page",
+    "artist_died": 1851,
+    "artist_died_note": "Wikidata Q21019724 (1798-1851)",
+    "copy": "National Diet Library digital collections (DOI 10.11501/1286915)",
+    "licence": "Public domain (NDL access: PDM; painted 1834; artist died 1851)",
+    "name_on_plate": "報春鳥 (reading ウグイス), with classical synonyms 黄鳥, 黄鸝, 倉庚 etc.",
+    "gould_common_name": "ウグイス (uguisu)",
+    "artist_credit_on_plate": "no signature; inscribed '甲午 ... 真寫' (drawn from life)",
+    "note": "hand-painted manuscript, not a printed plate"
+  },
+  {
+    "file": "plates/ishizaki-blomhoff.jpg",
+    "raw_file": "plates/raw/Naturalis_RMNH.ART.383_Cettia_diphone_Ishizaki.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Naturalis_Biodiversity_Center_-_RMNH.ART.383_-_Cettia_diphone_-_Y%C5%ABshi_Ishizaki_-_Cock_Blomhoff_Collection_-_pencil_drawing_-_water_colour.jpg",
+    "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Naturalis_Biodiversity_Center_-_RMNH.ART.383_-_Cettia_diphone_-_Y%C5%ABshi_Ishizaki_-_Cock_Blomhoff_Collection_-_pencil_drawing_-_water_colour.jpg",
+    "processing": "Commons original JPEG -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)",
+    "artist": "Ishizaki Yūshi (per Commons; the upload's original title attributed it to Kawahara Keiga, Siebold Collection, 1823-1829)",
+    "work": "Japanese natural-history drawings, Cock Blomhoff Collection, Naturalis Biodiversity Center, Leiden (RMNH.ART.383), pencil and watercolour on paper, Nagasaki",
+    "year": "1817-1823 (Commons 'Date artwork')",
+    "volume": null,
+    "plate": "RMNH.ART.383",
+    "artist_died": 1846,
+    "artist_died_note": "Ishizaki Yūshi 1768-1846 per Commons/Wikidata Q11585613",
+    "copy": "Naturalis Biodiversity Center, on Wikimedia Commons",
+    "licence": "Public domain (made 1817-1823; artist died 1846; Commons: PD-Art-100-1923, Naturalis donation)",
+    "name_on_plate": "Oekois / ウグイス (two paper labels)",
+    "gould_common_name": "ウグイス (uguisu)",
+    "artist_credit_on_plate": "none",
+    "note": "unpublished drawing, not a printed plate; artist attribution disputed (see artist)"
+  }
+]

@@ -1,0 +1,40 @@
+[
+  {
+    "file": "plates/broinowski.jpg",
+    "raw_file": "plates/raw/Broinowski_16803325340.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:The_birds_of_Australia_(16803325340).jpg",
+    "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/5/56/The_birds_of_Australia_%2816803325340%29.jpg",
+    "bhl_url": "https://www.biodiversitylibrary.org/page/43588465",
+    "processing": "Commons original JPEG -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)",
+    "artist": "Gracius J. Broinowski",
+    "work": "Gracius J. Broinowski, The Birds of Australia (Melbourne: Charles Stuart & Co., 1887-1891), 6 vols",
+    "year": "1891 (vol. V)",
+    "volume": "V",
+    "plate": "XXXI",
+    "artist_died": 1913,
+    "copy": "BHL scan (Harvard MCZ Ernst Mayr Library copy) via Flickr 16803325340 on Wikimedia Commons",
+    "licence": "Public domain (published 1891; artist died 1913; Commons PD-scan/PD-old-70 — the Flickr CC BY 2.0 tag covers only the scan)",
+    "name_on_plate": "2. Amaurodryas vittata [with 1. Poecilodryas superciliosa (Gould), 3. Melanodryas cucullata]",
+    "gould_common_name": "Dusky Robin",
+    "artist_credit_on_plate": "'G. J. Broinowski, Fecit'"
+  },
+  {
+    "file": "plates/mathews-gronvold.jpg",
+    "raw_file": "plates/raw/birdsaustralia8math_0282.jp2",
+    "copy": "Smithsonian Libraries copy, digitised for the Biodiversity Heritage Library (Internet Archive birdsaustralia8math)",
+    "source_page_url": "https://archive.org/details/birdsaustralia8math/page/n281/mode/1up",
+    "source_file_url": "https://archive.org/download/birdsaustralia8math/birdsaustralia8math_jp2.zip/birdsaustralia8math_jp2%2Fbirdsaustralia8math_0282.jp2",
+    "bhl_url": "https://www.biodiversitylibrary.org/page/53480613",
+    "processing": "JP2 -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)",
+    "artist": "Henrik Grönvold",
+    "work": "Gregory M. Mathews, The Birds of Australia (London: Witherby & Co., 1910-1927), 12 vols + supplements, royal quarto, hand-coloured lithographs",
+    "year": "vol. VIII (1919-1920)",
+    "volume": "VIII",
+    "plate": "380 (BHL 'Plate [380]'; no number on the scan)",
+    "artist_died": 1940,
+    "licence": "Public domain (published before 1930; artist died 1940; BHL/IA: 'no longer under copyright protection')",
+    "name_on_plate": "Amaurodryas vittata",
+    "gould_common_name": "Dusky Robin",
+    "artist_credit_on_plate": "'H. Grönvold, del.' / 'Witherby & Co.'"
+  }
+]

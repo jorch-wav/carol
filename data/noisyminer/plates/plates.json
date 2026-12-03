@@ -1,0 +1,41 @@
+[
+  {
+    "file": "plates/mathews-gronvold.jpg",
+    "raw_file": "plates/raw/birdsaustraliaxiimath_0064.jp2",
+    "copy": "Smithsonian Libraries copy, digitised for the Biodiversity Heritage Library (Internet Archive birdsaustraliaxiimath)",
+    "source_page_url": "https://archive.org/details/birdsaustraliaxiimath/page/n63/mode/1up",
+    "source_file_url": "https://archive.org/download/birdsaustraliaxiimath/birdsaustraliaxiimath_jp2.zip/birdsaustraliaxiimath_jp2%2Fbirdsaustraliaxiimath_0064.jp2",
+    "bhl_url": "https://www.biodiversitylibrary.org/page/57350552",
+    "processing": "JP2 -> RGB, rotated -90 (clockwise; plate is printed sideways on the page), resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py --rotate=-90)",
+    "artist": "Henrik Grönvold",
+    "work": "Gregory M. Mathews, The Birds of Australia (London: Witherby & Co., 1910-1927), 12 vols + supplements, royal quarto, hand-coloured lithographs",
+    "year": "vol. XII (1925-1927)",
+    "volume": "XII",
+    "plate": "546",
+    "artist_died": 1940,
+    "licence": "Public domain (published before 1930; artist died 1940; BHL/IA: 'no longer under copyright protection')",
+    "name_on_plate": "Myzantha melanocephala",
+    "gould_common_name": "Black-headed Minah",
+    "artist_credit_on_plate": "'H. Grönvold, del.' / 'Witherby & Co.'",
+    "note": "BHL labels this leaf 'Illustration, Text'; the plate number 546 is printed on it and the volume's list of plates gives plate 546 'lettered Myzantha melanocephala, to face p. 39'."
+  },
+  {
+    "file": "plates/broinowski.jpg",
+    "raw_file": "plates/raw/Broinowski_v4_16730723098.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:The_birds_of_Australia_(16730723098).jpg",
+    "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/5/53/The_birds_of_Australia_%2816730723098%29.jpg",
+    "bhl_url": "https://www.biodiversitylibrary.org/page/43580966",
+    "processing": "Commons original JPEG -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)",
+    "artist": "Gracius J. Broinowski",
+    "work": "Gracius J. Broinowski, The Birds of Australia (Melbourne: Charles Stuart & Co., 1887-1891), 6 vols",
+    "year": "1890 (vol. IV)",
+    "volume": "IV",
+    "plate": "XII",
+    "artist_died": 1913,
+    "copy": "BHL scan (Harvard MCZ Ernst Mayr Library copy) via Flickr 16730723098 on Wikimedia Commons",
+    "licence": "Public domain (published 1890; artist died 1913; Commons PD-scan/PD-old-70 — the Flickr CC BY 2.0 tag covers only the scan)",
+    "name_on_plate": "1. Myzantha garrula (Vig. & Horsf.) [with 2. Myzantha obscura (Gould)]",
+    "gould_common_name": "Garrulous Honey-eater",
+    "artist_credit_on_plate": "'G. J. Broinowski, Fecit'"
+  }
+]

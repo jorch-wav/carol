@@ -1,0 +1,39 @@
+[
+  {
+    "file": "plates/broinowski.jpg",
+    "raw_file": "plates/raw/Broinowski_16989914311.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:The_birds_of_Australia_(16989914311).jpg",
+    "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/The_birds_of_Australia_%2816989914311%29.jpg",
+    "bhl_url": "https://www.biodiversitylibrary.org/page/43588531",
+    "processing": "Commons original JPEG -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)",
+    "artist": "Gracius J. Broinowski",
+    "work": "Gracius J. Broinowski, The Birds of Australia (Melbourne: Charles Stuart & Co., 1887-1891), 6 vols",
+    "year": "1891 (vol. V)",
+    "volume": "V",
+    "plate": "XLVI",
+    "artist_died": 1913,
+    "copy": "BHL scan (Harvard MCZ Ernst Mayr Library copy) via Flickr 16989914311 on Wikimedia Commons",
+    "licence": "Public domain (published 1891; artist died 1913; Commons PD-scan/PD-old-70 — the Flickr CC BY 2.0 tag covers only the scan)",
+    "name_on_plate": "2. Grallina picata (Strickl.) [with 1. Pachycephala lanioides (Gould)]",
+    "gould_common_name": "Pied Grallina",
+    "artist_credit_on_plate": "'G. J. Broinowski, Fecit'"
+  },
+  {
+    "file": "plates/vieillot-galerie.jpg",
+    "raw_file": "plates/raw/Vieillot_Galerie_pl150_IZ16300127.tif",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Grallina_picata_-_1825-1834_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ16300127.tif",
+    "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Grallina_picata_-_1825-1834_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ16300127.tif",
+    "processing": "Commons original TIFF (Iconographia Zoologica sheet, incl. mount margins and handwritten museum annotations) -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)",
+    "artist": "Paul Louis Oudart (del.); Charles Étienne Pierre Motte (lith.)",
+    "work": "L. P. Vieillot, La Galerie des oiseaux (du Cabinet d'histoire naturelle du Jardin du Roi), Paris; plates drawn by P. L. Oudart, lithographed by C. Motte",
+    "year": "1825-1834 (per Commons/Iconographia Zoologica; another Commons copy cites Tome 1, 1834)",
+    "volume": "I",
+    "plate": "150",
+    "artist_died": 1860,
+    "copy": "Iconographia Zoologica, Special Collections of the University of Amsterdam, via Wikimedia Commons",
+    "licence": "Public domain (published 1825-1834; Oudart 1796-1860, Motte 1785-1836 per Commons; Commons PD-art/PD-old-70)",
+    "name_on_plate": "La Gralline noire et blanche, Grallina melanoleuca",
+    "gould_common_name": "La Gralline noire et blanche",
+    "artist_credit_on_plate": "'P. Oudart del.' / 'Lithog. de C. Motte'"
+  }
+]

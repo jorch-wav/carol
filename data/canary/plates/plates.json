@@ -1,0 +1,45 @@
+[
+  {
+    "file": "plates/travies-webb-berthelot.jpg",
+    "raw_file": "plates/raw/HistoirenaturelIIWebb_0046.jp2",
+    "source_page_url": "https://archive.org/details/HistoirenaturelIIWebb/page/n45/mode/1up",
+    "source_file_url": "https://archive.org/download/HistoirenaturelIIWebb/HistoirenaturelIIWebb_jp2.zip/HistoirenaturelIIWebb_jp2%2FHistoirenaturelIIWebb_0046.jp2",
+    "processing": "JP2 -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)",
+    "artist": "Édouard Traviès (painter); engraved by Guyard",
+    "work": "P. Barker-Webb & S. Berthelot, Histoire naturelle des Îles Canaries, tome II, 2e partie, Zoologie: Ornithologie canarienne (by Webb, Berthelot & A. Moquin-Tandon) (Paris, 1836-1844), hand-coloured engravings",
+    "year": "1836-1844 (IA date range for t.2 pt.2; Commons dates its copy of this plate 1841)",
+    "volume": "II, part 2 (Zoologie)",
+    "plate": "2 (engraved top right 'Pl. 2.'; top left 'Zoologie.')",
+    "artist_died": 1876,
+    "artist_died_note": "Traviès 1809-1876 per Commons; Guyard's dates not looked up",
+    "copy": "Smithsonian Libraries copy (Internet Archive HistoirenaturelIIWebb)",
+    "other_copies": [
+      "https://commons.wikimedia.org/wiki/File:Serinus_canaria_Travies.jpg (small, 509x737, from BHL item 128816)"
+    ],
+    "licence": "Public domain (published 1836-1844; Traviès died 1876; IA: NOT_IN_COPYRIGHT; Commons copy tagged Public domain)",
+    "name_on_plate": "Fringilla Canaria. (wild birds from the Canaries; text describes male and female)",
+    "gould_common_name": "Fringille des Canaries",
+    "common_name_note": "French name from the text heading ('Fringille des Canaries. — Fringilla canaria. Linn. Pl. 2.'); only the Latin name is lettered on the plate",
+    "artist_credit_on_plate": "E. Traviès pinx. / Guyard sc."
+  },
+  {
+    "file": "plates/nozeman-sepp.jpg",
+    "raw_file": "plates/raw/Nederlandsche_vogelen_KB_Serinus_canaria_476b.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Nederlandsche_vogelen_(KB)_-_Serinus_canaria_(476b).jpg",
+    "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Nederlandsche_vogelen_%28KB%29_-_Serinus_canaria_%28476b%29.jpg",
+    "processing": "Commons original JPEG -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)",
+    "artist": "Nozeman & Sepp (Commons credits Cornelis Nozeman, Christiaan Sepp, Jan Christiaan Sepp and Martinus Houttuyn; the engraver of this plate is not stated)",
+    "work": "C. Nozeman et al., Nederlandsche vogelen; volgens hunne huishouding, aert, en eigenschappen beschreeven (Amsterdam, 1770-1829), 5 vols, hand-coloured engravings",
+    "year": "1770-1829 (Commons date range for the work)",
+    "volume": "V (Koninklijke Bibliotheek page URL 'vogelen5')",
+    "plate": "242 (KB file no. 476b)",
+    "artist_died": null,
+    "artist_died_note": "plate artist not identified; Commons gives Nozeman 1720-1786 and Christiaan Sepp 1710-1775; work completed 1829",
+    "copy": "Koninklijke Bibliotheek (national library of the Netherlands) copy, on Wikimedia Commons",
+    "licence": "Public domain (published 1770-1829; Commons: PD-old-100)",
+    "name_on_plate": "FRINGILLA CANARIA. (DOMESTIC canaries: three cage-bred colour forms, yellow and variegated; Commons: 'Three males, adults')",
+    "gould_common_name": "Kanarie",
+    "common_name_note": "Dutch name used in the book, per Commons",
+    "artist_credit_on_plate": "none visible at checking size"
+  }
+]

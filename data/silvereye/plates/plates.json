@@ -1,0 +1,39 @@
+[
+  {
+    "file": "plates/swainson-zoological-illustrations.jpg",
+    "raw_file": "plates/raw/Zoological_Illustrations_Volume_III_Plate_165.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Zoological_Illustrations_Volume_III_Plate_165.jpg",
+    "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Zoological_Illustrations_Volume_III_Plate_165.jpg",
+    "processing": "Commons original JPEG -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)",
+    "artist": "William Swainson",
+    "work": "William Swainson, Zoological Illustrations, vol. III (London)",
+    "year": "1822 (March, per Commons)",
+    "volume": "III",
+    "plate": "165",
+    "artist_died": 1855,
+    "copy": "Project Gutenberg scan on Wikimedia Commons (PD-Gutenberg)",
+    "licence": "Public domain (published 1822; artist died 1855)",
+    "name_on_plate": "not lettered (text: Sylvia annulosa (var. β), per Commons; = Zosterops lateralis westernensis)",
+    "gould_common_name": "White-eyed Warbler",
+    "artist_credit_on_plate": "none visible (plate number 165 only)"
+  },
+  {
+    "file": "plates/mathews-gronvold.jpg",
+    "raw_file": "plates/raw/birdsaustralia11math_0181.jp2",
+    "copy": "Smithsonian Libraries copy, digitised for the Biodiversity Heritage Library (Internet Archive birdsaustralia11math)",
+    "source_page_url": "https://archive.org/details/birdsaustralia11math/page/n180/mode/1up",
+    "source_file_url": "https://archive.org/download/birdsaustralia11math/birdsaustralia11math_jp2.zip/birdsaustralia11math_jp2%2Fbirdsaustralia11math_0181.jp2",
+    "bhl_url": "https://www.biodiversitylibrary.org/page/56043033",
+    "processing": "JP2 -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)",
+    "artist": "Henrik Grönvold",
+    "work": "Gregory M. Mathews, The Birds of Australia (London: Witherby & Co., 1910-1927), 12 vols + supplements, royal quarto, hand-coloured lithographs",
+    "year": "vol. XI (1923-1924)",
+    "volume": "XI",
+    "plate": "505",
+    "artist_died": 1940,
+    "licence": "Public domain (published before 1930; artist died 1940; BHL/IA: 'no longer under copyright protection')",
+    "name_on_plate": "Zosterops lateralis",
+    "gould_common_name": "White-eye",
+    "artist_credit_on_plate": "'H. Grönvold, del.' / 'Witherby & Co.'"
+  }
+]

@@ -1,0 +1,40 @@
+[
+  {
+    "file": "plates/keulemans-onze-vogels.jpg",
+    "raw_file": "plates/raw/Keulemans_Onze_vogels_1_05.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Keulemans_Onze_vogels_1_05.jpg",
+    "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Keulemans_Onze_vogels_1_05.jpg",
+    "processing": "Commons original JPEG -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)",
+    "artist": "John Gerrard Keulemans",
+    "work": "J. G. Keulemans, Onze vogels in huis en tuin (Leiden, 1869-1876), 3 vols",
+    "year": "1869 (vol. I)",
+    "volume": "I",
+    "plate": "5 (Commons file 'Onze vogels 1 05'; no number legible on the plate)",
+    "artist_died": 1912,
+    "copy": "scan on Wikimedia Commons (File:Keulemans Onze vogels 1 05.jpg)",
+    "licence": "Public domain (published 1869; artist died 1912; Commons PD-old-100)",
+    "name_on_plate": "Euphema undulata (per Commons; Dutch caption only)",
+    "gould_common_name": "De grasparkiet",
+    "artist_credit_on_plate": "'J. G. Keulemans, ad nat.' / 'P. W. M. Trap, exc.'"
+  },
+  {
+    "file": "plates/shaw-naturalists-miscellany.jpg",
+    "raw_file": "plates/raw/Melopsittacus_undulatus_1805_colour_plate.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Melopsittacus_undulatus_1805_colour_plate.jpg",
+    "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Melopsittacus_undulatus_1805_colour_plate.jpg",
+    "bhl_url": "https://www.biodiversitylibrary.org/item/125377#page/218/mode/1up",
+    "processing": "Commons original JPEG -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py) (Commons copy is only 857x1418, so it is slightly upscaled)",
+    "artist": "George Shaw (del.); R. Nodder (engraver)",
+    "work": "George Shaw, The Naturalist's Miscellany, or Coloured Figures of Natural Objects, vol. 16 (London, 1805)",
+    "year": "1805",
+    "volume": "16",
+    "plate": "673 (number at top right of the plate)",
+    "artist_died": 1813,
+    "copy": "BHL scan, uploaded to Wikimedia Commons (File:Melopsittacus undulatus 1805 colour plate.jpg)",
+    "licence": "Public domain (published 1805; Shaw died 1813; R. Nodder's death year not looked up, but necessarily long before 1956; Commons PD-old-70)",
+    "name_on_plate": null,
+    "gould_common_name": null,
+    "note": "Per Commons, the first published depiction of the budgerigar, issued with Shaw's original description (as Psittacus undulatus). No name is engraved on the plate itself.",
+    "artist_credit_on_plate": "'Dr S. Del.' / 'R Nodder Sculp'"
+  }
+]

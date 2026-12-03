@@ -1,0 +1,48 @@
+[
+  {
+    "file": "plates/audubon-octavo.jpg",
+    "raw_file": "plates/raw/Arkansaw_Goldfinch_Male_NYPL_b13559627-108442.tiff",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Arkansaw_Goldfinch._Male_(NYPL_b13559627-108442).tiff",
+    "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Arkansaw_Goldfinch._Male_%28NYPL_b13559627-108442%29.tiff",
+    "original_source_url": "https://digitalcollections.nypl.org/items/510d47d9-72d7-a3d9-e040-e00a18064a99",
+    "processing": "Commons original TIFF (3314x3993, photo of the open book with a colour bar) -> RGB, cropped to the plate page (box 340,300,2340,3720), resized to 900 px tall (Lanczos), JPEG quality 85 (tools/make_plate.py)",
+    "artist": "John James Audubon",
+    "work": "John James Audubon, The Birds of America, from Drawings Made in the United States and their Territories (New York and Philadelphia: J. J. Audubon and J. B. Chevalier), first octavo edition (1840-1844)",
+    "year": "1840 (NYPL date for the set); octavo edition issued 1840-1844",
+    "volume": null,
+    "volume_note": "not looked up",
+    "plate": "183 (lettered 'Pl. 183'; issued in Number 37, lettered 'No 37')",
+    "artist_died": 1851,
+    "copy": "New York Public Library, General Research Division (NYPL image 108442), via Wikimedia Commons",
+    "licence": "Public domain (published 1840s; Audubon died 1851; Commons tag PD-scan / PD-old-auto-1923)",
+    "name_on_plate": "Arkansaw Goldfinch. Male (English only; NYPL catalogues it as Carduelis psaltria)",
+    "gould_common_name": "Arkansaw Goldfinch",
+    "artist_credit_on_plate": "Drawn from Nature by J. J. Audubon F.R.S. F.L.S. / Lith'd Printed & Col'd by J. T. Bowen, Philad.",
+    "note": "a different work from the main plate (Baird's atlas); a black-capped, green-backed male hanging from a briar"
+  },
+  {
+    "file": "plates/ridgway-wheeler-survey.jpg",
+    "raw_file": "plates/raw/reportuponunited05whee_0555.jp2",
+    "source_page_url": "https://archive.org/details/reportuponunited05whee/page/n554/mode/1up",
+    "source_file_url": "https://archive.org/download/reportuponunited05whee/reportuponunited05whee_jp2.zip/reportuponunited05whee_jp2%2Freportuponunited05whee_0555.jp2",
+    "bhl_url": null,
+    "processing": "JP2 (2229x3164) -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)",
+    "artist": "Robert Ridgway",
+    "work": "George M. Wheeler (in charge), Report upon United States Geographical Surveys West of the One Hundredth Meridian, vol. V, Zoology (Washington: Government Printing Office, 1875)",
+    "year": "1875",
+    "volume": "V (Zoology)",
+    "plate": "IV (lettered 'Plate IV')",
+    "artist_died": 1929,
+    "copy": "University of Illinois Urbana-Champaign copy, Internet Archive reportuponunited05whee (BHL)",
+    "licence": "Public domain (published 1875; Ridgway died 1929; IA/BHL: 'no longer under copyright protection')",
+    "name_on_plate": "Fig. 1. Chrysomitris psaltria var. arizonae ♂. Fig. 2. Chrysomitris psaltria ♂.",
+    "gould_common_name": null,
+    "artist_credit_on_plate": "R. Ridgway, del. / T. Sinclair & Son lith. Phila. (the left edge of this scan trims the 'R.' and the 'V' of 'Vol. V')",
+    "taxon_note": "both figures are forms of the lesser goldfinch, Spinus psaltria",
+    "other_copies": [
+      "https://commons.wikimedia.org/wiki/File:Fig._1._Chrysomitris_psaltria_var._arizonae_(male_symbol)._Fig._2._Chrysomitris_psaltria_(male_symbol)._R._Ridgway_del._T._Sinclair_(IA_dr_fig-1-chrysomitris-psaltria-var-arizonae-male-symbol-fig-2-chrysomi-2220168).jpg"
+    ],
+    "other_copies_note": "the David Rumsey copy on Commons is complete but its source claims CC BY-NC-SA, so it was not used",
+    "common_name_note": "the plate is lettered in Latin only; the report's English headings were not checked"
+  }
+]

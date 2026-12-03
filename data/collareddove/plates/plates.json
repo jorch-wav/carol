@@ -1,0 +1,47 @@
+[
+  {
+    "file": "plates/keulemans-yarkand.jpg",
+    "raw_file": "plates/raw/TurturStoliczkaeKeulemans.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:TurturStoliczkaeKeulemans.jpg",
+    "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/TurturStoliczkaeKeulemans.jpg",
+    "processing": "Commons original JPEG -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)",
+    "artist": "John Gerrard Keulemans (per Commons)",
+    "work": "R. Bowdler Sharpe, Scientific Results of the Second Yarkand Mission ... Aves (London, 1891), hand-coloured lithographs",
+    "year": "1891",
+    "volume": "Aves",
+    "plate": "XIV (text: '269. Turtur stoliczkae. (Plate XIV.)'; no number visible on the Commons copy)",
+    "artist_died": 1912,
+    "copy": "Smithsonian Libraries copy (Internet Archive Aves00Shar), via Wikimedia Commons",
+    "other_copies": [
+      "https://archive.org/details/Aves00Shar"
+    ],
+    "licence": "Public domain (published 1891; artist died 1912; Commons: PD-old-100; IA: 'Not in copyright')",
+    "name_on_plate": "Turtur stoliczkae.",
+    "gould_common_name": null,
+    "common_name_note": "no common name on the plate; Sharpe's text calls it 'a large form of Turtur risorius which seems to me worthy of recognition as a race' (the Yarkand collared dove, now S. decaocto stoliczkae); Commons files it as Streptopelia decaocto",
+    "artist_credit_on_plate": "none visible at checking size"
+  },
+  {
+    "file": "plates/frivaldszky.jpg",
+    "raw_file": "plates/raw/Columba_decaocto_Frivaldski.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Columba_decaocto_Frivaldski.jpg",
+    "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Columba_decaocto_Frivaldski.jpg",
+    "processing": "Commons original JPEG -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)",
+    "artist": null,
+    "artist_note": "no artist lettered on the plate; Commons credits Imre Frivaldszky (1799-1870), who described the bird",
+    "work": "I. Frivaldszky, original description of Columba risoria var. decaocto (Commons citation: 'Kiralyi Magyar Természettudományi Társulat evkonyvei 3 (3)'), 1838",
+    "year": "1838",
+    "volume": "3 (3)",
+    "plate": "VIII ('T. VIII' top right)",
+    "artist_died": null,
+    "artist_died_note": "artist unknown; Frivaldszky died 1870 (Commons); plate published 1838",
+    "copy": "scan on Wikimedia Commons, from BHL",
+    "bhl_url": "https://www.biodiversitylibrary.org/page/11520319",
+    "licence": "Public domain (published 1838; Commons: PD-Art / PD-old-100-expired)",
+    "name_on_plate": "Kaczagó Galamb L. hasonfaj, Félholdas Galamb Frivaldszky. / Columba risoria L. varietas C. decaocto Friv:",
+    "gould_common_name": "Félholdas Galamb",
+    "common_name_note": "Hungarian name lettered on the plate",
+    "artist_credit_on_plate": "none",
+    "note": "the type figure of the collared dove (decaocto first named here). UNCOLOURED tinted lithograph (grey on foxed paper), not a colour plate"
+  }
+]

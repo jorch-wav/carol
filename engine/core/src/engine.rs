@@ -224,7 +224,16 @@ impl Engine {
     /// Used by GENERATED calls: each key press writes a fresh phrase into a spare slot and plays it.
     pub fn set_call(&mut self, i: usize, c: Call) {
         let l = sustain_loop(&c);
-        if i < self.calls.len() { self.calls[i] = c; self.loops[i] = l; return; }
+        if i < self.calls.len() {
+            // the call's reference pitch moved (MORPH's OCTAVE, or a blend): notes already sounding on it follow at
+            // once, so they land where a fresh key press would
+            let (old, new) = (self.calls[i].ref_hz, c.ref_hz);
+            if old > 0.0 && new > 0.0 && (old / new - 1.0).abs() > 1e-9 {
+                let k = old / new;
+                for v in self.voices.iter_mut() { if v.on && v.call == i { v.target *= k; v.ratio *= k; } }
+            }
+            self.calls[i] = c; self.loops[i] = l; return;
+        }
         while self.calls.len() < i { self.calls.push(c.clone()); self.loops.push(l); }
         self.calls.push(c); self.loops.push(l);
     }

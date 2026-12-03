@@ -179,3 +179,8 @@ html.pi .mo-sw { min-height: 96px; min-width: 110px; font-size: 17px; }
 html.pi .mo-sw .led { width: 14px; height: 14px; }
 html.pi .mo-rnd { min-height: 96px; padding: 10px 18px; font-size: 17px; }
 html.pi .mo-foot { gap: 16px; }
+html.pi .mo-tabs { top: -22px; }
+html.pi .mo-tabs button { font-size: 16px; padding: 6px 18px; min-height: 40px; }
+html.pi .mo-x { padding-top: 26px; }
+html.pi .mo-pane-fx { --knob: 66px; gap: 10px; }
+html.pi .mo-fxg > span { font-size: 14px; }

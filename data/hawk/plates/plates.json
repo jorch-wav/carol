@@ -1,0 +1,26 @@
+[
+  {
+    "file": "plates/wilson-american-ornithology.jpg",
+    "raw_file": "plates/raw/Americanornitho6Wils_0100.jp2",
+    "source_page_url": "https://archive.org/details/Americanornitho6Wils/page/n99/mode/1up",
+    "source_file_url": "https://archive.org/download/Americanornitho6Wils/Americanornitho6Wils_jp2.zip/Americanornitho6Wils_jp2%2FAmericanornitho6Wils_0100.jp2",
+    "processing": "JP2 (4219x5553) -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)",
+    "artist": "Alexander Wilson (drawing); engraved by Alexander Lawson",
+    "work": "Alexander Wilson, American Ornithology; or, the Natural History of the Birds of the United States (Philadelphia: Bradford and Inskeep), first edition",
+    "year": "1812 (vol. VI)",
+    "volume": "VI",
+    "plate": "52 (lettered '52')",
+    "artist_died": 1813,
+    "other_artists_died": {
+      "Alexander Lawson": 1846
+    },
+    "copy": "Smithsonian Libraries copy (c.1), Internet Archive Americanornitho6Wils (BHL)",
+    "licence": "Public domain (published 1812; Wilson died 1813, Lawson 1846; IA/BHL: 'no longer under copyright protection')",
+    "name_on_plate": "1. Red-tailed Hawk. 2. American Buzzard. 3. Ash-coloured Hawk. (English only; Wilson's text: 'Red-tailed Hawk. Falco borealis')",
+    "gould_common_name": "Red-tailed Hawk",
+    "artist_credit_on_plate": "Drawn from Nature by A. Wilson / Engraved by A. Lawson",
+    "other_species_on_plate": "fig. 3 Ash-coloured Hawk (a different species)",
+    "taxon_note": "fig. 2, Wilson's 'American Buzzard', has the red tail; Wilson wrote that he introduced it 'with some doubt and hesitation' as distinct from the Red-tailed Hawk",
+    "note": "foxed (brown spots) but complete, hand-coloured"
+  }
+]
