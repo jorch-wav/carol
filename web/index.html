@@ -25,6 +25,7 @@
   <main class="panel">
     <header class="topbar">
       <div class="logo">Carol<small>bird synthesiser</small></div>
+      <div class="mode-sw" id="modeSw" role="tablist" aria-label="Mode"></div>
       <div class="bird-group">
         <button class="bird-chip" id="birdChip" title="Browse birds">
           <img id="birdThumb" alt="">
@@ -68,11 +69,14 @@
       <div class="kbar" id="kbar"></div>
     </section>
 
+    <!-- SCENE mode: takes the top bar's and the bird's place; the play bar stays under it -->
+    <section class="scene" id="scene"></section>
+
     <footer class="playbar" id="playbar">
       <div class="pb-head">
         <button class="pb-handle" id="pbHandle" aria-label="Show play bar"><span></span></button>
         <div class="pb-tabs" id="pbTabs">
-          <button data-tab="keys" class="on">KEYS</button><button data-tab="pads">PADS</button><button data-tab="scene" title="Dawn chorus: a habitat's birds singing by themselves">SCENE</button>
+          <button data-tab="keys" class="on">KEYS</button><button data-tab="pads">PADS</button>
         </div>
         <div class="pb-scale">
           <label>SCALE</label>
@@ -92,7 +96,6 @@
         <div class="xy" id="xy"><canvas></canvas><button class="xy-exp" title="Bigger / smaller"></button></div>
         <div class="keys" id="keys"></div>
         <div class="pads" id="pads"></div>
-        <div class="scene" id="scene"></div>
       </div>
     </footer>
   </main>

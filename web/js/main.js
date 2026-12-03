@@ -82,7 +82,9 @@ class App {
     const first = this.index.find((b) => b.id === 'magpie') ? 'magpie' : this.index[0].id;
     await this.loadBird(shared ? shared.bird : this.index.find((b) => b.id === last) ? last : first);
     // a scene shared by link (?scene=...): open the SCENE tab with it
-    if (this.scene.readLink()) { this.playbar.open(true); this.playbar.setTab('scene'); }
+    // the mode: BIRD (one bird), MORPH (between two) or SCENE (a habitat full of birds); a shared scene opens SCENE
+    document.addEventListener('click', (e) => { const b = e.target.closest('.mode-sw [data-mode]'); if (b) this.setMode(b.dataset.mode); });
+    this.setMode(this.scene.readLink() ? 'scene' : ls.get('carol-mode', 'bird'), true);
     if (shared) this.applyTweaks(shared.t, true);
     this.setView(this.view);
     this.playbar.syncScale();
@@ -259,25 +261,21 @@ class App {
     this.markPage();
     this.fitKnobs();
   }
-  /** MORPH: pick a second bird, and one knob blends this bird's body into that one's; RANDOMISE beside it. */
+  /** MORPH mode's panel: this bird, the MORPH knob, the bird it turns into, and RANDOMISE. */
   buildMorph(box) {
     const s = document.createElement('div'); s.className = 'section morph';
-    s.innerHTML = '<h3>MORPH</h3><div class="grid"></div>';
-    const folded = new Set(ls.get('carol-folded', []));
-    s.classList.toggle('collapsed', folded.has('MORPH'));
-    s.querySelector('h3').onclick = () => { const f = new Set(ls.get('carol-folded', [])); f.has('MORPH') ? f.delete('MORPH') : f.add('MORPH'); ls.set('carol-folded', [...f]); s.classList.toggle('collapsed', f.has('MORPH')); this.fitKnobs(); };
-    const g = s.querySelector('.grid'); g.style.gridTemplateRows = 'repeat(3, auto)';
-    const w = this.morphWith && this.index.find((b) => b.id === this.morphWith);
-    const pick = document.createElement('div'); pick.className = 'kn kbtn';
-    pick.innerHTML = `<button class="kb-face" title="The bird to morph into">${w ? `<img src="${w.thumb || w.image || ''}" alt="">` : icon('plus')}</button><label>${w ? 'INTO ' + w.name.toUpperCase() : 'PICK A BIRD'}</label>`;
-    pick.querySelector('button').onclick = () => this.presets.pick((id) => { this.morphWith = id; ls.set('carol-morph-with', id); this.morphB = null; this.buildPanelKeep(); if (this.morphAmt > 0) this.sendMorph(); }, 'Pick a bird to morph into');
+    const w = this.morphWith && this.index.find((b) => b.id === this.morphWith), a = this.index.find((b) => b.id === this.bird.id) || this.bird;
+    const card = (b, cls, label, title) => `<button class="mo-card ${cls}" title="${title}">${b ? `<img src="${b.thumb || b.image || ''}" alt="">` : `<span class="mo-plus">${icon('plus')}</span>`}<small>${label}</small><b>${b ? b.name : 'PICK A BIRD'}</b></button>`;
+    s.innerHTML = `<h3>MORPH</h3><div class="mo-row">${card(a, 'mo-a', 'FROM', 'This bird: tap to choose another')}<div class="mo-knob"></div>${card(w, 'mo-b', 'INTO', 'The bird to morph into: tap to choose (or turn the main knob)')}</div>
+      <div class="mo-foot"><button class="mo-rnd" title="Random body: every body knob jumps somewhere new (RESET TO BIRD undoes it)">${icon('shuffle')}<span>RANDOMISE</span></button>
+      <p>Turn MORPH to blend this bird's body into the other bird's: 0 is this bird, 10 is the other one. Play the keys to hear it.</p></div>`;
+    s.querySelector('.mo-a').onclick = () => this.presets.open();
+    s.querySelector('.mo-b').onclick = () => this.presets.pick((id) => this.morphInto(id), 'Pick a bird to morph into');
     const k = new Knob({ key: 'morph', label: 'MORPH', min: 0, max: 1, help: 'Blend this bird\'s body into the other bird\'s: 0 = this bird, 1 = the other one' }, { onChange: (v) => { this.morphAmt = v; this.sendMorph(); this.showEdited(); } });
     k.setBird(0); k.setValue(this.morphAmt);
     this.knobs.morph = k;
-    const rnd = document.createElement('div'); rnd.className = 'kn kbtn';
-    rnd.innerHTML = `<button class="kb-face" title="Random body: every body knob jumps somewhere new (RESET TO BIRD undoes it)">${icon('shuffle')}</button><label>RANDOMISE</label>`;
-    rnd.querySelector('button').onclick = () => this.randomise();
-    g.append(pick, k.el, rnd);
+    s.querySelector('.mo-knob').appendChild(k.el);
+    s.querySelector('.mo-rnd').onclick = () => this.randomise();
     box.appendChild(s);
   }
   /** Rebuild the knob panel but keep every knob where it is. */
@@ -337,7 +335,7 @@ class App {
     document.body.classList.toggle('kstrip', on && this.stripMode());
     if (!on) return;
     const strip = this.stripMode();
-    const secs = [...box.children];
+    const secs = [...box.children].filter((s) => !s.classList.contains('morph'));
     bar.innerHTML = (strip ? secs.map((s, i) => `<button data-i="${i}">${s.querySelector('h3').textContent}</button>`).join('') : '') +
       `<button class="kb-mode" data-mode="${strip ? 'fit' : 'strip'}">${strip ? 'SEE ALL' : 'BIG KNOBS'}</button>`;
     bar.querySelectorAll('[data-i]').forEach((b) => b.onclick = () => { const s = secs[Number(b.dataset.i)]; if (s.classList.contains('collapsed')) s.querySelector('h3').click(); box.scrollTo({ left: s.offsetLeft - box.offsetLeft - 4, behavior: 'smooth' }); });
@@ -350,7 +348,7 @@ class App {
   markKbar() {
     const box = $('knobs'), bar = $('kbar'); if (!document.body.classList.contains('kstrip')) return;
     const x = box.scrollLeft + box.offsetLeft + 12;
-    const secs = [...box.children]; let cur = 0;
+    const secs = [...box.children].filter((s) => !s.classList.contains('morph')); let cur = 0;
     secs.forEach((s, i) => { if (s.offsetLeft <= x) cur = i; });
     bar.querySelectorAll('[data-i]').forEach((b) => b.classList.toggle('on', Number(b.dataset.i) === cur));
   }
@@ -358,7 +356,7 @@ class App {
     const box = $('knobs'); this.renderKbar();
     if (!box || !box.children.length || this.viewSize === 'big' || this.viewSize === 'full') return;
     const work = document.querySelector('.work');
-    const secs = [...box.children];
+    const secs = [...box.children].filter((s) => !s.classList.contains('morph'));
     const counts = secs.map((s) => s.classList.contains('collapsed') ? 0 : s.querySelector('.grid').children.length);
     const clamp = (v) => Math.max(40, Math.min(120, Math.floor(v)));
     if (document.body.classList.contains('kstrip')) { this.fitStrip(box, secs, counts); return; }
@@ -711,7 +709,26 @@ class App {
     const pcs = this.pcs(), home = this.homeNote() + 12 * this.octave;
     this.press(src, degree(i, home, pcs), 0.85, false);
   }
-  pageKeys() { return this.hwKnobs.slice(this.page * 4, this.page * 4 + 4); }
+  // ---------------------------------------------------------------- modes
+  modeSwitchHTML() {
+    const m = this.mode || 'bird', on = this.scene && this.scene.playing;
+    return [['bird', 'BIRD', 'One bird: its body, voice and effects'], ['morph', 'MORPH', 'Blend this bird into another, or throw its body somewhere new'],
+      ['scene', 'SCENE', on ? 'A habitat full of birds (playing now)' : 'A habitat full of birds singing by themselves']]
+      .map(([k, l, t]) => `<button data-mode="${k}" class="${m === k ? 'on' : ''}" title="${t}" role="tab" aria-selected="${m === k}">${k === 'scene' ? `<i class="led${on ? ' on' : ''}"></i>` : ''}${l}</button>`).join('');
+  }
+  renderModes() { const h = this.modeSwitchHTML(); document.querySelectorAll('.mode-sw').forEach((el) => { el.innerHTML = h; }); }
+  setMode(m, first) {
+    if (!['bird', 'morph', 'scene'].includes(m)) m = 'bird';
+    const was = this.mode; this.mode = m; ls.set('carol-mode', m);
+    document.body.classList.toggle('scene-full', m === 'scene');
+    document.body.classList.toggle('mode-morph', m === 'morph');
+    if (m === 'scene') this.scene.render();
+    this.renderModes();
+    if (was !== m || first) { this.page = 0; this.markPage(); }
+    requestAnimationFrame(() => { this.scene.hwMark(); this.fitKnobs && this.fitKnobs(); this.resize(); });
+  }
+  pageKeys() {
+    if (this.mode === 'morph') return this.knobs.morph ? ['morph'] : []; return this.hwKnobs.slice(this.page * 4, this.page * 4 + 4); }
   markPage() {
     const keys = this.pageKeys ? this.pageKeys() : [];
     for (const [k, kn] of Object.entries(this.knobs)) kn.el.style.outline = keys.includes(k) ? '1px dashed rgba(242,169,59,.45)' : '';
@@ -723,7 +740,7 @@ class App {
   }
   /** The Pi's quad knobs: about 40 clicks end to end, faster when you turn fast. */
   /** The scene fills the screen: the Pi's controls work the scene, not the bird hidden behind it. */
-  sceneHw() { return document.body.classList.contains('scene-full') && !!this.scene && this.presets.el.hidden; }
+  sceneHw() { return this.mode === 'scene' && !!this.scene && this.presets.el.hidden; }
   hwKnob(i, d) {
     if (this.sceneHw()) { this.scene.hwKnob(i, d); return; }
     const k = this.knobs[this.pageKeys()[i]]; if (!k) return;
@@ -741,7 +758,17 @@ class App {
     else if (i === 3) { this.playbar.toggle(); return; }
     this.markPage(); this.toast('KNOBS: ' + this.pageKeys().map((k) => this.knobs[k].p.label).join(' · '));
   }
-  hwEncoder(d) { if (!this.presets.el.hidden) this.presets.step(d > 0 ? 1 : -1); else if (this.sceneHw()) this.scene.hwScroll(d); else this.stepBird(d > 0 ? 1 : -1); }
+  hwEncoder(d) { if (!this.presets.el.hidden) this.presets.step(d > 0 ? 1 : -1); else if (this.sceneHw()) this.scene.hwScroll(d); else if (this.mode === 'morph') this.stepMorph(d > 0 ? 1 : -1); else this.stepBird(d > 0 ? 1 : -1); }
+  /** MORPH mode: the main encoder moves along the bird to morph into. */
+  stepMorph(d) {
+    const ids = this.index.map((b) => b.id);
+    const cur = this._morphStep ?? Math.max(0, ids.indexOf(this.morphWith));
+    const i = ((cur + d) % ids.length + ids.length) % ids.length; this._morphStep = i;
+    const b = this.index[i]; this.toast('INTO ' + b.name);
+    clearTimeout(this._morphT);
+    this._morphT = setTimeout(() => { this._morphStep = null; this.morphInto(b.id); }, 220);
+  }
+  morphInto(id) { this.morphWith = id; ls.set('carol-morph-with', id); this.morphB = null; this.buildPanelKeep(); if (this.morphAmt > 0) this.sendMorph(); }
   /** The BIRD knob / main encoder: straight to the next bird (no menu), which morphs into place. */
   stepBird(d) {
     const ids = this.index.map((b) => b.id);

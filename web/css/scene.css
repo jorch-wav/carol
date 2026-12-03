@@ -3,18 +3,10 @@
    then modules: the main section (five big knobs and two switches) is always there; BIRDS, MAP and EXPERIMENTAL
    are modules you switch on or off from the PANEL menu, which also holds ADD A BIRD, SAVE and SHARE. */
 
-/* where the scene sits: the play bar's body; FULL makes it the whole window under the top bar */
-body.pb-scene .pb-scale, body.pb-scene .pb-oct, body.pb-scene .pb-call { display: none; }
-body.pb-scene .playbar.open { max-height: calc(min(50vh, 470px) + 50px); }
-body.pb-scene .pb-body { height: min(50vh, 470px); }
-/* full: the scene takes the whole screen, top bar included (its shrink button, or the play bar's handle, brings it back) */
+/* where the scene sits: SCENE mode puts it in place of the top bar and the bird; the play bar (KEYS, PADS) stays below */
 body.scene-full .work, body.scene-full .topbar { display: none; }
-body.scene-full .panel { grid-template-rows: minmax(0, 1fr) !important; }
-body.scene-full .playbar { grid-row: 1 !important; height: 100%; max-height: none !important; display: flex; flex-direction: column; min-height: 0; }
-body.scene-full .pb-body { flex: 1 1 auto; height: auto !important; min-height: 0; }
-
-.scene { height: 100%; display: none; }
-.scene.on { display: flex; flex-direction: column; gap: 10px; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
+.scene { display: none; }
+body.scene-full .scene { grid-row: 1 / 3; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 10px 12px; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
 /* no empty floor: the panel below the main knobs stretches to the bottom, and the bird tiles grow to fill it */
 .sc-body { flex: 1 0 auto; }
 .sc-birdsmod { flex: 1 0 auto; display: flex; flex-direction: column; }
@@ -143,8 +135,6 @@ body.scene-full .pb-body { flex: 1 1 auto; height: auto !important; min-height: 
   .sc-switches { flex-direction: row; flex-wrap: wrap; border-left: 0; padding-left: 0; border-top: 1px solid #3a342c; padding-top: 10px; width: 100%; align-items: center; }
 }
 @media (max-width: 700px) {
-  body.pb-scene .pb-body { height: calc(62vh - 96px); }
-  body.pb-scene .playbar.open { max-height: calc(62vh + env(safe-area-inset-bottom)); }
   .sc-go { min-width: 96px; min-height: 52px; }
   .sc-lcd { flex: 1 1 calc(100% - 120px); }
   .sc-sels { flex: 1 1 200px; }
@@ -168,8 +158,6 @@ body.scene-full .pb-body { flex: 1 1 auto; height: auto !important; min-height: 
 @media (min-width: 901px) { .scene { --knob: 76px; } }
 
 /* ---------------------------------------------------------------- the Pi (5" screen): finger-sized */
-html.pi body.pb-scene .pb-body { height: 400px; }
-html.pi body.pb-scene .playbar.open { max-height: 500px; }
 html.pi .sc-bar { gap: 10px; }
 html.pi .sc-go { min-height: 80px; min-width: 150px; font-size: 22px; }
 html.pi .sc-go .ic { width: 24px; height: 24px; }
@@ -220,3 +208,21 @@ html.pi .sc-grp button { min-height: 72px; font-size: 17px; padding: 0 16px; }
 html.pi .sc-birdsmod .sc-bird img { min-height: min(calc(100% - 10px), 100px); }
 /* the four knobs the Pi's small hardware knobs are turning (scene fills the screen) */
 .scene .kn.hw-on { outline: 2px dashed rgba(242,169,59,.5); outline-offset: 2px; border-radius: 8px; }
+
+/* AMBIENCE knobs */
+.sc-ambknobs { display: flex; gap: 10px; flex-wrap: wrap; justify-content: space-around; }
+@media (max-width: 700px) { .sc-ambknobs { gap: 0; justify-content: space-between; } }
+html.pi .sc-ambknobs { gap: 4px; }
+/* the bar with the mode switch in it: one row on the Pi */
+html.pi .sc-bar { flex-wrap: nowrap; }
+html.pi .sc-go { min-width: 120px; padding: 0 14px; }
+html.pi .sc-lcd { flex: 1 1 160px; }
+html.pi .sc-sel select { max-width: 190px; }
+/* phones: mode switch + PLAY on the first row, the display on its own row, then sound / room / PANEL */
+@media (max-width: 700px) {
+  .sc-bar > .mode-sw { flex: 0 0 auto; }
+  .sc-go { flex: 1 1 auto; min-width: 0; }
+  .sc-lcd { flex: 1 1 100%; }
+}
+/* big screens: bird tiles stop growing past a comfortable size */
+@media (min-width: 901px) { html:not(.pi) .sc-birdsmod { flex: 0 0 auto; } html:not(.pi) .sc-birdsmod .sc-birds { grid-auto-rows: minmax(54px, 96px); } }

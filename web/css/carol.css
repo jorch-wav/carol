@@ -764,3 +764,37 @@ body.pb-scene .pb-arp { display: none; }
 .kn.kbtn label { max-width: calc(var(--knob) + 24px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* phones: ARP's eight options as an even 4 x 2 grid under the scale row */
 @media (max-width: 700px) { body.arp-on .pb-arp { display: grid; grid-template-columns: repeat(4, 1fr); flex-basis: 100%; gap: 4px; } .pb-arp button { padding: 0 4px; } .pb-arp span, .pb-arp i { display: none; } }
+
+/* ---------------------------------------------------------------- the mode switch: BIRD | MORPH | SCENE (top left, in every mode) */
+.mode-sw { display: flex; flex: none; border: 1px solid #45403a; border-radius: 6px; overflow: hidden; box-shadow: 0 2px 0 #000; }
+.mode-sw button { display: flex; align-items: center; justify-content: center; gap: 8px; background: #1f1d1a; border: 0; border-right: 1px solid #45403a;
+  padding: 0 16px; min-height: 46px; font-weight: 700; font-size: 14px; letter-spacing: 2px; color: var(--dim); }
+.mode-sw button:last-child { border-right: 0; }
+.mode-sw button.on { background: #3d2b10; color: var(--amber-2); box-shadow: inset 0 -3px 0 var(--amber); }
+.mode-sw .led { width: 9px; height: 9px; border-radius: 50%; background: #3b2a13; box-shadow: inset 0 1px 2px rgba(0,0,0,.7); flex: none; }
+.mode-sw .led.on { background: #ffb347; box-shadow: 0 0 6px 1px rgba(255,170,60,.7); }
+.sc-bar > .mode-sw { align-self: stretch; }
+.sc-bar > .mode-sw button { min-height: 0; }
+
+/* ---------------------------------------------------------------- MORPH mode: the knob area becomes the morph panel */
+.section.morph { display: none; }
+body.mode-morph .knobs > .section:not(.morph), body.mode-morph .kbar { display: none; }
+body.mode-morph .knobs { align-content: center; justify-content: center; }
+body.mode-morph .section.morph { display: flex; flex: 1; border: 0; align-items: center; gap: 14px; padding: 12px; }
+body.mode-morph .section.morph h3 { display: none; }
+.mo-row { display: flex; align-items: center; justify-content: center; gap: clamp(12px, 4vw, 48px); width: 100%; }
+.mo-card { display: flex; flex-direction: column; align-items: center; gap: 4px; width: clamp(110px, 22vw, 240px); padding: 10px; background: var(--panel-2);
+  border: 1px solid var(--line); border-radius: 8px; color: var(--label); }
+.mo-card img, .mo-card .mo-plus { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; background: var(--panel-3); display: flex; align-items: center; justify-content: center; }
+.mo-card .mo-plus .ic { width: 40%; height: 40%; opacity: .6; }
+.mo-card small { font-size: 11px; letter-spacing: 2.5px; color: var(--dim); margin-top: 4px; }
+.mo-card b { font-size: 16px; text-align: center; }
+.mo-knob { --knob: clamp(90px, 14vw, 170px); }
+.mo-knob .kn { width: auto; }
+.mo-foot { display: flex; align-items: center; gap: 18px; max-width: 760px; }
+.mo-foot p { margin: 0; color: var(--dim); font-size: 14px; line-height: 1.35; }
+.mo-rnd { display: flex; align-items: center; gap: 10px; flex: none; min-height: 48px; padding: 0 18px; background: linear-gradient(#2b2825, #1f1d1a);
+  border: 1px solid #45403a; border-radius: 6px; font-weight: 700; letter-spacing: 1.5px; color: var(--label); box-shadow: 0 2px 0 #000; }
+.mo-rnd .ic { width: 20px; height: 20px; }
+@media (max-width: 700px) { .mode-sw button { padding: 0 8px; gap: 5px; letter-spacing: .5px; font-size: 12px; } .mo-foot { flex-direction: column; text-align: center; } }
+@media (max-width: 700px) { .topbar .logo { display: none; } }
