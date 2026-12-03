@@ -851,3 +851,25 @@ body.mode-morph .mo-foot { grid-area: foot; }
 body.mode-morph .mo-card { align-self: center; height: auto; }
 .mo-card b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.15; height: 2.3em; display: flex; align-items: center; justify-content: center; }
 @media (max-width: 700px) { .mo-card b { justify-content: flex-start; text-align: left; } }
+/* tablets in landscape and small laptops: the six view buttons fold into one VIEW list (as on the Pi), so the bird's
+   name keeps its room beside the mode switch */
+@media (min-width: 901px) and (max-width: 1300px) {
+  html:not(.pi) #viewBtn { display: flex; align-items: center; gap: 8px; min-width: 92px; justify-content: center; }
+  html:not(.pi) #viewBtn .ic { width: 16px; height: 16px; }
+  html:not(.pi) .top-buttons { position: relative; }
+  html:not(.pi) .top-buttons > #viewSeg { display: none; position: absolute; top: calc(100% + 8px); left: 0; z-index: 40; flex-direction: column; min-width: 180px; box-shadow: 0 12px 30px rgba(0,0,0,.7); }
+  html:not(.pi) .top-buttons > #viewSeg.open { display: flex; }
+  html:not(.pi) .top-buttons > #viewSeg button { text-align: left; padding: 0 16px; min-height: 44px; border-right: 0; border-bottom: 1px solid #45403a; }
+  .bird-group { flex: 1 1 auto; } .bird-chip { min-width: 180px; }
+}
+/* MORPH on a tablet held upright: the morphing bird across the top, the two birds under it (as on phones) */
+@media (max-width: 900px) and (orientation: portrait) {
+  body.mode-morph .panel .work { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; grid-template-rows: minmax(0, 1fr) auto auto !important;
+    grid-template-areas: "view view" "a b" "foot foot"; }
+  body.mode-morph .mo-card { max-width: 300px; }
+}
+/* MORPH on phones: the cards are a row (picture, name); the FROM / INTO word gives its room to the name */
+@media (max-width: 700px) {
+  .mo-card small { display: none; }
+  .mo-card b { font-size: 14px; height: 2.3em; text-align: left; justify-content: flex-start; flex: 1; min-width: 0; }
+}
