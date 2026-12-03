@@ -14,3 +14,6 @@ site/
 __pycache__/
 web/img/icon-old.svg
 data/*/names_local.json
+# huge uncompressed plate scans (TIFF, 25-40 MB): kept on the Pi only; plates.json records where each came from
+data/*/plates/raw/*.tif
+data/*/plates/raw/*.tiff

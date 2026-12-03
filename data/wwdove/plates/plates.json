@@ -1,0 +1,25 @@
+[
+  {
+    "file": "plates/brooks-birds-of-new-mexico.jpg",
+    "raw_file": "plates/raw/birdsnewmexico00bail_n402.jpg",
+    "source_page_url": "https://archive.org/details/birdsnewmexico00bail/page/n402/mode/1up",
+    "source_file_url": "https://archive.org/download/birdsnewmexico00bail/page/n402.jpg",
+    "processing": "IA page image (1949x2917) cropped to the plate and its caption (box 80,120,1900,2760), resized to 900 px tall (Lanczos), JPEG quality 85 (tools/make_plate.py)",
+    "artist": "Allan Brooks",
+    "work": "Florence Merriam Bailey, Birds of New Mexico ([Santa Fe]: New Mexico Department of Game and Fish, 1928)",
+    "year": "1928",
+    "volume": null,
+    "plate": "31 (lettered 'Plate 31'; facing p. 296)",
+    "artist_died": 1946,
+    "artist_died_note": "Wikidata: Allan Brooks (1869-1946)",
+    "copy": "Museums Victoria copy, digitised for the Biodiversity Heritage Library (Internet Archive birdsnewmexico00bail)",
+    "bhl_url": null,
+    "bhl_note": "BHL blocks scripted access, so no BHL page id was looked up",
+    "licence": "Public domain (published 1928 in the USA, US copyright expired 2024; artist died 1946; IA/BHL: 'no longer under copyright protection')",
+    "name_on_plate": "Western Mourning Dove / Band-tailed Pigeon / Western White-winged Dove",
+    "gould_common_name": "Western White-winged Dove",
+    "artist_credit_on_plate": "signed 'Allan Brooks' (lower right); the book's list of plates also credits Allan Brooks",
+    "other_species_on_plate": "band-tailed pigeon (Patagioenas fasciata, centre) and mourning dove (Zenaida macroura, top); the white-winged dove is the lower figure",
+    "note": "Bailey's text heading: 'Western White-winged Dove: Melopelia asiatica mearnsi Ridgway' (now Zenaida asiatica mearnsi)"
+  }
+]

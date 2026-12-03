@@ -1,0 +1,41 @@
+[
+  {
+    "file": "plates/broinowski.jpg",
+    "raw_file": "plates/raw/Broinowski_16859744257.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:The_birds_of_Australia_(16859744257).jpg",
+    "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/The_birds_of_Australia_%2816859744257%29.jpg",
+    "bhl_url": "https://www.biodiversitylibrary.org/page/43601541",
+    "processing": "Commons original JPEG -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)",
+    "artist": "Gracius J. Broinowski",
+    "work": "Gracius J. Broinowski, The Birds of Australia (Melbourne: Charles Stuart & Co., 1887-1891), 6 vols",
+    "year": "1891 (vol. VI)",
+    "volume": "VI",
+    "plate": "VI",
+    "artist_died": 1913,
+    "copy": "BHL scan (Harvard MCZ Ernst Mayr Library copy) via Flickr 16859744257 on Wikimedia Commons",
+    "licence": "Public domain (published 1891; artist died 1913; Commons PD-scan/PD-old-70 — the Flickr CC BY 2.0 tag covers only the scan)",
+    "name_on_plate": "1. Strepera fuliginosa (Gould) [with 2. Strepera graculina (G. R. Gray)]",
+    "gould_common_name": "Black Magpie",
+    "artist_credit_on_plate": "'G. J. Broinowski, Fecit'"
+  },
+  {
+    "file": "plates/gould-synopsis.jpg",
+    "raw_file": "plates/raw/Gould_Synopsis_BHL45925158.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:A_synopsis_of_the_birds_of_Australia,_and_the_adjacent_Islands_BHL45925158.jpg",
+    "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/7/78/A_synopsis_of_the_birds_of_Australia%2C_and_the_adjacent_Islands_BHL45925158.jpg",
+    "bhl_url": "https://www.biodiversitylibrary.org/page/45925158",
+    "processing": "Commons original JPEG -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)",
+    "artist": "John Gould (per Commons/BHL; no artist credit on the plate)",
+    "work": "John Gould, A Synopsis of the Birds of Australia, and the Adjacent Islands (London, 1837-1838), plates of heads",
+    "year": "1837-1838",
+    "volume": "-",
+    "plate": "unnumbered (BHL page 45925158)",
+    "artist_died": 1881,
+    "copy": "BHL scan (item 172464) uploaded to Wikimedia Commons",
+    "licence": "Public domain (published 1837-1838; Gould died 1881; Commons PD-scan/PD-old-70)",
+    "name_on_plate": "1. Coronica fuliginosa. 2. ---- strepera.",
+    "gould_common_name": "not lettered",
+    "note": "Heads only. Fig. 1 is this species; fig. 2 (Coronica strepera) is a different currawong.",
+    "artist_credit_on_plate": "none visible"
+  }
+]

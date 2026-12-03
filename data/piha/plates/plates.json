@@ -1,0 +1,24 @@
+[
+  {
+    "file": "plates/levaillant-amerique.jpg",
+    "raw_file": "plates/raw/Lipangus_cineraceus_UBA01_IZ16600113_1920px.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Lipangus_cineraceus_-_1801_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ16600113.tif",
+    "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Lipangus_cineraceus_-_1801_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ16600113.tif/lossy-page1-1920px-Lipangus_cineraceus_-_1801_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ16600113.tif.jpg",
+    "full_resolution_url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Lipangus_cineraceus_-_1801_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ16600113.tif",
+    "processing": "Commons 1920 px JPEG rendition of the 2898x3923 TIFF (34 MB original not downloaded) -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py); the whole sheet is kept, including the dark scan border and the collection's pencilled notes",
+    "artist": null,
+    "artist_note": "no artist credit is legible on this print and Commons names none; the plate was published in 1801, so whoever drew it died long before 1956",
+    "work": "François Levaillant, Histoire naturelle d'une partie d'oiseaux nouveaux et rares de l'Amérique et des Indes (Paris, 1801), tome I",
+    "year": "1801 (per Commons/UBA)",
+    "volume": "I (lettered 'Tome I.')",
+    "plate": "44 (lettered 'Planche 44.')",
+    "artist_died": null,
+    "copy": "loose print, Iconographia Zoologica, Special Collections, University of Amsterdam (UBA01 IZ16600113), via Wikimedia Commons",
+    "licence": "Public domain (published 1801; Wikimedia Commons: Public domain)",
+    "name_on_plate": "Le Cotinga cendré",
+    "gould_common_name": "Le Cotinga cendré",
+    "other_lettering": "'de l'Imprimerie de Langlois'; pencilled collection notes 'Levaill. Ois. amér. et ind.' (top) and 'Lipaugus Boie / Muscicapa cineracea Vieill. (Cayenne)' (bottom)",
+    "artist_credit_on_plate": "none legible",
+    "note": "Commons/UBA file this as Lipangus [Lipaugus] cineraceus, an old name of the screaming piha (Lipaugus vociferans). The red eye is not right for a piha (dark brown eye)"
+  }
+]

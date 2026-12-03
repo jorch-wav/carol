@@ -1,0 +1,41 @@
+[
+  {
+    "file": "plates/mathews-gronvold.jpg",
+    "raw_file": "plates/raw/birdsaustraliaxiimath_0117.jp2",
+    "copy": "Smithsonian Libraries copy, digitised for the Biodiversity Heritage Library (Internet Archive birdsaustraliaxiimath)",
+    "source_page_url": "https://archive.org/details/birdsaustraliaxiimath/page/n116/mode/1up",
+    "source_file_url": "https://archive.org/download/birdsaustraliaxiimath/birdsaustraliaxiimath_jp2.zip/birdsaustraliaxiimath_jp2%2Fbirdsaustraliaxiimath_0117.jp2",
+    "bhl_url": "https://www.biodiversitylibrary.org/page/57350605",
+    "processing": "JP2 -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)",
+    "artist": "Henrik Grönvold",
+    "work": "Gregory M. Mathews, The Birds of Australia (London: Witherby & Co., 1910-1927), 12 vols + supplements, royal quarto, hand-coloured lithographs",
+    "year": "vol. XII (1925-1927)",
+    "volume": "XII",
+    "plate": "552",
+    "artist_died": 1940,
+    "licence": "Public domain (published before 1930; artist died 1940; BHL/IA: 'no longer under copyright protection')",
+    "name_on_plate": "Anthochaera chrysoptera",
+    "gould_common_name": "Brush Wattle-bird",
+    "artist_credit_on_plate": "'H. Grönvold, del.' / 'Witherby & Co.'",
+    "note": "Mathews also has plate 551 (two birds, same lettering); 552 chosen for the single clear bird."
+  },
+  {
+    "file": "plates/broinowski.jpg",
+    "raw_file": "plates/raw/Broinowski_v4_16892531856.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:The_birds_of_Australia_(16892531856).jpg",
+    "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/The_birds_of_Australia_%2816892531856%29.jpg",
+    "bhl_url": "https://www.biodiversitylibrary.org/page/43581011",
+    "processing": "Commons original JPEG -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)",
+    "artist": "Gracius J. Broinowski",
+    "work": "Gracius J. Broinowski, The Birds of Australia (Melbourne: Charles Stuart & Co., 1887-1891), 6 vols",
+    "year": "1890 (vol. IV)",
+    "volume": "IV",
+    "plate": "XXVIII",
+    "artist_died": 1913,
+    "copy": "BHL scan (Harvard MCZ Ernst Mayr Library copy) via Flickr 16892531856 on Wikimedia Commons",
+    "licence": "Public domain (published 1890; artist died 1913; Commons PD-scan/PD-old-70 — the Flickr CC BY 2.0 tag covers only the scan)",
+    "name_on_plate": "2. Anellobia mellivora [with 1. Anellobia lunulata (Gould)]",
+    "gould_common_name": "Brush Wattle-bird",
+    "artist_credit_on_plate": "'G. J. Broinowski, Fecit'"
+  }
+]

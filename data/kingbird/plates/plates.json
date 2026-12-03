@@ -1,0 +1,21 @@
+[
+  {
+    "file": "plates/brooks-dawson-birds-of-california.jpg",
+    "raw_file": "plates/raw/birdsofcaliforni02daws_0509.jp2",
+    "source_page_url": "https://archive.org/details/birdsofcaliforni02daws/page/n508/mode/1up",
+    "source_file_url": "https://archive.org/download/birdsofcaliforni02daws/birdsofcaliforni02daws_jp2.zip/birdsofcaliforni02daws_jp2%2Fbirdsofcaliforni02daws_0509.jp2",
+    "processing": "JP2 (2460x3447) -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)",
+    "artist": "Allan Brooks",
+    "work": "William Leon Dawson, The Birds of California: a complete, scientific and popular account of the 580 species and subspecies of birds found in the state",
+    "year": "1923 (the painting is dated 1912)",
+    "volume": "2",
+    "plate": "unnumbered colour plate facing p. 858 (list of illustrations: 'Cassin's Kingbird (Color-plate) . 858')",
+    "artist_died": 1946,
+    "copy": "Smithsonian Libraries copy, Internet Archive birdsofcaliforni02daws",
+    "licence": "Public domain (published 1923; Brooks died 1946)",
+    "name_on_plate": "none on the plate; tissue guard: 'Cassin's Kingbird / About 3/4 life size / From a water-color painting by Allan Brooks'; text: 'Cassin Kingbird, Tyrannus vociferans Swainson'",
+    "gould_common_name": "Cassin's Kingbird",
+    "artist_credit_on_plate": "monogram 'AB' and '1912' on the painting",
+    "note": "an adult with the orange-red crown patch showing"
+  }
+]

@@ -1,0 +1,40 @@
+[
+  {
+    "file": "plates/broinowski.jpg",
+    "raw_file": "plates/raw/Broinowski_16859744257.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:The_birds_of_Australia_(16859744257).jpg",
+    "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/The_birds_of_Australia_%2816859744257%29.jpg",
+    "bhl_url": "https://www.biodiversitylibrary.org/page/43601541",
+    "processing": "Commons original JPEG -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)",
+    "artist": "Gracius J. Broinowski",
+    "work": "Gracius J. Broinowski, The Birds of Australia (Melbourne: Charles Stuart & Co., 1887-1891), 6 vols",
+    "year": "1891 (vol. VI)",
+    "volume": "VI",
+    "plate": "VI",
+    "artist_died": 1913,
+    "copy": "BHL scan (Harvard MCZ Ernst Mayr Library copy) via Flickr 16859744257 on Wikimedia Commons",
+    "licence": "Public domain (published 1891; artist died 1913; Commons PD-scan/PD-old-70 — the Flickr CC BY 2.0 tag covers only the scan)",
+    "name_on_plate": "2. Strepera graculina (G. R. Gray) [with 1. Strepera fuliginosa (Gould)]",
+    "gould_common_name": "Pied Crow-Shrike",
+    "artist_credit_on_plate": "'G. J. Broinowski, Fecit'"
+  },
+  {
+    "file": "plates/vieillot-galerie.jpg",
+    "raw_file": "plates/raw/Vieillot_Galerie_pl109_IZ15700003.tif",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Strepera_graculina_-_1825-1834_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ15700003.tif",
+    "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Strepera_graculina_-_1825-1834_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ15700003.tif",
+    "processing": "Commons original TIFF (Iconographia Zoologica sheet, incl. mount margins and handwritten museum annotations) -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)",
+    "artist": "Paul Louis Oudart (del.); Charles Étienne Pierre Motte (lith.)",
+    "work": "L. P. Vieillot, La Galerie des oiseaux (du Cabinet d'histoire naturelle du Jardin du Roi), Paris; plates drawn by P. L. Oudart, lithographed by C. Motte",
+    "year": "1825-1834 (per Commons/Iconographia Zoologica)",
+    "volume": "-",
+    "plate": "109",
+    "artist_died": 1860,
+    "copy": "Iconographia Zoologica, Special Collections of the University of Amsterdam, via Wikimedia Commons",
+    "licence": "Public domain (published 1825-1834; Oudart 1796-1860, Motte 1785-1836 per Commons; Commons PD-art/PD-old-70)",
+    "name_on_plate": "Le Cassican réveilleur, Cracticus streperus",
+    "gould_common_name": "Le Cassican réveilleur",
+    "note": "The museum sheet also carries a small pasted-on print of the same bird over its top-left corner, captioned by hand 'Guérin Dict. pittor. Pl. 79'; left uncropped. Handwritten sheet label 'Strepera graculina Whit.'",
+    "artist_credit_on_plate": "'P. Oudart del.' / 'Litho. de C. Motte'"
+  }
+]

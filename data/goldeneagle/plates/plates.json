@@ -1,0 +1,41 @@
+[
+  {
+    "file": "plates/lear-gould-birds-europe.jpg",
+    "raw_file": "plates/raw/GouldBirdsEuropeIGolden_Eagle.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIGolden_Eagle.jpg",
+    "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/GouldBirdsEuropeIGolden_Eagle.jpg",
+    "original_source_url": "https://archive.org/stream/birdsEuropeIGoul#page/11/mode/2up",
+    "processing": "Commons original JPEG (1864x2785) -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)",
+    "artist": "Edward Lear",
+    "work": "John Gould, The Birds of Europe (London: printed by R. and J. E. Taylor, published by the author), issued in parts 1832-1837",
+    "year": "1833 (Lear's signature in the stone reads 'E. Lear 1833'; vol. I dated 1837)",
+    "volume": "I (Raptores)",
+    "plate": "unnumbered",
+    "artist_died": 1888,
+    "copy": "Smithsonian Libraries copy, Internet Archive birdsEuropeIGoul, via Wikimedia Commons",
+    "licence": "Public domain (published 1832-1837; Lear died 1888; Commons tag PD-old-70-1923)",
+    "name_on_plate": "Aquila chrysaëta, (Briss.)",
+    "gould_common_name": "Golden Eagle",
+    "artist_credit_on_plate": "E. Lear del. et lithog. / Printed by C. Hullmandel; signed 'E. Lear 1833' in the image"
+  },
+  {
+    "file": "plates/thorburn-lilford.jpg",
+    "raw_file": "plates/raw/Lilford_Coloured_figures_6029162426.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Coloured_figures_of_the_birds_of_the_British_Islands_-_issued_by_Lord_Lilford_(6029162426).jpg",
+    "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Coloured_figures_of_the_birds_of_the_British_Islands_-_issued_by_Lord_Lilford_%286029162426%29.jpg",
+    "bhl_url": "https://www.biodiversitylibrary.org/page/34514784",
+    "processing": "Commons original JPEG (2905x1829, landscape) -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)",
+    "artist": "Archibald Thorburn",
+    "work": "Coloured Figures of the Birds of the British Islands, issued by Lord Lilford (Thomas Littleton Powys)",
+    "year": "1885 (date given by BHL/Commons for the work; this plate's part date not checked)",
+    "volume": "1",
+    "plate": "2 (BHL/Commons: 'vol 1 plate 2'; no number on the plate)",
+    "artist_died": 1935,
+    "copy": "BHL scan (page 34514784) via Flickr and Wikimedia Commons",
+    "licence": "Public domain (published before 1930; Thorburn died 1935; Commons tag PD-scan / PD-old-70-1923)",
+    "name_on_plate": "Aquila chrysaëtus (Linn.)",
+    "gould_common_name": "Golden Eagle (Immature)",
+    "artist_credit_on_plate": "signed 'A. Thorburn'; 'Chromo-Litho Art Studio, London'",
+    "note": "young eagle standing on a ptarmigan in snow"
+  }
+]

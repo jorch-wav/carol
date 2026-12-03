@@ -1,0 +1,21 @@
+[
+  {
+    "file": "plates/gronvold-indian-pigeons.jpg",
+    "raw_file": "plates/raw/indianpigeonsdov00bakerec_0277.jp2",
+    "source_page_url": "https://archive.org/details/indianpigeonsdov00bakerec/page/n274/mode/1up",
+    "source_file_url": "https://archive.org/download/indianpigeonsdov00bakerec/indianpigeonsdov00bakerec_jp2.zip/indianpigeonsdov00bakerec_jp2%2Findianpigeonsdov00bakerec_0277.jp2",
+    "processing": "JP2 -> RGB, rotated 90 deg clockwise (--rotate=-90; the plate is printed sideways), resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py); landscape, 1444x900",
+    "artist": "Henrik Grönvold",
+    "work": "E. C. Stuart Baker, Indian Pigeons and Doves (London: Witherby & Co., 1913), with 27 coloured plates from drawings by H. Grönvold and G. E. Lodge",
+    "year": "1913",
+    "volume": null,
+    "plate": "21 ('PLATE 21', facing p. 210)",
+    "artist_died": 1940,
+    "artist_died_note": "Wikidata Q1314154 (1858-1940)",
+    "copy": "Smithsonian Libraries copy (Internet Archive indianpigeonsdov00bakerec)",
+    "licence": "Public domain (published 1913; artist died 1940)",
+    "name_on_plate": "The Malay Spotted Dove—Streptopelia s. tigrina. (1/2 Nat. Size.)",
+    "gould_common_name": "Malay Spotted Dove",
+    "artist_credit_on_plate": "signed 'H. Grönvold' lower right"
+  }
+]

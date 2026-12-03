@@ -89,7 +89,7 @@ class App {
     this.birdCache = {};
     this.arp = Object.assign({ on: false, mode: 'up', rate: '1/16' }, ls.get('carol-arp', {}), { on: false });
     this.morphWith = ls.get('carol-morph-with', null); this.morphAmt = 0;
-    this.morphX = Object.assign({}, MX_NEUTRAL, ls.get('carol-morph-x', {})); this._wph = 0;
+    this.morphX = Object.assign({}, MX_NEUTRAL, ls.get('carol-morph-x', {})); this._wph = 0; this.moTab = ls.get('carol-morph-tab', 'x');
     // WANDER: MORPH drifts back and forth by itself (ten updates a second; the song re-blends a few times a second)
     setInterval(() => this.wanderTick(), 100);
     this.scene = new Scene(this);
@@ -299,7 +299,9 @@ class App {
     const card = (name, cls, label, title) => `<button class="mo-card ${cls}" title="${title}"><canvas class="mo-still"></canvas>${name ? '' : `<span class="mo-plus">${icon('plus')}</span>`}<small>${label}</small><b>${name || 'PICK A BIRD'}</b></button>`;
     s.innerHTML = `<h3>MORPH</h3>${card(this.bird.name, 'mo-a', 'FROM', 'This bird: tap to choose another')}${card(w && w.name, 'mo-b', 'INTO', 'The bird to morph into: tap to choose (or turn the main knob)')}
       <div class="mo-foot"><button class="mo-rnd" title="Random body: every body knob jumps somewhere new (RESET TO BIRD undoes it)">${icon('shuffle')}<span>RANDOMISE</span></button><div class="mo-knob"></div>
-      <div class="mo-x"><span>EXPERIMENT</span><div class="mo-xknobs"></div><button class="mo-sw mo-rev${this.morphX.reverse ? ' on' : ''}" title="Sing every call backwards"><i class="led"></i><span>REVERSE</span></button></div></div>`;
+      <div class="mo-x" data-tab="${this.moTab}"><div class="mo-tabs"><button data-mt="x">EXPERIMENT</button><button data-mt="fx">FX</button></div>
+        <div class="mo-pane mo-pane-x"><div class="mo-xknobs"></div><button class="mo-sw mo-rev${this.morphX.reverse ? ' on' : ''}" title="Sing every call backwards"><i class="led"></i><span>REVERSE</span></button></div>
+        <div class="mo-pane mo-pane-fx"><div class="mo-fxg"><span>FILTER</span><div data-g="0"></div></div><div class="mo-fxg"><span>DELAY</span><div data-g="1"></div></div><div class="mo-fxg"><span>REVERB</span><div data-g="2"></div></div></div></div></div>`;
     s.querySelector('.mo-a').onclick = () => this.presets.open();
     s.querySelector('.mo-b').onclick = () => this.presets.pick((id) => this.morphInto(id), 'Pick a bird to morph into');
     const k = new Knob({ key: 'morph', label: 'MORPH', min: 0, max: 1, help: 'Blend this bird into the other: its body, look and song. 0 = this bird, 10 = the other one' }, { onChange: (v) => { this.morphAmt = v; this.sendMorph(); this.showEdited(); } });
@@ -311,7 +313,7 @@ class App {
     const x = this.morphX, xk = s.querySelector('.mo-xknobs');
     const ctU = (c) => (c <= 1 ? c : 1 + (c - 1) / 2), ctV = (v) => (v <= 1 ? v : 1 + (v - 1) * 2);   // CONTOUR: 1x at 12 o'clock, 3x at the top
     for (const [key, label, help, min, max, centre, get, set, labels, scale] of [
-      ['oct', 'OCTAVE', 'Move the bird down or up by octaves', -2, 2, 0, () => x.oct, (v) => this.setMorphX('oct', Math.round(v)), ['-2', '-1', '0', '+1', '+2']],
+      ['oct', 'OCTAVE', 'Move the bird down (as far as 4 octaves) or up (2) by octaves; notes already sounding follow', -4, 2, 0, () => x.oct, (v) => this.setMorphX('oct', Math.round(v)), ['-4', '-3', '-2', '-1', '0', '+1', '+2']],
       ['contour', 'CONTOUR', 'The melody: flat as a monotone (left), as sung (12 o\'clock), or every swoop exaggerated (right)', 0, 2, 1, () => ctU(x.contour), (v) => this.setMorphX('contour', ctV(v)), null, ['FLAT', '', '', '', '1x', '', '', '', 'WILD']],
       ['scramble', 'SCRAMBLE', 'Chop every call into pieces and shuffle them: more pieces further right', 0, 1, 0, () => x.scramble, (v) => this.setMorphX('scramble', v)],
       ['wander', 'WANDER', 'MORPH drifts back and forth by itself, this far either side of the knob', 0, 1, 0, () => x.wander, (v) => this.setMorphX('wander', v)],
@@ -321,6 +323,20 @@ class App {
       k.setBird(centre); k.setValue(get()); xk.appendChild(k.el); this.knobs['mx_' + key] = k;
     }
     const rev = s.querySelector('.mo-rev'); rev.onclick = () => { this.setMorphX('reverse', !x.reverse); rev.classList.toggle('on', x.reverse); };
+    // FX: the same effects as the bird panel (one set for everything), kept in step with it
+    const box2 = s.querySelector('.mo-x');
+    s.querySelectorAll('[data-mt]').forEach((b) => { b.classList.toggle('on', b.dataset.mt === this.moTab); b.onclick = () => {
+      this.moTab = b.dataset.mt; ls.set('carol-morph-tab', this.moTab); box2.dataset.tab = this.moTab;
+      s.querySelectorAll('[data-mt]').forEach((c) => c.classList.toggle('on', c === b)); this.page = 0; this.markPage();
+    }; });
+    const FXG = { fx_cut: 0, fx_res: 0, fx_dtime: 1, fx_fb: 1, fx_dmix: 1, fx_rsize: 2, fx_rmix: 2 }, SHORT = { fx_cut: 'CUTOFF', fx_dtime: 'TIME', fx_dmix: 'MIX', fx_rsize: 'SIZE', fx_rmix: 'MIX' };
+    this.moFx = {};
+    for (const p0 of this.defs.params.filter((q) => q.key.startsWith('fx_'))) {
+      const p = { ...p0, label: SHORT[p0.key] || p0.label };
+      const k = new Knob(p, { steps: p.steps || 0, stepLabels: p.stepLabels || [], onChange: (v) => { this.setValue(p.key, v, true); const bk = this.knobs[p.key]; if (bk) bk.setValue(v); this.showEdited(); } });
+      k.setBird(p0.default); k.setValue(this.values[p.key] ?? p0.default);
+      s.querySelector(`.mo-fxg [data-g="${FXG[p.key]}"]`).appendChild(k.el); this.moFx[p.key] = k;
+    }
     box.appendChild(s);
     if (this.mode === 'morph') requestAnimationFrame(() => this.drawStills());
   }
@@ -497,6 +513,7 @@ class App {
   setValue(key, v, user) {
     this.values[key] = v;
     if (key === 'mode') this.showSustain();
+    if (this.moFx && this.moFx[key] && Math.abs(this.moFx[key].value - v) > 1e-9) this.moFx[key].setValue(v);   // MORPH's FX knobs follow
     if (key.startsWith('fx_')) this.audio.setFx(key, v);
     if (this.morphing && this.morphB && this.morphNow() > 0 && this.morphB.params[key] !== undefined && this.bodyKeys().includes(key)) v = v + (this.morphB.params[key] - v) * this.morphNow();
     if (key === 'mass') v = v - this.bendV * (this.settings.bendRange || 2);
@@ -807,6 +824,7 @@ class App {
   markPage() {
     const keys = this.pageKeys ? this.pageKeys() : [];
     for (const [k, kn] of Object.entries(this.knobs)) kn.el.style.outline = keys.includes(k) ? '1px dashed rgba(242,169,59,.45)' : '';
+    for (const [k, kn] of Object.entries(this.moFx || {})) kn.el.style.outline = keys.includes(k) ? '1px dashed rgba(242,169,59,.45)' : '';
     // big-knob strip: bring the hardware knobs' page into view
     if (document.body.classList.contains('kstrip') && keys[0] && this.knobs[keys[0]]) {
       const box = $('knobs'), el = this.knobs[keys[0]].el, x = el.offsetLeft - box.offsetLeft;
@@ -824,7 +842,7 @@ class App {
     if (k.steps) { k.nudge(Math.sign(d)); return; }
     k.setU(k.u + d * accel / 40, true); k.flash();
   }
-  morphKeys() { return ['morph', 'mx_oct', 'mx_contour', 'mx_scramble', 'mx_wander', 'mx_wspeed'].filter((k) => this.knobs[k]); }
+  morphKeys() { return (this.moTab === 'fx' ? ['morph', 'fx_cut', 'fx_res', 'fx_dtime', 'fx_fb', 'fx_dmix', 'fx_rsize', 'fx_rmix'] : ['morph', 'mx_oct', 'mx_contour', 'mx_scramble', 'mx_wander', 'mx_wspeed']).filter((k) => this.knobs[k]); }
   hwKnobPress(i) {
     if (this.sceneHw() && i < 2) { this.scene.hwPage(i === 0 ? 1 : -1); return; }
     const pages = Math.ceil((this.mode === 'morph' ? this.morphKeys() : this.hwKnobs).length / 4);

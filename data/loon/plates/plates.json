@@ -1,0 +1,47 @@
+[
+  {
+    "file": "plates/gould-birds-europe.jpg",
+    "raw_file": "plates/raw/birdsEuropeVGoul_0202.jp2",
+    "source_page_url": "https://archive.org/details/birdsEuropeVGoul/page/n201/mode/1up",
+    "source_file_url": "https://archive.org/download/birdsEuropeVGoul/birdsEuropeVGoul_jp2.zip/birdsEuropeVGoul_jp2%2FbirdsEuropeVGoul_0202.jp2",
+    "processing": "JP2 (3702x5561, landscape plate bound sideways) -> RGB, rotated 90 degrees clockwise (--rotate=-90) to read upright, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)",
+    "artist": "John and Elizabeth Gould",
+    "work": "John Gould, The Birds of Europe (London: printed by R. and J. E. Taylor, published by the author), issued in parts 1832-1837",
+    "year": "1837 (Internet Archive date for vol. V)",
+    "volume": "V",
+    "plate": "unnumbered (pencilled '393' on the sheet)",
+    "artist_died": 1881,
+    "other_artists_died": {
+      "Elizabeth Gould": 1841
+    },
+    "copy": "Smithsonian Libraries copy, Internet Archive birdsEuropeVGoul (BHL)",
+    "licence": "Public domain (published 1837; John Gould died 1881, Elizabeth Gould 1841; IA/BHL: 'no longer under copyright protection')",
+    "name_on_plate": "Colymbus glacialis, (Linn.)",
+    "gould_common_name": "Northern Diver",
+    "artist_credit_on_plate": "Drawn from Nature & on stone by J. & E. Gould. / Printed by C. Hullmandel",
+    "note": "adult in breeding plumage and a bird in winter plumage",
+    "other_copies": [
+      "https://commons.wikimedia.org/wiki/File:The_birds_of_Europe_(1837)_(14727685086).jpg"
+    ]
+  },
+  {
+    "file": "plates/thorburn-lilford.jpg",
+    "raw_file": "plates/raw/Lilford_Coloured_figures_Plate_XLIV_20310549982.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Coloured_figures_of_the_birds_of_the_British_Islands_-_issued_by_Lord_Lilford_(Plate_XLIV)_(20310549982).jpg",
+    "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Coloured_figures_of_the_birds_of_the_British_Islands_-_issued_by_Lord_Lilford_%28Plate_XLIV%29_%2820310549982%29.jpg",
+    "bhl_url": "https://www.biodiversitylibrary.org/page/43049910",
+    "processing": "Commons original JPEG (3200x2162, landscape) -> RGB, resized to 900 px tall (Lanczos), JPEG quality 85, no crop (tools/make_plate.py)",
+    "artist": "Archibald Thorburn",
+    "work": "Coloured Figures of the Birds of the British Islands, issued by Lord Lilford (Thomas Littleton Powys)",
+    "year": "1885-1897 (date range given by BHL/Commons for the work; this volume's date not checked)",
+    "volume": "6 (Flickr set 'Coloured figures of the birds of the British Islands, v. 6')",
+    "plate": "XLIV (BHL page label; no number on the plate)",
+    "artist_died": 1935,
+    "copy": "Harvard University, Museum of Comparative Zoology, Ernst Mayr Library copy (BHL item 137777), via Flickr and Wikimedia Commons",
+    "licence": "Public domain (published 1885-1897; Thorburn died 1935; Commons tag PD-scan / PD-old-70-1923)",
+    "name_on_plate": "Colymbus glacialis, Linn.",
+    "gould_common_name": "Great Northern Diver",
+    "artist_credit_on_plate": "signed 'A. Thorburn'; 'Litho. W. Greve, Berlin'",
+    "note": "adult in breeding plumage, with winter-plumaged birds behind"
+  }
+]
