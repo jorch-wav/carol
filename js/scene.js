@@ -129,6 +129,16 @@ export class Scene {
     for (const b of st.birds || []) c += (b.on === false) + ((b.vol ?? 1) !== 1) + ((b.pitch || 0) !== 0) + (b.fx === false);
     return c + (this.frozen ? 1 : 0) + (this.echoOn ? 1 : 0) + (this.solo != null ? 1 : 0);
   }
+  /** RESET SCENE: back to the habitat as it starts (its birds, where they sit, its room and background sound), and
+   *  every scene knob, section and bird setting back to normal. A saved scene of your own keeps its birds. */
+  resetScene() {
+    const h = this.st.hab;
+    this.resetAll();
+    if (HABITATS[h]) this.loadHabitat(h);   // its own birds, room and sound again (restarts it if it was playing)
+    else this.render();
+    this.app.showEdited && this.app.showEdited();
+    this.app.toast('Scene back to its start');
+  }
   /** RESET TO BIRD: every bird in the scene back to itself, every scene knob and EXPERIMENTAL tool back to normal. */
   resetAll() {
     if (this.frozen) this.freeze(false);
@@ -206,7 +216,8 @@ export class Scene {
           <button class="sc-pa" data-act="add">${icon('plus')}<span>ADD A BIRD</span></button>
           <button class="sc-pa" data-act="save">${icon('download')}<span>SAVE SCENE</span></button>
           <button class="sc-pa" data-act="share">${icon('next')}<span>SHARE LINK</span></button>
-          <button class="sc-pa" data-act="reset" title="RESET TO BIRD: every bird and knob back to normal">${icon('reset')}<span>RESET TO BIRD</span></button>
+          <button class="sc-pa" data-act="resetscene" title="The scene back to its habitat's start: its birds, room and sound, and every scene knob (the bird you play is left alone)">${icon('reset')}<span>RESET SCENE</span></button>
+          <button class="sc-pa" data-act="reset" title="RESET TO BIRD: the bird you play and the whole scene back to normal">${icon('reset')}<span>RESET TO BIRD</span></button>
         </div></div>` : ''}
       </div>
       <div class="sc-body">
@@ -468,6 +479,7 @@ export class Scene {
       navigator.clipboard.writeText(url).then(() => this.app.toast('Scene link copied'), () => prompt('Copy this link', url));
     } else if (a === 'freeze') { this.freeze(!this.frozen); this.render(); }
     else if (a === 'reset') this.app.resetToBird();
+    else if (a === 'resetscene') this.resetScene();
   }
   /** A scene shared by link (?scene=...). */
   readLink() {
