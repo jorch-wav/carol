@@ -861,7 +861,7 @@ class App {
     const pages = Math.ceil((this.mode === 'morph' ? this.morphKeys() : this.hwKnobs).length / 4);
     if (i === 0) this.page = (this.page + 1) % pages;
     else if (i === 1) this.page = (this.page - 1 + pages) % pages;
-    else if (i === 2) { this.resetToBird(); return; }
+    else if (i === 2) { if (this.mode === 'scene') this.scene.resetScene(); else this.resetToBird(); return; }
     else if (i === 3) { this.playbar.toggle(); return; }
     this.markPage(); this.toast('KNOBS: ' + this.pageKeys().map((k) => this.knobs[k].p.label).join(' · '));
   }
