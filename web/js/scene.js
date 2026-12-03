@@ -62,7 +62,7 @@ const PLACE_SHORT = { spread: 'STILL', random: 'HOPPING', fly: 'FLY-BY', centre:
 
 const DEFAULTS = {
   hab: 'tasmania', birds: null, acoustics: 'forest', sound: 'auto', place: 'spread',
-  busy: 0.5, space: 0.45, amb: 0.35, width: 0.8, depth: 0.7, natural: true, lab: false, showBirds: true, showSound: true,
+  vol: 1, busy: 0.5, space: 0.45, amb: 0.35, width: 0.8, depth: 0.7, natural: true, lab: false, showBirds: true, showSound: true,
   time: 0, olo: 0, ohi: 0, keys: true, ambFx: false, kglide: 0, kvoices: 1, tone: 0,
   gsize: 0.4, gdens: 0.5, gpitch: 0, gscat: 0.3, glevel: 1, grev: false, glayer: false,
   showFx: true, showAmbK: true, showVoice: true, voice: {}, ambEdit: {}, fold: { voice: true, ambsyn: true }, adetail: 0.5, atone: 0, amotion: 1, aspeed: 0, awidth: 1, aroom: 0,
@@ -128,6 +128,12 @@ export class Scene {
     c += Object.values(st.voice || {}).filter((v) => Math.abs(v) > 0.004).length + Object.values(st.ambEdit || {}).reduce((m, o) => m + Object.keys(o).length, 0);
     for (const b of st.birds || []) c += (b.on === false) + ((b.vol ?? 1) !== 1) + ((b.pitch || 0) !== 0) + (b.fx === false);
     return c + (this.frozen ? 1 : 0) + (this.echoOn ? 1 : 0) + (this.solo != null ? 1 : 0);
+  }
+  /** The scene's VOLUME (its knob in the strip, or the Pi's slider while the scene is in front). */
+  setVol(v, fromHw) {
+    this.st.vol = Math.max(0, Math.min(1, v)); this.save();
+    this.placeAll(); this.ambience(); this.grainParams();
+    if (fromHw && this.volKnob) { this.volKnob.setValue(this.st.vol); this.volKnob.flash && this.volKnob.flash(); }
   }
   /** RESET SCENE: back to the habitat as it starts (its birds, where they sit, its room and background sound), and
    *  every scene knob, section and bird setting back to normal. A saved scene of your own keeps its birds. */
@@ -201,6 +207,7 @@ export class Scene {
           <label class="sc-lcdm"><select class="sc-scenes" aria-label="Habitat">${scenes}</select><small class="sc-now">${esc(this.lcdText())}</small></label>
           <button class="sc-step" data-step="1" title="Next habitat">${icon('next')}</button>
         </div>
+        <div class="sc-volk" title="VOLUME: the whole scene, every bird and the ambience (on the Pi: the slider)"></div>
         <div class="sc-tools">
           <button class="sc-b sc-menu${this.menuOpen ? ' on' : ''}" title="Choose what is on the panel; add a bird, save, share">${icon('sliders')}<span>PANEL</span></button>
         </div>
@@ -389,6 +396,8 @@ export class Scene {
       k.setValue(get()); box.appendChild(k.el); this.kns.push(k);
     };
     this.kns = [];
+    const vk = el.querySelector('.sc-volk');
+    if (vk) { knob(vk, ['vol', 'VOLUME', 'The whole scene: every bird and the ambience'], () => st.vol ?? 1, (v) => this.setVol(v), 0, 1, 1); this.volKnob = this.kns.pop(); }
     for (const d of KNOBS) knob(el.querySelector(`[data-g="${d[3]}"]`) || document.createElement('div'), d, () => st[d[0]], (v) => { st[d[0]] = v; this.save(); this.apply(d[0]); });
     const lk = el.querySelector('.sc-labknobs');
     if (lk) for (const d of LAB_KNOBS) knob(lk, d, () => st[d[0]], (v) => { st[d[0]] = v; this.save(); if (d[0] === 'time') this.birds.forEach((x) => this.app.audio.setParams({ speed: this.speedOf() }, x.s)); }, d[3], d[4], d[5], null, d[6]);
@@ -558,7 +567,7 @@ export class Scene {
   grainParams() {
     if (!this.g) return;
     this.g.grain.port.postMessage({ p: { size: this.st.gsize, density: this.st.gdens, pitch: this.st.gpitch, scatter: this.st.gscat, reverse: !!this.st.grev } });
-    this.g.gout.gain.setTargetAtTime(this.st.glevel ?? 1, this.app.audio.ctx.currentTime, 0.05);
+    this.g.gout.gain.setTargetAtTime((this.st.glevel ?? 1) * (this.st.vol ?? 1), this.app.audio.ctx.currentTime, 0.05);
   }
   /** TONE: left closes a low-pass (20 kHz down to 400 Hz), right opens a high-pass (up to 3 kHz). */
   setTone() {
@@ -644,9 +653,9 @@ export class Scene {
   placeBird(b) {
     const audio = this.app.audio, st = this.st, sb = st.birds[b.k] || b.spec, pos = b.spec || sb;
     const dm = this.distM(pos.y), ac = ACOUSTICS[st.acoustics] || ACOUSTICS.forest;
-    const gain = Math.min(1, Math.pow(6 / dm, 0.8)) * 0.9 * (sb.vol ?? 1) * (b.spec ? 0.85 : 1);
+    const gain = Math.min(1, Math.pow(6 / dm, 0.8)) * 0.9 * (sb.vol ?? 1) * (b.spec ? 0.85 : 1) * (st.vol ?? 1);
     const lp = 20000 * Math.pow(6 / dm, 0.45) * ac.hf;
-    const send = (0.15 + 0.85 * pos.y * st.depth) * st.space * 1.4;
+    const send = (0.15 + 0.85 * pos.y * st.depth) * st.space * 1.4 * (st.vol ?? 1);
     if (st.place === 'spread') b.pan = clamp((pos.x - 0.5) * 2 * st.width, -1, 1);
     else if (st.place === 'centre') b.pan = 0;
     else if (b.pan === undefined) b.pan = 0;
@@ -910,7 +919,7 @@ export class Scene {
     }
     if (kind && !this.ambLayers.base) { const a = buildAmbience(ctx, kind); a.out.connect(this.st.ambFx ? this.app.audio.fx.input : this.app.audio.fx.post); this.ambLayers.base = a; this.applyAmbEdits(a); this.ambShape(true); this.buildSynth(); }
     const a = this.ambLayers.base;
-    if (a) a.out.gain.setTargetAtTime(0.5 * this.st.amb * this.st.amb, ctx.currentTime, 0.3);
+    if (a) a.out.gain.setTargetAtTime(0.5 * this.st.amb * this.st.amb * (this.st.vol ?? 1), ctx.currentTime, 0.3);
   }
 }
 
