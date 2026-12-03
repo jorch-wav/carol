@@ -3,7 +3,7 @@ import { CarolAudio, PLAYER_KEYS } from './audio.js';
 import { Knob, toNorm } from './knob.js';
 import { compute, PART_INFO, mixHex } from './birdmodel.js';
 import { View2D } from './view2d.js';
-import { blendCalls } from './morph.js';
+import { blendCalls, shapeCalls, shapeNeutral, MX_NEUTRAL } from './morph.js';
 import { View3D } from './view3d.js';
 import { Sono } from './sono.js';
 import { Wave } from './wave.js';
@@ -68,6 +68,9 @@ class App {
     this.birdCache = {};
     this.arp = Object.assign({ on: false, mode: 'up', rate: '1/16' }, ls.get('carol-arp', {}), { on: false });
     this.morphWith = ls.get('carol-morph-with', null); this.morphAmt = 0;
+    this.morphX = Object.assign({}, MX_NEUTRAL, ls.get('carol-morph-x', {})); this._wph = 0;
+    // WANDER: MORPH drifts back and forth by itself (ten updates a second; the song re-blends a few times a second)
+    setInterval(() => this.wanderTick(), 100);
     this.scene = new Scene(this);
     this.xy = new XYPad(this);
     document.getElementById('xyBtn').onclick = () => this.xy.show(!document.body.classList.contains('xy-on'));
@@ -210,7 +213,7 @@ class App {
   }
   morphLook(now) {
     const m = this.morph;
-    if (!m) return this.morphAmt > 0 && this.morphB && this.morphB.id === this.morphWith ? lerpLook(this.bird.look, this.morphB.look, this.morphAmt) : this.bird.look;
+    if (!m) { const a = this.morphNow(); return a > 0 && this.morphB && this.morphB.id === this.morphWith ? lerpLook(this.bird.look, this.morphB.look, a) : this.bird.look; }
     const t = Math.min(1, (now - m.t0) / 1100), e = t * t * (3 - 2 * t);
     if (t >= 1) { this.morph = null; return this.bird.look; }
     return lerpLook(m.from, m.to, e);
@@ -273,7 +276,7 @@ class App {
     const card = (name, cls, label, title) => `<button class="mo-card ${cls}" title="${title}"><canvas class="mo-still"></canvas>${name ? '' : `<span class="mo-plus">${icon('plus')}</span>`}<small>${label}</small><b>${name || 'PICK A BIRD'}</b></button>`;
     s.innerHTML = `<h3>MORPH</h3>${card(this.bird.name, 'mo-a', 'FROM', 'This bird: tap to choose another')}${card(w && w.name, 'mo-b', 'INTO', 'The bird to morph into: tap to choose (or turn the main knob)')}
       <div class="mo-foot"><button class="mo-rnd" title="Random body: every body knob jumps somewhere new (RESET TO BIRD undoes it)">${icon('shuffle')}<span>RANDOMISE</span></button><div class="mo-knob"></div>
-      <p>Turn MORPH: the bird's body, its look and its song change into the other bird's. Play the keys to hear it.</p></div>`;
+      <div class="mo-x"><span>EXPERIMENT</span><div class="mo-xknobs"></div><button class="mo-sw mo-rev${this.morphX.reverse ? ' on' : ''}" title="Sing every call backwards"><i class="led"></i><span>REVERSE</span></button></div></div>`;
     s.querySelector('.mo-a').onclick = () => this.presets.open();
     s.querySelector('.mo-b').onclick = () => this.presets.pick((id) => this.morphInto(id), 'Pick a bird to morph into');
     const k = new Knob({ key: 'morph', label: 'MORPH', min: 0, max: 1, help: 'Blend this bird into the other: its body, look and song. 0 = this bird, 10 = the other one' }, { onChange: (v) => { this.morphAmt = v; this.sendMorph(); this.showEdited(); } });
@@ -281,6 +284,20 @@ class App {
     this.knobs.morph = k;
     s.querySelector('.mo-knob').appendChild(k.el);
     s.querySelector('.mo-rnd').onclick = () => this.randomise();
+    // EXPERIMENT: shapers for the song, and WANDER to let MORPH drift by itself
+    const x = this.morphX, xk = s.querySelector('.mo-xknobs');
+    const ctU = (c) => (c <= 1 ? c : 1 + (c - 1) / 2), ctV = (v) => (v <= 1 ? v : 1 + (v - 1) * 2);   // CONTOUR: 1x at 12 o'clock, 3x at the top
+    for (const [key, label, help, min, max, centre, get, set, labels, scale] of [
+      ['oct', 'OCTAVE', 'Move the bird down or up by octaves', -2, 2, 0, () => x.oct, (v) => this.setMorphX('oct', Math.round(v)), ['-2', '-1', '0', '+1', '+2']],
+      ['contour', 'CONTOUR', 'The melody: flat as a monotone (left), as sung (12 o\'clock), or every swoop exaggerated (right)', 0, 2, 1, () => ctU(x.contour), (v) => this.setMorphX('contour', ctV(v)), null, ['FLAT', '', '', '', '1x', '', '', '', 'WILD']],
+      ['scramble', 'SCRAMBLE', 'Chop every call into pieces and shuffle them: more pieces further right', 0, 1, 0, () => x.scramble, (v) => this.setMorphX('scramble', v)],
+      ['wander', 'WANDER', 'MORPH drifts back and forth by itself, this far either side of the knob', 0, 1, 0, () => x.wander, (v) => this.setMorphX('wander', v)],
+      ['wspeed', 'SPEED', 'How fast WANDER drifts: a minute there and back (left) to a fast wobble (right)', 0, 1, 0.35, () => x.wspeed, (v) => this.setMorphX('wspeed', v), null, ['SLOW', '', '', '', '', '', '', '', 'FAST']],
+    ]) {
+      const k = new Knob({ key: 'mx_' + key, label, min, max, help }, labels ? { steps: labels.length, stepLabels: labels, onChange: set } : { onChange: set, scale });
+      k.setBird(centre); k.setValue(get()); xk.appendChild(k.el); this.knobs['mx_' + key] = k;
+    }
+    const rev = s.querySelector('.mo-rev'); rev.onclick = () => { this.setMorphX('reverse', !x.reverse); rev.classList.toggle('on', x.reverse); };
     box.appendChild(s);
     if (this.mode === 'morph') requestAnimationFrame(() => this.drawStills());
   }
@@ -308,9 +325,9 @@ class App {
   /** Send the blend to the engine: body knobs (and the fitted reference they're measured against) part way to the other bird. */
   async sendMorph() {
     if (!this.bird) return;
-    const m = this.morphAmt || 0, A = this.bird.params;
+    const m = this.morphNow(), A = this.bird.params;
     let B = null;
-    if (m > 0 && this.morphWith) { B = this.morphB && this.morphB.id === this.morphWith ? this.morphB : (this.morphB = await this.birdData(this.morphWith).catch(() => null)); }
+    if ((m > 0 || this.morphX.wander > 0) && this.morphWith) { B = this.morphB && this.morphB.id === this.morphWith ? this.morphB : (this.morphB = await this.birdData(this.morphWith).catch(() => null)); }
     const mix = (a, b) => (B && b !== undefined ? a + (b - a) * m : a);
     const own = {}, now = {};
     for (const k of this.bodyKeys()) { own[k] = mix(A[k] ?? this.defs.params.find((p) => p.key === k).default, B && B.params[k]); now[k] = mix(this.values[k] ?? own[k], B && B.params[k]); }
@@ -322,16 +339,31 @@ class App {
     this.morphVals = B ? now : null;
     this.morphCalls(B ? m : 0, B);
   }
+  /** MORPH as it is right now: the knob, plus WANDER drifting it back and forth (folded back inside 0..1). */
+  morphNow() {
+    let m = this.morphAmt || 0; const x = this.morphX;
+    if (x.wander > 0 && this.morphWith) { m += x.wander * Math.sin(this._wph); if (m < 0) m = -m; if (m > 1) m = 2 - m; }
+    return Math.max(0, Math.min(1, m));
+  }
+  wanderTick() {
+    const x = this.morphX, on = x.wander > 0 && this.morphWith && this.bird;
+    if (on) { this._wph += 2 * Math.PI * this.wanderRate() * 0.1; this.sendMorph(); this._wandering = true; }
+    else if (this._wandering) { this._wandering = false; this.sendMorph(); }
+  }
+  /** SPEED: 0.02 Hz (almost a minute there and back) up to 1 Hz (a wobble). */
+  wanderRate() { return 0.02 * Math.pow(50, this.morphX.wspeed ?? 0.35); }
+  morphXChanges() { const x = this.morphX, n = MX_NEUTRAL; return Object.keys(n).filter((k) => k !== 'wspeed' && String(x[k]) !== String(n[k])).length; }
+  setMorphX(k, v) { this.morphX[k] = v; ls.set('carol-morph-x', this.morphX); this.sendMorph(); this.showEdited(); }
   /** The song morphs too: this bird's calls reshaped towards the other bird's (a few times a second while turning). */
   morphCalls(m, B) {
-    if (!(m > 0) && !this._callsMorphed) return;
+    if (!(m > 0) && !this._callsMorphed && shapeNeutral(this.morphX)) return;
     this._callsWant = [m, B, this.bird];
     if (this._callsT) return;
     this._callsT = setTimeout(() => {
       this._callsT = null;
       const [mm, BB, bird] = this._callsWant; if (bird !== this.bird) return;
-      this.audio.setCalls(blendCalls(bird.calls, mm > 0 && BB ? BB.calls : [], mm), 0);
-      this._callsMorphed = mm > 0;
+      this.audio.setCalls(shapeCalls(blendCalls(bird.calls, mm > 0 && BB ? BB.calls : [], mm), this.morphX), 0);
+      this._callsMorphed = mm > 0 || !shapeNeutral(this.morphX);
     }, 90);
   }
   /** RANDOMISE: every body knob jumps to a new place near the bird (RESET TO BIRD brings it back). */
@@ -441,7 +473,7 @@ class App {
     this.values[key] = v;
     if (key === 'mode') this.showSustain();
     if (key.startsWith('fx_')) this.audio.setFx(key, v);
-    if (this.morphing && this.morphB && this.morphAmt > 0 && this.morphB.params[key] !== undefined && this.bodyKeys().includes(key)) v = v + (this.morphB.params[key] - v) * this.morphAmt;
+    if (this.morphing && this.morphB && this.morphNow() > 0 && this.morphB.params[key] !== undefined && this.bodyKeys().includes(key)) v = v + (this.morphB.params[key] - v) * this.morphNow();
     if (key === 'mass') v = v - this.bendV * (this.settings.bendRange || 2);
     this.audio.setParam(key, v);
     if (user) {
@@ -456,7 +488,7 @@ class App {
   }
   /** The reset button sits on the bird's name and only shows once a knob differs from the fitted bird. */
   showEdited() {
-    const n = (this.bird ? Object.keys(this.currentTweaks()).length : 0) + (this.morphAmt > 0 ? 1 : 0) + (this.scene && this.scene.changes ? this.scene.changes() : 0), el = $('resetBtn');
+    const n = (this.bird ? Object.keys(this.currentTweaks()).length : 0) + (this.morphAmt > 0 ? 1 : 0) + this.morphXChanges() + (this.scene && this.scene.changes ? this.scene.changes() : 0), el = $('resetBtn');
     if (!el) return;
     const was = !el.hidden;
     el.hidden = n === 0; document.getElementById('birdChip').classList.toggle('edited', n > 0);
@@ -467,7 +499,7 @@ class App {
   resetToBird() {
     for (const p of this.defs.params) if (this.knobs[p.key]) { this.knobs[p.key].setValue(this.birdValue(p)); this.setValue(p.key, this.birdValue(p), false); }
     ls.set('carol-tweaks-' + this.bird.id, {});
-    if (this.morphAmt) { this.morphAmt = 0; this.knobs.morph && this.knobs.morph.setValue(0); this.sendMorph(); }
+    if (this.morphAmt || this.morphXChanges()) { this.morphAmt = 0; this.knobs.morph && this.knobs.morph.setValue(0); this.morphX = { ...MX_NEUTRAL }; ls.set('carol-morph-x', {}); this.buildPanelKeep(); this.sendMorph(); }
     // the scene too: its birds, knobs and EXPERIMENTAL tools back to normal
     const sc = this.scene && this.scene.changes() > 0;
     if (sc) this.scene.resetAll();
@@ -746,7 +778,7 @@ class App {
     requestAnimationFrame(() => { this.scene.hwMark(); this.fitKnobs && this.fitKnobs(); this.resize(); });
   }
   pageKeys() {
-    if (this.mode === 'morph') return this.knobs.morph ? ['morph'] : []; return this.hwKnobs.slice(this.page * 4, this.page * 4 + 4); }
+    if (this.mode === 'morph') return this.morphKeys().slice(this.page * 4, this.page * 4 + 4); return this.hwKnobs.slice(this.page * 4, this.page * 4 + 4); }
   markPage() {
     const keys = this.pageKeys ? this.pageKeys() : [];
     for (const [k, kn] of Object.entries(this.knobs)) kn.el.style.outline = keys.includes(k) ? '1px dashed rgba(242,169,59,.45)' : '';
@@ -767,9 +799,10 @@ class App {
     if (k.steps) { k.nudge(Math.sign(d)); return; }
     k.setU(k.u + d * accel / 40, true); k.flash();
   }
+  morphKeys() { return ['morph', 'mx_oct', 'mx_contour', 'mx_scramble', 'mx_wander', 'mx_wspeed'].filter((k) => this.knobs[k]); }
   hwKnobPress(i) {
     if (this.sceneHw() && i < 2) { this.scene.hwPage(i === 0 ? 1 : -1); return; }
-    const pages = Math.ceil(this.hwKnobs.length / 4);
+    const pages = Math.ceil((this.mode === 'morph' ? this.morphKeys() : this.hwKnobs).length / 4);
     if (i === 0) this.page = (this.page + 1) % pages;
     else if (i === 1) this.page = (this.page - 1 + pages) % pages;
     else if (i === 2) { this.resetToBird(); return; }
@@ -953,7 +986,7 @@ class App {
     addEventListener('pointermove', () => { active = performance.now(); }, { capture: true, passive: true });
     const frame = (now) => {
       requestAnimationFrame(frame);
-      if (this.audio.tele && this.audio.tele[0] > 0.5 || this.morph || this.knobGlide) active = now;
+      if (this.audio.tele && this.audio.tele[0] > 0.5 || this.morph || this.knobGlide || this.morphX.wander > 0) active = now;
       const hidden = this.viewSize === 'hidden' || document.body.classList.contains('scene-full');
       const want = hidden ? 4 : now - active < 1500 ? fps : Math.min(fps, 12);
       acc += now - last; const dt = (now - last) / 1000; last = now;
@@ -967,7 +1000,7 @@ class App {
       if (this.view === 'motion') { this.motion.draw(this.audio.tele); return; }
       if (this.view === 'wave') { this.wave.draw(this.audio.scope, this.audio.tele, { closure: this.values.closure }); return; }
       const cc = this.currentCall();
-      this.model = compute(this.bird.body, this.morphLook(now), this.morphAmt > 0 && this.morphVals ? Object.assign({}, this.values, this.morphVals) : this.values, this.audio.tele, now / 1000, { refHz: cc && cc.ref_hz });
+      this.model = compute(this.bird.body, this.morphLook(now), this.morphNow() > 0 && this.morphVals ? Object.assign({}, this.values, this.morphVals) : this.values, this.audio.tele, now / 1000, { refHz: cc && cc.ref_hz });
       this.morphKnobs(now);
       if (this.view === '2d') this.v2.draw(this.model); else this.v3.draw(this.model, Math.min(0.1, dt * 2), this.audio.tele);
       this.frames = (this.frames || 0) + 1;

@@ -807,5 +807,23 @@ body.mode-morph .mo-foot { grid-area: foot; }
   .mo-card { flex-direction: row; max-width: none; gap: 8px; padding: 6px; } .mo-still { width: 64px; flex: none; } .mo-card small { margin: 0; } .mo-card .mo-plus { width: 64px; right: auto; }
   .mo-foot { gap: 12px; flex-direction: row; } .mo-foot p { display: none; }
 }
-@media (max-width: 700px) { .mode-sw button { padding: 0 8px; gap: 5px; letter-spacing: .5px; font-size: 12px; } .mo-foot { flex-direction: column; text-align: center; } }
+@media (max-width: 700px) { .mode-sw button { padding: 0 8px; gap: 5px; letter-spacing: .5px; font-size: 12px; } }
 @media (max-width: 700px) { .topbar .logo { display: none; } }
+/* MORPH: the EXPERIMENT box beside the MORPH knob */
+.mo-x { position: relative; display: flex; align-items: center; gap: 6px; border: 1px solid #3a342c; border-radius: 8px; padding: 14px 10px 6px; }
+.mo-x > span { position: absolute; top: -7px; left: 50%; transform: translateX(-50%); padding: 0 8px; background: var(--panel); font: 700 11px/1 var(--font); letter-spacing: 2.5px; color: var(--amber); }
+.mo-xknobs { display: flex; gap: 2px; --knob: clamp(46px, 6vw, 76px); }
+.mo-sw { display: flex; flex-direction: column; align-items: center; gap: 8px; min-height: 64px; min-width: 84px; padding: 8px 10px; background: linear-gradient(#2b2825, #1f1d1a);
+  border: 1px solid #45403a; border-radius: 6px; font-weight: 700; font-size: 12px; letter-spacing: 1.5px; color: var(--label); box-shadow: 0 2px 0 #000; }
+.mo-sw .led { width: 10px; height: 10px; border-radius: 50%; background: #3b2a13; box-shadow: inset 0 1px 2px rgba(0,0,0,.7); }
+.mo-sw.on .led { background: #ffb347; box-shadow: 0 0 6px 1px rgba(255,170,60,.7); }
+.mo-sw.on { color: var(--amber-2); }
+.mo-rnd { flex-direction: column; gap: 6px; padding: 10px 14px; font-size: 12px; }
+@media (max-width: 700px) {
+  .mo-foot { flex-wrap: wrap; } .mo-x { order: 3; width: 100%; justify-content: space-between; } .mo-xknobs { --knob: 40px; } .mo-sw { min-width: 64px; }
+}
+@media (max-width: 700px) {
+  .mo-x { flex-wrap: wrap; justify-content: center; padding: 14px 4px 6px; }
+  .mo-xknobs { --knob: 36px; width: 100%; justify-content: space-between; }
+  .mo-sw { flex-direction: row; min-height: 40px; width: 100%; justify-content: center; }
+}
