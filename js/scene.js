@@ -706,7 +706,7 @@ export class Scene {
     }
     return note + 12 * Math.log2(this.speedOf());
   }
-  /** KEYS: a key (or an ARP step, or RPT) makes the bird nearest that note sing it, now. */
+  /** KEYS: a key (or an ARP step) makes the bird nearest that note sing it, now. */
   keyDown(n, vel = 0.85, at) {
     if (!this.playing || (this.frozen && !this.st.glayer)) return;
     const now = this.app.audio.now, t = Math.max(now + 0.02, at || 0);

@@ -64,6 +64,12 @@ class CarolProcessor extends AudioWorkletProcessor {
           w.carol_add_call(c.f.length, c.hop, c.ref_hz);
         }
         break;
+      case 'setcalls':
+        m.v.forEach((c, i) => {
+          this.f32(w, 0, c.f); this.f32(w, 1, c.p); this.f32(w, 2, c.n); this.f32(w, 3, c.g); this.f32(w, 4, c.m); this.f32(w, 5, c.c);
+          w.carol_set_call(i, c.f.length, c.hop, c.ref_hz);
+        });
+        break;
       case 'lfotab': this.f32(w, 0, m.v); w.carol_set_lfo_table(m.v.length); break;
       case 'on': w.carol_note_on(m.id, m.call, m.note, m.vel); sl.held++; break;
       case 'off': w.carol_note_off(m.id); sl.held = Math.max(0, sl.held - 1); sl.quietAt = currentTime + 4; break;
