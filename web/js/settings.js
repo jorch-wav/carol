@@ -6,7 +6,7 @@ const $ = (id) => document.getElementById(id);
 export const DEFAULTS = {
   midiIn: 'all', midiCh: 0, velCurve: 'linear', bendRange: 2,
   midiOut: '', outCh: 1, outNotes: true, outClock: false,
-  learn: {}, a4: 440, voices: 6, latency: '', sync: 'off', rptRate: '1/8', prefArtist: '',
+  learn: {}, a4: 440, voices: 6, latency: '', sync: 'off', prefArtist: '',
 };
 export function loadSettings() {
   let s = {};
@@ -65,8 +65,7 @@ export class SettingsUI {
       <h2>Tuning and playing</h2>
       <label class="field">Concert pitch (A4) ${sel('stA4', [[432, '432 Hz'], [435, '435 Hz'], [438, '438 Hz'], [440, '440 Hz (standard)'], [442, '442 Hz'], [443, '443 Hz'], [444, '444 Hz']], s.a4)}</label>
       <label class="field">Voices ${sel('stVoices', [[1, '1 (mono)'], [2, '2'], [3, '3'], [4, '4'], [6, '6 (all)']], s.voices)}</label>
-      <label class="field">Call repeater speed ${sel('stRpt', [['1/4', '1/4 note'], ['1/8', '1/8 note'], ['1/8T', '1/8 triplet'], ['1/16', '1/16 note']], s.rptRate)}</label>
-      <p class="st-note">Key and scale lock: pick the scale in the play bar; keys, MIDI and the NeoKeys all snap to it. HOLD keeps notes sounding after you let go; RPT repeats the call in time while you hold a key.</p>
+      <p class="st-note">Key and scale lock: pick the scale in the play bar; keys, MIDI and the NeoKeys all snap to it. HOLD keeps notes sounding after you let go; SUSTAIN keeps a held key's call going (off: each key plays the call once).</p>
 
       <h2>Plates</h2>
       <label class="field">Preferred artist ${sel('stArtist', [['', 'None (the first plate)'], ...[...new Set(app.index.flatMap((b) => (b.plates || []).map((p) => p.artist)).filter(Boolean))].sort().map((a) => [a, a])], s.prefArtist || '')}</label>
@@ -86,7 +85,7 @@ export class SettingsUI {
     const on = (id, k, num) => { const e = $(id); if (e) e.onchange = () => this.set(k, num ? Number(e.value) : e.value); };
     on('stIn', 'midiIn'); on('stCh', 'midiCh', 1); on('stVel', 'velCurve'); on('stBend', 'bendRange', 1);
     on('stOut', 'midiOut'); on('stOutCh', 'outCh', 1); on('stSync', 'sync'); on('stA4', 'a4', 1); on('stVoices', 'voices', 1);
-    on('stRpt', 'rptRate'); on('stLat', 'latency'); on('stArtist', 'prefArtist');
+    on('stLat', 'latency'); on('stArtist', 'prefArtist');
     $('stOutNotes').onchange = (e) => this.set('outNotes', e.target.checked);
     $('stOutClock').onchange = (e) => this.set('outClock', e.target.checked);
     $('stLearn').onclick = () => { app.setLearning(!app.learning); if (app.learning) this.close(); else this.render(); };

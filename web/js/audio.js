@@ -89,6 +89,8 @@ export class CarolAudio {
 
     for (const x of m) this.send(x);
   }
+  /** Replace a slot's calls in place (MORPH): notes that are sounding keep going, now on the new tracks. */
+  setCalls(calls, s = 0) { this.send({ t: 'setcalls', s, v: calls }); }
   /** The settings knob moves are measured from (the engine emphasises moves away from the bird's own): MORPH moves it. */
   setFit(tension, pressure, s = 0) { this.send({ t: 'fit', tension, pressure, s }); this.send({ t: 'fitsnap', s }); }
   /** Apply knob values (key -> value) to a slot. */
