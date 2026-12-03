@@ -759,7 +759,11 @@ class App {
     this.learnTarget = null;
     document.querySelectorAll('.kn.learn-target').forEach((e) => e.classList.remove('learn-target'));
   }
-  ccToKnob(key, u) { const k = this.knobs[key]; if (k) { k.setU(u, true); } }
+  ccToKnob(key, u) {
+    // the Pi's slider follows the mode: the scene's VOLUME while it is in front, otherwise the bird's
+    if (key === 'volume' && this.mode === 'scene' && this.scene) { this.scene.setVol(u, true); return; }
+    const k = this.knobs[key]; if (k) { k.setU(u, true); }
+  }
   // ---------------------------------------------------------------- my presets, share links
   currentTweaks() { return ls.get('carol-tweaks-' + this.bird.id, {}); }
   applyTweaks(t, persist) {
