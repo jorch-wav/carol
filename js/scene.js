@@ -333,8 +333,9 @@ export class Scene {
     const knob = (box, [key, label, help], get, set, min = 0, max = 1, centre, labels, scale) => {
       const k = new Knob({ key, label, min, max, help }, labels ? { onChange: (v) => set(v), steps: labels.length, stepLabels: labels } : { onChange: (v) => set(v), scale });
       if (centre !== undefined) k.setBird(centre);   // double-tap returns to the centre
-      k.setValue(get()); box.appendChild(k.el);
+      k.setValue(get()); box.appendChild(k.el); this.kns.push(k);
     };
+    this.kns = [];
     const kb = el.querySelector('.sc-knobs');
     for (const d of KNOBS) knob(kb, d, () => st[d[0]], (v) => { st[d[0]] = v; this.save(); this.apply(d[0]); });
     const lk = el.querySelector('.sc-labknobs');
@@ -343,6 +344,8 @@ export class Scene {
     if (ok) for (const d of OCT_KNOBS) knob(ok, d, () => st[d[0]], (v) => { st[d[0]] = Math.round(v); this.save(); }, d[3], d[4], d[5], OCT_LABELS);
     const gk = el.querySelector('.sc-grainknobs');
     if (gk) for (const d of GRAIN_KNOBS) knob(gk, d, () => st[d[0]], (v) => { st[d[0]] = v; this.save(); this.grainParams(); }, d[3], d[4], d[5]);
+    requestAnimationFrame(() => this.hwMark());
+    if (!el.onscroll) el.onscroll = () => { clearTimeout(this._hwScrollT); this._hwScrollT = setTimeout(() => this.hwFollow(), 200); };
     const kk = el.querySelector('.sc-keyknobs');
     if (kk) for (const d of KEY_KNOBS) knob(kk, d, () => st[d[0]], (v) => { st[d[0]] = d[6] ? Math.round(v) : v; this.save(); }, d[3], d[4], d[5], d[6]);
     const tk = el.querySelector('.sc-toneknobs');
@@ -514,6 +517,54 @@ export class Scene {
     if (this.g.wet2) this.g.wet2.gain.setTargetAtTime(0.8 * ACOUSTICS[a].wet, ctx.currentTime, 0.1);
   }
   /** FREEZE: the last 4 seconds become a cloud of grains (SIZE, DENSITY, PITCH, SCATTER); the live birds wait. */
+  // ---------------------------------------------------------------- the Pi's hardware, while the scene fills the screen
+  // Same layout as for a bird: the main encoder scrolls (it moves along, like it moves along the birds) and its click
+  // plays / stops; the four small knobs turn the four knobs marked on screen, presses 1/2 page through them.
+  /** The scene's knobs in reading order: row by row, left to right. */
+  hwList() {
+    const ks = (this.kns || []).filter((k) => k.el.isConnected && k.el.offsetParent);
+    const r = new Map(ks.map((k) => [k, k.el.getBoundingClientRect()]));
+    return ks.sort((a, b) => (Math.abs(r.get(a).top - r.get(b).top) > 40 ? r.get(a).top - r.get(b).top : r.get(a).left - r.get(b).left));
+  }
+  hwPageKnobs() { const l = this.hwList(); this.hwAt = Math.min(this.hwAt || 0, Math.max(0, l.length - 1)); return l.slice(this.hwAt, this.hwAt + 4); }
+  hwMark() {
+    const on = document.body.classList.contains('scene-full'), page = on ? this.hwPageKnobs() : [];
+    for (const k of this.kns || []) k.el.classList.toggle('hw-on', page.includes(k));
+  }
+  hwKnob(i, d) {
+    const k = this.hwPageKnobs()[i]; if (!k) return;
+    const now = performance.now(), dt = now - ((this._hwT ||= [])[i] || 0); this._hwT[i] = now;
+    if (k.steps) { k.nudge(Math.sign(d)); return; }
+    k.setU(k.u + d * (dt < 40 ? 3 : dt < 90 ? 2 : 1) / 40, true); k.flash();
+  }
+  /** Quad knob presses 1 / 2: the next / previous four knobs, brought into view. */
+  hwPage(d) {
+    const l = this.hwList(); if (!l.length) return;
+    let at = (this.hwAt || 0) + 4 * d;
+    if (at >= l.length) at = 0; else if (at < 0) at = Math.floor((l.length - 1) / 4) * 4;
+    this.hwAt = at; this.hwMark();
+    const page = l.slice(at, at + 4), box = this.el.getBoundingClientRect(), r = page[0].el.getBoundingClientRect();
+    if (r.top < box.top || r.bottom > box.bottom) { this._hwHold = performance.now(); this.el.scrollBy({ top: r.top - box.top - 50, behavior: 'smooth' }); }
+    this.app.toast('KNOBS: ' + page.map((k) => k.p.label).join(' · '));
+  }
+  /** The main encoder: scroll the panel (fast turns go further). */
+  hwScroll(d) {
+    const max = this.el.scrollHeight - this.el.clientHeight; if (max <= 0) return;
+    const now = performance.now(), fast = now - (this._encT || 0) < 60; this._encT = now;
+    const step = Math.round(this.el.clientHeight / 6) * (fast ? 2 : 1);
+    this._scrollTo = Math.max(0, Math.min(max, (this._scrollTo ?? this.el.scrollTop) + Math.sign(d) * step));
+    this.el.scrollTo({ top: this._scrollTo, behavior: 'smooth' });
+    clearTimeout(this._scrollEnd); this._scrollEnd = setTimeout(() => { this._scrollTo = null; }, 400);
+  }
+  /** After scrolling: the small knobs take the first four knobs in full view (not after a page press, which scrolled itself). */
+  hwFollow() {
+    if (!document.body.classList.contains('scene-full')) return;
+    if (performance.now() - (this._hwHold || 0) < 800) return;
+    const l = this.hwList(), box = this.el.getBoundingClientRect();
+    const i = l.findIndex((k) => { const r = k.el.getBoundingClientRect(); return r.top >= box.top - 4 && r.bottom <= box.bottom + 4; });
+    if (i >= 0 && i !== this.hwAt) { this.hwAt = i; this.hwMark(); }
+  }
+  hwPlay() { if (this.playing) this.stop(); else this.start(); }
   freeze(on) {
     if (!this.g) { this.graph(); if (!this.g) return; }
     const ctx = this.app.audio.ctx, t = ctx.currentTime, g = this.g, r = (p, v) => { p.cancelScheduledValues(t); p.setValueAtTime(p.value, t); p.linearRampToValueAtTime(v, t + 0.05); };
