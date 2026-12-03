@@ -150,3 +150,15 @@ html.pi .pb-arp { order: 7; gap: 8px; }
 html.pi .pb-arp span { font-size: 16px; }
 html.pi .pb-arp button { min-height: 72px; font-size: 18px; padding: 0 14px; }
 html.pi body.arp-on .pb-call { display: none; }
+/* the mode switch and MORPH */
+html.pi .logo { display: none; }
+html.pi .mode-sw button { min-height: 80px; padding: 0 20px; font-size: 20px; }
+html.pi .mode-sw .led { width: 13px; height: 13px; }
+html.pi .mo-card { width: 250px; }
+html.pi .mo-card b { font-size: 22px; }
+html.pi .mo-card small { font-size: 15px; }
+html.pi .mo-knob { --knob: 190px; }
+html.pi .mo-foot p { font-size: 19px; }
+html.pi .mo-rnd { min-height: 80px; font-size: 20px; padding: 0 24px; }
+html.pi .mo-rnd .ic { width: 28px; height: 28px; }
+html.pi .mode-sw button { padding: 0 15px; font-size: 18px; letter-spacing: 1.5px; }
