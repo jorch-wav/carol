@@ -602,7 +602,7 @@
    "family_name": "Old World parrots",
    "tax": [
     20,
-    14
+    15
    ],
    "image": "img/budgie.jpg",
    "thumb": "img/thumb/budgie.webp",
@@ -631,6 +631,18 @@
      "caption": "John Gould, The Birds of Australia, vol. V, pl. 44: Melopsittacus undulatus (Warbling Grass-Parrakeet)",
      "artist": "John Gould",
      "year": "1840"
+    },
+    {
+     "image": "img/budgie/keulemans-onze-vogels.jpg",
+     "caption": "John Gerrard Keulemans, J. G. Keulemans, Onze vogels in huis en tuin, vol. I, pl. 5: Euphema undulata (per Commons; Dutch caption only) (De grasparkiet)",
+     "artist": "John Gerrard Keulemans",
+     "year": "1869"
+    },
+    {
+     "image": "img/budgie/shaw-naturalists-miscellany.jpg",
+     "caption": "George Shaw (del.); R. Nodder (engraver), George Shaw, The Naturalist's Miscellany, or Coloured Figures of Natural Objects, vol. 16, vol. 16, pl. 673: None (None)",
+     "artist": "George Shaw (del.); R. Nodder (engraver)",
+     "year": "1805"
     }
    ]
   },
@@ -1079,6 +1091,18 @@
      "caption": "John Gould, The Birds of Australia, vol. IV, pl. 56: Anthoch\u00e6ra mellivora: Vig. & Horsf (Brush Wattle-Bird)",
      "artist": "John Gould",
      "year": "1840"
+    },
+    {
+     "image": "img/littlewattlebird/mathews-gronvold.jpg",
+     "caption": "Henrik Gr\u00f6nvold, Gregory M. Mathews, The Birds of Australia, vol. XII, pl. 552: Anthochaera chrysoptera (Brush Wattle-bird)",
+     "artist": "Henrik Gr\u00f6nvold",
+     "year": "1925"
+    },
+    {
+     "image": "img/littlewattlebird/broinowski.jpg",
+     "caption": "Gracius J. Broinowski, The Birds of Australia, vol. IV: 2. Anellobia mellivora [with 1. Anellobia lunulata (Gould)] (Brush Wattle-bird)",
+     "artist": "Gracius J. Broinowski",
+     "year": "1890"
     }
    ]
   },
@@ -1256,6 +1280,18 @@
      "caption": "John Gould, The Birds of Australia, vol. IV, pl. 76: Myzantha garrula: Vig. & Horsf (Garrulous Honey-eater)",
      "artist": "John Gould",
      "year": "1840"
+    },
+    {
+     "image": "img/noisyminer/mathews-gronvold.jpg",
+     "caption": "Henrik Gr\u00f6nvold, Gregory M. Mathews, The Birds of Australia, vol. XII, pl. 546: Myzantha melanocephala (Black-headed Minah)",
+     "artist": "Henrik Gr\u00f6nvold",
+     "year": "1925"
+    },
+    {
+     "image": "img/noisyminer/broinowski.jpg",
+     "caption": "Gracius J. Broinowski, The Birds of Australia, vol. IV: 1. Myzantha garrula (Vig. & Horsf.) [with 2. Myzantha obscura (Gould)] (Garrulous Honey-eater)",
+     "artist": "Gracius J. Broinowski",
+     "year": "1890"
     }
    ]
   },
@@ -1748,7 +1784,7 @@
    "family_name": "Butcherbirds, magpies, currawongs and woodswallows",
    "tax": [
     21,
-    23
+    24
    ],
    "image": "img/currawong.jpg",
    "thumb": "img/thumb/currawong.webp",
@@ -1772,6 +1808,18 @@
      "caption": "John Gould, The Birds of Australia, vol. II, pl. 43: Strepera fuliginosa: Gould (Sooty Crow-Shrike)",
      "artist": "John Gould",
      "year": "1840"
+    },
+    {
+     "image": "img/currawong/broinowski.jpg",
+     "caption": "Gracius J. Broinowski, The Birds of Australia, vol. VI: 1. Strepera fuliginosa (Gould) [with 2. Strepera graculina (G. R. Gray)] (Black Magpie)",
+     "artist": "Gracius J. Broinowski",
+     "year": "1891"
+    },
+    {
+     "image": "img/currawong/gould-synopsis.jpg",
+     "caption": "John Gould (per Commons/BHL; no artist credit on the plate), John Gould, A Synopsis of the Birds of Australia, and the Adjacent Islands, vol. -: 1. Coronica fuliginosa. 2. ---- strepera (not lettered)",
+     "artist": "John Gould (per Commons/BHL; no artist credit on the plate)",
+     "year": "1837"
     }
    ]
   },
@@ -1830,6 +1878,18 @@
      "caption": "John Gould, The Birds of Australia, vol. II, pl. 42: Strepera graculina: Less (Pied Crow-Shrike)",
      "artist": "John Gould",
      "year": "1840"
+    },
+    {
+     "image": "img/piedcurrawong/broinowski.jpg",
+     "caption": "Gracius J. Broinowski, The Birds of Australia, vol. VI: 2. Strepera graculina (G. R. Gray) [with 1. Strepera fuliginosa (Gould)] (Pied Crow-Shrike)",
+     "artist": "Gracius J. Broinowski",
+     "year": "1891"
+    },
+    {
+     "image": "img/piedcurrawong/vieillot-galerie.jpg",
+     "caption": "Paul Louis Oudart (del.); Charles \u00c9tienne Pierre Motte (lith.), L. P. Vieillot, La Galerie des oiseaux, vol. -, pl. 109: Le Cassican r\u00e9veilleur, Cracticus streperus (Le Cassican r\u00e9veilleur)",
+     "artist": "Paul Louis Oudart (del.); Charles \u00c9tienne Pierre Motte (lith.)",
+     "year": "1825"
     }
    ]
   },
@@ -1953,6 +2013,18 @@
      "caption": "John Gould, The Birds of Australia, vol. II, pl. 54: Grallina Australis (Pied Grallina)",
      "artist": "John Gould",
      "year": "1840"
+    },
+    {
+     "image": "img/magpielark/broinowski.jpg",
+     "caption": "Gracius J. Broinowski, The Birds of Australia, vol. V: 2. Grallina picata (Strickl.) [with 1. Pachycephala lanioides (Gould)] (Pied Grallina)",
+     "artist": "Gracius J. Broinowski",
+     "year": "1891"
+    },
+    {
+     "image": "img/magpielark/vieillot-galerie.jpg",
+     "caption": "Paul Louis Oudart (del.); Charles \u00c9tienne Pierre Motte (lith.), L. P. Vieillot, La Galerie des oiseaux, vol. I, pl. 150: La Gralline noire et blanche, Grallina melanoleuca (La Gralline noire et blanche)",
+     "artist": "Paul Louis Oudart (del.); Charles \u00c9tienne Pierre Motte (lith.)",
+     "year": "1825"
     }
    ]
   },
@@ -2040,7 +2112,7 @@
    "family_name": "Australasian robins",
    "tax": [
     21,
-    26
+    28
    ],
    "image": "img/duskyrobin.jpg",
    "thumb": "img/thumb/duskyrobin.webp",
@@ -2063,6 +2135,18 @@
      "caption": "John Gould, The Birds of Australia, vol. III, pl. 8: Petroica fusca: Gould (Dusky Robin)",
      "artist": "John Gould",
      "year": "1840"
+    },
+    {
+     "image": "img/duskyrobin/broinowski.jpg",
+     "caption": "Gracius J. Broinowski, The Birds of Australia, vol. V: 2. Amaurodryas vittata [with 1. Poecilodryas superciliosa (Gould), 3. Melanodryas cucullata] (Dusky Robin)",
+     "artist": "Gracius J. Broinowski",
+     "year": "1891"
+    },
+    {
+     "image": "img/duskyrobin/mathews-gronvold.jpg",
+     "caption": "Henrik Gr\u00f6nvold, Gregory M. Mathews, The Birds of Australia, vol. VIII, pl. 380: Amaurodryas vittata (Dusky Robin)",
+     "artist": "Henrik Gr\u00f6nvold",
+     "year": "1919"
     }
    ]
   },
@@ -2126,6 +2210,18 @@
      "caption": "John Gould, The Birds of Australia, vol. IV, pl. 81: Zosterops dorsalis (Grey-backed Zosterops)",
      "artist": "John Gould",
      "year": "1840"
+    },
+    {
+     "image": "img/silvereye/swainson-zoological-illustrations.jpg",
+     "caption": "William Swainson, Zoological Illustrations, vol. III, vol. III, pl. 165: not lettered (text: Sylvia annulosa (var. \u03b2), per Commons; = Zosterops lateralis westernensis) (White-eyed Warbler)",
+     "artist": "William Swainson",
+     "year": "1822"
+    },
+    {
+     "image": "img/silvereye/mathews-gronvold.jpg",
+     "caption": "Henrik Gr\u00f6nvold, Gregory M. Mathews, The Birds of Australia, vol. XI, pl. 505: Zosterops lateralis (White-eye)",
+     "artist": "Henrik Gr\u00f6nvold",
+     "year": "1923"
     }
    ]
   },
@@ -2154,7 +2250,7 @@
    "family_name": "Waxbills and grass finches",
    "tax": [
     21,
-    31
+    36
    ],
    "image": "img/zebrafinch.jpg",
    "thumb": "img/thumb/zebrafinch.webp",
@@ -2182,6 +2278,18 @@
      "caption": "John Gould, The Birds of Australia, vol. III, pl. 87: Amadina castanotis: Gould (Chestnut-eared Finch)",
      "artist": "John Gould",
      "year": "1840"
+    },
+    {
+     "image": "img/zebrafinch/keulemans-onze-vogels.jpg",
+     "caption": "John Gerrard Keulemans, J. G. Keulemans, Onze vogels in huis en tuin, vol. III, pl. 42: Amadina castanotis (per Commons; Dutch caption only) (De zebra vink)",
+     "artist": "John Gerrard Keulemans",
+     "year": "1876"
+    },
+    {
+     "image": "img/zebrafinch/mathews-gronvold.jpg",
+     "caption": "Henrik Gr\u00f6nvold, Gregory M. Mathews, The Birds of Australia, vol. XII, pl. 562: Taeniopygia castanotis [with Zonaeginthus oculatus, lower figure] (Chestnut-eared Finch)",
+     "artist": "Henrik Gr\u00f6nvold",
+     "year": "1925"
     }
    ]
   },
@@ -2383,6 +2491,18 @@
      "caption": "J. G. Keulemans, H. E. Dresser, A History of the Birds of Europe, including all the species inhabiting the Western Palaearctic Region, vol. VII, pl. 464: 2. Collared Turtle-Dove. Turtur risorius. (with 1. Isabelline Turtle-Dove. Turtur isabellinus.) (Collared Turtle-Dove)",
      "artist": "J. G. Keulemans",
      "year": "1871"
+    },
+    {
+     "image": "img/collareddove/keulemans-yarkand.jpg",
+     "caption": "John Gerrard Keulemans (per Commons), R. Bowdler Sharpe, Scientific Results of the Second Yarkand Mission ... Aves, vol. Aves: Turtur stoliczkae (None)",
+     "artist": "John Gerrard Keulemans (per Commons)",
+     "year": "1891"
+    },
+    {
+     "image": "img/collareddove/frivaldszky.jpg",
+     "caption": "I. Frivaldszky, original description of Columba risoria var. decaocto, vol. 3 (3): Kaczag\u00f3 Galamb L. hasonfaj, F\u00e9lholdas Galamb Frivaldszky. / Columba risoria L. varietas C. decaocto Friv: (F\u00e9lholdas Galamb)",
+     "artist": "I. Frivaldszky",
+     "year": "1838"
     }
    ]
   },
@@ -2534,7 +2654,7 @@
    "family_name": "Bush warblers",
    "tax": [
     21,
-    27
+    29
    ],
    "image": "img/uguisu.jpg",
    "thumb": "img/thumb/uguisu.webp",
@@ -2559,6 +2679,18 @@
      "caption": "Joseph Wolf, C. J. Temminck & H. Schlegel, Fauna Japonica, vol. Aves: Salicaria cantans (Le riverain chanteur)",
      "artist": "Joseph Wolf",
      "year": "1844"
+    },
+    {
+     "image": "img/uguisu/baien-kinpu.jpg",
+     "caption": "M\u014dri Baien, Baien kinpu \u6885\u5712\u79bd\u8b5c, \u5831\u6625\u9ce5 (reading \u30a6\u30b0\u30a4\u30b9), with classical synonyms \u9ec4\u9ce5, \u9ec4\u9e1d, \u5009\u5e9a etc (\u30a6\u30b0\u30a4\u30b9 (uguisu))",
+     "artist": "M\u014dri Baien",
+     "year": "1834"
+    },
+    {
+     "image": "img/uguisu/ishizaki-blomhoff.jpg",
+     "caption": "Ishizaki Y\u016bshi (per Commons; the upload's original title attributed it to Kawahara Keiga, Siebold Collection, 1823-1829), Japanese natural-history drawings, Cock Blomhoff Collection, Naturalis Biodiversity Center, Leiden, Oekois / \u30a6\u30b0\u30a4\u30b9 (two paper labels) (\u30a6\u30b0\u30a4\u30b9 (uguisu))",
+     "artist": "Ishizaki Y\u016bshi (per Commons; the upload's original title attributed it to Kawahara Keiga, Siebold Collection, 1823-1829)",
+     "year": "1817"
     }
    ]
   },
@@ -2945,7 +3077,7 @@
    "family_name": "Finches",
    "tax": [
     21,
-    32
+    38
    ],
    "image": "img/canary.jpg",
    "thumb": "img/thumb/canary.webp",
@@ -2970,6 +3102,18 @@
      "caption": "John Gerrard Keulemans, H. E. Dresser, A History of the Birds of Europe, including all the species inhabiting the Western Palaearctic Region, vol. III, pl. 172: Serinus canarius (Canary)",
      "artist": "John Gerrard Keulemans",
      "year": "1871"
+    },
+    {
+     "image": "img/canary/travies-webb-berthelot.jpg",
+     "caption": "\u00c9douard Travi\u00e8s (painter); engraved by Guyard, P. Barker-Webb & S. Berthelot, Histoire naturelle des \u00celes Canaries, tome II, 2e partie, Zoologie: Ornithologie canarienne, vol. II, part 2 (Zoologie), pl. 2: Fringilla Canaria. (wild birds from the Canaries; text describes male and female) (Fringille des Canaries)",
+     "artist": "\u00c9douard Travi\u00e8s (painter); engraved by Guyard",
+     "year": "1836"
+    },
+    {
+     "image": "img/canary/nozeman-sepp.jpg",
+     "caption": "Nozeman & Sepp (Commons credits Cornelis Nozeman, Christiaan Sepp, Jan Christiaan Sepp and Martinus Houttuyn; the engraver of this plate is not stated), C. Nozeman et al., Nederlandsche vogelen; volgens hunne huishouding, aert, en eigenschappen beschreeven, vol. V (Koninklijke Bibliotheek page URL 'vogelen5'), pl. 242: FRINGILLA CANARIA. (DOMESTIC canaries: three cage-bred colour forms, yellow and variegated; Commons: 'Three males, adults') (Kanarie)",
+     "artist": "Nozeman & Sepp (Commons credits Cornelis Nozeman, Christiaan Sepp, Jan Christiaan Sepp and Martinus Houttuyn; the engraver of this plate is not stated)",
+     "year": "1770"
     }
    ]
   },
@@ -3081,6 +3225,12 @@
      "caption": "George Edwards, A Natural History of Uncommon Birds, and of Some Other Rare and Undescribed Animals, part II, pl. 76: Turtur Indicus fuscus (Brown Indian Dove)",
      "artist": "George Edwards",
      "year": "1747"
+    },
+    {
+     "image": "img/wwdove/brooks-birds-of-new-mexico.jpg",
+     "caption": "Allan Brooks, Florence Merriam Bailey, Birds of New Mexico, pl. 31: Western Mourning Dove / Band-tailed Pigeon / Western White-winged Dove (Western White-winged Dove)",
+     "artist": "Allan Brooks",
+     "year": "1928"
     }
    ]
   },
@@ -3135,6 +3285,18 @@
      "caption": "John James Audubon, The Birds of America, vol. IV, pl. 306: Colymbus glacialis, L (Great Northern Diver or Loon)",
      "artist": "John James Audubon",
      "year": "1827"
+    },
+    {
+     "image": "img/loon/gould-birds-europe.jpg",
+     "caption": "John and Elizabeth Gould, John Gould, The Birds of Europe, vol. V: Colymbus glacialis, (Linn.) (Northern Diver)",
+     "artist": "John and Elizabeth Gould",
+     "year": "1837"
+    },
+    {
+     "image": "img/loon/thorburn-lilford.jpg",
+     "caption": "Archibald Thorburn, Coloured Figures of the Birds of the British Islands, issued by Lord Lilford, vol. 6 (Flickr set 'Coloured figures of the birds of the British Islands, v. 6'): Colymbus glacialis, Linn (Great Northern Diver)",
+     "artist": "Archibald Thorburn",
+     "year": "1885"
     }
    ]
   },
@@ -3194,6 +3356,18 @@
      "caption": "John James Audubon, The Birds of America, vol. II, pl. 181: Aquila chrysaetos (Golden Eagle)",
      "artist": "John James Audubon",
      "year": "1833"
+    },
+    {
+     "image": "img/goldeneagle/lear-gould-birds-europe.jpg",
+     "caption": "Edward Lear, John Gould, The Birds of Europe, vol. I (Raptores): Aquila chrysa\u00ebta, (Briss.) (Golden Eagle)",
+     "artist": "Edward Lear",
+     "year": "1833"
+    },
+    {
+     "image": "img/goldeneagle/thorburn-lilford.jpg",
+     "caption": "Archibald Thorburn, Coloured Figures of the Birds of the British Islands, issued by Lord Lilford, vol. 1, pl. 2: Aquila chrysa\u00ebtus (Linn.) (Golden Eagle (Immature))",
+     "artist": "Archibald Thorburn",
+     "year": "1885"
     }
    ]
   },
@@ -3247,6 +3421,12 @@
      "caption": "John James Audubon, The Birds of America, vol. I, pl. 51: Falco borealis, Gmel (Red-tailed Hawk)",
      "artist": "John James Audubon",
      "year": "1827"
+    },
+    {
+     "image": "img/hawk/wilson-american-ornithology.jpg",
+     "caption": "Alexander Wilson (drawing); engraved by Alexander Lawson, Alexander Wilson, American Ornithology; or, the Natural History of the Birds of the United States, vol. VI, pl. 52: 1. Red-tailed Hawk. 2. American Buzzard. 3. Ash-coloured Hawk. (English only; Wilson's text: 'Red-tailed Hawk. Falco borealis') (Red-tailed Hawk)",
+     "artist": "Alexander Wilson (drawing); engraved by Alexander Lawson",
+     "year": "1812"
     }
    ]
   },
@@ -3341,7 +3521,7 @@
    "family_name": "Tyrant flycatchers",
    "tax": [
     21,
-    16
+    17
    ],
    "image": "img/kingbird.jpg",
    "thumb": "img/thumb/kingbird.webp",
@@ -3367,6 +3547,12 @@
      "caption": "S. F. Baird, J. Cassin & G. N. Lawrence, The Birds of North America, pl. 48: Tyrannus vociferans (Cassin's Flycatcher)",
      "artist": "S. F. Baird",
      "year": "1860"
+    },
+    {
+     "image": "img/kingbird/brooks-dawson-birds-of-california.jpg",
+     "caption": "Allan Brooks, William Leon Dawson, The Birds of California: a complete, scientific and popular account of the 580 species and subspecies of birds found in the state, vol. 2: none on the plate; tissue guard: 'Cassin's Kingbird / About 3/4 life size / From a water-color painting by Allan Brooks'; text: 'Cassin Kingbird, Tyrannus vociferans Swainson' (Cassin's Kingbird)",
+     "artist": "Allan Brooks",
+     "year": "1923"
     }
    ]
   },
@@ -3455,7 +3641,7 @@
    "family_name": "Mockingbirds and thrashers",
    "tax": [
     21,
-    28
+    33
    ],
    "image": "img/mockingbird.jpg",
    "thumb": "img/thumb/mockingbird.webp",
@@ -3483,6 +3669,18 @@
      "caption": "John James Audubon, The Birds of America, vol. I, pl. 21: Turdus polyglottus, Linn (Mocking Bird)",
      "artist": "John James Audubon",
      "year": "1827"
+    },
+    {
+     "image": "img/mockingbird/keulemans-onze-vogels.jpg",
+     "caption": "John Gerrard Keulemans, J. G. Keulemans, Onze vogels in huis en tuin, vol. II, pl. 14: De spotlijster (Dutch caption only; Commons: 'Mimus polyglottis' = Mimus polyglottos) (De spotlijster)",
+     "artist": "John Gerrard Keulemans",
+     "year": "1873"
+    },
+    {
+     "image": "img/mockingbird/fuertes-birds-of-new-york.jpg",
+     "caption": "Louis Agassiz Fuertes, Elon Howard Eaton, Birds of New York, part 2, pl. 101: MOCKINGBIRD Mimus polyglottos polyglottos (Linnaeus) / BROWN THRASHER Toxostoma rufum (Linnaeus) / CATBIRD Dumetella carolinensis (Linnaeus) / All 1/4 nat. size (Mockingbird)",
+     "artist": "Louis Agassiz Fuertes",
+     "year": "1914"
     }
    ]
   },
@@ -3511,7 +3709,7 @@
    "family_name": "Mockingbirds and thrashers",
    "tax": [
     21,
-    28
+    33
    ],
    "image": "img/thrasher.jpg",
    "thumb": "img/thumb/thrasher.webp",
@@ -3536,6 +3734,18 @@
      "caption": "Louis Agassiz Fuertes, Bird-Lore, vol. XVIII, vol. XVIII: 1. Sennett's Thrasher. 2. San Lucas Thrasher. 3. Bendire's Thrasher. 4. Curve-billed Thrasher (One-half natural size) (Curve-billed Thrasher)",
      "artist": "Louis Agassiz Fuertes",
      "year": "1916"
+    },
+    {
+     "image": "img/thrasher/baird-mexican-boundary.jpg",
+     "caption": "not lettered on the plate, S. F. Baird, J. Cassin & G. N. Lawrence, The Birds of North America, vol. Atlas, pl. 51: Toxostoma curvirostris (Curve-billed Thrush (atlas list of plates))",
+     "artist": "not lettered on the plate",
+     "year": "1860"
+    },
+    {
+     "image": "img/thrasher/pretre-temminck-planches-coloriees.jpg",
+     "caption": "Jean-Gabriel Pr\u00eatre, C. J. Temminck & M. Laugier de Chartrouse, Nouveau recueil de planches colori\u00e9es d'oiseaux, pl. 441: Pomatorin grivel\u00e9 (Pomatorin grivel\u00e9)",
+     "artist": "Jean-Gabriel Pr\u00eatre",
+     "year": "1820"
     }
    ]
   },
@@ -3715,6 +3925,18 @@
      "caption": "not lettered on the plate, S. F. Baird, J. Cassin & G. N. Lawrence, The Birds of North America, vol. Atlas: 1. Chrysomitris mexicanus - 2. Spermophila moreletii (Male). 3. Spermophila moreletii (Female) (Mexican Goldfinch)",
      "artist": "not lettered on the plate",
      "year": "1860"
+    },
+    {
+     "image": "img/goldfinch/audubon-octavo.jpg",
+     "caption": "John James Audubon, The Birds of America, from Drawings Made in the United States and their Territories, pl. 183: Arkansaw Goldfinch. Male (English only; NYPL catalogues it as Carduelis psaltria) (Arkansaw Goldfinch)",
+     "artist": "John James Audubon",
+     "year": "1840"
+    },
+    {
+     "image": "img/goldfinch/ridgway-wheeler-survey.jpg",
+     "caption": "Robert Ridgway, George M. Wheeler, vol. V (Zoology): Fig. 1. Chrysomitris psaltria var. arizonae \u2642. Fig. 2. Chrysomitris psaltria \u2642 (None)",
+     "artist": "Robert Ridgway",
+     "year": "1875"
     }
    ]
   },
@@ -3767,6 +3989,18 @@
      "caption": "not lettered on the plate, S. F. Baird, J. Cassin & G. N. Lawrence, The Birds of North America, vol. Atlas: Pipilo mesoleucus (Canon Finch)",
      "artist": "not lettered on the plate",
      "year": "1860"
+    },
+    {
+     "image": "img/towhee/fuertes-bird-lore.jpg",
+     "caption": "Louis Agassiz Fuertes, Bird-Lore, vol. XIV, vol. XIV: 1. Ca\u00f1on Towhee, Summer. 2. Ca\u00f1on Towhee, Winter. 3. California Towhee. 4. Abert's Towhee (One-half natural size) (Ca\u00f1on Towhee)",
+     "artist": "Louis Agassiz Fuertes",
+     "year": "1912"
+    },
+    {
+     "image": "img/towhee/brooks-birds-of-new-mexico.jpg",
+     "caption": "Allan Brooks, Florence Merriam Bailey, Birds of New Mexico, pl. 79: Green-tailed Towhee / Canyon Towhee / Shufeldt Junco / Gray-headed Junco (Canyon Towhee)",
+     "artist": "Allan Brooks",
+     "year": "1928"
     }
    ]
   },
@@ -3947,6 +4181,18 @@
      "caption": "John Gould and Henry Constantine Richter, John Gould, A Monograph of the Trochilidae, or Family of Humming-Birds, 5 vols, vol. V (1861): Amazilia beryllina (Berylline Amazili)",
      "artist": "John Gould and Henry Constantine Richter",
      "year": "1849"
+    },
+    {
+     "image": "img/hummingbird/pretre-lesson-adult.jpg",
+     "caption": "Jean-Gabriel Pr\u00eatre, R. P. Lesson, Histoire naturelle des colibris, suivie d'un suppl\u00e9ment \u00e0 l'Histoire naturelle des oiseaux-mouches, vol. Suppl\u00e9ment \u00e0 l'Histoire naturelle des oiseaux-mouches (plates headed 'Ois. mouch. supp.'), pl. 28: L'Arsino\u00eb, Adulte (text: Ornismya Arsinoe, Lesson) (Berylline Amazili (Gould's name, which lists Ornismya arsinoe as a synonym); Lesson: L'Arsino\u00eb)",
+     "artist": "Jean-Gabriel Pr\u00eatre",
+     "year": "1830"
+    },
+    {
+     "image": "img/hummingbird/pretre-lesson-young.jpg",
+     "caption": "Jean-Gabriel Pr\u00eatre, R. P. Lesson, Histoire naturelle des colibris, suivie d'un suppl\u00e9ment \u00e0 l'Histoire naturelle des oiseaux-mouches, vol. Suppl\u00e9ment \u00e0 l'Histoire naturelle des oiseaux-mouches (plates headed 'Ois. mouch. supp.'), pl. 29: L'Arsino\u00eb, Jeune (text: Ornismya Arsinoe, Lesson) (Berylline Amazili (Gould's name, which lists Ornismya arsinoe as a synonym); Lesson: L'Arsino\u00eb, jeune \u00e2ge)",
+     "artist": "Jean-Gabriel Pr\u00eatre",
+     "year": "1830"
     }
    ]
   },
@@ -4033,7 +4279,7 @@
    "family_name": "Falcons and caracaras",
    "tax": [
     19,
-    11
+    12
    ],
    "image": "img/caracara.jpg",
    "thumb": "img/thumb/caracara.webp",
@@ -4060,6 +4306,18 @@
      "caption": "John James Audubon, The Birds of America, vol. II, pl. 161: Polyborus vulgaris (Brasilian Caracara Eagle)",
      "artist": "John James Audubon",
      "year": "1833"
+    },
+    {
+     "image": "img/caracara/swainson-zoological-illustrations.jpg",
+     "caption": "William Swainson, Zoological Illustrations, or Original Figures and Descriptions of New, Rare, or Interesting Animals, 2nd series, vol. I, vol. 2nd series, vol. I, pl. 2: Polyborus Braziliensis (Brazilian Crested Eagle)",
+     "artist": "William Swainson",
+     "year": "1829"
+    },
+    {
+     "image": "img/caracara/oudart-vieillot-galerie.jpg",
+     "caption": "Paul Louis Oudart (drawing); lithographed by C. Motte, L. P. Vieillot, La Galerie des oiseaux, pl. 7: Polyborus vulgaris (Le Caracara (proprement dit))",
+     "artist": "Paul Louis Oudart (drawing); lithographed by C. Motte",
+     "year": "1825"
     }
    ]
   },
@@ -4091,7 +4349,7 @@
    "family_name": "New World and African parrots",
    "tax": [
     20,
-    13
+    14
    ],
    "image": "img/monkparakeet.jpg",
    "thumb": "img/thumb/monkparakeet.webp",
@@ -4119,6 +4377,18 @@
      "caption": "Jacques Barraband, Fran\u00e7ois Levaillant, Histoire naturelle des perroquets, vol. I, pl. 38: La Perruche souris (Mouse Parakeet)",
      "artist": "Jacques Barraband",
      "year": "1801"
+    },
+    {
+     "image": "img/monkparakeet/swainson-zoological-illustrations.jpg",
+     "caption": "William Swainson, Zoological Illustrations, or Original Figures and Descriptions of New, Rare, or Interesting Animals, vol. II, pl. 89: none on the plate; Commons gives the text heading 'Psittacus murinus. Grey-breasted Parakeet' (modern name Myiopsitta monachus) (Grey-breasted Parakeet)",
+     "artist": "William Swainson",
+     "year": "1821"
+    },
+    {
+     "image": "img/monkparakeet/martinet-planches-enluminees.jpg",
+     "caption": "Fran\u00e7ois-Nicolas Martinet, Buffon & Daubenton, Planches enlumin\u00e9es d'histoire naturelle, pl. 768: Perruche \u00e0 poitrine grise (Perruche \u00e0 poitrine grise)",
+     "artist": "Fran\u00e7ois-Nicolas Martinet",
+     "year": "1765"
     }
    ]
   },
@@ -4149,7 +4419,7 @@
    "family_name": "Cotingas",
    "tax": [
     21,
-    15
+    16
    ],
    "image": "img/piha.jpg",
    "thumb": "img/thumb/piha.webp",
@@ -4172,6 +4442,12 @@
      "caption": "William Swainson (drawing); engraved by W. H. Lizars, William Swainson, The Natural History of Flycatchers, vol. Ornithology vol. X (Flycatchers), pl. 2: Grey Piha (Grey Piha)",
      "artist": "William Swainson (drawing); engraved by W. H. Lizars",
      "year": "1838"
+    },
+    {
+     "image": "img/piha/levaillant-amerique.jpg",
+     "caption": "Fran\u00e7ois Levaillant, Histoire naturelle d'une partie d'oiseaux nouveaux et rares de l'Am\u00e9rique et des Indes, vol. I (lettered 'Tome I.'), pl. 44: Le Cotinga cendr\u00e9 (Le Cotinga cendr\u00e9)",
+     "artist": "Fran\u00e7ois Levaillant",
+     "year": "1801"
     }
    ]
   },
@@ -4231,6 +4507,18 @@
      "caption": "W. E. Hitchcock (on stone), J. Cassin, Illustrations of the Birds of California, Texas, Oregon, British and Russian America, pl. 18: Pyrocephalus rubineus. (Bodd.) - 'The Crowned Flycatcher' (The Crowned Flycatcher (Cassin's text: The Scarlet-crowned Flycatcher))",
      "artist": "W. E. Hitchcock (on stone)",
      "year": "1853"
+    },
+    {
+     "image": "img/vermilion/gould-beagle.jpg",
+     "caption": "John Gould and Elizabeth Gould (Commons lists both; no artist credit visible on this scan), Charles Darwin, part III, pl. 6: Pyrocephalus parvirostris (None)",
+     "artist": "John Gould and Elizabeth Gould (Commons lists both; no artist credit visible on this scan)",
+     "year": "1841"
+    },
+    {
+     "image": "img/vermilion/brooks-birds-of-new-mexico.jpg",
+     "caption": "Allan Brooks, Florence Merriam Bailey, Birds of New Mexico, pl. 44: Vermilion Flycatcher / male / female (Vermilion Flycatcher)",
+     "artist": "Allan Brooks",
+     "year": "1928"
     }
    ]
   },
@@ -4258,7 +4546,7 @@
    "family_name": "Thrushes",
    "tax": [
     21,
-    29
+    34
    ],
    "image": "img/rbrobin.jpg",
    "thumb": "img/thumb/rbrobin.webp",
@@ -4282,6 +4570,12 @@
      "caption": "John Gerrard Keulemans, F. D. Godman & O. Salvin, vol. IV, pl. 3: Fig. 1 Turdus flavirostris. Fig. 2 Melanoptila glabrirostris (Rufous-backed Robin (lettered Turdus flavirostris))",
      "artist": "John Gerrard Keulemans",
      "year": "1879"
+    },
+    {
+     "image": "img/rbrobin/keulemans-seebohm-turdidae.jpg",
+     "caption": "John Gerrard Keulemans, Henry Seebohm, A Monograph of the Turdidae, or Family of Thrushes, edited and completed by R. Bowdler Sharpe, vol. I (text p. 299; IA/BHL label the item 'v.1 (1898-1899)'): Turdus flavirostris (Mazatlan Thrush (text heading))",
+     "artist": "John Gerrard Keulemans",
+     "year": "1898"
     }
    ]
   },
@@ -4391,6 +4685,18 @@
      "caption": "Johann Lebrecht Reinold (painter); engraved by Claude Fessard, Francois Levaillant, Histoire naturelle des oiseaux d'Afrique, vol. I, pl. 4: Le Vocifer (Le Vocifer)",
      "artist": "Johann Lebrecht Reinold (painter); engraved by Claude Fessard",
      "year": "1799"
+    },
+    {
+     "image": "img/fisheagle/desmurs-iconographie.jpg",
+     "caption": "Lucien Alphonse Pr\u00e9vost (painter and lithographer), O. Des Murs, Iconographie ornithologique: nouveau recueil g\u00e9n\u00e9ral de planches peintes d'oiseaux, pl. 8: Hali\u00e6tus vocifer. (Cuvier.) (Pygargue vocifer)",
+     "artist": "Lucien Alphonse Pr\u00e9vost (painter and lithographer)",
+     "year": "1845"
+    },
+    {
+     "image": "img/fisheagle/kuhnert-wild-life.jpg",
+     "caption": "Wilhelm Kuhnert, R. Lydekker, The Wild Life of the World: a descriptive survey of the geographical distribution of animals, vol. III: Giant Heron and Sea Eagle (Sea Eagle)",
+     "artist": "Wilhelm Kuhnert",
+     "year": "1916"
     }
    ]
   },
@@ -4459,6 +4765,12 @@
      "caption": "Pauline Knip (n\u00e9e de Courcelles), C. J. Temminck & Pauline Knip, vol. I: None (Colombe \u00e0 nuque perl\u00e9e (Temminck's text: Columba tigrina))",
      "artist": "Pauline Knip (n\u00e9e de Courcelles)",
      "year": "1808"
+    },
+    {
+     "image": "img/spotteddove/gronvold-indian-pigeons.jpg",
+     "caption": "Henrik Gr\u00f6nvold, E. C. Stuart Baker, Indian Pigeons and Doves, pl. 21: The Malay Spotted Dove\u2014Streptopelia s. tigrina. (1/2 Nat. Size.) (Malay Spotted Dove)",
+     "artist": "Henrik Gr\u00f6nvold",
+     "year": "1913"
     }
    ]
   },
