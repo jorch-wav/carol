@@ -1,4 +1,4 @@
-// Tempo: one BPM for everything that keeps time (the FX delay, RPT, ARP, the scene's GRID and CHOIR chords).
+// Tempo: one BPM for everything that keeps time (the FX delay, ARP and the scene's TEMPO ECHO).
 // It can follow incoming MIDI clock or AudioView (the Pi's shared tempo), chosen in Settings.
 // Shown as a small TEMPO button on the play bar: tap it for -, + and TAP.
 import { icon } from './icons.js';
@@ -70,7 +70,7 @@ export class Tempo {
     this.pop.innerHTML = `<h5>TEMPO</h5>
       <div class="tp-row"><button data-d="-1" aria-label="Slower">${icon('prev')}</button><b>${this.label()}</b><button data-d="1" aria-label="Faster">${icon('next')}</button></div>
       <button class="tp-tap">TAP</button>
-      <small>${follow ? 'Following ' + (this.sync() === 'midi' ? 'MIDI clock' : 'AudioView') + ' (Settings)' : 'Sets the delay, RPT, ARP and the scene\'s GRID'}</small>`;
+      <small>${follow ? 'Following ' + (this.sync() === 'midi' ? 'MIDI clock' : 'AudioView') + ' (Settings)' : 'Sets the delay, ARP and the scene\'s TEMPO ECHO'}</small>`;
     this.pop.querySelectorAll('[data-d]').forEach((b) => b.onclick = () => this.set(this.bpm + Number(b.dataset.d)));
     this.pop.querySelector('.tp-tap').onclick = () => this.tap();
   }
