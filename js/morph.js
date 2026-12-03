@@ -38,3 +38,35 @@ export function blendCalls(callsA, callsB, m) {
   if (!(m > 0) || !B.length) return A;
   return A.map((a, i) => blendCall(a, B[i % B.length], Math.min(1, m)));
 }
+
+// ---------------------------------------------------------------- the experimental shapers (MORPH mode)
+export const MX_NEUTRAL = { oct: 0, contour: 1, scramble: 0, reverse: false, wander: 0, wspeed: 0.35 };
+/** True when the shapers leave the song alone (WANDER moves MORPH itself, not the calls). */
+export function shapeNeutral(x) { return !x || (!x.oct && Math.abs((x.contour ?? 1) - 1) < 0.01 && !(x.scramble > 0.01) && !x.reverse); }
+const TRACKS = ['f', 'p', 'n', 'g', 'm', 'c'];
+/** OCTAVE moves the call's register; CONTOUR flattens (0) or exaggerates (up to 3x) its melody around its middle;
+ *  SCRAMBLE chops it into 3-14 slices and shuffles them (the same way each time); REVERSE sings it backwards. */
+export function shapeCall(c, x, seed) {
+  const o = { hop: c.hop, ref_hz: c.ref_hz / Math.pow(2, x.oct || 0) };
+  for (const k of TRACKS) o[k] = Float32Array.from(c[k] || []);
+  const n = o.f.length;
+  const ct = x.contour ?? 1;
+  if (Math.abs(ct - 1) > 0.01) {
+    let s = 0, k = 0; for (const v of o.f) if (v > 1) { s += Math.log(v); k++; }
+    if (k) { const mu = s / k; for (let i = 0; i < n; i++) if (o.f[i] > 1) o.f[i] = Math.min(16000, Math.exp(mu + (Math.log(o.f[i]) - mu) * ct)); }
+  }
+  if (x.scramble > 0.01 && n > 24) {
+    const sl = Math.min(Math.floor(n / 6), Math.round(3 + x.scramble * 11)), len = Math.ceil(n / sl);
+    let r = (seed * 9301 + 49297 + sl * 233) % 233280; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
+    const order = [...Array(sl).keys()]; for (let i = sl - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+    for (const k of TRACKS) {
+      const a = o[k]; if (a.length !== n) continue;
+      const b = new Float32Array(n); let w = 0;
+      for (const s of order) for (let i = s * len; i < Math.min(n, (s + 1) * len); i++) b[w++] = a[i];
+      o[k] = b;
+    }
+  }
+  if (x.reverse) for (const k of TRACKS) o[k].reverse();
+  return o;
+}
+export function shapeCalls(calls, x) { return shapeNeutral(x) ? calls : calls.map((c, i) => shapeCall(c, x, i + 1)); }

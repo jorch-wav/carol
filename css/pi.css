@@ -173,3 +173,9 @@ html.pi .bird-chip b { white-space: normal; display: -webkit-box; -webkit-line-c
 html.pi .bird-chip b { font-size: 19px; letter-spacing: .3px; }
 html.pi .bird-chip img { width: 54px; }
 html.pi .bird-chip { min-width: 200px; }
+html.pi .mo-xknobs { --knob: 84px; }
+html.pi .mo-x > span { font-size: 14px; background: #141312; }
+html.pi .mo-sw { min-height: 96px; min-width: 110px; font-size: 17px; }
+html.pi .mo-sw .led { width: 14px; height: 14px; }
+html.pi .mo-rnd { min-height: 96px; padding: 10px 18px; font-size: 17px; }
+html.pi .mo-foot { gap: 16px; }
