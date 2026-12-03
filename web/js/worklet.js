@@ -58,6 +58,7 @@ class CarolProcessor extends AudioWorkletProcessor {
       case 'fit': w.carol_set_fit(m.tension, m.pressure); break;
       case 'fitsnap': w.carol_snapshot_fit(); break;
       case 'calls':
+        sl.callQ = null;   // a new bird: drop any MORPH blend still waiting
         w.carol_clear_calls();
         for (const c of m.v) {
           this.f32(w, 0, c.f); this.f32(w, 1, c.p); this.f32(w, 2, c.n); this.f32(w, 3, c.g); this.f32(w, 4, c.m); this.f32(w, 5, c.c);
@@ -65,10 +66,9 @@ class CarolProcessor extends AudioWorkletProcessor {
         }
         break;
       case 'setcalls':
-        m.v.forEach((c, i) => {
-          this.f32(w, 0, c.f); this.f32(w, 1, c.p); this.f32(w, 2, c.n); this.f32(w, 3, c.g); this.f32(w, 4, c.m); this.f32(w, 5, c.c);
-          w.carol_set_call(i, c.f.length, c.hop, c.ref_hz);
-        });
+        // MORPH re-blends the song often (WANDER): copying every call in one go here would stall the audio thread, so
+        // they queue and go in two per block (a newer blend replaces whatever is still waiting)
+        sl.callQ = m.v.map((c, i) => [i, c]);
         break;
       case 'lfotab': this.f32(w, 0, m.v); w.carol_set_lfo_table(m.v.length); break;
       case 'on': w.carol_note_on(m.id, m.call, m.note, m.vel); sl.held++; break;
@@ -94,6 +94,11 @@ class CarolProcessor extends AudioWorkletProcessor {
       // a scene bird with no call sounding (and its release tail long gone) is silent: skip its engine
       if (s > 0 && sl.bus === 1 && sl.held === 0 && currentTime > sl.quietAt) continue;
       let w = sl.w, p;
+      if (sl.callQ && sl.callQ.length) for (let k = 0; k < 2 && sl.callQ.length; k++) {
+        const [i, c] = sl.callQ.shift();
+        this.f32(w, 0, c.f); this.f32(w, 1, c.p); this.f32(w, 2, c.n); this.f32(w, 3, c.g); this.f32(w, 4, c.m); this.f32(w, 5, c.c);
+        w.carol_set_call(i, c.f.length, c.hop, c.ref_hz);
+      }
       // one engine failing (a trap in the wasm) must not silence everything: give that slot a fresh engine, tell the
       // page (it loads the bird again) and carry on with the others
       try { p = w.carol_process(n); } catch (err) {
