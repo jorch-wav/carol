@@ -226,3 +226,7 @@ html.pi .sc-sel select { max-width: 190px; }
 }
 /* big screens: bird tiles stop growing past a comfortable size */
 @media (min-width: 901px) { html:not(.pi) .sc-birdsmod { flex: 0 0 auto; } html:not(.pi) .sc-birdsmod .sc-birds { grid-auto-rows: minmax(54px, 96px); } }
+/* FX knobs (the same effects as the bird panel) */
+.sc-fxknobs { display: flex; gap: 10px; flex-wrap: wrap; justify-content: space-around; }
+@media (max-width: 700px) { .sc-fxknobs { gap: 0; justify-content: space-between; } }
+html.pi .sc-fxknobs { gap: 4px; }

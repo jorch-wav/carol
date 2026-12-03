@@ -11,6 +11,7 @@
 // CPU: each bird that is singing costs ~10% of a Pi 5 core (the audio thread), so maxVoices() caps how many sing at once.
 import { icon } from './icons.js';
 import { Knob } from './knob.js';
+import { FX_PARAMS } from './fx.js';
 import { noteName } from './scales.js';
 
 const SLOT0 = 20, MAXBIRDS = 16;
@@ -64,7 +65,7 @@ const DEFAULTS = {
   busy: 0.5, space: 0.45, amb: 0.35, width: 0.8, depth: 0.7, natural: true, lab: false, showBirds: true, showSound: true,
   time: 0, olo: 0, ohi: 0, keys: true, ambFx: false, kglide: 0, kvoices: 1, tone: 0,
   gsize: 0.4, gdens: 0.5, gpitch: 0, gscat: 0.3, glevel: 1, grev: false, glayer: false,
-  showAmbK: true, adetail: 0.5, atone: 0, amotion: 1, aspeed: 0, awidth: 1, aroom: 0,
+  showFx: true, showAmbK: true, adetail: 0.5, atone: 0, amotion: 1, aspeed: 0, awidth: 1, aroom: 0,
 };
 const KNOBS = [['busy', 'ACTIVITY', 'How often the birds sing'], ['space', 'ECHO', "How much of the room's echo you hear (the room: ROOM)"],
   ['amb', 'AMBIENCE', 'How loud the background sound is'], ['width', 'WIDTH', 'How far left and right the birds are spread'],
@@ -105,7 +106,7 @@ export class Scene {
   save() { ls.set('carol-scene2', this.st); this.app.showEdited && this.app.showEdited(); }
   /** The settings RESET TO BIRD puts back (not the habitat, its birds, or which panels show). */
   normal() {
-    const n = {}; for (const [k, v] of Object.entries(DEFAULTS)) if (!['hab', 'birds', 'lab', 'showBirds', 'showSound', 'showAmbK'].includes(k)) n[k] = v;
+    const n = {}; for (const [k, v] of Object.entries(DEFAULTS)) if (!['hab', 'birds', 'lab', 'showBirds', 'showSound', 'showAmbK', 'showFx'].includes(k)) n[k] = v;
     n.acoustics = (this.hab() && this.hab().acoustics) || this.st.acoustics; return n;
   }
   /** How many scene settings differ from normal (shown on RESET TO BIRD). */
@@ -185,6 +186,7 @@ export class Scene {
           <h5>ON THE PANEL</h5>
           ${sw('showSound', 'AMBIENCE AND ROOM', st.showSound, 'The background sound and room pickers')}
           ${sw('showBirds', 'BIRDS', st.showBirds, 'A tile per bird: lights up when it sings; tap to mute, hold for more')}
+          ${sw('showFx', 'FX', st.showFx, 'The effects: filter, delay and reverb (the same knobs as on the bird panel)')}
           ${sw('showAmbK', 'AMBIENCE KNOBS', st.showAmbK, 'Shape the background sound: detail, tone, swell, speed, width, echo')}
           ${sw('lab', 'EXPERIMENTAL', st.lab, 'Tape speed, octaves, keys, tone, tempo echo, freeze')}
           </div><div class="sc-popc"><h5>THIS SCENE</h5>
@@ -210,6 +212,7 @@ export class Scene {
             <button data-bact="sing">HEAR IT</button><button data-bact="solo" class="${this.solo === this.sel ? 'on' : ''}">SOLO</button><button data-bact="fx" class="sc-press${sb.fx === false ? '' : ' on'}" title="This bird through the FX (filter, delay, reverb). Off: it skips them.">FX</button><button data-bact="del">REMOVE</button>
             <div class="sc-birdknobs"></div><button data-bact="close">DONE</button></div>` : ''}
           <div class="sc-birds"></div></section>` : ''}
+        ${st.showFx ? `<section class="sc-mod sc-fxmod"><h4>FX <i>filter, delay and reverb on every bird (a bird's own FX button lets it skip them)</i></h4><div class="sc-fxknobs"></div></section>` : ''}
         ${st.showAmbK ? `<section class="sc-mod sc-ambmod"><h4>AMBIENCE <i>${esc(this.sound() === 'off' ? 'Silence: pick a sound above' : AMBIENCES[this.sound()] || '')}</i></h4><div class="sc-ambknobs"></div></section>` : ''}
         ${st.lab ? `<section class="sc-mod sc-lab"><h4>EXPERIMENTAL</h4>
           <div class="sc-labrow">
@@ -356,6 +359,18 @@ export class Scene {
     if (!el.onscroll) el.onscroll = () => { clearTimeout(this._hwScrollT); this._hwScrollT = setTimeout(() => this.hwFollow(), 200); };
     const kk = el.querySelector('.sc-keyknobs');
     if (kk) for (const d of KEY_KNOBS) knob(kk, d, () => st[d[0]], (v) => { st[d[0]] = d[6] ? Math.round(v) : v; this.save(); }, d[3], d[4], d[5], d[6]);
+    // FX: the same effects as the bird panel's FX section (one set for everything), kept in step with it
+    const fk = el.querySelector('.sc-fxknobs');
+    if (fk) for (const p of FX_PARAMS) {
+      const app = this.app;
+      const k = new Knob(p, { steps: p.steps || 0, stepLabels: p.stepLabels || [], onChange: (v) => {
+        app.setValue(p.key, v, true);
+        const bk = app.knobs && app.knobs[p.key]; if (bk && bk !== k && Math.abs(bk.value - v) > 1e-9) bk.setValue(v);
+        app.showEdited && app.showEdited();
+      } });
+      k.setBird(p.default); k.setValue(app.values && app.values[p.key] !== undefined ? app.values[p.key] : p.default);
+      fk.appendChild(k.el); this.kns.push(k);
+    }
     const ak = el.querySelector('.sc-ambknobs');
     if (ak) for (const d of AMB_KNOBS) knob(ak, d, () => st[d[0]], (v) => { st[d[0]] = v; this.save(); this.ambShape(); }, d[3], d[4], d[5], null, d[6]);
     const tk = el.querySelector('.sc-toneknobs');
