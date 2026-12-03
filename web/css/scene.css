@@ -218,3 +218,5 @@ html.pi .sc-grp button { min-height: 72px; font-size: 17px; padding: 0 16px; }
 .sc-birdsmod .sc-bird { min-height: 0; overflow: hidden; }
 .sc-birdsmod .sc-bird img { height: 0; min-height: min(calc(100% - 10px), 64px); width: auto; aspect-ratio: 1; }   /* sized by the row, never sizing it */
 html.pi .sc-birdsmod .sc-bird img { min-height: min(calc(100% - 10px), 100px); }
+/* the four knobs the Pi's small hardware knobs are turning (scene fills the screen) */
+.scene .kn.hw-on { outline: 2px dashed rgba(242,169,59,.5); outline-offset: 2px; border-radius: 8px; }

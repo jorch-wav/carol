@@ -722,7 +722,10 @@ class App {
     }
   }
   /** The Pi's quad knobs: about 40 clicks end to end, faster when you turn fast. */
+  /** The scene fills the screen: the Pi's controls work the scene, not the bird hidden behind it. */
+  sceneHw() { return document.body.classList.contains('scene-full') && !!this.scene && this.presets.el.hidden; }
   hwKnob(i, d) {
+    if (this.sceneHw()) { this.scene.hwKnob(i, d); return; }
     const k = this.knobs[this.pageKeys()[i]]; if (!k) return;
     const now = performance.now(), dt = now - (this._hwT?.[i] || 0); (this._hwT ||= [])[i] = now;
     const accel = dt < 40 ? 3 : dt < 90 ? 2 : 1;
@@ -730,6 +733,7 @@ class App {
     k.setU(k.u + d * accel / 40, true); k.flash();
   }
   hwKnobPress(i) {
+    if (this.sceneHw() && i < 2) { this.scene.hwPage(i === 0 ? 1 : -1); return; }
     const pages = Math.ceil(this.hwKnobs.length / 4);
     if (i === 0) this.page = (this.page + 1) % pages;
     else if (i === 1) this.page = (this.page - 1 + pages) % pages;
@@ -737,7 +741,7 @@ class App {
     else if (i === 3) { this.playbar.toggle(); return; }
     this.markPage(); this.toast('KNOBS: ' + this.pageKeys().map((k) => this.knobs[k].p.label).join(' · '));
   }
-  hwEncoder(d) { if (!this.presets.el.hidden) this.presets.step(d > 0 ? 1 : -1); else this.stepBird(d > 0 ? 1 : -1); }
+  hwEncoder(d) { if (!this.presets.el.hidden) this.presets.step(d > 0 ? 1 : -1); else if (this.sceneHw()) this.scene.hwScroll(d); else this.stepBird(d > 0 ? 1 : -1); }
   /** The BIRD knob / main encoder: straight to the next bird (no menu), which morphs into place. */
   stepBird(d) {
     const ids = this.index.map((b) => b.id);
@@ -751,6 +755,7 @@ class App {
   }
   hwClick() {
     if (!this.presets.el.hidden) { this.presets.confirm(true); return; }
+    if (this.sceneHw()) { this.scene.hwPlay(); return; }
     // preview the selected call
     this.playCall('enc', this.callIdx); setTimeout(() => this.release('enc'), 50);
   }
