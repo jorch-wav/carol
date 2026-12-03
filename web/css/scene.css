@@ -313,3 +313,9 @@ html.pi .sc-sub > h4 { font-size: 15px; }
   .sc-flock { flex-wrap: nowrap; justify-content: flex-start; gap: 16px; }
   .sc-spacegrp { justify-content: flex-start; }
 }
+/* the scene's VOLUME, in its strip beside PANEL */
+.sc-volk { display: flex; align-items: center; justify-content: center; --knob: 40px; }
+.sc-volk .kn { width: auto; padding: 0; }
+html.pi .sc-volk { --knob: 46px; }
+html.pi .sc-volk .kn label { font-size: 13px; }
+@media (max-width: 700px) { .sc-volk { --knob: 32px; } }
