@@ -53,6 +53,7 @@ class CarolProcessor extends AudioWorkletProcessor {
     sl.active = true;
     switch (m.t) {
       case 'body': w.carol_set_body(m.v); break;
+      case 'maxv': w.carol_set_max_voices(m.v); break;
       case 'param': w.carol_set_param(m.i, m.v); break;
       case 'params': for (const [i, v] of m.v) w.carol_set_param(i, v); break;
       case 'fit': w.carol_set_fit(m.tension, m.pressure); break;

@@ -134,6 +134,7 @@ struct Voice {
     oec: Biquad, sac: Biquad, f1: Biquad, f2: Biquad, beak: Biquad, rad: OnePole,
     turb_lp: OnePole, ctl: u32,
     jit_lp: OnePole,
+    rt: f64,   // samples left of a re-tune glide (MORPH moved the call's reference pitch under a sounding note)
     // telemetry
     t_p: f64, t_f: f64, t_w: [f64; 2], t_x: [f64; 2], t_beak: f64, t_oec: f64, t_f1: f64, t_f2: f64, t_lvl: f64, t_b: f64, t_tongue: f64, t_close: f64,
 }
@@ -146,7 +147,7 @@ impl Voice {
             side: [side.clone(), side],
             tr: Delay::new((0.5 * fsi / 343.0 * 2.0 + 16.0) as usize), tr_lp: OnePole::default(),
             oec: Biquad::default(), sac: Biquad::default(), f1: Biquad::default(), f2: Biquad::default(), beak: Biquad::default(), rad: OnePole::default(),
-            turb_lp: OnePole::default(), ctl: 0, jit_lp: OnePole::default(),
+            turb_lp: OnePole::default(), ctl: 0, jit_lp: OnePole::default(), rt: 0.0,
             t_p: 0.0, t_f: 0.0, t_w: [0.0; 2], t_x: [0.0; 2], t_beak: 0.0, t_oec: 0.0, t_f1: 0.0, t_f2: 0.0, t_lvl: 0.0, t_b: 0.0, t_tongue: 0.0, t_close: 0.0,
         };
         for s in v.side.iter_mut() { s.dc.set_lp(60.0, fsi); }
@@ -174,6 +175,8 @@ pub struct Engine {
     pub calls: Vec<Call>,
     table: Arc<Table>,
     voices: Vec<Voice>,
+    /// how many voices new notes may use (the page lowers it when the audio thread is busy, e.g. on the Pi)
+    pub max_voices: usize,
     noise: Noise,
     dec: Decim2,
     age: u64,
@@ -212,7 +215,7 @@ impl Engine {
         for (i, d) in PARAMS.iter().enumerate() { params[i] = d.default; }
         Engine {
             fs, fsi, body: SONGBIRD, params, fit_tension: 0.3, fit_pressure: 1.0, fit_params: params, lfo_table: core::array::from_fn(|i| (2.0 * core::f64::consts::PI * i as f64 / LFO_TAB as f64).sin()), loops: Vec::new(), scope: vec![0.0; 5 * SCOPE_N], scope_pos: 0, scope_v: 0, scope_tick: 0, calls: Vec::new(), table,
-            voices: (0..NVOICE).map(|_| Voice::new(fsi)).collect(),
+            voices: (0..NVOICE).map(|_| Voice::new(fsi)).collect(), max_voices: NVOICE,
             noise: Noise(0x1234567), dec: Decim2::new(), age: 0, os_buf: Vec::new(), last_note: -1.0,
         }
     }
@@ -230,7 +233,7 @@ impl Engine {
             let (old, new) = (self.calls[i].ref_hz, c.ref_hz);
             if old > 0.0 && new > 0.0 && (old / new - 1.0).abs() > 1e-9 {
                 let k = old / new;
-                for v in self.voices.iter_mut() { if v.on && v.call == i { v.target *= k; v.ratio *= k; } }
+                for v in self.voices.iter_mut() { if v.on && v.call == i { v.target *= k; v.rt = 0.06 * self.fsi; } }   // glides there (a jump would click)
             }
             self.calls[i] = c; self.loops[i] = l; return;
         }
@@ -272,7 +275,10 @@ impl Engine {
         }
         // free voice, else steal the oldest
         let mut k = 0; let mut best = u64::MAX;
-        for (i, v) in self.voices.iter().enumerate() {
+        let mv = self.max_voices.clamp(1, NVOICE);
+        // voices past the limit (it was just lowered) finish what they are singing, quickly
+        for v in self.voices.iter_mut().skip(mv) { if v.on { v.held = false; v.rel = v.rel.max(1e-9); } }
+        for (i, v) in self.voices.iter().enumerate().take(mv) {
             if !v.on { k = i; break; }
             if v.age < best { best = v.age; k = i; }
         }
@@ -399,7 +405,9 @@ impl Engine {
             // ---- envelope (declick / release) ----
             if v.rel > 0.0 { v.env -= relr; if v.env <= 0.0 { v.on = false; v.env = 0.0; break; } }
             else if v.env < 1.0 { v.env = (v.env + att).min(1.0); }
-            v.ratio += (v.target - v.ratio) * gcoef;
+            // a re-tune glides over ~10 ms (unless GLIDE is slower)
+            let gc = if v.rt > 0.0 { v.rt -= 1.0; gcoef.min(1.0 - (-1.0 / (0.01 * fsi)).exp()) } else { gcoef };
+            v.ratio += (v.target - v.ratio) * gc;
             v.lfo += lfo_step;
             let wrapped = if v.lfo >= 1.0 { v.lfo -= 1.0; true } else { false };
             let lfo = if lshape == 0 { (2.0 * core::f64::consts::PI * v.lfo).sin() } else {
