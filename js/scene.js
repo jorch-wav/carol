@@ -844,42 +844,138 @@ export class Scene {
   /** AMBIENCE > SYNTH edits (per sound) on a freshly built background. */
   applyAmbEdits(a) {
     const ed = (this.st.ambEdit || {})[a.kind]; if (!ed) return;
-    for (const L of a.layers) {
-      for (const c of L.ctrls) if (ed[c.id] != null) c.param.value = ed[c.id];
-      for (const l of L.lfos) { if (ed[l.id + '.rate'] != null) l.rate = ed[l.id + '.rate']; if (ed[l.id + '.depth'] != null) l.depth = ed[l.id + '.depth']; }
+    for (const [k, v] of Object.entries(ed)) this.ambOp(a, k, v, true);
+  }
+  /** One SYNTH edit on the live background. Keys: "<layer>.<what>", "<layer>.lfo<n>.<rate|depth|shape>", "comb.<f|fb|mix>", "drive", "gate.<depth|div>". */
+  ambOp(a, key, v, now) {
+    const ctx = this.app.audio.ctx, t = ctx.currentTime, set = (p, x) => (now ? (p.value = x) : p.setTargetAtTime(x, t, 0.05));
+    if (key.startsWith('comb.')) { if (a.comb) a.comb.port.postMessage({ [key.slice(5)]: v }); return; }
+    if (key === 'drive') { a.drive.curve = driveCurve(v); return; }
+    if (key.startsWith('gate.')) { this.ambGate(a); return; }
+    const parts = key.split('.'), L = a.layers[Number(parts[0])]; if (!L) return;
+    if (parts[1].startsWith('lfo')) {
+      const l = L.lfos.find((x) => x.id === parts[0] + '.' + parts[1]); if (!l) return;
+      if (parts[2] === 'rate') { l.rate = v; this.ambShape(); }
+      else if (parts[2] === 'depth') { l.depth = v; this.ambShape(); }
+      else if (parts[2] === 'shape') this.lfoShape(l, v);
+      return;
+    }
+    const what = parts[1], c = L.ctrls.find((x) => x.id === key);
+    if (c) { set(c.param, v); return; }
+    if (what === 'TYPE' && L.filter) { L.type = v; L.filter.type = v; L.filter.Q.value = qOf(v, this.ambRes(a, L)); }
+    else if (what === 'RES' && L.filter) set(L.filter.Q, qOf(L.type, v));
+    else if (what === 'PAN') set(L.pan.pan, v);
+    else if (what === 'DRIFT') set(L.driftG.gain, v);
+    else if (what === 'COLOUR' && L.colour) { L.colour = v; this.swapSource(L, noiseBuffer(ctx, v)); }
+    else if (L.drops && (what === 'DENS' || what === 'DPITCH' || what === 'DSIZE')) {
+      clearTimeout(L._dropT);   // a new loop of drops takes a moment to make: wait until the knob settles
+      L._dropT = setTimeout(() => {
+        const ed = ((this.st.ambEdit || {})[a.kind]) || {}, i = L.i, d = L.drops;
+        const per = Math.round(ed[`${i}.DENS`] ?? d.perSec), pr = ed[`${i}.DPITCH`] ?? 1, sz = ed[`${i}.DSIZE`] ?? 1;
+        this.swapSource(L, dropsBuffer(ctx, per, d.lo * pr, Math.min(16000, d.hi * pr), sz, per === d.perSec && pr === 1 && sz === 1));
+      }, now ? 0 : 250);
     }
   }
-  /** AMBIENCE > SYNTH: a box per layer (level, filter, resonance, pitch) with its LFOs (a screen, RATE, DEPTH). */
+  ambRes(a, L) { const ed = ((this.st.ambEdit || {})[a.kind]) || {}; return ed[`${L.i}.RES`] ?? L.res0 ?? 0.2; }
+  /** A layer's source with a new sound (noise colour, or a new loop of drops). */
+  swapSource(L, buf) {
+    const ctx = this.app.audio.ctx, old = L.src; if (!old || !L.into) return;
+    const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true; s.loopEnd = buf.duration; s.start(0, Math.random() * buf.duration);
+    s.connect(L.into); L.src = s;
+    try { old.stop(ctx.currentTime + 0.02); setTimeout(() => { try { old.disconnect(); } catch {} }, 200); } catch {}
+    const a = this.ambLayers.base; if (a) a.nodes.push(s);
+  }
+  /** LFO SHAPE: sine, triangle, square, saw, or random steps (a held random value, a new one 16 times a cycle). */
+  lfoShape(l, shape) {
+    const ctx = this.app.audio.ctx; l.shape = shape;
+    if (shape === 'random') {
+      if (l.rnd) return;
+      try { l.o.disconnect(); } catch {}
+      const r = ctx.createBufferSource(); r.buffer = rndBuffer(ctx); r.loop = true; r.playbackRate.value = l.rate; r.connect(l.g); r.start(); l.rnd = r;
+    } else {
+      if (l.rnd) { try { l.rnd.stop(); l.rnd.disconnect(); } catch {} l.rnd = null; l.o.connect(l.g); }
+      l.o.type = shape;
+    }
+    this.ambShape();
+  }
+  /** TEMPO GATE: the background chopped in time with TEMPO (DEPTH, and a 1/4, 1/8 or 1/16 rate). */
+  ambGate(a) {
+    const ctx = this.app.audio.ctx, ed = ((this.st.ambEdit || {})[a.kind]) || {}, depth = ed['gate.depth'] ?? 0, div = ed['gate.div'] ?? 8;
+    const bpm = (this.app.tempo && this.app.tempo.bpm) || 100, t = ctx.currentTime;
+    a.gOsc.frequency.setTargetAtTime(bpm / 60 * (div / 4) / 2, t, 0.02);   // one cycle = one step on, one step off
+    a.gDepth.gain.setTargetAtTime(depth / 2, t, 0.05); a.gate.gain.setTargetAtTime(1 - depth / 2, t, 0.05);
+    a.gateBpm = bpm;
+  }
+  /** AMBIENCE > SYNTH: first the whole sound's CHARACTER (COMB, DRIVE, TEMPO GATE), then a box per layer: its noise
+   *  colour and filter type (switches), LEVEL, FREQ, RES, PAN, DRIFT (and DENSITY / PITCH / SIZE for drops), and each
+   *  of its LFOs with a screen, a SHAPE switch, RATE and DEPTH. Every change is remembered per sound. */
   buildSynth() {
     const box = this.el.querySelector('.sc-synth'); if (!box || (this.st.fold || {}).ambsyn) return;
     const a = this.ambLayers && this.ambLayers.base;
     if (!a) { box.innerHTML = `<p class="sc-note">${this.sound() === 'off' ? 'Silence: pick a sound above.' : 'Press PLAY to open up this sound.'}</p>`; return; }
-    const all = (this.st.ambEdit ||= {}), ed = all[a.kind] || {}, ctx = this.app.audio.ctx;
+    const all = (this.st.ambEdit ||= {}), ed = all[a.kind] || {};
     const keep = () => { all[a.kind] = ed; };   // the sound's edits are stored once one is made
-    box.innerHTML = a.layers.map((L, i) => `<div class="sc-kgroup sc-kg-row sc-layer"><span>${esc(L.name)}</span><div class="sc-lk" data-l="${i}"></div>${L.lfos.map((l) => `<div class="sc-lfo"><small>LFO · ${l.what}</small><canvas data-lfo="${l.id}"></canvas><div class="sc-lk" data-lfok="${l.id}"></div></div>`).join('')}</div>`).join('');
-    const mk = (into, p, base, get, set) => { const k = new Knob(p, { onChange: set }); k.setBird(base); k.setValue(get()); into.appendChild(k.el); this.kns.push(k); };
+    const edit = (k, v) => { ed[k] = v; keep(); this.ambOp(a, k, v); this.save(); this.app.showEdited && this.app.showEdited(); };
+    const seg = (k, opts, cur) => `<div class="sc-seg" data-k="${k}">${opts.map(([v, l]) => `<button data-v="${v}" class="${String(cur) === String(v) ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+    const TYPES = [['lowpass', 'LOW'], ['bandpass', 'BAND'], ['highpass', 'HIGH'], ['notch', 'NOTCH']];
+    const COLOURS = [['white', 'WHITE'], ['pink', 'PINK'], ['brown', 'BROWN']];
+    const SHAPES = [['sine', 'SIN'], ['triangle', 'TRI'], ['square', 'SQR'], ['sawtooth', 'SAW'], ['random', 'RND']];
+    const FREQ = { lowpass: 'CUTOFF', highpass: 'LOW CUT', bandpass: 'CENTRE', notch: 'NOTCH' };
+    box.innerHTML = `<div class="sc-labrow sc-grouprow sc-char">
+        <div class="sc-kgroup sc-kg-row"><span>COMB</span><div class="sc-lk" data-g="comb"></div></div>
+        <div class="sc-kgroup sc-kg-row"><span>DRIVE</span><div class="sc-lk" data-g="drive"></div></div>
+        <div class="sc-kgroup sc-kg-row"><span>TEMPO GATE</span>${seg('gate.div', [[4, '1/4'], [8, '1/8'], [16, '1/16']], ed['gate.div'] ?? 8)}<div class="sc-lk" data-g="gate"></div></div></div>
+      <div class="sc-layers">${a.layers.map((L, i) => `<div class="sc-kgroup sc-kg-row sc-layer"><span>${esc(L.name)}</span>
+        <div class="sc-lsw">${L.colour ? seg(`${i}.COLOUR`, COLOURS, L.colour) : ''}${L.filter ? seg(`${i}.TYPE`, TYPES, L.type) : ''}</div>
+        <div class="sc-lk" data-l="${i}"></div>
+        ${L.lfos.map((l) => `<div class="sc-lfo"><small>LFO · ${l.what}</small><canvas data-lfo="${l.id}"></canvas>${seg(`${l.id}.shape`, SHAPES, l.shape)}<div class="sc-lk" data-lfok="${l.id}"></div></div>`).join('')}</div>`).join('')}</div>`;
+    const mk = (into, p, base, val, on) => { const k = new Knob(p, { onChange: on }); k.setBird(base); k.setValue(val); into.appendChild(k.el); this.kns.push(k); return k; };
+    const K = (into, key, label, min, max, base, log, help) => mk(into, { key: 'ae' + key, label, min, max, log: !!log, help: help || label }, base, ed[key] ?? base, (v) => edit(key, v));
+    const cb = box.querySelector('[data-g="comb"]');
+    K(cb, 'comb.f', 'PITCH', 30, 2000, 110, true, 'The note the noise rings at');
+    K(cb, 'comb.fb', 'RING', 0, 0.97, 0.8, false, 'How long and pure it rings');
+    K(cb, 'comb.mix', 'MIX', 0, 1, 0, false, 'How much of the ringing you hear (0: off)');
+    K(box.querySelector('[data-g="drive"]'), 'drive', 'DRIVE', 0, 1, 0, false, 'Saturation: grit and weight');
+    K(box.querySelector('[data-g="gate"]'), 'gate.depth', 'DEPTH', 0, 1, 0, false, 'How hard the background is chopped in time with TEMPO');
     a.layers.forEach((L, i) => {
       const into = box.querySelector(`[data-l="${i}"]`);
-      for (const c of L.ctrls) mk(into, { key: 'ae' + c.id, label: c.label, min: c.min, max: c.max, log: !!c.log, help: c.label }, c.base, () => ed[c.id] ?? c.base,
-        (v) => { ed[c.id] = v; keep(); c.param.setTargetAtTime(v, ctx.currentTime, 0.05); this.save(); });
+      for (const c of L.ctrls) {
+        const label = c.label === 'FREQ' ? FREQ[L.type] || 'FREQ' : c.label;
+        mk(into, { key: 'ae' + c.id, label, min: c.min, max: c.max, log: !!c.log, help: label }, c.base, ed[c.id] ?? c.base, (v) => edit(c.id, v));
+        if (c.label === 'FREQ') K(into, `${i}.RES`, 'RES', 0, 1, L.res0 ?? 0.2, false, 'Resonance: a sharper, ringing filter');
+      }
+      if (L.drops) {
+        K(into, `${i}.DENS`, 'DENSITY', 1, 150, L.drops.perSec, true, 'Drops a second');
+        K(into, `${i}.DPITCH`, 'PITCH', 0.25, 4, 1, true, 'Higher, smaller drops or lower, bigger ones');
+        K(into, `${i}.DSIZE`, 'SIZE', 0.3, 4, 1, true, 'How long each drop rings');
+      }
+      K(into, `${i}.PAN`, 'PAN', -1, 1, 0, false, 'Left or right');
+      K(into, `${i}.DRIFT`, 'DRIFT', 0, 1, 0, false, 'Wanders left and right by itself');
       for (const l of L.lfos) {
         const k2 = box.querySelector(`[data-lfok="${l.id}"]`);
-        mk(k2, { key: 'ar' + l.id, label: 'RATE', min: l.rate0 / 8, max: l.rate0 * 8, log: true, help: 'How fast this LFO moves' }, l.rate0, () => l.rate, (v) => { l.rate = v; ed[l.id + '.rate'] = v; keep(); this.ambShape(); this.save(); });
-        mk(k2, { key: 'ad' + l.id, label: 'DEPTH', min: 0, max: l.depth0 * 3, help: 'How far this LFO moves the sound' }, l.depth0, () => l.depth, (v) => { l.depth = v; ed[l.id + '.depth'] = v; keep(); this.ambShape(); this.save(); });
+        mk(k2, { key: 'ar' + l.id, label: 'RATE', min: l.rate0 / 8, max: l.rate0 * 8, log: true, help: 'How fast this LFO moves' }, l.rate0, l.rate, (v) => edit(l.id + '.rate', v));
+        mk(k2, { key: 'ad' + l.id, label: 'DEPTH', min: 0, max: l.depth0 * 3, help: 'How far this LFO moves the sound' }, l.depth0, l.depth, (v) => edit(l.id + '.depth', v));
       }
     });
+    box.querySelectorAll('.sc-seg').forEach((g) => g.querySelectorAll('button').forEach((bt) => bt.onclick = () => {
+      const k = g.dataset.k, v = /^\d+$/.test(bt.dataset.v) ? Number(bt.dataset.v) : bt.dataset.v;
+      edit(k, v); g.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === bt));
+      if (k.endsWith('.TYPE')) this.buildSynth();   // the FREQ knob's name follows the filter type
+    }));
   }
   /** The LFO screens: one cycle of each LFO's wave (its height is DEPTH), with a dot riding it. */
   drawLfos() {
-    const cvs = this.el.querySelectorAll('canvas[data-lfo]'); if (!cvs.length) return;
     const a = this.ambLayers && this.ambLayers.base, ctx = this.app.audio.ctx; if (!a || !ctx) return;
+    if (this.app.tempo && a.gateBpm !== this.app.tempo.bpm) this.ambGate(a);   // TEMPO moved: the gate follows
+    const cvs = this.el.querySelectorAll('canvas[data-lfo]'); if (!cvs.length) return;
     const sp = Math.pow(4, this.st.aspeed ?? 0), sw = this.st.amotion ?? 1;
     for (const cv of cvs) {
       const l = a.lfos.find((x) => x.id === cv.dataset.lfo); if (!l) continue;
       const W = cv.width = cv.clientWidth * 2, H = cv.height = cv.clientHeight * 2, g = cv.getContext('2d');
       if (!W || !H) continue;
       const amp = Math.min(1, l.depth / (l.depth0 * 3 || 1) * 3) * (l.rate < 4 ? Math.min(1, sw) : 1) * 0.42;
-      const wave = (ph) => l.type === 'square' ? (ph < 0.5 ? 1 : -1) : l.type === 'sawtooth' ? 2 * ph - 1 : l.type === 'triangle' ? 1 - 4 * Math.abs(ph - 0.5) : Math.sin(2 * Math.PI * ph);
+      const sh = l.shape || l.type;
+      const wave = (ph) => sh === 'random' ? RND_STEPS[Math.min(15, Math.floor(ph * 16))] : sh === 'square' ? (ph < 0.5 ? 1 : -1) : sh === 'sawtooth' ? 2 * ph - 1 : sh === 'triangle' ? 1 - 4 * Math.abs(ph - 0.5) : Math.sin(2 * Math.PI * ph);
       g.clearRect(0, 0, W, H); g.strokeStyle = 'rgba(241,236,226,.12)'; g.lineWidth = 1; g.beginPath(); g.moveTo(0, H / 2); g.lineTo(W, H / 2); g.stroke();
       g.strokeStyle = '#f2a93b'; g.lineWidth = 2.5; g.beginPath();
       for (let x = 0; x <= W; x += 2) { const y = H / 2 - wave(x / W) * amp * H; x ? g.lineTo(x, y) : g.moveTo(x, y); }
@@ -895,7 +991,8 @@ export class Scene {
     const d = st.adetail ?? 0.5; set(a.bed.gain, Math.min(1, 2 * (1 - d))); set(a.det.gain, Math.min(1, 2 * d));
     const tone = st.atone ?? 0; set(a.lo.gain, -9 * tone); set(a.hi.gain, 9 * tone);
     const sw = st.amotion ?? 1, sp = Math.pow(4, st.aspeed ?? 0);
-    for (const l of a.lfos) { if (l.rate < 4) set(l.g.gain, l.depth * sw); set(l.o.frequency, l.rate * sp); }
+    for (const l of a.lfos) { if (l.rate < 4) set(l.g.gain, l.depth * sw); set(l.rnd ? l.rnd.playbackRate : l.o.frequency, l.rate * sp); }
+    this.ambGate(a);
     const w = st.awidth ?? 1; a.wa.forEach((x) => set(x.gain, (1 + w) / 2)); a.wb.forEach((x) => set(x.gain, (1 - w) / 2));
     // IN THE ROOM: a send into the scene's own room echo (the chain that matches its FX button)
     if (rewire || !a.roomTo) {
@@ -927,102 +1024,129 @@ export class Scene {
 function buildAmbience(ctx, kind) {
   const out = ctx.createGain(); out.gain.value = 0;
   const nodes = [], lfos = [], layers = [];
-  // two layers (the steady bed, the close detail) -> TONE tilt -> WIDTH -> level; a send for the ROOM's echo
+  // the chain: layers -> bed / detail -> mix -> COMB -> DRIVE -> TONE tilt -> WIDTH -> TEMPO GATE -> level (out);
+  // out also feeds the send into the ROOM's echo
   const bed = ctx.createGain(), det = ctx.createGain(), mix = ctx.createGain();
+  let comb = null;
+  try { comb = new AudioWorkletNode(ctx, 'carol-comb', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2], channelCount: 2, channelCountMode: 'explicit' }); } catch {}
+  const drive = ctx.createWaveShaper(); drive.curve = driveCurve(0);
   const lo = ctx.createBiquadFilter(); lo.type = 'lowshelf'; lo.frequency.value = 250;
   const hi = ctx.createBiquadFilter(); hi.type = 'highshelf'; hi.frequency.value = 2500;
   const split = ctx.createChannelSplitter(2), merge = ctx.createChannelMerger(2);
   const wa = [ctx.createGain(), ctx.createGain()], wb = [ctx.createGain(), ctx.createGain()];
   wb.forEach((x) => { x.gain.value = 0; });
-  bed.connect(mix); det.connect(mix); mix.connect(lo).connect(hi).connect(split);
+  const gate = ctx.createGain();
+  bed.connect(mix); det.connect(mix);
+  (comb ? mix.connect(comb) : mix).connect(drive).connect(lo).connect(hi).connect(split);
   split.connect(wa[0], 0).connect(merge, 0, 0); split.connect(wa[1], 1).connect(merge, 0, 1);
   split.connect(wb[0], 0).connect(merge, 0, 1); split.connect(wb[1], 1).connect(merge, 0, 0);
-  merge.connect(out);
+  merge.connect(gate).connect(out);
+  // TEMPO GATE: a square wave at the tempo (its edges softened so it doesn't click) pulling the level down
+  const gOsc = ctx.createOscillator(); gOsc.type = 'square'; gOsc.frequency.value = 2;
+  const gSoft = ctx.createBiquadFilter(); gSoft.type = 'lowpass'; gSoft.frequency.value = 40; gSoft.Q.value = -3.01;
+  const gDepth = ctx.createGain(); gDepth.gain.value = 0;
+  gOsc.connect(gSoft).connect(gDepth).connect(gate.gain); gOsc.start(); nodes.push(gOsc);
   const room = ctx.createGain(); room.gain.value = 0; out.connect(room);
-  const shape = { bed, det, lo, hi, wa, wb, room, lfos, layers };
-  // Every recipe is built from named LAYERS; the helpers register each layer's controls (level, filter, resonance,
-  // pitch) and its LFOs, so AMBIENCE > SYNTH can show them as knobs and LFO screens.
+  const shape = { bed, det, lo, hi, wa, wb, room, lfos, layers, comb, drive, gate, gOsc, gDepth };
+  // Every recipe is built from named LAYERS: source (noise colour, drops or a tone) -> filter -> level -> pan.
+  // The helpers register each layer's parts and its LFOs, so AMBIENCE > SYNTH can show them as knobs and screens.
   let cur = null;
-  const layer = (name) => { cur = { name, ctrls: [], lfos: [] }; layers.push(cur); return cur; };
+  const layer = (name) => {
+    cur = { name, ctrls: [], lfos: [], i: layers.length };
+    cur.pan = ctx.createStereoPanner();
+    // DRIFT: the layer wanders left and right on its own slow LFO (off until turned up)
+    const dOsc = ctx.createOscillator(); dOsc.frequency.value = 0.03 + 0.06 * Math.random(); cur.driftG = ctx.createGain(); cur.driftG.gain.value = 0;
+    dOsc.connect(cur.driftG).connect(cur.pan.pan); dOsc.start(); nodes.push(dOsc);
+    layers.push(cur); return cur;
+  };
   const ctl = (label, param, min, max, log) => { const c = { id: `${layers.length - 1}.${label}`, label, param, base: param.value, min, max, log }; cur && cur.ctrls.push(c); return c; };
-  const src = (buf) => { const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true; s.loopEnd = buf.duration; s.start(0, Math.random() * buf.duration); nodes.push(s); return s; };
+  const src = (kind) => {
+    const s = ctx.createBufferSource(); s.buffer = noiseBuffer(ctx, kind); s.loop = true; s.loopEnd = s.buffer.duration; s.start(0, Math.random() * s.buffer.duration); nodes.push(s);
+    if (cur && !cur.src) { cur.src = s; cur.colour = kind; }
+    return s;
+  };
+  const drops = (perSec, lo2, hi2) => {
+    const s = ctx.createBufferSource(); s.buffer = dropsBuffer(ctx, perSec, lo2, hi2, 1); s.loop = true; s.loopEnd = s.buffer.duration; s.start(0, Math.random() * s.buffer.duration); nodes.push(s);
+    if (cur) { cur.src = s; cur.drops = { perSec, lo: lo2, hi: hi2 }; }
+    return s;
+  };
   const filt = (type, f, q = 0.7) => {
     const b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q;
-    ctl(type === 'lowpass' ? 'CUTOFF' : type === 'highpass' ? 'LOW CUT' : 'CENTRE', b.frequency, 40, 14000, true);
-    if (type === 'bandpass') ctl('NARROW', b.Q, 0.3, 24, true);
+    if (cur && !cur.filter) { cur.filter = b; cur.type = type; cur.res0 = resOf(type, q); }
+    ctl('FREQ', b.frequency, 40, 14000, true);
     return b;
   };
   const gain = (v, quiet) => { const g = ctx.createGain(); g.gain.value = v; if (v > 0 && !quiet) ctl('LEVEL', g.gain, 0, Math.max(1, v * 3)); return g; };
   const cst = (v, param) => { const c = ctx.createConstantSource(); c.offset.value = v; c.connect(param); c.start(); nodes.push(c); ctl('LEVEL', c.offset, 0, Math.max(1, v * 3)); return c; };
   const lfo = (rate, depth, param, type = 'sine') => {
     const o = ctx.createOscillator(), g = ctx.createGain(); g.gain.value = depth; o.type = type; o.frequency.value = rate; o.connect(g).connect(param); o.start(); nodes.push(o);
-    const l = { o, g, rate, depth, rate0: rate, depth0: depth, type, id: `${layers.length - 1}.lfo${cur ? cur.lfos.length : 0}`, what: param.maxValue > 100 && param.maxValue < 1e6 ? 'SWEEP' : rate >= 4 ? 'PULSE' : 'SWELL' };
+    const l = { o, g, rate, depth, rate0: rate, depth0: depth, type, shape: type, id: `${layers.length - 1}.lfo${cur ? cur.lfos.length : 0}`, what: param.maxValue > 100 && param.maxValue < 1e6 ? 'SWEEP' : rate >= 4 ? 'PULSE' : 'SWELL' };
     lfos.push(l); cur && cur.lfos.push(l); return o;
   };
-  const pink = noiseBuffer(ctx, 'pink'), brown = noiseBuffer(ctx, 'brown'), white = noiseBuffer(ctx, 'white');
-  const chain = (s, ...n) => { let x = s; for (const y of n) x = x.connect(y); x.connect(bed); return n[n.length - 1]; };
-  const detail = (s, ...n) => { let x = s; for (const y of n) x = x.connect(y); x.connect(det); return n[n.length - 1]; };
+  // a layer's chain ends in its panner, then the bed (steady) or the detail (close sounds)
+  const route = (to) => (s, ...n) => { let x = s; if (cur) cur.into = n[0]; for (const y of n) x = x.connect(y); x.connect(cur.pan).connect(to); return n[n.length - 1]; };
+  const chain = route(bed), detail = route(det);
   switch (kind) {
     case 'breeze': {   // dark noise rising and falling in slow gusts, plus rustling leaves on top
-      layer('GUSTS'); const g = gain(0.55), lp = filt('lowpass', 900); chain(src(pink), lp, g); lfo(0.07, 0.35, g.gain); lfo(0.11, 350, lp.frequency);
-      layer('LEAVES'); const leaves = gain(0.07); detail(src(white), filt('highpass', 3500), leaves); lfo(0.13, 0.05, leaves.gain);
+      layer('GUSTS'); const g = gain(0.55), lp = filt('lowpass', 900); chain(src('pink'), lp, g); lfo(0.07, 0.35, g.gain); lfo(0.11, 350, lp.frequency);
+      layer('LEAVES'); const leaves = gain(0.07); detail(src('white'), filt('highpass', 3500), leaves); lfo(0.13, 0.05, leaves.gain);
       break;
     }
     case 'wind': {   // strong gusts that also whistle (a resonance sliding up and down)
-      layer('GUSTS'); const g = gain(0.7), lp = filt('lowpass', 700); chain(src(brown), lp, g); lfo(0.09, 0.5, g.gain); lfo(0.05, 400, lp.frequency);
-      layer('WHISTLE'); const bp = filt('bandpass', 900, 9), w = gain(0.18); detail(src(white), bp, w); lfo(0.06, 500, bp.frequency); lfo(0.09, 0.15, w.gain);
+      layer('GUSTS'); const g = gain(0.7), lp = filt('lowpass', 700); chain(src('brown'), lp, g); lfo(0.09, 0.5, g.gain); lfo(0.05, 400, lp.frequency);
+      layer('WHISTLE'); const bp = filt('bandpass', 900, 9), w = gain(0.18); detail(src('white'), bp, w); lfo(0.06, 500, bp.frequency); lfo(0.09, 0.15, w.gain);
       break;
     }
     case 'creek': {   // running water: bands of noise, each wobbling quickly
       for (const [f, q, name] of [[500, 1.2, 'LOW WATER'], [1200, 1.5, 'MID WATER'], [2600, 2, 'SPLASHES'], [4200, 2.5, 'SPRAY']]) {
         layer(name); const bp = filt('bandpass', f, q), g = gain(1.1);
-        (f > 2000 ? detail : chain)(src(pink), bp, g); lfo(5 + Math.random() * 9, 0.75, g.gain); lfo(0.3 + Math.random(), f * 0.25, bp.frequency);
+        (f > 2000 ? detail : chain)(src('pink'), bp, g); lfo(5 + Math.random() * 9, 0.75, g.gain); lfo(0.3 + Math.random(), f * 0.25, bp.frequency);
       }
       break;
     }
     case 'rain': {   // a steady hiss of many drops, a soft roar under it, and closer drops on top
-      layer('HISS'); chain(src(white), filt('bandpass', 4500, 0.6), gain(0.4));
-      layer('ROAR'); chain(src(brown), filt('lowpass', 400), gain(0.6));
-      layer('DROPS'); detail(src(dropsBuffer(ctx, 45, 2500, 6000)), filt('highpass', 1500), gain(0.9));
+      layer('HISS'); chain(src('white'), filt('bandpass', 4500, 0.6), gain(0.4));
+      layer('ROAR'); chain(src('brown'), filt('lowpass', 400), gain(0.6));
+      layer('DROPS'); detail(drops(45, 2500, 6000), filt('highpass', 1500), gain(0.9));
       break;
     }
     case 'drizzle': {   // water dripping off leaves after rain, with a little air moving
-      layer('DRIPS'); detail(src(dropsBuffer(ctx, 5, 1200, 3800)), gain(1.8));
-      layer('AIR'); const g = gain(0.4); chain(src(pink), filt('lowpass', 700), g); lfo(0.08, 0.2, g.gain);
+      layer('DRIPS'); detail(drops(5, 1200, 3800), filt('highpass', 300), gain(1.8));
+      layer('AIR'); const g = gain(0.4); chain(src('pink'), filt('lowpass', 700), g); lfo(0.08, 0.2, g.gain);
       break;
     }
     case 'surf': {   // waves: a swell every ~8 s, the roar rising and the foam hissing on the break
-      layer('ROAR'); const roar = gain(0.0), lp = filt('lowpass', 500); chain(src(brown), lp, roar);
+      layer('ROAR'); const roar = gain(0.0), lp = filt('lowpass', 500); chain(src('brown'), lp, roar);
       cst(0.45, roar.gain); lfo(0.12, 0.4, roar.gain); lfo(0.12, 300, lp.frequency);
-      layer('FOAM'); const foam = gain(0.0); detail(src(white), filt('bandpass', 3000, 0.5), foam);
+      layer('FOAM'); const foam = gain(0.0); detail(src('white'), filt('bandpass', 3000, 0.5), foam);
       cst(0.08, foam.gain); lfo(0.12, 0.08, foam.gain, 'sawtooth');
       break;
     }
     case 'cicadas': {   // a buzzing band pulsing fast, swelling in and out in slow waves
-      layer('BUZZ'); const bp = filt('bandpass', 5200, 4), g = gain(0); detail(src(white), bp, g);
+      layer('BUZZ'); const bp = filt('bandpass', 5200, 4), g = gain(0); detail(src('white'), bp, g);
       cst(0.7, g.gain); lfo(180, 0.55, g.gain, 'square'); lfo(0.15, 0.3, g.gain);
-      layer('AIR'); chain(src(pink), filt('lowpass', 600), gain(0.25));
+      layer('AIR'); chain(src('pink'), filt('lowpass', 600), gain(0.25));
       break;
     }
     case 'night': {   // still air and crickets chirping in short pulses
-      layer('AIR'); const g = gain(0.6); chain(src(pink), filt('lowpass', 450), g); lfo(0.05, 0.2, g.gain);
+      layer('AIR'); const g = gain(0.6); chain(src('pink'), filt('lowpass', 450), g); lfo(0.05, 0.2, g.gain);
       for (const [f, pr, cr, name] of [[4600, 28, 0.9, 'CRICKET 1'], [5300, 32, 1.3, 'CRICKET 2']]) {
         layer(name); const o = ctx.createOscillator(); o.frequency.value = f; ctl('PITCH', o.frequency, 1500, 12000, true);
-        const gate = gain(0);
-        lfo(pr, 0.02, gate.gain, 'square'); lfo(cr, 0.02, gate.gain, 'square');
-        o.connect(gate).connect(det); o.start(); nodes.push(o);
+        const gate2 = gain(0);
+        lfo(pr, 0.02, gate2.gain, 'square'); lfo(cr, 0.02, gate2.gain, 'square');
+        o.connect(gate2).connect(cur.pan).connect(det); o.start(); nodes.push(o);
       }
       break;
     }
     case 'town': {   // a far-off low hum of traffic, rising and falling now and then
-      layer('HUM'); const g = gain(0.6); chain(src(brown), filt('lowpass', 250), g); lfo(0.03, 0.2, g.gain);
-      layer('TRAFFIC'); detail(src(pink), filt('bandpass', 700, 0.8), gain(0.06));
+      layer('HUM'); const g = gain(0.6); chain(src('brown'), filt('lowpass', 250), g); lfo(0.03, 0.2, g.gain);
+      layer('TRAFFIC'); detail(src('pink'), filt('bandpass', 700, 0.8), gain(0.06));
       break;
     }
     case 'planes': {   // big-city air: moving air and a far traffic hum, and now and then a plane passing over
-      layer('HUM'); const g = gain(0.5); chain(src(brown), filt('lowpass', 220), g); lfo(0.025, 0.15, g.gain);
-      layer('AIR'); const air = gain(0.3), lp = filt('lowpass', 1100); chain(src(pink), lp, air); lfo(0.06, 0.15, air.gain); lfo(0.09, 300, lp.frequency);
-      layer('TRAFFIC'); chain(src(pink), filt('bandpass', 650, 0.7), gain(0.05));
+      layer('HUM'); const g = gain(0.5); chain(src('brown'), filt('lowpass', 220), g); lfo(0.025, 0.15, g.gain);
+      layer('AIR'); const air = gain(0.3), lp = filt('lowpass', 1100); chain(src('pink'), lp, air); lfo(0.06, 0.15, air.gain); lfo(0.09, 300, lp.frequency);
+      layer('TRAFFIC'); chain(src('pink'), filt('bandpass', 650, 0.7), gain(0.05));
       // the first plane soon, then one every 1-3 minutes
       const timers = [];
       const next = (wait) => timers.push(setTimeout(() => { flyover(ctx, det); next(60000 + Math.random() * 120000); }, wait));
@@ -1031,6 +1155,15 @@ function buildAmbience(ctx, kind) {
     }
   }
   return { kind, out, nodes, ...shape };
+}
+/** RES 0..1 for a filter: low / high-pass Q is in dB (-3 flat, up to +24 a sharp peak), band / notch Q is a width. */
+function qOf(type, r) { return type === 'lowpass' || type === 'highpass' ? -3 + 27 * r : 0.3 * Math.pow(80, r); }
+function resOf(type, q) { return type === 'lowpass' || type === 'highpass' ? Math.max(0, Math.min(1, (q + 3) / 27)) : Math.max(0, Math.min(1, Math.log(q / 0.3) / Math.log(80))); }
+/** DRIVE: a soft saturation curve (0 = clean). */
+function driveCurve(d) {
+  const n = 1024, c = new Float32Array(n), k = 1 + d * 24;
+  for (let i = 0; i < n; i++) { const x = i / (n - 1) * 2 - 1; c[i] = d < 0.01 ? x : Math.tanh(k * x) / Math.tanh(k); }
+  return c;
 }
 
 /** A plane passing overhead (25-45 s): jet roar swelling from far off and fading away, getting brighter as it
@@ -1091,18 +1224,27 @@ function noiseBuffer(ctx, kind) {
   return (bufs[key] = buf);
 }
 /** Drops: short decaying pings at random times and pitches, scattered left and right. */
-function dropsBuffer(ctx, perSec, fLo, fHi) {
-  const key = `drops${perSec}-${fLo}-${ctx.sampleRate}`;
-  if (bufs[key]) return bufs[key];
+function dropsBuffer(ctx, perSec, fLo, fHi, size = 1, cache = true) {
+  const key = `drops${perSec}-${fLo}-${fHi}-${size}-${ctx.sampleRate}`;
+  if (cache && bufs[key]) return bufs[key];
   const sr = ctx.sampleRate, len = sr * 6, buf = ctx.createBuffer(2, len, sr);
   const L = buf.getChannelData(0), R = buf.getChannelData(1);
   for (let k = 0; k < perSec * 6; k++) {
     const at = Math.floor(Math.random() * len), f = fLo * Math.pow(fHi / fLo, Math.random()), a = 0.05 + 0.25 * Math.random() ** 2;
-    const pan = Math.random(), dec = sr * (0.006 + 0.02 * Math.random()), n = Math.floor(dec * 5);
+    const pan = Math.random(), dec = sr * (0.006 + 0.02 * Math.random()) * size, n = Math.floor(dec * 5);
     for (let i = 0; i < n; i++) {
       const j = (at + i) % len, s = Math.sin(2 * Math.PI * f * (1 + 0.3 * i / n) * i / sr) * Math.exp(-i / dec) * a;
       L[j] += s * (1 - pan); R[j] += s * pan;
     }
   }
-  return (bufs[key] = buf);
+  if (cache) bufs[key] = buf;
+  return buf;
+}
+// RANDOM LFO shape: 16 held random steps, one second long (played at the LFO's rate)
+const RND_STEPS = Array.from({ length: 16 }, () => Math.random() * 2 - 1);
+function rndBuffer(ctx) {
+  const key = 'rnd' + ctx.sampleRate; if (bufs[key]) return bufs[key];
+  const b = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = RND_STEPS[Math.floor(i * 16 / d.length)];
+  return (bufs[key] = b);
 }
