@@ -387,7 +387,7 @@ class App {
       const [mm, BB, bird] = this._callsWant; if (bird !== this.bird) return;
       this.audio.setCalls(shapeCalls(blendCalls(bird.calls, mm > 0 && BB ? BB.calls : [], mm), this.morphX), 0);
       this._callsMorphed = mm > 0 || !shapeNeutral(this.morphX);
-    }, 90);
+    }, this._wandering ? 400 : 90);
   }
   /** RANDOMISE: every body knob jumps to a new place near the bird (RESET TO BIRD brings it back). */
   randomise() {
