@@ -184,3 +184,10 @@ html.pi .mo-tabs button { font-size: 16px; padding: 6px 18px; min-height: 40px; 
 html.pi .mo-x { padding-top: 26px; }
 html.pi .mo-pane-fx { --knob: 66px; gap: 10px; }
 html.pi .mo-fxg > span { font-size: 14px; }
+/* the top bar: every piece 80 px tall and evenly spaced (the bird's name takes the spare width) */
+html.pi .topbar { align-items: center; }
+html.pi .topbar .mode-sw { height: 80px; box-sizing: border-box; }
+html.pi .topbar .mode-sw button { height: 100%; min-height: 0; }
+html.pi .bird-group { flex: 1 1 auto; height: 80px; }
+html.pi .bird-chip { height: 80px; box-sizing: border-box; flex: 1 1 auto; max-width: none; }
+html.pi .top-buttons { margin-left: 0; }

@@ -253,3 +253,23 @@ html.pi .sc-fxknobs { gap: 4px; }
 html.pi .sc-main .sc-leds { grid-template-columns: auto; gap: 2px; }
 html.pi .sc-spacegrp { gap: 10px 18px; }
 html.pi .sc-flock { gap: 10px 14px; }
+/* AMBIENCE: its sound picker and FX button sit in the section's own header; ROOM: the places as lit buttons */
+.sc-modhead { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.sc-modhead h4 { margin: 0; flex: 1; }
+.sc-modhead select { color: var(--label); font: 400 15px var(--font); min-height: 38px; border-radius: 5px; max-width: 280px; }
+.sc-modhead .sc-fx { min-height: 38px; min-width: 52px; }
+.sc-rooms { gap: 8px; }
+.sc-roomb { min-height: 44px; padding: 0 12px; }
+.sc-roommod .sc-grouprow .sc-kgroup:first-child { flex: 2 1 auto; }
+@media (max-width: 700px) { .sc-modhead { flex-wrap: wrap; } .sc-modhead h4 { flex-basis: 100%; } .sc-modhead select { flex: 1; max-width: none; } .sc-rooms { justify-content: center; } }
+html.pi .sc-modhead select { min-height: 60px; font-size: 19px; max-width: 360px; }
+html.pi .sc-modhead .sc-fx { min-height: 60px; min-width: 80px; font-size: 18px; }
+html.pi .sc-roomb { min-height: 64px; font-size: 17px; padding: 0 14px; }
+/* the scene's top strip: one row, every piece the same height */
+html.pi .sc-bar { align-items: stretch; }
+html.pi .sc-bar > * { height: 80px; box-sizing: border-box; }
+html.pi .sc-bar > .mode-sw button { height: 100%; }
+html.pi .sc-lcd { flex: 1 1 auto; }
+html.pi .sc-tools .sc-b { height: 100%; }
+html.pi body.scene-full .scene { padding-top: 8px; }
+@media (max-width: 700px) { .sc-lcd { flex: 1 1 200px; } .sc-bar > .sc-tools { margin-left: 0; align-self: stretch; } .sc-bar > .sc-tools .sc-b { height: 100%; } }
