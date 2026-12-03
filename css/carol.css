@@ -85,7 +85,11 @@ button { cursor: pointer; }
 .section:last-child { border-right: 0; }
 .section h3 { margin: 0 0 2px; font-size: 13px; letter-spacing: 3px; text-align: center; color: var(--label); font-weight: 700;
   border-bottom: 1px solid var(--line); padding-bottom: 3px; }
-.section .grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, auto); gap: 0 4px; justify-content: center; }
+.section .grid { display: flex; gap: 0 10px; justify-content: center; align-items: flex-start; }
+/* a group of knobs that work together (delay time / feedback / mix...): its own little grid; a faint line between groups */
+.kgrp { display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, auto); gap: 0 4px; }
+.kgrp + .kgrp { position: relative; }
+.kgrp + .kgrp::before { content: ''; position: absolute; left: -5px; top: 10%; bottom: 10%; border-left: 1px dashed rgba(241,236,226,.12); }
 
 /* knob */
 .kn { display: flex; flex-direction: column; align-items: center; width: calc(var(--knob) + 24px); padding: 2px 0 2px; position: relative; }
@@ -357,7 +361,8 @@ body { background: #141312; }
 /* phones: one section per row, knobs four (five with the keyboard open) across */
 @media (max-width: 600px) {
   .section { border-right: 0; border-bottom: 1px solid var(--line); width: 100%; padding: 4px 2px; }
-  .section .grid { grid-auto-flow: row; grid-template-rows: none !important; grid-template-columns: repeat(4, 1fr); justify-items: center; }
+  .section .grid { display: grid; grid-auto-flow: row; grid-template-rows: none !important; grid-template-columns: repeat(4, 1fr); justify-items: center; }
+  .kgrp { display: contents; }
   body.pb-open .section .grid { grid-template-columns: repeat(5, 1fr); }
   body.pb-open .section h3 { font-size: 11px; margin-bottom: 0; }
 }
@@ -475,7 +480,8 @@ body.kstrip .kn .dial { touch-action: pan-x; }   /* swipe sideways to scroll, dr
   .view #viewSeg { top: 4px; left: 4px; } .seg button { padding: 4px 7px; min-height: 30px; font-size: 11px; }
   .view-size button { width: 32px; height: 32px; font-size: 15px; }
   .section { border-bottom: 0; width: auto; }
-  .section .grid { grid-auto-flow: column; grid-template-columns: none; }
+  .section .grid { display: flex; grid-template-columns: none; }
+  .kgrp { display: grid; }
 }
 /* bird menu: family headings */
 .ps-list li.fam { display: flex; gap: 8px; align-items: baseline; padding: 10px 12px 2px; cursor: default; border: 0; background: none; }
