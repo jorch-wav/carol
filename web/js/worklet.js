@@ -307,3 +307,37 @@ class VerbProcessor extends AudioWorkletProcessor {
   }
 }
 registerProcessor('carol-verb', VerbProcessor);
+
+// AMBIENCE > SYNTH > COMB: a tuned feedback comb that turns noise into pitched, ringing tones (wind into a drone,
+// rain into metal). One delay per channel, a one-pole low-pass in the loop (DAMP), a soft clip in the loop so it can
+// never run away, and the wet level scaled so RING doesn't simply get louder. Messages: { f (Hz), fb (0..0.97), mix }.
+class CombProcessor extends AudioWorkletProcessor {
+  constructor() {
+    super();
+    this.n = 8192; this.buf = [new Float32Array(this.n), new Float32Array(this.n)]; this.w = 0; this.lp = [0, 0];
+    this.f = 110; this.fb = 0.8; this.mix = 0; this.damp = 0.35;
+    this.port.onmessage = (e) => { const m = e.data; if (m.f) this.f = Math.max(30, Math.min(4000, m.f)); if (m.fb !== undefined) this.fb = Math.max(0, Math.min(0.97, m.fb)); if (m.mix !== undefined) this.mix = Math.max(0, Math.min(1, m.mix)); };
+  }
+  process(ins, outs) {
+    const i = ins[0], o = outs[0]; if (!o || !o[0]) return true;
+    const n = o[0].length;
+    if (!i || !i[0]) { for (const c of o) c.fill(0); return true; }
+    if (this.mix <= 0.0005) { for (let c = 0; c < o.length; c++) o[c].set(i[c] || i[0]); return true; }   // off: straight through
+    const d = Math.min(this.n - 2, sampleRate / this.f), di = Math.floor(d), fr = d - di, fb = this.fb, a = 1 - this.damp;
+    const wet = this.mix * (1 - fb * 0.85), dry = 1 - this.mix;
+    for (let c = 0; c < o.length; c++) {
+      const x = i[c] || i[0], y = o[c], b = this.buf[c & 1]; let w = this.w, lp = this.lp[c & 1];
+      for (let k = 0; k < n; k++) {
+        const r0 = b[(w - di + this.n) % this.n], r1 = b[(w - di - 1 + this.n) % this.n], dl = r0 + (r1 - r0) * fr;
+        lp += a * (dl - lp);
+        let v = x[k] + fb * lp; v = v > 1.5 ? 1.5 : v < -1.5 ? -1.5 : v - v * v * v / 6.75;   // soft clip in the loop
+        b[w] = v; w = (w + 1) % this.n;
+        y[k] = x[k] * dry + v * wet;
+      }
+      this.lp[c & 1] = Number.isFinite(lp) ? lp : 0;
+      if (c === o.length - 1) this.w = w;
+    }
+    return true;
+  }
+}
+registerProcessor('carol-comb', CombProcessor);
