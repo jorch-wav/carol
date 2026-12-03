@@ -860,13 +860,18 @@ class App {
     k.setU(k.u + d * accel / 40, true); k.flash();
   }
   morphKeys() { return (this.moTab === 'fx' ? ['morph', 'fx_cut', 'fx_res', 'fx_dtime', 'fx_fb', 'fx_dmix', 'fx_rsize', 'fx_rmix'] : ['morph', 'mx_oct', 'mx_contour', 'mx_scramble', 'mx_wander', 'mx_wspeed']).filter((k) => this.knobs[k]); }
+  /** The Pi's small knob presses (the same on every Pi-keys instrument): 1 / 2 = octave down / up, 3 = HOLD,
+   *  4 = the next four knobs for the small knobs to turn. */
   hwKnobPress(i) {
-    if (this.sceneHw() && i < 2) { this.scene.hwPage(i === 0 ? 1 : -1); return; }
-    const pages = Math.ceil((this.mode === 'morph' ? this.morphKeys() : this.hwKnobs).length / 4);
-    if (i === 0) this.page = (this.page + 1) % pages;
-    else if (i === 1) this.page = (this.page - 1 + pages) % pages;
-    else if (i === 2) { if (this.mode === 'scene') this.scene.resetScene(); else this.resetToBird(); return; }
-    else if (i === 3) { this.playbar.toggle(); return; }
+    if (i < 2) {
+      this.setOctave(this.octave + (i === 1 ? 1 : -1));
+      this.toast(`PI KEYS · OCTAVE ${this.octave > 0 ? '+' : ''}${this.octave}`);
+      return;
+    }
+    if (i === 2) { this.setHold(!this.hold); this.toast(this.hold ? 'HOLD ON: notes keep sounding' : 'HOLD OFF'); return; }
+    if (this.sceneHw()) { this.scene.hwPage(1); return; }
+    const pages = Math.max(1, Math.ceil((this.mode === 'morph' ? this.morphKeys() : this.hwKnobs).length / 4));
+    this.page = (this.page + 1) % pages;
     this.markPage(); this.toast('KNOBS: ' + this.pageKeys().map((k) => this.knobs[k].p.label).join(' · '));
   }
   hwEncoder(d) { if (!this.presets.el.hidden) this.presets.step(d > 0 ? 1 : -1); else if (this.sceneHw()) this.scene.hwScroll(d); else if (this.mode === 'morph') this.stepMorph(d > 0 ? 1 : -1); else this.stepBird(d > 0 ? 1 : -1); }
