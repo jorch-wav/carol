@@ -123,10 +123,23 @@ class App {
   }
 
   // ---------------------------------------------------------------- audio start
+  /** The bird you play: on the Pi each voice is a full physical model (~10% of a core), and a fast ARP with release
+   *  tails can fill all six while other things run, so it gets 4 voices, and 3 while the audio thread is busy
+   *  (the audio thread reports its load each second). Elsewhere: Settings > Voices. */
+  voiceGuard() {
+    if (this._vg || !document.documentElement.classList.contains('pi')) return;
+    this._vg = true; this.audio.profile(true);
+    let cap = 4; this.audio.setMaxVoices(cap);
+    setInterval(() => {
+      const l = this.audio.load || 0, want = l > 0.45 ? 3 : l < 0.3 ? 4 : cap;
+      if (want !== cap) { cap = want; this.audio.setMaxVoices(cap); }
+    }, 1000);
+  }
   wake() {
     const go = async () => {
       try { await this.audio.start(); } catch (e) { console.error(e); }
       if (this.audio.fx) this.audio.fx.tempo(this.tempo.bpm);
+      this.voiceGuard();
       if (this.audio.running) { $('start').hidden = true; removeEventListener('pointerdown', go, true); removeEventListener('keydown', go, true); }
     };
     addEventListener('pointerdown', go, true); addEventListener('keydown', go, true);
