@@ -29,9 +29,14 @@ export class CarolAudio {
     const a = this._silent = new Audio(URL.createObjectURL(new Blob([b], { type: 'audio/wav' })));
     a.loop = true; a.setAttribute('playsinline', ''); a.play().catch(() => { this._silent = null; });
   }
-  async start() {
+  /** Start the audio (once; a second call while the first is still loading waits for it instead of racing on). */
+  start() {
     this.unmuteIOS();
-    if (this.ctx) { if (this.ctx.state !== 'running') await this.ctx.resume(); return; }
+    if (this._starting) return this._starting.then(() => (this.ctx && this.ctx.state !== 'running' ? this.ctx.resume() : undefined));
+    this._starting = this._start().catch((e) => { this._starting = null; this.ctx = null; this.node = null; throw e; });
+    return this._starting;
+  }
+  async _start() {
     const q = new URLSearchParams(location.search);
     let lat = q.get('latency');
     if (!lat) { try { lat = JSON.parse(localStorage.getItem('carol-settings') || '{}').latency || ''; } catch { lat = ''; } }

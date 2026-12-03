@@ -273,3 +273,43 @@ html.pi .sc-lcd { flex: 1 1 auto; }
 html.pi .sc-tools .sc-b { height: 100%; }
 html.pi body.scene-full .scene { padding-top: 8px; }
 @media (max-width: 700px) { .sc-lcd { flex: 1 1 200px; } .sc-bar > .sc-tools { margin-left: 0; align-self: stretch; } .sc-bar > .sc-tools .sc-b { height: 100%; } }
+/* the Carol logo leads the scene's strip too (hidden where the top bar hides it: the Pi and phones) */
+.sc-bar > .sc-logo { align-self: center; margin-right: 4px; }
+html.pi .sc-bar > .sc-logo { display: none; }
+@media (max-width: 700px) { .sc-bar > .sc-logo { display: none; } }
+
+/* folding: tap a section's title */
+.sc-mod h4[data-fold], .sc-sub h4[data-fold] { cursor: pointer; user-select: none; display: flex; align-items: baseline; gap: 0; }
+.sc-mod h4[data-fold]::before, .sc-sub h4[data-fold]::before { content: ''; display: inline-block; width: 6px; height: 6px; border: solid var(--dim); border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg); margin-right: 10px; flex: none; transition: transform .15s; }
+.sc-mod.folded > h4[data-fold]::before, .sc-mod.folded .sc-modhead h4::before, .sc-sub.folded > h4::before { transform: translateY(0) rotate(-45deg); }
+.sc-mod.folded > :not(h4):not(.sc-modhead) { display: none; }
+.sc-mod.folded .sc-modhead { margin-bottom: 0; }
+.sc-mod.folded { flex: none !important; }
+/* BIRD VOICE knobs */
+.sc-vk { display: flex; gap: 6px; flex-wrap: nowrap; justify-content: space-around; flex: 1; }
+/* AMBIENCE > SYNTH: a box per layer, each LFO with its little screen */
+.sc-sub { margin-top: 12px; border-top: 1px solid #3a342c; padding-top: 10px; }
+.sc-sub > h4 { margin: 0 0 8px; }
+.sc-sub.folded > h4 { margin: 0; }
+.sc-sub.folded > .sc-synth { display: none; }
+.sc-synth { display: flex; flex-wrap: wrap; gap: 14px 12px; --knob: 52px; }
+.sc-layer { flex: 1 1 auto; justify-content: center; }
+.sc-lk { display: flex; gap: 4px; }
+.sc-lfo { display: flex; flex-direction: column; align-items: center; gap: 4px; padding-left: 10px; border-left: 1px dashed rgba(241,236,226,.12); }
+.sc-lfo small { font: 700 10px/1 var(--font); letter-spacing: 1.5px; color: var(--dim); }
+.sc-lfo canvas { width: 96px; height: 40px; background: #0d0b09; border: 1px solid #2c2722; border-radius: 4px; box-shadow: inset 0 0 8px rgba(0,0,0,.8); }
+.sc-note { margin: 4px 0; color: var(--dim); font-size: 14px; }
+@media (max-width: 700px) { .sc-vk { gap: 0; } .sc-synth { --knob: 38px; } .sc-lfo canvas { width: 80px; height: 34px; } .sc-layer { flex-wrap: wrap; } }
+html.pi .sc-synth { --knob: 80px; }
+html.pi .sc-lfo canvas { width: 130px; height: 56px; }
+html.pi .sc-lfo small { font-size: 14px; }
+html.pi .sc-note { font-size: 18px; }
+html.pi .sc-mod h4[data-fold]::before, html.pi .sc-sub h4[data-fold]::before { width: 9px; height: 9px; border-width: 0 3px 3px 0; }
+html.pi .sc-sub > h4 { font-size: 15px; }
+/* phones: ACTIVITY beside CALL AND RESPONSE; WIDTH and DISTANCE side by side, not pushed to the edges */
+@media (max-width: 700px) {
+  .sc-main .sc-knobs { width: auto; flex: none; gap: 12px; justify-content: flex-start; }
+  .sc-flock { flex-wrap: nowrap; justify-content: flex-start; gap: 16px; }
+  .sc-spacegrp { justify-content: flex-start; }
+}
