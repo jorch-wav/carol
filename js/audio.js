@@ -21,7 +21,10 @@ export class CarolAudio {
   /** iPhone/iPad: play through the silent switch, like a music app does. Must run inside a tap. */
   unmuteIOS() {
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
-    // older iOS: a silent looping <audio> element moves the page into the "playback" audio session
+    // older iOS only (no navigator.audioSession, before iOS 17): a silent looping <audio> element moves the page into
+    // the "playback" audio session. Not on newer iOS: a playing media element makes Safari give Web Audio a much
+    // bigger buffer, so keys and knobs lag (iPad, 2026-12-10)
+    if (navigator.audioSession || new URLSearchParams(location.search).get('silent') === '0') { this._silent = this._silent || true; return; }
     if (this._silent || !/iP(hone|ad|od)|Macintosh/.test(navigator.userAgent) || !('ontouchend' in document)) return;
     const n = 4410, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), str = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
     str(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); str(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
