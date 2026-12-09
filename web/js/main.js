@@ -1120,5 +1120,8 @@ if (window.visualViewport) visualViewport.addEventListener('resize', () => {
 
 const app = new App();
 window.carol = app;
-if (new URLSearchParams(location.search).get('diag')) import('./diag.js').then((m) => m.diag(app));
+// ?diag=1: the timing meter. iPhone/iPad: the same, without the box, as a keep-alive (keys and knobs lagged without it)
+{ const q = new URLSearchParams(location.search), ua = navigator.userAgent;
+  const ios = /iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+  if (q.get('diag') || (ios && q.get('keepalive') !== '0')) import('./diag.js').then((m) => m.diag(app, !!q.get('diag'))); }
 app.init().catch((e) => { console.error(e); document.body.insertAdjacentHTML('beforeend', `<pre style="position:fixed;top:0;left:0;color:#f88;z-index:99">${e.stack || e}</pre>`); });
