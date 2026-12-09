@@ -76,6 +76,7 @@ export class CarolAudio {
         if (e.data.dead !== undefined && this.slotBird[e.data.dead]) { this.loadBird(this.slotBird[e.data.dead], e.data.dead); this.onDead && this.onDead(e.data.dead); }
         return;
       }
+      if (e.data && e.data.pong !== undefined) { this.onPong && this.onPong(e.data); return; }
       this.tele = e.data; this.onTele && this.onTele(e.data);
     };
     this.node.onprocessorerror = (e) => console.error('Carol audio stopped', e);
