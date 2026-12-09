@@ -16,6 +16,7 @@ LOGIN=$(gh api user -q .login); ID=$(gh api user -q .id)
 # commit as your GitHub account (its private no-reply address)
 git config user.name "$LOGIN"
 git config user.email "$ID+$LOGIN@users.noreply.github.com"
+python3 tools/stamp.py   # every file's address carries its hash: phones/iPads never mix old and new files
 git add -A
 # (no Co-Authored-By line: the GitHub history was rewritten to drop them, 2026-12)
 git diff --cached --quiet || git commit -q -m "${MSG:-Update Carol}"
