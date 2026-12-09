@@ -1120,4 +1120,5 @@ if (window.visualViewport) visualViewport.addEventListener('resize', () => {
 
 const app = new App();
 window.carol = app;
+if (new URLSearchParams(location.search).get('diag')) import('./diag.js').then((m) => m.diag(app));
 app.init().catch((e) => { console.error(e); document.body.insertAdjacentHTML('beforeend', `<pre style="position:fixed;top:0;left:0;color:#f88;z-index:99">${e.stack || e}</pre>`); });

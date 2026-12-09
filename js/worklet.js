@@ -46,6 +46,7 @@ class CarolProcessor extends AudioWorkletProcessor {
       return;
     }
     if (m.t === 'levels') { this.levelsOn = m.on; return; }
+    if (m.t === 'ping') { this.port.postMessage({ pong: m.id, ct: currentTime }); return; }   // ?diag=1 timing meter
     if (m.t === 'prof') { this.prof = m.on ? { busy: 0, t0: Date.now(), last: Date.now() } : null; return; }
     // only loading a bird ('body') creates a slot; anything else for a missing slot is dropped
     if (m.t !== 'body' && m.s > 0 && !this.slots[m.s]) return;
