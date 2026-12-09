@@ -140,13 +140,17 @@ class App {
       try { await this.audio.start(); } catch (e) { console.error(e); }
       if (this.audio.fx) this.audio.fx.tempo(this.tempo.bpm);
       this.voiceGuard();
-      if (this.audio.running) { $('start').hidden = true; removeEventListener('pointerdown', go, true); removeEventListener('keydown', go, true); }
+      if (this.audio.running) done();
+      else if (this.audio.ctx) this.audio.ctx.addEventListener('statechange', () => { if (this.audio.running) done(); });
     };
+    const done = () => { $('start').hidden = true; removeEventListener('pointerdown', go, true); removeEventListener('keydown', go, true); };
     addEventListener('pointerdown', go, true); addEventListener('keydown', go, true);
     // iPhone: sound even with the ring/silent switch on silent (needs a real tap, so try on release too)
     const unmute = () => { this.audio.unmuteIOS(); if (this.audio._silent) { removeEventListener('touchend', unmute, true); removeEventListener('click', unmute, true); } };
     addEventListener('touchend', unmute, true); addEventListener('click', unmute, true);
     $('startBtn').onclick = go;
+    // iPad/iPhone: after switching apps (or a call) the sound is paused ("interrupted"); any tap brings it back
+    addEventListener('pointerdown', () => { const c = this.audio.ctx; if (c && c.state !== 'running' && this.audio.node) c.resume().catch(() => {}); }, true);
     go().then(() => { if (!this.audio.running) $('start').hidden = false; });
   }
 

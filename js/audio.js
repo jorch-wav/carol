@@ -32,7 +32,9 @@ export class CarolAudio {
   /** Start the audio (once; a second call while the first is still loading waits for it instead of racing on). */
   start() {
     this.unmuteIOS();
-    if (this._starting) return this._starting.then(() => (this.ctx && this.ctx.state !== 'running' ? this.ctx.resume() : undefined));
+    // resume right here, inside the tap (Safari only lets a tap start the sound if it happens before any await)
+    if (this.ctx && this.ctx.state !== 'running') this.ctx.resume().catch(() => {});
+    if (this._starting) return this._starting;
     this._starting = this._start().catch((e) => { this._starting = null; this.ctx = null; this.node = null; throw e; });
     return this._starting;
   }
@@ -74,7 +76,9 @@ export class CarolAudio {
     this.node.onprocessorerror = (e) => console.error('Carol audio stopped', e);
     for (const m of this.pending) this.node.port.postMessage(m);
     this.pending = [];
-    if (this.ctx.state !== 'running') await this.ctx.resume().catch(() => {});
+    // not awaited for long: before the first tap resume() never settles, and waiting on it here used to block every
+    // later tap from starting the sound (iPad: no sound at all, no start button)
+    if (this.ctx.state !== 'running') await Promise.race([this.ctx.resume().catch(() => {}), new Promise((r) => setTimeout(r, 300))]);
   }
   get running() { return this.ctx && this.ctx.state === 'running'; }
   send(m) { if (this.node) this.node.port.postMessage(m); else this.pending.push(m); }
