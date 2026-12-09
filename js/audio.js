@@ -50,8 +50,8 @@ export class CarolAudio {
     const opts = { latencyHint: !lat ? 'interactive' : (isNaN(Number(lat)) ? lat : Number(lat)) };
     if (q.get('rate')) opts.sampleRate = Number(q.get('rate'));
     this.ctx = new AudioContext(opts);
-    await this.ctx.audioWorklet.addModule('js/worklet.js');
-    const bytes = await (await fetch('carol.wasm')).arrayBuffer();
+    await this.ctx.audioWorklet.addModule((window.CAROL_V && window.CAROL_V['js/worklet.js']) || 'js/worklet.js');
+    const bytes = await (await fetch((window.CAROL_V && window.CAROL_V['carol.wasm']) || 'carol.wasm')).arrayBuffer();
     const module = await WebAssembly.compile(bytes);
     // outputs: 0 = main, 1 = scene birds dry, 2 = scene birds' echo send (the scene's habitat acoustics),
     // 3 and 4 = the same for scene birds whose FX button is off (they skip the effects)

@@ -56,7 +56,7 @@ export class Importer {
         // keep it light: at most 90 s per file
         recs.push({ name: f.name, audio: mono.subarray(0, Math.min(n, buf.sampleRate * 90)), fs: buf.sampleRate });
       }
-      const wasm = await (await fetch('carol.wasm')).arrayBuffer();
+      const wasm = await (await fetch((window.CAROL_V && window.CAROL_V['carol.wasm']) || 'carol.wasm')).arrayBuffer();
       const worker = new Worker('js/fitworker.js');
       const t0 = performance.now();
       let evals = 0;
