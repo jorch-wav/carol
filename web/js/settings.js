@@ -74,6 +74,9 @@ export class SettingsUI {
       <h2>Audio</h2>
       <label class="field">Latency ${sel('stLat', [['', 'Lowest (interactive)'], ['balanced', 'Balanced'], ['playback', 'Safest (playback)']], s.latency)}</label>
       <p class="st-note">Raise it if you hear crackles. Takes effect after a reload.</p>
+      <p class="st-note">${(() => { const c = app.audio && app.audio.ctx; if (!c) return 'Sound not started yet.';
+        const b = Math.round((c.baseLatency || 0) * 1000), o = Math.round((c.outputLatency || 0) * 1000);
+        return `This device now: ${c.sampleRate} Hz, buffer ${b} ms` + (o ? `, output ${o} ms` : '') + ` (${c.state}).`; })()}</p>
       <div class="im-actions" style="justify-content:flex-start"><button class="rocker" id="stReload">RELOAD NOW</button></div>
 
       <h2>Share and save</h2>
