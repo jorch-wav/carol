@@ -62,7 +62,7 @@ const PLACE_SHORT = { spread: 'STILL', random: 'HOPPING', fly: 'FLY-BY', centre:
 
 const DEFAULTS = {
   hab: 'tasmania', birds: null, acoustics: 'forest', sound: 'auto', place: 'spread',
-  vol: 1, busy: 0.5, space: 0.45, amb: 0.35, width: 0.8, depth: 0.7, natural: true, lab: false, showBirds: true, showSound: true,
+  vol: 1, bvol: 1, busy: 0.5, space: 0.45, amb: 0.35, width: 0.8, depth: 0.7, natural: true, lab: false, showBirds: true, showSound: true,
   time: 0, olo: 0, ohi: 0, keys: true, ambFx: false, kglide: 0, kvoices: 1, tone: 0,
   gsize: 0.4, gdens: 0.5, gpitch: 0, gscat: 0.3, glevel: 1, grev: false, glayer: false,
   showFx: true, showAmbK: true, showVoice: true, voice: {}, ambEdit: {}, fold: { voice: true, ambsyn: true }, adetail: 0.5, atone: 0, amotion: 1, aspeed: 0, awidth: 1, aroom: 0,
@@ -70,7 +70,9 @@ const DEFAULTS = {
 // Three things, three sections: the BIRDS (how much they sing: FLOCK; where they are: POSITION), the AMBIENCE (the
 // background sound) and the ROOM (the place both sound in: its echo, with one send for the birds and one for the
 // ambience). [key, label, help, group]
+// (optional [4] min, [5] max, [6] centre: double-tap returns there)
 const KNOBS = [['busy', 'ACTIVITY', 'How often the birds sing', 'flock'],
+  ['bvol', 'LEVEL', 'How loud the birds are, all together (the background has its own LEVEL; hold a bird for just that one)', 'flock', 0, 1.5, 1],
   ['width', 'WIDTH', 'How far left and right the birds are spread', 'pos'],
   ['depth', 'DISTANCE', 'How far away the birds are: low = all close, high = some far off (quieter, duller)', 'pos'],
   ['space', 'BIRDS', "How much of the room's echo you hear on the birds", 'echo']];
@@ -398,7 +400,7 @@ export class Scene {
     this.kns = [];
     const vk = el.querySelector('.sc-volk');
     if (vk) { knob(vk, ['vol', 'VOLUME', 'The whole scene: every bird and the ambience'], () => st.vol ?? 1, (v) => this.setVol(v), 0, 1, 1); this.volKnob = this.kns.pop(); }
-    for (const d of KNOBS) knob(el.querySelector(`[data-g="${d[3]}"]`) || document.createElement('div'), d, () => st[d[0]], (v) => { st[d[0]] = v; this.save(); this.apply(d[0]); });
+    for (const d of KNOBS) knob(el.querySelector(`[data-g="${d[3]}"]`) || document.createElement('div'), d, () => st[d[0]] ?? DEFAULTS[d[0]], (v) => { st[d[0]] = v; this.save(); this.apply(d[0]); }, d[4] ?? 0, d[5] ?? 1, d[6]);
     const lk = el.querySelector('.sc-labknobs');
     if (lk) for (const d of LAB_KNOBS) knob(lk, d, () => st[d[0]], (v) => { st[d[0]] = v; this.save(); if (d[0] === 'time') this.birds.forEach((x) => this.app.audio.setParams({ speed: this.speedOf() }, x.s)); }, d[3], d[4], d[5], null, d[6]);
     const ok = el.querySelector('.sc-octknobs');
@@ -460,7 +462,7 @@ export class Scene {
   /** A knob moved: make it heard now. */
   apply(key) {
     if (key === 'amb') this.ambience();
-    if (key === 'space' || key === 'width' || key === 'depth') this.placeAll();
+    if (key === 'space' || key === 'width' || key === 'depth' || key === 'bvol') this.placeAll();
   }
   placeSel() { const b = this.birds.find((x) => x.k === this.sel); if (b) this.placeBird(b); }
   pickScene(v) {
@@ -653,9 +655,10 @@ export class Scene {
   placeBird(b) {
     const audio = this.app.audio, st = this.st, sb = st.birds[b.k] || b.spec, pos = b.spec || sb;
     const dm = this.distM(pos.y), ac = ACOUSTICS[st.acoustics] || ACOUSTICS.forest;
-    const gain = Math.min(1, Math.pow(6 / dm, 0.8)) * 0.9 * (sb.vol ?? 1) * (b.spec ? 0.85 : 1) * (st.vol ?? 1);
+    const bv = st.bvol ?? 1;   // the birds' LEVEL (FLOCK)
+    const gain = Math.min(1, Math.pow(6 / dm, 0.8)) * 0.9 * (sb.vol ?? 1) * (b.spec ? 0.85 : 1) * (st.vol ?? 1) * bv;
     const lp = 20000 * Math.pow(6 / dm, 0.45) * ac.hf;
-    const send = (0.15 + 0.85 * pos.y * st.depth) * st.space * 1.4 * (st.vol ?? 1);
+    const send = (0.15 + 0.85 * pos.y * st.depth) * st.space * 1.4 * (st.vol ?? 1) * bv;   // (their echo follows them)
     if (st.place === 'spread') b.pan = clamp((pos.x - 0.5) * 2 * st.width, -1, 1);
     else if (st.place === 'centre') b.pan = 0;
     else if (b.pan === undefined) b.pan = 0;

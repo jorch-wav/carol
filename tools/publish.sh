@@ -17,9 +17,8 @@ LOGIN=$(gh api user -q .login); ID=$(gh api user -q .id)
 git config user.name "$LOGIN"
 git config user.email "$ID+$LOGIN@users.noreply.github.com"
 git add -A
-git diff --cached --quiet || git commit -q -m "${MSG:-Update Carol}
-
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+# (no Co-Authored-By line: the GitHub history was rewritten to drop them, 2026-12)
+git diff --cached --quiet || git commit -q -m "${MSG:-Update Carol}"
 if ! git remote get-url origin >/dev/null 2>&1; then
   gh repo create "$NAME" --public --source . --remote origin --description "Carol: a bird synthesiser. Real bird voices from physical models of the syrinx, fitted to field recordings." --push
 else
