@@ -78,6 +78,8 @@ class App {
     this.v2 = new View2D($('view2d'));
     this.v3 = new View3D($('view3d'));
     this.sono = new Sono($('sono'));
+    // iPad / Mac: a tall bird column gets a live sonogram under the bird (see updateDual)
+    { const c = document.createElement('canvas'); c.id = 'viewSub'; $('view').appendChild(c); this.sonoSub = new Sono(c); }
     this.wave = new Wave($('wave'));
     this.motion = new Motion($('motion'), this);
     this.playbar = new PlayBar(this);
@@ -1125,7 +1127,21 @@ class App {
     const seg = $('viewSeg'), phone = innerWidth <= 900;
     if (phone && seg.parentElement.id !== 'view') $('view').appendChild(seg);
     else if (!phone && seg.parentElement.id === 'view') document.querySelector('.top-buttons').insertBefore(seg, $('learnBtn'));
+    this.updateDual();
     this.v2.resize(); this.v3.resize(); this.sono.resize(); this.wave.resize(); this.motion.resize(); this.fitKnobs();
+  }
+  /** Tall narrow bird view (iPad / Mac landscape, BIRD mode, 2D or 3D): the bird on top, a live sonogram filling the rest. */
+  updateDual() {
+    const v = $('view'), w = v.clientWidth, h = v.clientHeight, b = document.body;
+    const on = !document.documentElement.classList.contains('pi') && (this.view === '2d' || this.view === '3d') && !this.viewSize
+      && !b.classList.contains('mode-morph') && !b.classList.contains('scene-full') && w >= 260 && h > w * 1.25;
+    const top = on ? Math.round(Math.min(h * 0.6, w * 0.95)) : 0;
+    if (on !== !!this.dual || top !== this._dualTop) {
+      this.dual = on; this._dualTop = top;
+      v.classList.toggle('dual', on);
+      if (on) v.style.setProperty('--view-top', top + 'px'); else v.style.removeProperty('--view-top');
+    }
+    if (on) this.sonoSub.resize();   // every time: the column's width can change without its height
   }
   toast(t) {
     const el = $('toast'); el.textContent = t; el.hidden = false;
@@ -1157,6 +1173,7 @@ class App {
       this.model = compute(this.bird.body, this.morphLook(now), this.morphNow() > 0 && this.morphVals ? Object.assign({}, this.values, this.morphVals) : this.values, this.audio.tele, now / 1000, { refHz: cc && cc.ref_hz });
       this.morphKnobs(now);
       if (this.view === '2d') this.v2.draw(this.model); else this.v3.draw(this.model, Math.min(0.1, dt * 2), this.audio.tele);
+      if (this.dual) this.sonoSub.draw(this.audio.analyser, this.audio.tele, dt);
       this.frames = (this.frames || 0) + 1;
     };
     requestAnimationFrame(frame);

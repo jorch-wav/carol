@@ -970,3 +970,7 @@ body.kjust .kgrp.odd2 > .kn:last-child { grid-row: span 2; align-self: center; }
   html:not(.pi) .mo-xknobs { --knob: 50px; }
   html:not(.pi) .mo-pane-fx { --knob: 44px; }
 }
+/* tall bird column (iPad / Mac landscape): bird on top, a live sonogram underneath (main.js updateDual) */
+.view > #viewSub { display: none; }
+.view.dual > #view2d, .view.dual > #view3d { height: var(--view-top); bottom: auto; }
+.view.dual > #viewSub { display: block; top: var(--view-top); height: calc(100% - var(--view-top)); bottom: auto; border-top: 1px solid var(--line); }
