@@ -13,6 +13,7 @@ import { icon } from './icons.js';
 import { Knob } from './knob.js';
 import { FX_PARAMS } from './fx.js';
 import { noteName } from './scales.js';
+import { XYPad } from './xypad.js';
 
 const SLOT0 = 20, MAXBIRDS = 16;
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -62,7 +63,7 @@ const PLACE_SHORT = { spread: 'STILL', random: 'HOPPING', fly: 'FLY-BY', centre:
 
 const DEFAULTS = {
   hab: 'tasmania', birds: null, acoustics: 'forest', sound: 'auto', place: 'spread',
-  vol: 1, bvol: 1, busy: 0.5, space: 0.45, amb: 0.35, width: 0.8, depth: 0.7, natural: true, lab: false, showBirds: true, showSound: true,
+  vol: 1, bvol: 1, busy: 0.5, space: 0.45, amb: 0.35, width: 0.8, depth: 0.7, natural: true, lab: true, showBirds: true, showSound: true,
   time: 0, olo: 0, ohi: 0, keys: true, ambFx: false, kglide: 0, kvoices: 1, tone: 0,
   gsize: 0.4, gdens: 0.5, gpitch: 0, gscat: 0.3, glevel: 1, grev: false, glayer: false,
   showFx: true, showAmbK: true, showVoice: true, voice: {}, ambEdit: {}, fold: { voice: true, ambsyn: true }, adetail: 0.5, atone: 0, amotion: 1, aspeed: 0, awidth: 1, aroom: 0,
@@ -111,6 +112,8 @@ export class Scene {
     if (this.st.ospread > 0.05) { this.st.olo = -1; this.st.ohi = 1; }   // one OCTAVES knob became LOW and HIGH
     for (const k of ['tod', 'run', 'wind', 'rain', 'room', 'answer', 'turns', 'duets', 'mode', 'callback', 'map', 'slow', 'swarm', 'drift', 'flen', 'ospread', 'choir', 'grid']) delete this.st[k];   // settings of earlier versions
     if (!this.st.birds) this.st.birds = this.habitatBirds(this.st.hab);
+    if (!this.st.labV2) { this.st.lab = true; this.st.labV2 = true; if (this.st.fold) this.st.fold.lab = false; }   // EXPERIMENTAL shows by default now
+    this.xy = new XYPad(this);
     this.mine = ls.get('carol-scenes', []);
     this.playing = false; this.timer = null; this.birds = []; this.nextId = 1; this.sel = -1; this.inflight = [];
     this.imgs = {}; this.frozen = false; this.singing = []; this.gen = 0; this.menuOpen = false;
@@ -119,7 +122,7 @@ export class Scene {
   save() { ls.set('carol-scene2', this.st); this.app.showEdited && this.app.showEdited(); }
   /** The settings RESET TO BIRD puts back (not the habitat, its birds, or which panels show). */
   normal() {
-    const n = {}; for (const [k, v] of Object.entries(DEFAULTS)) if (!['hab', 'birds', 'lab', 'showBirds', 'showSound', 'showAmbK', 'showFx', 'showVoice', 'fold'].includes(k)) n[k] = v;
+    const n = {}; for (const [k, v] of Object.entries(DEFAULTS)) if (!['hab', 'birds', 'lab', 'labV2', 'xyMode', 'showBirds', 'showSound', 'showAmbK', 'showFx', 'showVoice', 'fold'].includes(k)) n[k] = v;
     n.voice = {}; n.ambEdit = {};   // fresh objects (never the DEFAULTS' own)
     n.acoustics = (this.hab() && this.hab().acoustics) || this.st.acoustics; return n;
   }
@@ -149,6 +152,7 @@ export class Scene {
   }
   /** RESET TO BIRD: every bird in the scene back to itself, every scene knob and EXPERIMENTAL tool back to normal. */
   resetAll() {
+    this.xy.hold = false; this.xy.release();
     if (this.frozen) this.freeze(false);
     if (this.echoOn) this.throwFx(false);
     Object.assign(this.st, this.normal());
@@ -199,6 +203,7 @@ export class Scene {
     const sbName = sb ? this.nameOf(sb.id) : '';
     const nOn = st.birds.filter((b) => b.on).length;
     const sw = (k, label, on, help) => `<button class="sc-sw${on ? ' on' : ''}" data-tog="${k}" title="${esc(help)}"><i class="led"></i><span>${label}</span></button>`;
+    const pi = document.documentElement.classList.contains('pi');
     el.innerHTML = `
       <div class="sc-bar">
         <div class="logo sc-logo">Carol<small>bird synthesiser</small></div>
@@ -240,12 +245,17 @@ export class Scene {
             </div>
           </div>
         </section>
-        ${st.showBirds ? `<section class="sc-mod sc-birdsmod${st.fold.birds ? ' folded' : ''}"><h4 data-fold="birds">BIRDS <i>${nOn} of ${st.birds.length} singing  ·  tap to mute, hold for more</i></h4>
+        ${st.showBirds ? `<section class="sc-mod sc-birdsmod${st.fold.birds ? ' folded' : ''}"><div class="sc-modhead"><h4 data-fold="birds">BIRDS <i>${nOn} of ${st.birds.length} singing  ·  tap to mute, hold for more</i></h4>
+          <div class="sc-quiet"><button data-act="new" title="A new, empty scene: pick its birds one by one">${icon('plus')}<span>NEW</span></button><button data-act="save" title="Save this scene to My scenes (in the list on the display)">${icon('download')}<span>SAVE</span></button></div></div>
           ${sb ? `<div class="sc-selbar"><b>${esc(sbName)}</b>
             <button data-bact="sing">HEAR IT</button><button data-bact="solo" class="${this.solo === this.sel ? 'on' : ''}">SOLO</button><button data-bact="fx" class="sc-press${sb.fx === false ? '' : ' on'}" title="This bird through the FX (filter, delay, reverb). Off: it skips them.">FX</button><button data-bact="del">REMOVE</button>
             <div class="sc-birdknobs"></div><button data-bact="close">DONE</button></div>` : ''}
-          <div class="sc-birds"></div></section>` : ''}
-        ${st.showVoice ? `<section class="sc-mod sc-voicemod${st.fold.voice ? ' folded' : ''}"><h4 data-fold="voice">BIRD VOICE <i>reshape every bird's voice, starting from its own</i></h4><div class="sc-labrow sc-grouprow">
+          <div class="sc-birds"></div>
+          ${st.showVoice ? `<div class="sc-sub sc-voicesub${st.fold.voice ? ' folded' : ''}"><h4 data-fold="voice">BIRD VOICE <i>reshape every bird's voice, starting from its own</i></h4><div class="sc-labrow sc-grouprow">
+          <div class="sc-kgroup sc-kg-row"><span>LUNGS</span><div class="sc-vk" data-g="lungs"></div></div>
+          <div class="sc-kgroup sc-kg-row"><span>SYRINX</span><div class="sc-vk" data-g="syrinx"></div></div>
+          <div class="sc-kgroup sc-kg-row"><span>THROAT AND BEAK</span><div class="sc-vk" data-g="mouth"></div></div></div></div>` : ''}</section>` : ''}
+        ${st.showVoice && !st.showBirds ? `<section class="sc-mod sc-voicemod${st.fold.voice ? ' folded' : ''}"><h4 data-fold="voice">BIRD VOICE <i>reshape every bird's voice, starting from its own</i></h4><div class="sc-labrow sc-grouprow">
           <div class="sc-kgroup sc-kg-row"><span>LUNGS</span><div class="sc-vk" data-g="lungs"></div></div>
           <div class="sc-kgroup sc-kg-row"><span>SYRINX</span><div class="sc-vk" data-g="syrinx"></div></div>
           <div class="sc-kgroup sc-kg-row"><span>THROAT AND BEAK</span><div class="sc-vk" data-g="mouth"></div></div></div></section>` : ''}
@@ -263,24 +273,27 @@ export class Scene {
           <div class="sc-kgroup sc-kg-row"><span>FILTER</span><div class="sc-fxknobs" data-g="0"></div></div>
           <div class="sc-kgroup sc-kg-row"><span>DELAY</span><div class="sc-fxknobs" data-g="1"></div></div>
           <div class="sc-kgroup sc-kg-row"><span>REVERB</span><div class="sc-fxknobs" data-g="2"></div></div></div></section>` : ''}
-        ${st.lab ? `<section class="sc-mod sc-lab${st.fold.lab ? ' folded' : ''}"><h4 data-fold="lab">EXPERIMENTAL</h4>
+        ${st.lab ? `<section class="sc-mod sc-lab${st.fold.lab ? ' folded' : ''}${pi ? '' : ' has-xy'}"><h4 data-fold="lab">EXPERIMENTAL</h4>
+          <div class="sc-labbody"><div class="sc-labl">
           <div class="sc-labrow">
             <div class="sc-kgroup sc-kg-row"><span>PITCH</span><div class="sc-labknobs"></div><div class="sc-octknobs"></div></div>
             <div class="sc-kgroup sc-kg-row"><span>KEYS PLAY THE FLOCK</span>
               ${sw('keys', 'KEYS', st.keys, 'Keys and MIDI steer the flock: each key makes a bird sing that note, and held notes or chords set every bird\'s pitch')}
               <div class="sc-keyknobs"></div>
             </div>
-            <div class="sc-toneknobs"></div>
+            <div class="sc-kgroup sc-kg-row sc-toneecho"><span>TONE AND ECHO</span><div class="sc-toneknobs"></div>
+              <button class="sc-sw sc-throw${this.echoOn ? ' on' : ''}" title="The flock echoes in time with TEMPO. Tap: on (tap again: off). Hold: only while held."><i class="led"></i><span>TEMPO ECHO</span></button></div>
           </div>
           <div class="sc-labrow">
             <div class="sc-kgroup sc-kg-row"><span>FREEZE</span>
               <div class="sc-freezesw"><button class="sc-sw sc-freeze${this.frozen ? ' on' : ''}" title="Tap: freeze the last 4 seconds into a cloud of grains (tap again to melt). Hold: frozen only while you hold."><i class="led"></i><span>${this.frozen ? 'FROZEN' : 'FREEZE'}</span></button>${sw('grev', 'REVERSE', st.grev, 'Grains play backwards')}${sw('glayer', 'LAYER', st.glayer, 'The birds keep singing over the cloud')}</div>
               <div class="sc-grainknobs"></div>
             </div>
-            <button class="sc-sw sc-throw${this.echoOn ? ' on' : ''}" title="The flock echoes in time with TEMPO. Tap: on (tap again: off). Hold: only while held."><i class="led"></i><span>TEMPO ECHO</span></button>
-          </div></section>` : ''}
+          </div></div>
+          ${pi ? '' : this.xy.html()}</div></section>` : ''}
       </div>`;
     this.wire();
+    this.xy.wire(this.el);
     this.renderChips();
     this.meter();
   }
@@ -314,7 +327,22 @@ export class Scene {
       };
       bl.appendChild(btn);
     });
+    if (this.st.birds.length < MAXBIRDS) {
+      const add = document.createElement('button'); add.className = 'sc-addtile'; add.title = 'Add a bird to this scene';
+      add.innerHTML = `${icon('plus')}<span>${this.st.birds.length ? 'ADD A BIRD' : 'ADD THE FIRST BIRD'}</span>`;
+      add.onclick = () => this.act('add'); bl.appendChild(add);
+    }
     this.showPans();
+    this.fitTiles();
+    if (!this._tileRO) { this._tileRO = true; addEventListener('resize', () => this.fitTiles()); }
+  }
+  /** iPad / Mac: the tiles share the rows evenly (8 birds = 4 + 4, not 6 + 2). */
+  fitTiles() {
+    const bl = this.el.querySelector('.sc-birds'); if (!bl) return;
+    const n = bl.children.length;
+    if (document.documentElement.classList.contains('pi') || innerWidth <= 900 || !n) { bl.style.gridTemplateColumns = ''; return; }
+    const most = Math.max(1, Math.floor((bl.clientWidth + 8) / 188)), rows = Math.ceil(n / most);
+    bl.style.gridTemplateColumns = `repeat(${Math.ceil(n / rows)}, minmax(0, 1fr))`;
   }
   /** While the scene is on screen and playing: light the singing birds' tiles and name them on the display. */
   meter() {
@@ -478,11 +506,20 @@ export class Scene {
         if (!this.st.hab.startsWith('my:')) this.st.hab = 'custom';
         this.save(); this.restart();
       }, 'Pick a bird to add to the scene');
+    } else if (a === 'new') {
+      if (this.st.hab === 'custom' && this.st.birds.length && !confirm('Start a new scene? This mix is not saved.')) return;
+      if (this.playing) this.stop(true);
+      this.st.birds = []; this.st.hab = 'custom'; this.sel = -1; this.solo = null;
+      this.save(); this.render(); this.app.toast('New scene: add its birds');
+      this.act('add');
     } else if (a === 'save') {
-      const name = (prompt('Name this scene', (this.hab() && this.hab().name) || 'My scene') || '').trim(); if (!name) return;
+      const mineAt = this.st.hab.startsWith('my:') ? Number(this.st.hab.slice(3)) : -1, cur = this.mine[mineAt];
+      const name = (prompt('Name this scene', cur ? cur.name : (this.hab() && this.hab().name) || 'My scene') || '').trim(); if (!name) return;
       const st = JSON.parse(JSON.stringify(this.st)); delete st.hab;
-      this.mine.push({ name: name.slice(0, 40), st }); ls.set('carol-scenes', this.mine);
-      this.st.hab = 'my:' + (this.mine.length - 1); this.save(); this.render(); this.app.toast('Scene saved: ' + name);
+      if (cur && cur.name === name.slice(0, 40)) cur.st = st;   // same name: your scene is updated
+      else this.mine.push({ name: name.slice(0, 40), st });
+      ls.set('carol-scenes', this.mine);
+      this.st.hab = 'my:' + (cur && cur.name === name.slice(0, 40) ? mineAt : this.mine.length - 1); this.save(); this.render(); this.app.toast('Scene saved: ' + name);
     } else if (a === 'share') {
       const st = this.st, data = { b: st.birds.map((b) => [b.id, +b.x.toFixed(3), +b.y.toFixed(3), +(+b.vol).toFixed(2), b.pitch, b.on ? 1 : 0]),
         a: st.acoustics, s: st.sound, p: st.place, k: [st.busy, st.space, st.amb, st.width, st.depth].map((v) => +(+v).toFixed(2)), n: st.natural ? 1 : 0 };
@@ -722,6 +759,7 @@ export class Scene {
     audio.unqueue('scene');
     for (const b of this.birds) { audio.allOff(b.s); audio.setPan(b.s, 0); audio.freeSlot(b.s); }
     this.birds = []; this.inflight = [];
+    this.xy.release();
     if (this.frozen) this.freeze(false);
     this.ambience(true);
     audio.levelsOn(false);

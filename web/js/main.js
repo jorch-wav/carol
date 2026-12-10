@@ -481,6 +481,11 @@ class App {
     const counts = groups.map((g) => g.reduce((a, b) => a + b, 0));
     const setRows = (rows) => secs.forEach((s) => s.querySelectorAll('.kgrp').forEach((g) => { g.style.gridTemplateRows = `repeat(${Math.min(rows, g.children.length)}, auto)`; }));
     const clamp = (v) => Math.max(40, Math.min(120, Math.floor(v)));
+    const panel = !document.documentElement.classList.contains('pi') && !document.body.classList.contains('kstrip') && innerWidth > 900;
+    if (!panel && document.body.classList.contains('kjust')) {
+      document.body.classList.remove('kjust'); work.style.gridTemplateRows = '';
+      secs.forEach((s) => { s.style.flex = ''; s.classList.remove('line-end', 'line-last'); s.querySelectorAll('.kgrp').forEach((g) => { g.style.flexGrow = ''; }); });
+    }
     if (document.body.classList.contains('kstrip')) { this.fitStrip(box, secs, counts); return; }
     if (innerWidth <= 600) {   // phones: stacked sections, 4 (or 5) knobs across
       work.style.gridTemplateColumns = '';
@@ -489,6 +494,7 @@ class App {
       secs.forEach((s) => s.querySelectorAll('.kgrp').forEach((g) => { g.style.gridTemplateRows = ''; }));
       return;
     }
+    if (panel) { this.fitPanel(box, work, secs, groups); return; }
     // Pack sections into lines (they may wrap) and find the biggest knob that fits.
     // For each knob size and rows-per-section, lay the sections out left to right.
     const fits = (W, H, k, rows) => {
@@ -525,6 +531,84 @@ class App {
     if (tablet) work.style.gridTemplateColumns = '';
     box.style.setProperty('--knob', clamp(best.k) + 'px');
     setRows(best.rows);
+  }
+  /** iPad / Mac: a fixed front panel. Sections are split into balanced lines (no ragged rows),
+   *  every line fills the width, the lines share the height, knobs sit on an even grid. */
+  fitPanel(box, work, secs, groups) {
+    document.body.classList.add('kjust');
+    const hidden = this.viewSize === 'hidden', total = work.clientWidth, H0 = box.clientHeight - 8;
+    const SLOT = 24, LINE_H = 62, HEAD = 34, PAD = 21, GGAP = 10;   // knob slot = k + SLOT wide, k + LINE_H tall
+    // one section's knob columns and fixed overhead for a given number of knob rows
+    const cols = (gs, r) => gs.map((g) => Math.ceil(g / Math.min(r, g)));
+    const shape = (gs, r) => gs.length ? { c: cols(gs, r).reduce((a, b) => a + b, 0), ov: PAD + (gs.length - 1) * GGAP, r: Math.min(r, Math.max(...gs)) } : { c: 0, ov: 96, r: 0 };
+    // split items into L ordered lines, minimising the biggest line (items: {c, ov}); k = knob size to test
+    const split = (items, L, k) => {
+      const w = items.map((s) => s.c * (k + SLOT) + s.ov), n = w.length;
+      // dp[i][l] = best max-width for first i items in l lines
+      const dp = Array.from({ length: n + 1 }, () => Array(L + 1).fill(Infinity)), cut = Array.from({ length: n + 1 }, () => Array(L + 1).fill(0));
+      dp[0][0] = 0;
+      for (let i = 1; i <= n; i++) for (let l = 1; l <= L; l++) {
+        let sum = 0;
+        for (let j = i; j >= 1; j--) { sum += w[j - 1]; const v = Math.max(dp[j - 1][l - 1], sum); if (v < dp[i][l]) { dp[i][l] = v; cut[i][l] = j - 1; } }
+      }
+      let bestL = 1; for (let l = 1; l <= L; l++) if (dp[n][l] < dp[n][bestL]) bestL = l;
+      const lines = []; let i = n, l = bestL;
+      while (l > 0) { const j = cut[i][l]; lines.unshift([j, i]); i = j; l--; }
+      return { max: dp[n][bestL], lines };
+    };
+    const sizeKey = `${total}x${work.clientHeight}x${hidden}`;
+    if (this._vwKey !== sizeKey) { this._vwKey = sizeKey; this._vwF = null; }
+    // portrait (an iPad held upright): the bird on top, the knobs underneath, full width
+    const port = !hidden && innerHeight > innerWidth * 1.1, WH = work.clientHeight;
+    const widths = hidden ? [0] : this._vwF ? [this._vwF] : port ? [0.4, 0.36, 0.32, 0.28, 0.24] : [0.4, 0.36, 0.32, 0.3, 0.28, 0.26, 0.24];
+    let best = null;
+    for (const f of widths) {
+      const vw = hidden ? 46 : port ? Math.round(WH * f) : Math.max(280, total * f), W = port ? total - 14 : total - vw - 14;
+      const H = port ? WH - vw - 8 : H0;
+      for (const r of [1, 2, 3]) {
+        const items = groups.map((gs) => shape(gs, r));
+        for (let L = 1; L <= Math.min(6, items.length); L++) {
+          // the tallest section in each line sets that line's height; find the largest k that fits both ways
+          let lo = 40, hi = 130, got = null;
+          const ok = (k) => {
+            const sp = split(items, L, k); if (sp.max > W) return null;
+            const h = sp.lines.reduce((a, [j, i]) => a + Math.max(...items.slice(j, i).map((s) => s.r)) * (k + LINE_H) + HEAD, 0);
+            return h <= H ? sp : null;
+          };
+          if (!ok(lo)) continue;
+          while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (ok(mid)) lo = mid; else hi = mid; }
+          got = ok(lo);
+          if (!best || lo > best.k + 2) best = { k: lo, r, vw, items, lines: got.lines };
+        }
+      }
+    }
+    if (!best) { const items = groups.map((gs) => shape(gs, 2)); best = { k: 40, r: 2, vw: hidden ? 46 : port ? Math.round(WH * 0.28) : Math.max(280, total * 0.28), items, lines: split(items, 4, 40).lines }; }
+    if (!hidden && !this._vwF) this._vwF = best.vw / (port ? WH : total);
+    if (port) {
+      if (work.style.gridTemplateColumns !== 'minmax(0, 1fr)') work.style.gridTemplateColumns = 'minmax(0, 1fr)';
+      const r = `${Math.round(best.vw)}px minmax(0, 1fr)`; if (work.style.gridTemplateRows !== r) work.style.gridTemplateRows = r;
+    } else {
+      if (work.style.gridTemplateRows) work.style.gridTemplateRows = '';
+      if (!hidden) { const c = `${Math.round(best.vw)}px 1fr`; if (work.style.gridTemplateColumns !== c) work.style.gridTemplateColumns = c; }
+    }
+    box.style.setProperty('--knob', Math.min(120, best.k) + 'px');
+    // each section's share of its line: knob columns at the line's knob size, plus its own overhead
+    const k = best.k;
+    best.lines.forEach(([j, i], li) => {
+      const ws = best.items.slice(j, i).map((s) => s.c * (k + SLOT) + s.ov), sum = ws.reduce((a, b) => a + b, 0);
+      for (let x = j; x < i; x++) {
+        const s = secs[x];
+        s.style.flex = `0 0 ${(ws[x - j] / sum * 100 - 0.02).toFixed(3)}%`;
+        s.classList.toggle('line-end', x === i - 1);
+        s.classList.toggle('line-last', li === best.lines.length - 1);
+        s.querySelectorAll('.kgrp').forEach((g) => {
+          const rr = Math.min(best.r, g.children.length);
+          g.style.gridTemplateRows = `repeat(${rr}, auto)`;
+          g.style.flexGrow = String(Math.ceil(g.children.length / rr));
+          g.classList.toggle('odd2', rr === 2 && g.children.length % 2 === 1);   // the odd knob sits centred in its column
+        });
+      }
+    });
   }
   setLfoTable(t) { this.lfoTable = t; ls.set('carol-lfo-table', t.map((x) => +x.toFixed(3))); this.audio.setLfoTable(t); }
   setValue(key, v, user) {
