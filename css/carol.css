@@ -907,7 +907,7 @@ body.kjust .kgrp.odd2 > .kn:last-child { grid-row: span 2; align-self: center; }
   html:not(.pi) .mo-fxg > div { justify-content: space-evenly; width: 100%; }
 }
 /* MORPH on an iPad held upright: the morphing bird across the top, FROM and INTO side by side under it */
-@media (min-width: 901px) and (orientation: portrait) {
+@media (min-width: 701px) and (min-height: 901px) and (orientation: portrait) {
   html:not(.pi) body.mode-morph .panel .work { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; grid-template-rows: minmax(0, 1fr) minmax(0, 0.55fr) auto !important;
     grid-template-areas: "view view" "a b" "foot foot"; gap: 10px 12px; padding: 10px 12px 0; }
   html:not(.pi) body.mode-morph .view { margin: 0; }
@@ -920,7 +920,7 @@ body.kjust .kgrp.odd2 > .kn:last-child { grid-row: span 2; align-self: center; }
   html:not(.pi) .mo-pane, html:not(.pi) .mo-xknobs { flex: 1 1 auto; justify-content: space-evenly; }
 }
 /* MORPH on iPad / Mac: EXPERIMENT and FX both on show (no tabs), each in its own labelled box */
-@media (min-width: 901px) {
+@media (min-width: 901px), (min-width: 701px) and (min-height: 901px) {
   html:not(.pi) .mo-x { border: 0; padding: 0; gap: 12px; display: flex; align-items: stretch; }
   html:not(.pi) .mo-x .mo-tabs { display: none; }
   html:not(.pi) .mo-x .mo-pane-x, html:not(.pi) .mo-x .mo-pane-fx { display: flex !important; }
@@ -945,3 +945,28 @@ body.kjust .kgrp.odd2 > .kn:last-child { grid-row: span 2; align-self: center; }
 }
 /* iPad held upright: the logo steps aside so the bird's name is not covered by the arrows */
 @media (min-width: 901px) and (max-width: 1100px) and (orientation: portrait) { html:not(.pi) .topbar .logo { display: none; } }
+
+/* iPad portrait play bar (not Pi). 13": one line, RANDOM as its icon. 11" (701-900): the header wraps
+   to two rows, so the closed bar shows both (TEMPO ARP XY HOLD SUSTAIN REC RANDOM were hidden). */
+@media (min-width: 901px) and (max-width: 1100px) {
+  html:not(.pi) .pb-head { gap: 10px; }
+  html:not(.pi) .pb-call > span, html:not(.pi) .pb-rand .long { display: none; }
+  html:not(.pi) .pb-rand { padding: 6px 9px; }
+}
+@media (min-width: 701px) and (max-width: 900px) and (min-height: 901px) {
+  html:not(.pi) .playbar { max-height: calc(92px + env(safe-area-inset-bottom)); }
+  html:not(.pi) .playbar.open { max-height: calc(52vh + env(safe-area-inset-bottom)); }
+  html:not(.pi) .pb-perf { margin-left: 0; }
+  html:not(.pi) .pb-call { margin-left: auto; }
+  html:not(.pi) .pads { grid-auto-rows: minmax(92px, 1fr); }
+}
+/* MORPH on an 11" iPad upright (701-900 wide): MORPH over RANDOMISE on the left, EXPERIMENT over FX on the right */
+@media (min-width: 701px) and (max-width: 900px) and (min-height: 901px) and (orientation: portrait) {
+  html:not(.pi) .mo-foot { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 12px; align-items: center; flex-wrap: nowrap; }
+  html:not(.pi) .mo-knob { grid-column: 1; grid-row: 1; justify-self: center; --knob: 72px; }
+  html:not(.pi) .mo-rnd { grid-column: 1; grid-row: 2; flex-direction: row; min-height: 40px; padding: 0 12px; }
+  html:not(.pi) .mo-x { grid-column: 2; grid-row: 1 / 3; flex-direction: column; gap: 14px; padding-top: 8px; }
+  html:not(.pi) .mo-x .mo-pane { flex: none; }
+  html:not(.pi) .mo-xknobs { --knob: 50px; }
+  html:not(.pi) .mo-pane-fx { --knob: 44px; }
+}
