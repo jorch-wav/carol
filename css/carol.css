@@ -853,7 +853,7 @@ body.mode-morph .mo-card { align-self: center; height: auto; }
 @media (max-width: 700px) { .mo-card b { justify-content: flex-start; text-align: left; } }
 /* tablets in landscape and small laptops: the six view buttons fold into one VIEW list (as on the Pi), so the bird's
    name keeps its room beside the mode switch */
-@media (min-width: 901px) and (max-width: 1300px) {
+@media (min-width: 901px) and (max-width: 1699px) {
   html:not(.pi) #viewBtn { display: flex; align-items: center; gap: 8px; min-width: 92px; justify-content: center; }
   html:not(.pi) #viewBtn .ic { width: 16px; height: 16px; }
   html:not(.pi) .top-buttons { position: relative; }
@@ -1048,9 +1048,30 @@ html.pi .kn-menu button { min-height: 64px; font-size: 18px; }
   html:not(.pi) .bird-reset em { display: block; position: absolute; top: 2px; right: 2px; min-width: 14px; height: 14px; padding: 0 3px; border-radius: 7px;
     background: var(--amber); color: #1a1208; font: 700 10px/14px var(--font); font-style: normal; text-align: center; }
 }
-@media (min-width: 901px) and (max-width: 1299px) { html:not(.pi) .bird-chip { min-width: 128px; } }
 /* play-bar XY: pick its two controls (top left, clear of the expand button) */
 .xy-map { position: absolute; top: 6px; left: 6px; right: 48px; z-index: 2; display: flex; gap: 6px; }
 .xy-map label { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 4px; font: 700 10px/1 var(--font); letter-spacing: 1px; color: var(--amber); }
 .xy-map select { flex: 1 1 auto; min-width: 0; min-height: 30px; background: rgba(20,19,18,.85); color: var(--label); border: 1px solid var(--line); border-radius: 5px; font: 600 12px/1 var(--font); padding: 0 4px; }
 html.pi .xy-map select { min-height: 48px; font-size: 16px; }
+/* iPad / Mac: the bird's whole name, never cut short: long names wrap onto two lines in a slightly smaller size */
+@media (min-width: 901px) {
+  html:not(.pi) .bird-chip { max-width: 400px; }
+  html:not(.pi) .bird-chip b { white-space: normal; text-overflow: clip; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.12; }
+  html:not(.pi) .bird-chip.long b { font-size: 15px; letter-spacing: .5px; }
+  html:not(.pi) .bird-chip i { text-overflow: clip; }
+}
+/* smaller iPads (up to 1300 px): everything else in the top bar a little tighter so long bird names fit */
+@media (min-width: 901px) and (max-width: 1300px) {
+  html:not(.pi) .topbar { gap: 6px; padding-left: 8px; padding-right: 8px; }
+  html:not(.pi) .logo { font-size: 30px; }
+  html:not(.pi) .logo small { display: none; }
+  html:not(.pi) .mode-sw button { padding: 0 11px; letter-spacing: 1px; }
+  html:not(.pi) .top-buttons { gap: 6px; }
+  html:not(.pi) .top-buttons .rocker { padding-left: 10px; padding-right: 10px; }
+  html:not(.pi) #viewBtn { min-width: 0; }
+  html:not(.pi) .bird-arrows .rocker { min-width: 38px; padding-left: 6px; padding-right: 6px; }
+  html:not(.pi) .edit-sw > button { min-width: 36px; padding: 0 4px; }
+  html:not(.pi) .edit-sw .ab button { min-width: 32px; padding: 0 4px; }
+  html:not(.pi) .bird-chip { padding-right: 8px; gap: 8px; }
+  html:not(.pi) .bird-chip img { width: 46px; }
+}
