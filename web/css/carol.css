@@ -1075,3 +1075,15 @@ html.pi .xy-map select { min-height: 48px; font-size: 16px; }
   html:not(.pi) .bird-chip { padding-right: 8px; gap: 8px; }
   html:not(.pi) .bird-chip img { width: 46px; }
 }
+
+/* ARP's choices get their own row under the bar, in the web app and the plug-in (not the Pi). On one row they
+   spilled over the pads between ~900 and ~1400 px wide (iPad, small laptop windows, AUM). */
+@media (min-width: 701px) {
+  html:not(.pi) body.arp-on:not(.pb-scene) .pb-head { flex-wrap: wrap; row-gap: 4px; }
+  html:not(.pi) body.arp-on:not(.pb-scene) .pb-arp { order: 20; flex-basis: 100%; }
+}
+@media (min-width: 901px) {
+  html:not(.pi) body.arp-on:not(.pb-scene) .pb-head { height: auto; min-height: 44px; padding-bottom: 6px; }
+  html:not(.pi) body.arp-on:not(.pb-scene) .playbar { max-height: 88px; }
+  html:not(.pi) body.arp-on:not(.pb-scene) .playbar.open { max-height: 304px; }
+}
