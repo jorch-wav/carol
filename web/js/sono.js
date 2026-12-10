@@ -25,6 +25,7 @@ export class Sono {
     this.hist = nh; this.hctx = nctx;
   }
   draw(analyser, tele, dt) {
+    const FM = this.fmax || FMAX;   // the panel under the bird shows up to 8 kHz, where nearly all birdsong sits
     const ctx = this.ctx, W = this.cv.width, H = this.cv.height, d = this.dpr || 1;
     if (W < 2 || !this.hist.width) return;
     const SH = this.hist.height;
@@ -40,16 +41,16 @@ export class Sono {
         h.drawImage(this.hist, -step, 0);
         const col = h.createImageData(step, SH);
         for (let y = 0; y < SH; y++) {
-          const f = (1 - y / SH) * FMAX, b = Math.min(n - 1, Math.round(f / nyq * n));
+          const f = (1 - y / SH) * FM, b = Math.min(n - 1, Math.round(f / nyq * n));
           const v = (this.bins[b] + 95) / 70;          // -95..-25 dBFS
           const [r, g, bl] = colour(v);
           for (let x = 0; x < step; x++) { const o = (y * step + x) * 4; col.data[o] = r; col.data[o + 1] = g; col.data[o + 2] = bl; col.data[o + 3] = 255; }
         }
         h.putImageData(col, W - step, 0);
         // the bird's contour (fitted call shape at the played key)
-        if (tele && tele[0] > 0.5 && tele[3] > 50 && tele[3] < FMAX) {
+        if (tele && tele[0] > 0.5 && tele[3] > 50 && tele[3] < FM) {
           h.fillStyle = 'rgba(160,220,255,.9)';
-          h.fillRect(W - step, (1 - tele[3] / FMAX) * SH - d, step, 2 * d);
+          h.fillRect(W - step, (1 - tele[3] / FM) * SH - d, step, 2 * d);
         }
       }
     }
@@ -57,8 +58,8 @@ export class Sono {
     ctx.drawImage(this.hist, 0, 0);
     // ---- axis: kHz
     ctx.font = `${11 * d}px CarolLabel, sans-serif`; ctx.textBaseline = 'middle';
-    for (let k = 2; k < FMAX / 1000; k += 2) {
-      const y = (1 - k * 1000 / FMAX) * SH;
+    for (let k = 2; k < FM / 1000; k += 2) {
+      const y = (1 - k * 1000 / FM) * SH;
       ctx.strokeStyle = 'rgba(241,236,226,.12)'; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
       ctx.fillStyle = 'rgba(241,236,226,.6)'; ctx.fillText(`${k} kHz`, 6 * d, y - 7 * d);
     }

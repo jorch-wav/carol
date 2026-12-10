@@ -34,7 +34,7 @@ export class Wave {
     const portrait = W < H * 1.05;
     const pad = 10 * d, font = (px, w = 700) => `${w} ${Math.round(px * d)}px CarolLabel, sans-serif`;
     // small screens: the view switch sits over the top and the size buttons over the bottom
-    const small = W / d < 700, top = small ? 52 * d : 0, bot = small ? 50 * d : 0;
+    const small = W / d < 700 && !this.panel, top = small ? 52 * d : 0, bot = small ? 50 * d : 0;   // panel: the display under the bird, nothing on top of it
     // layout: the loop on the left (or top on tall screens), three stages beside it
     const avail = (H - top - bot) / d, compact = avail < 330;
     const shown = compact ? [0, 2] : [0, 1, 2];   // short panels: the syrinx and what you hear
@@ -93,6 +93,7 @@ export class Wave {
         : 'IN BETWEEN: part whistle, part buzz. Turn SYRINX TENSION and LABIAL CLOSURE and watch the loop change.';
     if (compact) return;   // the explanation needs the big panel
     ctx.fillStyle = DIM; ctx.font = font(11, 400); ctx.textBaseline = 'bottom';
-    ctx.fillText(`${Math.round(f0)} Hz · ${msg}`, pad, H - bot - 8 * d, W - 2 * pad);
+    const full = `${Math.round(f0)} Hz · ${msg}`, fits = ctx.measureText(full).width <= W - 2 * pad;   // narrow: just the verdict
+    ctx.fillText(fits ? full : `${Math.round(f0)} Hz · ${msg.split(':')[0]}`, pad, H - bot - 8 * d, W - 2 * pad);
   }
 }

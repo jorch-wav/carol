@@ -85,13 +85,13 @@ class App {
       const u = document.createElement('div'); u.id = 'viewUnder';
       u.innerHTML = '<canvas data-u="sono"></canvas><canvas data-u="wave"></canvas><canvas data-u="motion"></canvas><figure data-u="plate"><img alt=""></figure>'
         + `<div class="vu-pick">${UNDER.map((k) => `<button data-u="${k}">${k.toUpperCase()}</button>`).join('')}<button data-u="off" title="Hide this panel" aria-label="Hide this panel">${icon('close')}</button></div>`;
-      const b = document.createElement('button'); b.id = 'underBtn'; b.title = 'Second display under the bird'; b.setAttribute('aria-label', b.title); b.innerHTML = icon('split');
-      $('view').append(u, b);
+      $('view').append(u);
       const cv = (k) => u.querySelector(`[data-u="${k}"]`);
       this.under = { sono: new Sono(cv('sono')), wave: new Wave(cv('wave')), motion: new Motion(cv('motion'), this) };
+      this.under.wave.panel = this.under.motion.panel = true;
+      this.under.sono.fmax = 8000;
       this.underPick = ls.get('carol-under', 'sono');
       u.querySelectorAll('.vu-pick button').forEach((x) => x.onclick = () => this.setUnder(x.dataset.u));
-      b.onclick = () => this.setUnder(this.underPick === 'off' ? ls.get('carol-under-last', 'sono') : 'off');
     }
     this.wave = new Wave($('wave'));
     this.motion = new Motion($('motion'), this);
@@ -1155,15 +1155,15 @@ class App {
       && !b.classList.contains('mode-morph') && !b.classList.contains('scene-full') && w >= 260 && h > w * 1.25;
     const on = tall && pick !== 'off';
     v.classList.toggle('tall', tall);
-    $('underBtn').classList.toggle('on', on);
+    // hidden: only the tab strip stays, along the bottom of the bird view; tap a tab to open the panel
     document.querySelectorAll('#viewUnder [data-u]').forEach((x) => x.classList.toggle(x.tagName === 'BUTTON' ? 'sel' : 'on', x.dataset.u === pick));
     const scope = this.view === 'wave' || (on && pick === 'wave');   // the engine sends scope data only while a WAVE display shows
     if (scope !== this._scope) { this._scope = scope; this.audio.scopeOn(scope); }
-    const top = on ? Math.round(Math.min(h * 0.6, w * 0.95)) : 0;
+    const top = on ? Math.round(Math.min(h * 0.6, w * 0.95)) : tall ? h - 34 : 0;
     if (on !== !!this.dual || top !== this._dualTop) {
       this.dual = on; this._dualTop = top;
       v.classList.toggle('dual', on);
-      if (on) v.style.setProperty('--view-top', top + 'px'); else v.style.removeProperty('--view-top');
+      if (tall) v.style.setProperty('--view-top', top + 'px'); else v.style.removeProperty('--view-top');
     }
     if (on && this.under[pick]) this.under[pick].resize();   // every time: the column's width can change without its height
   }

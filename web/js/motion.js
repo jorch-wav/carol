@@ -151,7 +151,7 @@ export class Motion {
     const ci = this.shown !== null && nowS - this.shownT < 2.5 && app.bird.calls[this.shown] ? this.shown : app.callIdx;
     const call = app.bird && app.bird.calls[ci]; if (!call) return;
     const font = (px, w = 700) => `${w} ${Math.round(px * d)}px CarolLabel, sans-serif`;
-    const small = W / d < 700, top = (small ? 54 : 10) * d, bot = (small ? 52 : 10) * d;
+    const small = W / d < 700 && !this.panel, top = (small ? 54 : 10) * d, bot = (small ? 52 : 10) * d;   // panel: under the bird, nothing on top
     const v = app.values, all = LANES.filter((l) => !l.need || app.knobs[l.need]);
     if (this.sel && this.sel !== 'lfo' && !all.some((l) => l.id === this.sel)) this.sel = null;
     // short panels (phones): a picked lane gets the room to itself (the LFO: the two lanes it moves)
@@ -178,9 +178,14 @@ export class Motion {
     let y = top;
     ctx.textBaseline = 'middle';
     ctx.font = font(11); ctx.fillStyle = C.dim;
-    ctx.fillText(`${call.name.toUpperCase()}  ·  ${dur.toFixed(2)} s`, padX, y + headH / 2);
+    const head = `${call.name.toUpperCase()}  ·  ${dur.toFixed(2)} s`;
+    ctx.fillText(head, padX, y + headH / 2);
     ctx.textAlign = 'right';
-    ctx.fillText(this.sel ? (compact ? 'TAP THE LANE AGAIN FOR ALL' : 'DRAG A SLIDER · TAP LANE TO CLOSE') : playing && sustain && held ? 'HELD: ROCKING THROUGH THE SHADED PART' : playing ? 'PLAYING' : 'TAP A LANE TO TWEAK IT', x1, y + headH / 2);
+    // the hint on the right: the long one if it fits beside the call's name, else a short one, else none
+    const room = x1 - padX - ctx.measureText(head).width - 16 * d;
+    const hints = this.sel ? [compact ? 'TAP THE LANE AGAIN FOR ALL' : 'DRAG A SLIDER · TAP LANE TO CLOSE', 'TAP LANE TO CLOSE'] : playing && sustain && held ? ['HELD: ROCKING THROUGH THE SHADED PART', 'HELD'] : playing ? ['PLAYING'] : ['TAP A LANE TO TWEAK IT', 'TAP A LANE'];
+    const hint = hints.find((t) => ctx.measureText(t).width <= room);
+    if (hint) ctx.fillText(hint, x1, y + headH / 2);
     ctx.textAlign = 'left';
     y += headH;
     // the LFO: closed, a strip of its wave at the call's time scale; picked, ONE cycle, big, that you can draw on
