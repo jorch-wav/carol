@@ -944,7 +944,8 @@ class App {
   pageKeys() {
     if (this.mode === 'morph') return this.morphKeys().slice(this.page * 4, this.page * 4 + 4); return this.hwKnobs.slice(this.page * 4, this.page * 4 + 4); }
   markPage() {
-    const keys = this.pageKeys ? this.pageKeys() : [];
+    // the dashed boxes mark what the Pi's four hardware knobs turn: Pi only
+    const keys = this.pageKeys && document.documentElement.classList.contains('pi') ? this.pageKeys() : [];
     for (const [k, kn] of Object.entries(this.knobs)) kn.el.style.outline = keys.includes(k) ? '1px dashed rgba(242,169,59,.45)' : '';
     for (const [k, kn] of Object.entries(this.moFx || {})) kn.el.style.outline = keys.includes(k) ? '1px dashed rgba(242,169,59,.45)' : '';
     // big-knob strip: bring the hardware knobs' page into view

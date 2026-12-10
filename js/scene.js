@@ -646,7 +646,7 @@ export class Scene {
   }
   hwPageKnobs() { const l = this.hwList(); this.hwAt = Math.min(this.hwAt || 0, Math.max(0, l.length - 1)); return l.slice(this.hwAt, this.hwAt + 4); }
   hwMark() {
-    const on = document.body.classList.contains('scene-full'), page = on ? this.hwPageKnobs() : [];
+    const on = document.body.classList.contains('scene-full') && document.documentElement.classList.contains('pi'), page = on ? this.hwPageKnobs() : [];   // Pi hardware knobs only
     for (const k of this.kns || []) k.el.classList.toggle('hw-on', page.includes(k));
   }
   hwKnob(i, d) {
