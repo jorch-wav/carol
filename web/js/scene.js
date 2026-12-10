@@ -193,6 +193,7 @@ export class Scene {
   // ---------------------------------------------------------------- the page
   render() {
     const el = this.el, st = this.st;
+    const keep = el.scrollTop;   // a rebuild must not move the page (it used to jump up a little on every button)
     const chips = (key, opts, cur) => opts.map(([v, l]) => `<button data-set="${key}" data-v="${v}" class="${String(cur) === String(v) ? 'on' : ''}">${l}</button>`).join('');
     const scenes = REGIONS.map((r) => {
       const hs = Object.entries(HABITATS).filter(([, h]) => h.region === r && h.birds.some((id) => this.have(id)));
@@ -296,6 +297,7 @@ export class Scene {
     this.xy.wire(this.el);
     this.renderChips();
     this.meter();
+    if (keep) { el.scrollTop = keep; requestAnimationFrame(() => { if (Math.abs(el.scrollTop - keep) > 1) el.scrollTop = keep; }); }
   }
   nameOf(id) { return (this.app.index.find((b) => b.id === id) || {}).name || id; }
   /** The display's second line: who is singing now (or why nothing is). */
@@ -414,6 +416,8 @@ export class Scene {
       if (k === 'ambFx') this.ambience(false, true);
       if (k === 'grev') this.grainParams();
       if (k === 'glayer' && this.frozen) this.freeze(true);
+      // plain on/off switches: light the LED in place, no rebuild
+      if (['grev', 'glayer', 'ambFx'].includes(k)) { b.classList.toggle('on', !!st[k]); return; }
       if (k === 'natural' && this.playing) { this.restart(); return; }
       this.render();
     });
