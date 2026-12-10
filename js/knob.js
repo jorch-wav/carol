@@ -53,7 +53,7 @@ export class Knob {
       e.preventDefault();
       dial.setPointerCapture(e.pointerId);
       const now = performance.now();
-      if (now - lastTap < 300) { this.resetToBird(); lastTap = 0; return; }
+      if (now - lastTap < 300) { this.resetToBird(); lastTap = 0; return; }   // (a double tap: resetToBird reports the edit)
       lastTap = now;
       start = { y: e.clientY, x: e.clientX, u: this.u };
       el.classList.add('active'); this.showVal();
@@ -74,7 +74,10 @@ export class Knob {
       const fine = e.shiftKey || e.ctrlKey ? 0.2 : 1;
       this.setU(start.u + d / 200 * fine, true);
     });
-    const end = () => { clearTimeout(this._lp); if (start) { start = null; setTimeout(() => el.classList.remove('active'), 600); } };
+    const end = () => {
+      clearTimeout(this._lp);
+      if (start) { const u0 = start.u; start = null; setTimeout(() => el.classList.remove('active'), 600); this.edited(u0); }
+    };
     dial.addEventListener('pointerup', end); dial.addEventListener('pointercancel', end);
     dial.addEventListener('wheel', (e) => { e.preventDefault(); this.nudge(e.deltaY < 0 ? 1 : -1); }, { passive: false });
   }
@@ -102,6 +105,10 @@ export class Knob {
     this.birdDot.appendChild(tt);
     s.appendChild(this.birdDot);
   }
+  /** The value at a knob position (its steps, log and taper applied). */
+  valueAt(u) { return fromNorm(this.p, this.steps ? Math.round(u * (this.steps - 1)) / (this.steps - 1) : u); }
+  /** A gesture ended: tell whoever keeps the undo history (edit.js) where it started. */
+  edited(u0) { if (Math.abs(this.u - u0) > 1e-9) this.el.dispatchEvent(new CustomEvent('knobedit', { bubbles: true, detail: { knob: this, u0 } })); }
   get value() { return fromNorm(this.p, this.steps ? Math.round(this.u * (this.steps - 1)) / (this.steps - 1) : this.u); }
   setU(u, fire) {
     u = Math.min(1, Math.max(0, u));
@@ -136,11 +143,13 @@ export class Knob {
     this.liveDot.setAttribute('cx', x1.toFixed(2)); this.liveDot.setAttribute('cy', y1.toFixed(2));
     this.el.classList.add('moving');
   }
-  resetToBird() { if (this.birdU !== null) { this.setU(this.birdU, true); this.flash(); } }
+  resetToBird() { if (this.birdU !== null) { const u0 = this.u; this.setU(this.birdU, true); this.flash(); this.edited(u0); } }
   nudge(d) {
     const step = this.steps ? 1 / (this.steps - 1) : 0.01;
+    if (this._nudge0 === undefined) this._nudge0 = this.u;   // wheel ticks close together are one edit
     this.setU(this.u + d * step, true);
     this.flash();
+    clearTimeout(this._nudgeT); this._nudgeT = setTimeout(() => { const u0 = this._nudge0; this._nudge0 = undefined; this.edited(u0); }, 500);
   }
   flash() {
     this.el.classList.add('active');

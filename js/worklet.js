@@ -256,9 +256,20 @@ registerProcessor('carol-rec', RecProcessor);
 // browser's ConvolverNode, whose long impulses are partly computed on ordinary-priority helper threads: on a busy
 // Pi those fall behind and crackle. Messages: { rt60 (s), damp (0..1), size (line lengths), early: [[t s, gain]...] }.
 // gain matches the loudness of the normalised convolution reverbs it replaced. Silent in for a while: it stops computing.
+// The reverb itself now runs in the Rust engine (engine/core/src/verb.rs) when the node is given the module; this
+// JavaScript version is kept as the fallback (and as the reference the Rust one is checked against).
+let VERB_WASM = null;   // one instance shared by every reverb on this audio thread
 class VerbProcessor extends AudioWorkletProcessor {
-  constructor() {
+  constructor(opts) {
     super();
+    const mod = opts && opts.processorOptions && opts.processorOptions.module;
+    if (mod && !(opts.processorOptions.js)) {
+      try {
+        if (!VERB_WASM) VERB_WASM = new WebAssembly.Instance(mod, { env: { carol_progress() {} } }).exports;
+        if (VERB_WASM.carol_verb_new) { this.rw = VERB_WASM; this.h = this.rw.carol_verb_new(sampleRate); }
+      } catch (err) { this.rw = null; }
+    }
+    if (this.rw) { this.set({ rt60: 1.5, damp: 0.5, size: 1, early: [] }); this.port.onmessage = (e) => this.set(e.data); return; }
     const base = [1031, 1327, 1523, 1777, 1949, 2131, 2381, 2617];
     this.base = base; this.N = 8; this.maxLen = 4096 * 4;
     this.lines = base.map(() => new Float32Array(this.maxLen)); this.w = 0; this.z = new Float32Array(8);
@@ -270,6 +281,12 @@ class VerbProcessor extends AudioWorkletProcessor {
   set(m) {
     this.p = Object.assign(this.p || {}, m);
     const p = this.p, sr = sampleRate;
+    if (this.rw) {
+      const w = this.rw, h = this.h;
+      w.carol_verb_set(h, p.rt60, p.damp, p.size, p.gain ?? 1);
+      if (m.early) { w.carol_verb_clear_taps(h); for (const [t, g] of p.early || []) w.carol_verb_add_tap(h, t, g); }
+      return;
+    }
     this.len = this.base.map((b) => Math.min(this.maxLen - 1, Math.round(b * p.size * sr / 48000)));
     this.fb = this.len.map((L) => Math.pow(10, -3 * L / (Math.max(0.1, p.rt60) * sr)));
     this.damp = Math.min(0.95, Math.max(0, p.damp));
@@ -279,6 +296,15 @@ class VerbProcessor extends AudioWorkletProcessor {
   process(inputs, outputs) {
     const inp = inputs[0], out = outputs[0], OL = out[0], OR = out[1] || out[0], k = OL.length;
     const IL = inp && inp[0], IR = inp && (inp[1] || inp[0]);
+    if (this.rw) {
+      const w = this.rw, p = w.carol_verb_buf(this.h, k);   // (may grow memory: views remade only when it moved)
+      if (this.vb !== w.memory.buffer || this.vp !== p || this.vk !== k) { this.vb = w.memory.buffer; this.vp = p; this.vk = k; this.vL = new Float32Array(this.vb, p, k); this.vR = new Float32Array(this.vb, p + 4 * k, k); }
+      const L = this.vL, R = this.vR;
+      if (IL) { L.set(IL); R.set(IR); }
+      w.carol_verb_process(this.h, k, IL ? 1 : 0);
+      OL.set(L); if (OR !== OL) OR.set(R);
+      return true;
+    }
     let energy = 0;
     if (IL) for (let i = 0; i < k; i += 8) energy += IL[i] * IL[i] + IR[i] * IR[i];
     if (energy > 1e-10) this.quiet = 0; else this.quiet += k;

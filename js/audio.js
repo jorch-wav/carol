@@ -57,6 +57,7 @@ export class CarolAudio {
     // 3 and 4 = the same for scene birds whose FX button is off (they skip the effects)
     this.node = new AudioWorkletNode(this.ctx, 'carol', { numberOfInputs: 0, numberOfOutputs: 5, outputChannelCount: [2, 2, 2, 2, 2], processorOptions: { module } });
     // effects, then the speakers; the recorder listens after the effects
+    this.ctx.carolModule = module;   // the reverbs run in the same Rust engine (worklet.js carol-verb)
     this.fx = new FX(this.ctx);
     this.node.connect(this.fx.input);
     this.fx.output.connect(this.ctx.destination);
