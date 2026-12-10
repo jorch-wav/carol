@@ -25,7 +25,7 @@ export class FX {
     // the cutoff, and at full FEEDBACK (0.9) that pushed the loop gain over 1, so the echoes grew without end.
     this.dtone.Q.value = -3.01;
     // reverb: computed on the real-time audio thread (worklet.js, carol-verb), never on helper threads
-    this.conv = new AudioWorkletNode(ctx, 'carol-verb', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2], channelCount: 2, channelCountMode: 'explicit' });
+    this.conv = new AudioWorkletNode(ctx, 'carol-verb', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2], channelCount: 2, channelCountMode: 'explicit', processorOptions: { module: ctx.carolModule } });
     this.lim = ctx.createDynamicsCompressor();
     Object.assign(this.lim, {});
     this.lim.threshold.value = -2; this.lim.knee.value = 0; this.lim.ratio.value = 20; this.lim.attack.value = 0.002; this.lim.release.value = 0.12;

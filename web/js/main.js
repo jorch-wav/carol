@@ -21,6 +21,7 @@ import { Tour } from './tour.js';
 import { FX_PARAMS, saveFile } from './fx.js';
 import { Scene } from './scene.js';
 import { Params, pidOf } from './params.js';
+import { Edit } from './edit.js';
 import { VOICES, SOUNDS } from './browse.js';
 import { Motion, sineTable, LFO_N } from './motion.js';
 import { XYPad } from './xy.js';
@@ -111,6 +112,7 @@ class App {
     setInterval(() => this.wanderTick(), 100);
     this.scene = new Scene(this);
     this.params = new Params(this);   // every control with a fixed ID: MIDI learn, project files, a plug-in later
+    this.edit = new Edit(this);       // UNDO / REDO and A/B
     this.xy = new XYPad(this);
     document.getElementById('xyBtn').onclick = () => this.xy.show(!document.body.classList.contains('xy-on'));
     try { if (localStorage.getItem('carol-xy') === '1') this.xy.show(true); } catch {}
@@ -204,6 +206,8 @@ class App {
     $('matchBadge').innerHTML = b.match ? `<b>${Math.round(b.match.total)}%</b>MATCH TO BIRD` : '';
     this.buildPanel();
     this.renderUnderInfo();
+    if (this.xy && this.xy.map && !this.xy.map.firstChild) this.xy.renderMap();   // the play-bar XY pad's pickers
+    if (this.edit && !this.edit.busy) this.edit.dropBird();
     // morph: the bird reshapes from the old one, and the knobs both birds share glide to their new settings
     if (prevLook && prevLook !== b.look) {
       this.morph = { from: prevLook, to: b.look, t0: performance.now() };
@@ -447,11 +451,13 @@ class App {
   }
   /** RANDOMISE: every body knob jumps to a new place near the bird (RESET TO BIRD brings it back). */
   randomise() {
+    const before = Object.fromEntries(this.bodyKeys().map((k) => [pidOf(k), this.values[k]]).filter(([, v]) => Number.isFinite(v)));
     for (const k of this.bodyKeys()) {
       const kn = this.knobs[k]; if (!kn) continue;
       const p = kn.p, sp = RAND_SPREAD[k] ?? 0.35, u0 = toNorm(p, this.birdValue(p));
       kn.setU(u0 + (Math.random() * 2 - 1) * sp, true); kn.flash();
     }
+    this.edit.group('RANDOMISE', before);
     this.toast('Random ' + this.bird.name.toLowerCase() + ': RESET TO BIRD brings it back');
   }
   /** Size the knobs to the space they have: one row of sections on wide screens
@@ -664,6 +670,7 @@ class App {
     if (n && !was) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
   }
   resetToBird() {
+    if (!this.edit.busy) { const before = this.getState(); this.edit.whole('RESET TO BIRD', before, () => this.resetToBird()); }
     for (const p of this.defs.params) if (this.knobs[p.key]) { this.knobs[p.key].setValue(this.birdValue(p)); this.setValue(p.key, this.birdValue(p), false); }
     ls.set('carol-tweaks-' + this.bird.id, {});
     if (this.morphAmt || this.morphXChanges()) { this.morphAmt = 0; this.knobs.morph && this.knobs.morph.setValue(0); this.morphX = { ...MX_NEUTRAL }; ls.set('carol-morph-x', {}); this.buildPanelKeep(); this.sendMorph(); }
@@ -1142,6 +1149,7 @@ class App {
     $('arpBtn').onclick = () => this.setArp({ on: !this.arp.on });
     $('recBtn').onclick = () => this.toggleRec();
     $('learnDone').onclick = () => this.setLearning(false);
+    this.edit.mount($('matchBadge'));
     document.addEventListener('knoblong', (e) => this.knobMenu(e.detail));   // long-press any knob: MIDI learn etc.
     $('saveMineBtn').onclick = () => this.saveMyPreset().then(() => this.presets.el.hidden || this.presets.render());
     zoomable($('plate'), $('plateImg'), { onSwipe: (d) => this.swipePlate(d) });
@@ -1178,7 +1186,12 @@ class App {
       this.v2.sel = part; this.showPart(part);
     });
     addEventListener('keydown', (e) => {
-      if (e.target.tagName === 'INPUT') return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.metaKey || e.ctrlKey) {   // shortcuts never play notes
+        if (e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? this.edit.redo() : this.edit.undo(); }
+        else if (e.key.toLowerCase() === 'y') { e.preventDefault(); this.edit.redo(); }
+        return;
+      }
       const map = 'awsedftgyhujkolp;'; const i = map.indexOf(e.key);
       if (i >= 0 && !e.repeat) this.press('kb' + e.key, this.keyCentre() - 7 + i, 0.85, false);
       if (e.key === 'Escape') { this.presets.close(); this.learn.close(); this.settingsUI.close(); this.tour.close(); this.setLearning(false); this.setViewSize(''); }

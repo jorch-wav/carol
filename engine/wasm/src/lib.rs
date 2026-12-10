@@ -117,3 +117,22 @@ static mut SCOPE: [f32; 5 * SCOPE_N] = [0.0; 5 * SCOPE_N];
     unsafe { RESULT = s.into_bytes(); RESULT.len() }
 }
 #[no_mangle] pub extern "C" fn carol_fit_result() -> *const u8 { unsafe { RESULT.as_ptr() } }
+
+// ---------------------------------------------------------------- reverb
+// Every reverb in the app (the FX one and the scene's rooms) shares one instance of this module on the audio
+// thread, each by its handle. JS writes a block into carol_verb_buf (left then right), calls carol_verb_process,
+// and reads the reverb back from the same place.
+use carol_core::verb::Verb;
+static mut VERBS: Vec<(Verb, Vec<f32>)> = Vec::new();
+fn verb(h: u32) -> &'static mut (Verb, Vec<f32>) { unsafe { &mut VERBS[h as usize] } }
+#[no_mangle] pub extern "C" fn carol_verb_new(fs: f64) -> u32 { unsafe { VERBS.push((Verb::new(fs), vec![0.0; 2 * 128])); (VERBS.len() - 1) as u32 } }
+#[no_mangle] pub extern "C" fn carol_verb_set(h: u32, rt60: f64, damp: f64, size: f64, gain: f64) { verb(h).0.set(rt60, damp, size, gain); }
+#[no_mangle] pub extern "C" fn carol_verb_clear_taps(h: u32) { verb(h).0.clear_taps(); }
+#[no_mangle] pub extern "C" fn carol_verb_add_tap(h: u32, t: f64, g: f64) { verb(h).0.add_tap(t, g); }
+/// The block buffer: n samples of left, then n of right.
+#[no_mangle] pub extern "C" fn carol_verb_buf(h: u32, n: usize) -> *mut f32 { let v = verb(h); if v.1.len() < 2 * n { v.1.resize(2 * n, 0.0); } v.1.as_mut_ptr() }
+#[no_mangle] pub extern "C" fn carol_verb_process(h: u32, n: usize, input: u32) {
+    let (vb, buf) = verb(h);
+    let (l, r) = buf[..2 * n].split_at_mut(n);
+    vb.process(l, r, input != 0);
+}

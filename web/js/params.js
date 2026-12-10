@@ -58,7 +58,7 @@ export class Params {
     return out;
   }
   get(id) { this.list; return this._by.get(pidOf(id)); }
-  label(id) { const e = this.get(id); return e ? (e.group.startsWith('BIRD') ? e.label : `${e.group.replace(/^SCENE · /, 'SCENE ')} ${e.label}`) : id; }
+  label(id) { const e = this.get(id); if (!e) return id; const g = e.group.replace(/^SCENE · /, 'SCENE '); return e.group.startsWith('BIRD') || g === e.label ? e.label : `${g} ${e.label}`; }
   value(id) { const e = this.get(id); return e ? e.get() : undefined; }
   /** The knobs on screen for an ID (one control can show in several places: the FX knobs do). */
   knobs(id) { return [...document.querySelectorAll(`.kn[data-pid="${CSS.escape(pidOf(id))}"]`)].map((el) => Knob.byEl.get(el)).filter(Boolean); }

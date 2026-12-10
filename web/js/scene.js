@@ -617,7 +617,7 @@ export class Scene {
     const audio = this.app.audio, ctx = audio.ctx;
     if (this.g || !ctx) return;
     const G = (v = 1) => { const x = ctx.createGain(); x.gain.value = v; return x; };
-    const verb = () => new AudioWorkletNode(ctx, 'carol-verb', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2], channelCount: 2, channelCountMode: 'explicit' });
+    const verb = () => new AudioWorkletNode(ctx, 'carol-verb', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2], channelCount: 2, channelCountMode: 'explicit', processorOptions: { module: ctx.carolModule } });
     this.verb = verb;
     const g = this.g = { dry: G(), conv: verb(), wet: G(0.7), sum: G(), thru: G(1), tap: G(1), gout: G(1) };
     // TONE: a low-pass and a high-pass, open at the centre

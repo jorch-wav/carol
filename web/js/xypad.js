@@ -26,6 +26,10 @@ function targets(sc) {
   const g = () => sc.g;
   T.etime = { get: () => (g() ? g().tdel.delayTime.value : 0.3), set: (v) => { if (g()) g().tdel.delayTime.setTargetAtTime(v, audio.ctx.currentTime, 0.04); } };
   T.efb = { get: () => (g() ? g().tfb.gain.value : 0.55), set: (v) => { if (g()) g().tfb.gain.setTargetAtTime(v, audio.ctx.currentTime, 0.03); } };
+  // CUSTOM: any two controls in Carol, across their whole travel (0..1, like a MIDI controller)
+  const P = sc.app.params, id = (a) => customIds(sc)[a];
+  T.cx = { get: () => P.norm(id(0)), set: (u) => P.setU(id(0), u) };
+  T.cy = { get: () => P.norm(id(1)), set: (u) => P.setU(id(1), u) };
   return T;
 }
 
@@ -35,13 +39,23 @@ export const XY_MODES = {
   grain: { name: 'GRAIN', hint: 'touch freezes the flock', x: ['gpitch', -12, 12], y: ['gsize', 0.03, 1], y2: ['gscat', 0.05, 0.9], xl: ['−12', '+12'], yl: ['CRACKLE', 'WASH'], freeze: true },
   echo: { name: 'ECHO', hint: 'touch throws the flock into echo', x: ['etime', 0.02, 1.2], y: ['efb', 0.3, 0.96], xl: ['SHORT', 'LONG'], yl: ['ONCE', 'FOREVER'], echo: true },
   voice: { name: 'VOICE', hint: 'every bird\'s syrinx', x: ['tension', -1, 1], y: ['harsh', -0.4, 1], y2: ['two', -0.5, 1], xl: ['LOOSE', 'TIGHT'], yl: ['PURE', 'HARSH'] },
+  custom: { name: 'CUSTOM', hint: 'your two controls', x: ['cx', 0, 1], y: ['cy', 0, 1], xl: ['', ''], yl: ['', ''] },
 };
+const CUSTOM_DEFAULT = ['fx.cut', 'fx.rmix'];   // filter across, reverb up: a Kaoss pad's first page
+function customIds(sc) { const a = sc.st.xyCustom; return Array.isArray(a) && a.length === 2 ? a : CUSTOM_DEFAULT; }
+/** A <select> of every control Carol has, grouped as on screen. */
+export function paramSelect(params, cur, attrs = '') {
+  const groups = new Map();
+  for (const e of params.list) { if (e.xy) continue; if (!groups.has(e.group)) groups.set(e.group, []); groups.get(e.group).push(e); }
+  return `<select ${attrs}>${[...groups].map(([g, es]) => `<optgroup label="${g}">${es.map((e) => `<option value="${e.id}"${e.id === cur ? ' selected' : ''}>${e.label}</option>`).join('')}</optgroup>`).join('')}</select>`;
+}
 
 export class XYPad {
   constructor(scene) { this.sc = scene; this.mode = scene.st.xyMode in XY_MODES ? scene.st.xyMode : 'tape'; this.hold = false; this.active = false; this.pos = null; this.trail = []; }
   html() {
     return `<div class="sc-xy"><div class="sc-xyhead"><span>XY</span>${Object.entries(XY_MODES).map(([k, m]) => `<button data-xy="${k}" class="${k === this.mode ? 'on' : ''}">${m.name}</button>`).join('')}
       <button class="sc-xyhold${this.hold ? ' on' : ''}" title="HOLD: lifting your finger leaves the sound where it is (tap HOLD again to let it go)"><i class="led"></i>HOLD</button></div>
+      <div class="sc-xymap"><label>X ${paramSelect(this.sc.app.params, customIds(this.sc)[0], 'data-axis="0"')}</label><label>Y ${paramSelect(this.sc.app.params, customIds(this.sc)[1], 'data-axis="1"')}</label></div>
       <div class="sc-xypad"><canvas></canvas></div></div>`;
   }
   /** After the scene renders: wire the new elements and redraw. */
@@ -49,6 +63,11 @@ export class XYPad {
     this.el = root.querySelector('.sc-xy'); if (!this.el) return;
     this.cv = this.el.querySelector('canvas');
     this.el.querySelectorAll('[data-xy]').forEach((b) => b.onclick = () => this.setMode(b.dataset.xy));
+    this.el.classList.toggle('custom', this.mode === 'custom');
+    this.el.querySelectorAll('.sc-xymap select').forEach((s) => s.onchange = () => {
+      if (this.active) this.release();
+      const a = [...customIds(this.sc)]; a[+s.dataset.axis] = s.value; this.sc.st.xyCustom = a; this.sc.save(); this.draw();
+    });
     const hb = this.el.querySelector('.sc-xyhold');
     hb.onclick = () => { this.hold = !this.hold; hb.classList.toggle('on', this.hold); if (!this.hold && this.active && !this.down) this.release(); };
     const pad = this.el.querySelector('.sc-xypad');
@@ -77,6 +96,7 @@ export class XYPad {
   setMode(k) {
     if (this.active) this.release();
     this.mode = k; this.sc.st.xyMode = k; this.sc.save();
+    if (this.el) this.el.classList.toggle('custom', k === 'custom');
     this.el.querySelectorAll('[data-xy]').forEach((b) => b.classList.toggle('on', b.dataset.xy === k));
     this.pos = null; this.trail = []; this.draw();
   }
@@ -124,6 +144,7 @@ export class XYPad {
     c.strokeStyle = 'rgba(242,169,59,.18)'; c.beginPath(); c.moveTo(W / 2, 0); c.lineTo(W / 2, H); c.moveTo(0, H / 2); c.lineTo(W, H / 2); c.stroke();
     // axis names
     c.font = `700 ${11 * d}px ${getComputedStyle(cv).fontFamily}`; c.fillStyle = 'rgba(242,169,59,.55)';
+    if (this.mode === 'custom') { const P = this.sc.app.params, [ix, iy] = customIds(this.sc); m.xl = ['', P.label(ix) + '  →']; m.yl = ['', P.label(iy) + '  →']; }
     c.textBaseline = 'bottom'; c.textAlign = 'left'; c.fillText(m.xl[0], 8 * d, H - 6 * d); c.textAlign = 'right'; c.fillText(m.xl[1], W - 8 * d, H - 6 * d);
     c.save(); c.translate(14 * d, H - 30 * d); c.rotate(-Math.PI / 2); c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(m.yl[0], 0, 0); c.restore();
     c.save(); c.translate(14 * d, 10 * d); c.rotate(-Math.PI / 2); c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillText(m.yl[1], 0, 0); c.restore();
