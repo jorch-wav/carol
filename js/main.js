@@ -6,7 +6,7 @@ import { View2D } from './view2d.js';
 import { blendCalls, shapeCalls, shapeNeutral, MX_NEUTRAL } from './morph.js';
 import { View3D } from './view3d.js';
 import { Sono } from './sono.js';
-const UNDER = ['sono', 'wave', 'motion', 'plate'];   // what can show under the bird
+const UNDER = ['sono', 'wave', 'motion', 'plate', 'info'];   // what can show under the bird
 import { Wave } from './wave.js';
 import { zoomable } from './zoom.js';
 import { PlayBar } from './playbar.js';
@@ -21,6 +21,7 @@ import { Tour } from './tour.js';
 import { FX_PARAMS, saveFile } from './fx.js';
 import { Scene } from './scene.js';
 import { Params, pidOf } from './params.js';
+import { VOICES, SOUNDS } from './browse.js';
 import { Motion, sineTable, LFO_N } from './motion.js';
 import { XYPad } from './xy.js';
 import { icon, applyIcons } from './icons.js';
@@ -84,7 +85,7 @@ class App {
     // iPad / Mac: a tall bird column gets a second display under the bird (see updateDual); you pick which, or none
     {
       const u = document.createElement('div'); u.id = 'viewUnder';
-      u.innerHTML = '<canvas data-u="sono"></canvas><canvas data-u="wave"></canvas><canvas data-u="motion"></canvas><figure data-u="plate"><img alt=""></figure>'
+      u.innerHTML = '<canvas data-u="sono"></canvas><canvas data-u="wave"></canvas><canvas data-u="motion"></canvas><figure data-u="plate"><img alt=""></figure><div data-u="info" class="vu-info"></div>'
         + `<div class="vu-pick">${UNDER.map((k) => `<button data-u="${k}">${k.toUpperCase()}</button>`).join('')}<button data-u="off" title="Hide this panel" aria-label="Hide this panel">${icon('close')}</button></div>`;
       $('view').append(u);
       const cv = (k) => u.querySelector(`[data-u="${k}"]`);
@@ -202,6 +203,7 @@ class App {
     this.showPlate();
     $('matchBadge').innerHTML = b.match ? `<b>${Math.round(b.match.total)}%</b>MATCH TO BIRD` : '';
     this.buildPanel();
+    this.renderUnderInfo();
     // morph: the bird reshapes from the old one, and the knobs both birds share glide to their new settings
     if (prevLook && prevLook !== b.look) {
       this.morph = { from: prevLook, to: b.look, t0: performance.now() };
@@ -1260,6 +1262,26 @@ class App {
     this.v2.resize(); this.v3.resize(); this.sono.resize(); this.wave.resize(); this.motion.resize(); this.fitKnobs();
   }
   /** Tall narrow bird view (iPad / Mac landscape, BIRD mode, 2D or 3D): the bird on top, a live sonogram filling the rest. */
+  /** INFO under the bird: the overview of the bird on screen (the same words as the bird menu and LEARN). */
+  renderUnderInfo() {
+    const el = document.querySelector('#viewUnder .vu-info'), b = this.bird; if (!el || !b) return;
+    const ix = this.index.find((x) => x.id === b.id) || {}, info = b.info || {}, dd = info.deep_dive || {};
+    const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    const voice = (VOICES.find((v) => v[0] === ix.voice) || [])[1], sounds = (ix.sound || []).map((k) => (SOUNDS.find((x) => x[0] === k) || [])[1]).filter(Boolean);
+    const m = b.match && b.match.total != null ? Math.round(b.match.total) : null;
+    const row = (k, v) => v ? `<p class="vi-row"><span>${k}</span>${v}</p>` : '';
+    const more = [['HABITAT', dd.habitat], ['RANGE', dd.range], ['BEHAVIOUR', dd.behaviour], ['VOICE', dd.voice]].filter(([, t]) => t);
+    el.innerHTML = `<h3>${esc(b.name)}</h3><p class="vi-sci"><i>${esc(b.sci)}</i> ${esc(ix.authority || (b.taxonomy || {}).authority || '')}</p>
+      ${row('FAMILY', ix.family_name ? `${esc(ix.family_name)} <i>${esc(ix.family)}</i>` : esc(info.family || ''))}
+      ${row('LIVES', ix.range ? (ix.endemic ? '<em>ENDEMIC</em> ' : '') + esc(ix.range) : '')}
+      ${row('VOICE', esc(voice || ''))}${row('SOUNDS', esc(sounds.join(' · ')))}
+      ${row('MATCH', m != null ? `${m}% to the real recordings` : '')}
+      ${info.overview ? `<p class="vi-over">${esc(info.overview)}</p>` : b.user ? '<p class="vi-over">A bird you imported: its overview lives with the recording you made it from.</p>' : ''}
+      ${more.map(([h, t]) => `<details><summary>${h}</summary><p>${esc(t)}</p></details>`).join('')}
+      ${b.user ? '' : '<button class="rocker vi-learn">LEARN MORE</button>'}`;
+    const lb = el.querySelector('.vi-learn'); if (lb) lb.onclick = () => this.learn.open();
+    el.scrollTop = 0;
+  }
   setUnder(k) {
     this.underPick = k; ls.set('carol-under', k);
     if (k !== 'off') ls.set('carol-under-last', k);
