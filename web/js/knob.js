@@ -23,7 +23,9 @@ export function fmt(p, v) {
 }
 
 export class Knob {
-  /** p: param def {key,label,min,max,log,unit}; opts: {steps, onChange, onTouch} */
+  /** The Knob behind a .kn element (MIDI learn and the parameter list find knobs by their data-pid). */
+  static byEl = new WeakMap();
+  /** p: param def {key,label,min,max,log,unit}; opts: {steps, onChange, onTouch, pid} */
   constructor(p, opts = {}) {
     this.p = p; this.opts = opts;
     this.steps = opts.steps || 0;
@@ -32,6 +34,8 @@ export class Knob {
     el.className = 'kn' + (this.steps ? ' switch' : '');
     el.innerHTML = `<div class="val"></div><div class="dial"><svg class="scale" viewBox="0 0 100 100"></svg><div class="skirt"><div class="cap"></div></div></div><label></label>`;
     el.querySelector('label').textContent = p.label;
+    Knob.byEl.set(el, this);
+    if (opts.pid) el.dataset.pid = opts.pid;
     if (p.help) el.title = p.help;
     this.cap = el.querySelector('.cap');
     this.cap.style.transform = 'rotate(-150deg)';   // u = 0 until set (setU skips a value it already has)
@@ -54,14 +58,23 @@ export class Knob {
       start = { y: e.clientY, x: e.clientX, u: this.u };
       el.classList.add('active'); this.showVal();
       opts.onTouch && opts.onTouch(this);
+      // a long press without turning: the knob's menu (MIDI learn ...), the knob back where it was
+      clearTimeout(this._lp);
+      if (el.dataset.pid) this._lp = setTimeout(() => {
+        if (!start) return;
+        const u0 = start.u; start = null; el.classList.remove('active');
+        if (Math.abs(this.u - u0) > 1e-9) this.setU(u0, true);
+        el.dispatchEvent(new CustomEvent('knoblong', { bubbles: true, detail: this }));
+      }, 550);
     });
     dial.addEventListener('pointermove', (e) => {
       if (!start) return;
+      if (Math.hypot(e.clientX - start.x, e.clientY - start.y) > 8) clearTimeout(this._lp);
       const d = (start.y - e.clientY) + (e.clientX - start.x) * 0.5;
       const fine = e.shiftKey || e.ctrlKey ? 0.2 : 1;
       this.setU(start.u + d / 200 * fine, true);
     });
-    const end = () => { if (start) { start = null; setTimeout(() => el.classList.remove('active'), 600); } };
+    const end = () => { clearTimeout(this._lp); if (start) { start = null; setTimeout(() => el.classList.remove('active'), 600); } };
     dial.addEventListener('pointerup', end); dial.addEventListener('pointercancel', end);
     dial.addEventListener('wheel', (e) => { e.preventDefault(); this.nudge(e.deltaY < 0 ? 1 : -1); }, { passive: false });
   }
