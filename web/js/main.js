@@ -202,6 +202,7 @@ class App {
     this.callIdx = Math.min(ls.get('carol-call-' + id, 0), b.calls.length - 1);
     // header
     $('birdName').textContent = b.name; $('birdSci').textContent = b.sci || '';
+    $('birdChip').classList.toggle('long', b.name.length > 16);   // wraps onto two lines, a size smaller
     this.showPlate();
     $('matchBadge').innerHTML = b.match ? `<b>${Math.round(b.match.total)}%</b>MATCH TO BIRD` : '';
     this.buildPanel();
