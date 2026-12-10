@@ -64,6 +64,16 @@ export class XYPad {
     this._ro.disconnect(); this._ro.observe(pad);
     this.draw();
   }
+  /** A MIDI controller moves one axis (0 = X, 1 = Y), 0..1. Like a finger: lets go 0.8 s after it stops (HOLD keeps it). */
+  cc(axis, u) {
+    if (!this.sc.playing) return;
+    this.engage();
+    const p = this.pos ? [...this.pos] : [0.5, 0.5]; p[axis] = clamp(u, 0, 1);
+    this.pos = p; this.trail.push([p[0], p[1], performance.now()]); if (this.trail.length > 60) this.trail.shift();
+    if (!this._raf) this._raf = requestAnimationFrame(() => { this._raf = 0; this.apply(); this.draw(); });
+    clearTimeout(this._ccT);
+    this._ccT = setTimeout(() => { if (this.down != null) return; if (!this.hold) this.release(); else this.sc.save(); this.draw(); }, 800);
+  }
   setMode(k) {
     if (this.active) this.release();
     this.mode = k; this.sc.st.xyMode = k; this.sc.save();

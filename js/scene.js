@@ -424,25 +424,25 @@ export class Scene {
     el.querySelectorAll('[data-act]').forEach((b) => b.onclick = () => this.act(b.dataset.act));
     el.querySelectorAll('[data-bact]').forEach((b) => b.onclick = () => this.birdAct(b.dataset.bact));
     // knobs (big ones: --knob in carol.css / pi.css)
-    const knob = (box, [key, label, help], get, set, min = 0, max = 1, centre, labels, scale) => {
-      const k = new Knob({ key, label, min, max, help }, labels ? { onChange: (v) => set(v), steps: labels.length, stepLabels: labels } : { onChange: (v) => set(v), scale });
+    const knob = (box, [key, label, help], get, set, min = 0, max = 1, centre, labels, scale, pid = 'scene.' + key) => {
+      const k = new Knob({ key, label, min, max, help }, labels ? { onChange: (v) => set(v), steps: labels.length, stepLabels: labels, pid } : { onChange: (v) => set(v), scale, pid });
       if (centre !== undefined) k.setBird(centre);   // double-tap returns to the centre
       k.setValue(get()); box.appendChild(k.el); this.kns.push(k);
     };
     this.kns = [];
     const vk = el.querySelector('.sc-volk');
-    if (vk) { knob(vk, ['vol', 'VOLUME', 'The whole scene: every bird and the ambience'], () => st.vol ?? 1, (v) => this.setVol(v), 0, 1, 1); this.volKnob = this.kns.pop(); }
-    for (const d of KNOBS) knob(el.querySelector(`[data-g="${d[3]}"]`) || document.createElement('div'), d, () => st[d[0]] ?? DEFAULTS[d[0]], (v) => { st[d[0]] = v; this.save(); this.apply(d[0]); }, d[4] ?? 0, d[5] ?? 1, d[6]);
+    if (vk) { knob(vk, ['vol', 'VOLUME', 'The whole scene: every bird and the ambience'], () => st.vol ?? 1, (v) => this.setVol(v), 0, 1, 1, null, null, 'scene.vol'); this.volKnob = this.kns.pop(); }
+    for (const d of KNOBS) knob(el.querySelector(`[data-g="${d[3]}"]`) || document.createElement('div'), d, () => st[d[0]] ?? DEFAULTS[d[0]], (v) => this.setParam(d[0], v), d[4] ?? 0, d[5] ?? 1, d[6]);
     const lk = el.querySelector('.sc-labknobs');
-    if (lk) for (const d of LAB_KNOBS) knob(lk, d, () => st[d[0]], (v) => { st[d[0]] = v; this.save(); if (d[0] === 'time') this.birds.forEach((x) => this.app.audio.setParams({ speed: this.speedOf() }, x.s)); }, d[3], d[4], d[5], null, d[6]);
+    if (lk) for (const d of LAB_KNOBS) knob(lk, d, () => st[d[0]], (v) => this.setParam(d[0], v), d[3], d[4], d[5], null, d[6]);
     const ok = el.querySelector('.sc-octknobs');
-    if (ok) for (const d of OCT_KNOBS) knob(ok, d, () => st[d[0]], (v) => { st[d[0]] = Math.round(v); this.save(); }, d[3], d[4], d[5], OCT_LABELS);
+    if (ok) for (const d of OCT_KNOBS) knob(ok, d, () => st[d[0]], (v) => this.setParam(d[0], v), d[3], d[4], d[5], OCT_LABELS);
     const gk = el.querySelector('.sc-grainknobs');
-    if (gk) for (const d of GRAIN_KNOBS) knob(gk, d, () => st[d[0]], (v) => { st[d[0]] = v; this.save(); this.grainParams(); }, d[3], d[4], d[5]);
+    if (gk) for (const d of GRAIN_KNOBS) knob(gk, d, () => st[d[0]], (v) => this.setParam(d[0], v), d[3], d[4], d[5]);
     requestAnimationFrame(() => this.hwMark());
     if (!el.onscroll) el.onscroll = () => { clearTimeout(this._hwScrollT); this._hwScrollT = setTimeout(() => this.hwFollow(), 200); };
     const kk = el.querySelector('.sc-keyknobs');
-    if (kk) for (const d of KEY_KNOBS) knob(kk, d, () => st[d[0]], (v) => { st[d[0]] = d[6] ? Math.round(v) : v; this.save(); }, d[3], d[4], d[5], d[6]);
+    if (kk) for (const d of KEY_KNOBS) knob(kk, d, () => st[d[0]], (v) => this.setParam(d[0], v), d[3], d[4], d[5], d[6]);
     // FX: the same effects as the bird panel's FX section (one set for everything), kept in step with it
     const fk = el.querySelector('.sc-fxknobs');
     const FX_GROUP = { fx_cut: 0, fx_res: 0, fx_dtime: 1, fx_fb: 1, fx_dmix: 1, fx_rsize: 2, fx_rmix: 2 };
@@ -450,7 +450,7 @@ export class Scene {
     if (fk) for (const p0 of FX_PARAMS) {
       const p = { ...p0, label: FX_SHORT[p0.key] || p0.label, hwLabel: p0.label };
       const app = this.app;
-      const k = new Knob(p, { steps: p.steps || 0, stepLabels: p.stepLabels || [], onChange: (v) => {
+      const k = new Knob(p, { pid: 'fx.' + p.key.slice(3), steps: p.steps || 0, stepLabels: p.stepLabels || [], onChange: (v) => {
         app.setValue(p.key, v, true);
         const bk = app.knobs && app.knobs[p.key]; if (bk && bk !== k && Math.abs(bk.value - v) > 1e-9) bk.setValue(v);
         app.showEdited && app.showEdited();
@@ -459,15 +459,15 @@ export class Scene {
       el.querySelector(`.sc-fxknobs[data-g="${FX_GROUP[p.key] ?? 2}"]`).appendChild(k.el); this.kns.push(k);
     }
     const ak = el.querySelector('.sc-ambknobs');
-    for (const d of AMB_KNOBS) { const box = el.querySelector(`.sc-ambknobs[data-g="${d[8]}"]`); if (box) knob(box, d, () => st[d[0]], (v) => { st[d[0]] = v; this.save(); if (d[0] === 'amb') this.ambience(); else this.ambShape(); }, d[3], d[4], d[5], null, d[6]); }
+    for (const d of AMB_KNOBS) { const box = el.querySelector(`.sc-ambknobs[data-g="${d[8]}"]`); if (box) knob(box, d, () => st[d[0]], (v) => this.setParam(d[0], v), d[3], d[4], d[5], null, d[6]); }
     for (const [key, label, g, help] of VOICE_KNOBS) {
       const box = el.querySelector(`.sc-vk[data-g="${g}"]`); if (!box) break;
-      knob(box, [key, label, help], () => (st.voice || {})[key] || 0, (v) => { (st.voice ||= {})[key] = v; this.save(); this.birds.forEach((b) => this.applyVoice(b)); }, -1, 1, 0, null, MORE_LESS);
+      knob(box, [key, label, help], () => (st.voice || {})[key] || 0, (v) => this.setParam('voice.' + key, v), -1, 1, 0, null, MORE_LESS, 'scene.voice.' + key);
     }
     this.buildSynth();
     el.querySelectorAll('[data-fold]').forEach((h) => h.onclick = () => { const f = (st.fold ||= {}); f[h.dataset.fold] = !f[h.dataset.fold]; this.save(); this.render(); });
     const tk = el.querySelector('.sc-toneknobs');
-    if (tk) for (const d of TONE_KNOBS) knob(tk, d, () => st[d[0]], (v) => { st[d[0]] = v; this.save(); this.setTone(); }, d[3], d[4], d[5], null, d[6]);
+    if (tk) for (const d of TONE_KNOBS) knob(tk, d, () => st[d[0]], (v) => this.setParam(d[0], v), d[3], d[4], d[5], null, d[6]);
     // FREEZE and TEMPO ECHO: a tap latches, a hold is momentary.
     const fz = el.querySelector('.sc-freeze');
     if (fz) {
@@ -487,9 +487,54 @@ export class Scene {
     }
     const bk = el.querySelector('.sc-birdknobs'), sb = st.birds[this.sel];
     if (bk && sb) {
-      knob(bk, ['vol', 'VOLUME', 'This bird\'s level'], () => sb.vol, (v) => { sb.vol = v; this.save(); this.placeSel(); }, 0, 1.5);
-      knob(bk, ['pitch', 'PITCH', 'Semitones up or down'], () => sb.pitch, (v) => { sb.pitch = Math.round(v); this.save(); }, -12, 12);
+      knob(bk, ['vol', 'VOLUME', 'This bird\'s level'], () => sb.vol, (v) => { sb.vol = v; this.save(); this.placeSel(); }, 0, 1.5, undefined, null, null, null);
+      knob(bk, ['pitch', 'PITCH', 'Semitones up or down'], () => sb.pitch, (v) => { sb.pitch = Math.round(v); this.save(); }, -12, 12, undefined, null, null, null);
     }
+  }
+  /** The scene's fixed controls, for MIDI learn, project files and (later) a plug-in's parameter list. */
+  paramDefs() {
+    const G = { flock: 'FLOCK', pos: 'POSITION', echo: 'ROOM' }, out = [{ key: 'vol', label: 'VOLUME', group: 'VOLUME', min: 0, max: 1 }];
+    for (const d of KNOBS) out.push({ key: d[0], label: d[1], group: G[d[3]] || 'FLOCK', min: d[4] ?? 0, max: d[5] ?? 1 });
+    for (const [key, label] of VOICE_KNOBS) out.push({ key: 'voice.' + key, label, group: 'BIRD VOICE', min: -1, max: 1 });
+    for (const d of AMB_KNOBS) out.push({ key: d[0], label: d[1], group: d[8] === 'echo' ? 'ROOM' : 'AMBIENCE', min: d[3], max: d[4], steps: 0 });
+    for (const d of [...LAB_KNOBS, ...TONE_KNOBS]) out.push({ key: d[0], label: d[1], group: 'EXPERIMENTAL', min: d[3], max: d[4] });
+    for (const d of OCT_KNOBS) out.push({ key: d[0], label: d[1], group: 'EXPERIMENTAL', min: d[3], max: d[4], steps: OCT_LABELS.length });
+    for (const d of KEY_KNOBS) out.push({ key: d[0], label: 'KEYS ' + d[1], group: 'EXPERIMENTAL', min: d[3], max: d[4], steps: d[6] ? d[6].length : 0 });
+    for (const d of GRAIN_KNOBS) out.push({ key: d[0], label: 'FREEZE ' + d[1], group: 'EXPERIMENTAL', min: d[3], max: d[4] });
+    out.push({ key: 'xy.x', label: 'X', group: 'XY PAD', min: 0, max: 1 }, { key: 'xy.y', label: 'Y', group: 'XY PAD', min: 0, max: 1 });
+    return out;
+  }
+  getParam(key) {
+    const st = this.st;
+    if (key.startsWith('voice.')) return (st.voice || {})[key.slice(6)] || 0;
+    if (key === 'vol') return st.vol ?? 1;
+    if (key.startsWith('xy.')) return this.xy.pos ? this.xy.pos[key === 'xy.x' ? 0 : 1] : 0.5;
+    return st[key] ?? DEFAULTS[key];
+  }
+  /** Set one control (a knob turned, MIDI, a project file): the same path either way. */
+  setParam(key, v) {
+    const st = this.st;
+    if (key === 'vol') { this.setVol(v); return; }
+    if (key.startsWith('xy.')) { this.xy.cc(key === 'xy.x' ? 0 : 1, v); return; }
+    if (key.startsWith('voice.')) { (st.voice ||= {})[key.slice(6)] = v; this.save(); this.birds.forEach((b) => this.applyVoice(b)); return; }
+    if (['olo', 'ohi', 'kvoices'].includes(key)) v = Math.round(v);
+    st[key] = v; this.save();
+    if (KNOBS.some((d) => d[0] === key)) this.apply(key);
+    else if (key === 'time') this.birds.forEach((x) => this.app.audio.setParams({ speed: this.speedOf() }, x.s));
+    else if (GRAIN_KNOBS.some((d) => d[0] === key)) this.grainParams();
+    else if (key === 'amb') this.ambience();
+    else if (AMB_KNOBS.some((d) => d[0] === key)) this.ambShape();
+    else if (key === 'tone') this.setTone();
+  }
+  /** A whole scene from a project file: its birds, habitat, sections and every setting. */
+  loadState(o) {
+    if (!o || typeof o !== 'object' || !Array.isArray(o.birds)) return;
+    const was = this.playing; if (was) this.stop(true);
+    this.st = Object.assign({}, DEFAULTS, JSON.parse(JSON.stringify(o)));
+    this.st.voice ||= {}; this.st.ambEdit ||= {};
+    this.sel = -1; this.solo = null; this.save();
+    this.setAcoustics(); this.setTone && this.setTone(); this.grainParams && this.grainParams();
+    this.render(); if (was) this.start();
   }
   /** A knob moved: make it heard now. */
   apply(key) {

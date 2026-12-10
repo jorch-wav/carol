@@ -20,6 +20,7 @@ import { SettingsUI, loadSettings, saveSettings } from './settings.js';
 import { Tour } from './tour.js';
 import { FX_PARAMS, saveFile } from './fx.js';
 import { Scene } from './scene.js';
+import { Params, pidOf } from './params.js';
 import { Motion, sineTable, LFO_N } from './motion.js';
 import { XYPad } from './xy.js';
 import { icon, applyIcons } from './icons.js';
@@ -108,6 +109,7 @@ class App {
     // WANDER: MORPH drifts back and forth by itself (ten updates a second; the song re-blends a few times a second)
     setInterval(() => this.wanderTick(), 100);
     this.scene = new Scene(this);
+    this.params = new Params(this);   // every control with a fixed ID: MIDI learn, project files, a plug-in later
     this.xy = new XYPad(this);
     document.getElementById('xyBtn').onclick = () => this.xy.show(!document.body.classList.contains('xy-on'));
     try { if (localStorage.getItem('carol-xy') === '1') this.xy.show(true); } catch {}
@@ -278,6 +280,7 @@ class App {
     for (const [k, [u0, u1]] of Object.entries(g.keys)) if (this.knobs[k]) this.knobs[k].setU(u0 + (u1 - u0) * e, false);
     if (t >= 1) this.knobGlide = null;
   }
+  stepsOf(key) { return STEPPED[key] ? STEPPED[key].length : 0; }
   birdValue(p) { return PLAYER_KEYS.includes(p.key) ? p.default : (this.bird.params[p.key] ?? p.default); }
   buildPanel() {
     const box = $('knobs'); box.innerHTML = ''; this.knobs = {}; this.values = {};
@@ -304,9 +307,10 @@ class App {
         const gEl = document.createElement('div'); gEl.className = 'kgrp'; gEl.style.gridTemplateRows = `repeat(${Math.min(3, grp.length)}, auto)`; g.appendChild(gEl);
       for (const p of grp) {
         const k = new Knob(p, {
+          pid: pidOf(p.key),
           steps: p.steps || (STEPPED[p.key] ? STEPPED[p.key].length : 0), stepLabels: p.stepLabels || STEPPED[p.key] || [],
           onChange: (v) => this.setValue(p.key, v, true),
-          onTouch: (kn) => { this.hint(p); if (this.learning) { document.querySelectorAll('.kn.learn-target').forEach((e) => e.classList.remove('learn-target')); this.learnTarget = p.key; (kn || this.knobs[p.key]).el.classList.add('learn-target'); } },
+          onTouch: () => this.hint(p),
         });
         const bv = this.birdValue(p);
         k.setBird(PLAYER_KEYS.includes(p.key) || p.key.startsWith('fx_') ? null : bv);
@@ -337,7 +341,7 @@ class App {
         <div class="mo-pane mo-pane-fx"><div class="mo-fxg"><span>FILTER</span><div data-g="0"></div></div><div class="mo-fxg"><span>DELAY</span><div data-g="1"></div></div><div class="mo-fxg"><span>REVERB</span><div data-g="2"></div></div></div></div></div>`;
     s.querySelector('.mo-a').onclick = () => this.presets.open();
     s.querySelector('.mo-b').onclick = () => this.presets.pick((id) => this.morphInto(id), 'Pick a bird to morph into');
-    const k = new Knob({ key: 'morph', label: 'MORPH', min: 0, max: 1, help: 'Blend this bird into the other: its body, look and song. 0 = this bird, 10 = the other one' }, { onChange: (v) => { this.morphAmt = v; this.sendMorph(); this.showEdited(); } });
+    const k = new Knob({ key: 'morph', label: 'MORPH', min: 0, max: 1, help: 'Blend this bird into the other: its body, look and song. 0 = this bird, 10 = the other one' }, { pid: 'morph.amount', onChange: (v) => { this.morphAmt = v; this.sendMorph(); this.showEdited(); } });
     k.setBird(0); k.setValue(this.morphAmt);
     this.knobs.morph = k;
     s.querySelector('.mo-knob').appendChild(k.el);
@@ -352,7 +356,8 @@ class App {
       ['wander', 'WANDER', 'MORPH drifts back and forth by itself, this far either side of the knob', 0, 1, 0, () => x.wander, (v) => this.setMorphX('wander', v)],
       ['wspeed', 'SPEED', 'How fast WANDER drifts: a minute there and back (left) to a fast wobble (right)', 0, 1, 0.35, () => x.wspeed, (v) => this.setMorphX('wspeed', v), null, ['SLOW', '', '', '', '', '', '', '', 'FAST']],
     ]) {
-      const k = new Knob({ key: 'mx_' + key, label, min, max, help }, labels ? { steps: labels.length, stepLabels: labels, onChange: set } : { onChange: set, scale });
+      const pid = pidOf('mx_' + key);
+      const k = new Knob({ key: 'mx_' + key, label, min, max, help }, labels ? { pid, steps: labels.length, stepLabels: labels, onChange: set } : { pid, onChange: set, scale });
       k.setBird(centre); k.setValue(get()); xk.appendChild(k.el); this.knobs['mx_' + key] = k;
     }
     const rev = s.querySelector('.mo-rev'); rev.onclick = () => { this.setMorphX('reverse', !x.reverse); rev.classList.toggle('on', x.reverse); };
@@ -366,7 +371,7 @@ class App {
     this.moFx = {};
     for (const p0 of this.defs.params.filter((q) => q.key.startsWith('fx_'))) {
       const p = { ...p0, label: SHORT[p0.key] || p0.label };
-      const k = new Knob(p, { steps: p.steps || 0, stepLabels: p.stepLabels || [], onChange: (v) => { this.setValue(p.key, v, true); const bk = this.knobs[p.key]; if (bk) bk.setValue(v); this.showEdited(); } });
+      const k = new Knob(p, { pid: pidOf(p.key), steps: p.steps || 0, stepLabels: p.stepLabels || [], onChange: (v) => { this.setValue(p.key, v, true); const bk = this.knobs[p.key]; if (bk) bk.setValue(v); this.showEdited(); } });
       k.setBird(p0.default); k.setValue(this.values[p.key] ?? p0.default);
       s.querySelector(`.mo-fxg [data-g="${FXG[p.key]}"]`).appendChild(k.el); this.moFx[p.key] = k;
     }
@@ -819,6 +824,7 @@ class App {
   }
   async importPreset(file) {
     let o; try { o = JSON.parse(await file.text()); } catch { return 'That file isn\'t a Carol preset.'; }
+    if (o && o.format === 'carol-state') { const err = await this.setState(o); return err || 'Opened the project: everything is as it was saved.'; }
     if (!o || o.format !== 'carol-preset' || typeof o.bird !== 'string') return 'That file isn\'t a Carol preset.';
     if (o.user_bird && o.user_bird.id === o.bird && Array.isArray(o.user_bird.calls)) { await store.put({ ...o.user_bird, user: true }); }
     else if (!this.index.some((b) => b.id === o.bird)) return `This preset needs a bird Carol doesn't have (${o.bird}).`;
@@ -848,21 +854,129 @@ class App {
     if (k === 'sync') this.tempo.show();
     if (k === 'prefArtist') this.showPlate();
   }
-  setLearning(on) {
-    this.learning = on; this.learnTarget = null;
+  /** MIDI learn. on: touch any knob (bird, MORPH, SCENE, FX), then move a controller; as many as you like.
+   *  target: learn just that control (the knob's menu, or Settings' list), then stop by itself. */
+  setLearning(on, target) {
+    this.learning = on; this.learnTarget = null; this._learnOnce = !!(on && target);
     document.body.classList.toggle('learning', on);
     $('learnBar').hidden = !on;
     document.querySelectorAll('.kn.learn-target').forEach((e) => e.classList.remove('learn-target'));
+    if (this._learnPick) { document.removeEventListener('pointerdown', this._learnPick, true); this._learnPick = null; }
+    if (on) {
+      this._learnPick = (e) => { const el = e.target.closest && e.target.closest('.kn[data-pid]'); if (el) this.learnTo(el.dataset.pid); };
+      document.addEventListener('pointerdown', this._learnPick, true);
+      if (target) this.learnTo(target);
+    }
+    this.learnBarText();
   }
-  bindCC(cc, key) {
+  learnTo(id) {
+    this.learnTarget = id;
+    document.querySelectorAll('.kn.learn-target').forEach((e) => e.classList.remove('learn-target'));
+    for (const k of this.params.knobs(id)) k.el.classList.add('learn-target');
+    this.learnBarText();
+  }
+  learnBarText() {
+    const sp = $('learnBar') && $('learnBar').querySelector('span'); if (!sp) return;
+    sp.textContent = this.learnTarget ? `MIDI LEARN: now move a controller for ${this.params.label(this.learnTarget)}` : 'MIDI LEARN: touch a knob, then move a controller';
+  }
+  /** Link a controller ("cc:<ch>:<n>") to a control's ID; one controller per control. */
+  bindCC(cc, id) {
+    id = pidOf(id);
     const l = { ...this.settings.learn };
-    for (const [c, k] of Object.entries(l)) if (k === key) delete l[c];
-    l[cc] = key; this.settings.learn = l; saveSettings(this.settings);
+    for (const [c, k] of Object.entries(l)) if (pidOf(k) === id) delete l[c];
+    l[cc] = id; this.settings.learn = l; saveSettings(this.settings);
     const [, ch, n] = cc.split(':');
-    this.toast(`CC ${n} (ch ${Number(ch) + 1}) → ${this.knobs[key] ? this.knobs[key].p.label : key}`);
-    this.knobs[key] && this.knobs[key].flash();
+    this.toast(`CC ${n} (ch ${Number(ch) + 1}) → ${this.params.label(id)}`);
+    for (const k of this.params.knobs(id)) k.flash();
+    if (this._learnOnce) { this.setLearning(false); return; }
     this.learnTarget = null;
     document.querySelectorAll('.kn.learn-target').forEach((e) => e.classList.remove('learn-target'));
+    this.learnBarText();
+  }
+  unbindCC(id) {
+    id = pidOf(id); const l = { ...this.settings.learn };
+    for (const [c, k] of Object.entries(l)) if (pidOf(k) === id) delete l[c];
+    this.settings.learn = l; saveSettings(this.settings);
+  }
+  /** The controller linked to a control, as "CC 21 · ch 1" (or ''). */
+  ccOf(id) {
+    id = pidOf(id); const e = Object.entries(this.settings.learn || {}).find(([, k]) => pidOf(k) === id);
+    if (!e) return ''; const [, ch, n] = e[0].split(':'); return `CC ${n} · ch ${Number(ch) + 1}`;
+  }
+  /** A learned controller moved (0..1). */
+  ccToParam(id, u) {
+    if (id === 'volume' || id === 'bird.volume') { this.ccToKnob('volume', u); return; }
+    this.params.setU(pidOf(id), u);
+  }
+  /** Long-press a knob: its menu (MIDI learn, forget, back to its own setting). */
+  knobMenu(kn) {
+    const id = kn.el.dataset.pid; if (!id) return;
+    this.closeKnobMenu();
+    const m = document.createElement('div'); m.className = 'kn-menu';
+    const midi = !!navigator.requestMIDIAccess, cc = this.ccOf(id);
+    m.innerHTML = `<b>${this.params.label(id)}</b><small>${cc ? 'MIDI: ' + cc : midi ? 'No MIDI controller linked' : 'No MIDI in this browser'}</small>`
+      + (midi ? `<button data-k="learn">${cc ? 'LEARN AGAIN' : 'MIDI LEARN'}</button>` : '')
+      + (cc ? '<button data-k="forget">FORGET MIDI</button>' : '')
+      + (kn.birdU !== null ? '<button data-k="reset">BACK TO ITS OWN SETTING</button>' : '')
+      + (midi ? '' : '<p>MIDI works on the Pi, in Chrome or Edge, and on iPhone/iPad in the Web MIDI Browser app.</p>');
+    document.body.appendChild(m);
+    const r = kn.el.getBoundingClientRect(), mr = m.getBoundingClientRect();
+    m.style.left = Math.max(8, Math.min(innerWidth - mr.width - 8, r.left + r.width / 2 - mr.width / 2)) + 'px';
+    m.style.top = (r.bottom + mr.height + 8 < innerHeight ? r.bottom + 6 : Math.max(8, r.top - mr.height - 6)) + 'px';
+    m.querySelectorAll('button').forEach((b) => b.onclick = () => {
+      this.closeKnobMenu();
+      if (b.dataset.k === 'learn') this.setLearning(true, id);
+      else if (b.dataset.k === 'forget') { this.unbindCC(id); this.toast('MIDI link removed: ' + this.params.label(id)); }
+      else if (b.dataset.k === 'reset') kn.resetToBird();
+    });
+    this._kmClose = (e) => { if (!m.contains(e.target)) this.closeKnobMenu(); };
+    setTimeout(() => document.addEventListener('pointerdown', this._kmClose, true), 0);
+    this._km = m;
+  }
+  closeKnobMenu() {
+    if (this._km) { this._km.remove(); this._km = null; }
+    if (this._kmClose) { document.removeEventListener('pointerdown', this._kmClose, true); this._kmClose = null; }
+  }
+  // ---------------------------------------------------------------- the whole state (project files; a plug-in's state later)
+  getState() {
+    return {
+      format: 'carol-state', version: 1, saved: new Date().toISOString(),
+      bird: this.bird.id, user_bird: this.bird.user ? this.bird : undefined,
+      mode: this.mode, call: this.callIdx,
+      params: this.params.snapshot(),
+      morph: { with: this.morphWith || null, x: { ...this.morphX } },
+      scene: JSON.parse(JSON.stringify(this.scene.st)),
+      play: { scale: { ...this.scale }, octave: this.octave, bpm: this.tempo.bpm },
+      midi: { learn: { ...this.settings.learn } },
+    };
+  }
+  /** Put everything back from getState()'s object. Returns '' or what went wrong. */
+  async setState(o) {
+    if (!o || o.format !== 'carol-state' || typeof o.bird !== 'string') return 'That file isn\'t a Carol project.';
+    if (o.user_bird && o.user_bird.id === o.bird && Array.isArray(o.user_bird.calls)) { await store.put({ ...o.user_bird, user: true }); await this.refreshIndex(); }
+    else if (!this.index.some((b) => b.id === o.bird)) return `This project needs a bird Carol doesn't have (${o.bird}).`;
+    this.scene.loadState(o.scene);
+    ls.set('carol-tweaks-' + o.bird, {});
+    await this.loadBird(o.bird);
+    if (Number.isInteger(o.call)) this.selectCall(Math.min(o.call, this.bird.calls.length - 1));
+    // MORPH: the other bird and the EXPERIMENT shapers, then the knobs below
+    this.morphX = Object.assign({}, MX_NEUTRAL, (o.morph && o.morph.x) || {}); ls.set('carol-morph-x', this.morphX);
+    if (o.morph && o.morph.with && this.index.some((b) => b.id === o.morph.with)) this.morphInto(o.morph.with); else this.buildPanelKeep();
+    for (const [id, v] of Object.entries(o.params || {})) if (!id.startsWith('scene.') && !id.startsWith('morph.') || id === 'morph.amount') this.params.set(id, v);
+    if (o.play) {
+      if (o.play.scale) this.setScale(o.play.scale);
+      if (Number.isFinite(o.play.octave)) this.setOctave(o.play.octave);
+      if (Number.isFinite(o.play.bpm) && this.settings.sync === 'off') this.tempo.set(o.play.bpm);
+    }
+    // MIDI links in the file join yours (a controller you already use keeps its job)
+    if (o.midi && o.midi.learn) { const l = { ...this.settings.learn }; for (const [c, id] of Object.entries(o.midi.learn)) if (!l[c] && this.params.get(id)) l[c] = pidOf(id); this.settings.learn = l; saveSettings(this.settings); }
+    if (['bird', 'morph', 'scene'].includes(o.mode)) this.setMode(o.mode);
+    this.sendMorph(); this.showEdited();
+    return '';
+  }
+  async exportState() {
+    const d = new Date(), name = `Carol ${this.bird.name} ${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    await saveFile(new Blob([JSON.stringify(this.getState(), null, 1)], { type: 'application/json' }), `${name.replace(/[^\w\- ]+/g, '').trim()}.carol.json`);
   }
   ccToKnob(key, u) {
     // the Pi's slider follows the mode: the scene's VOLUME while it is in front, otherwise the bird's
@@ -1026,6 +1140,7 @@ class App {
     $('arpBtn').onclick = () => this.setArp({ on: !this.arp.on });
     $('recBtn').onclick = () => this.toggleRec();
     $('learnDone').onclick = () => this.setLearning(false);
+    document.addEventListener('knoblong', (e) => this.knobMenu(e.detail));   // long-press any knob: MIDI learn etc.
     $('saveMineBtn').onclick = () => this.saveMyPreset().then(() => this.presets.el.hidden || this.presets.render());
     zoomable($('plate'), $('plateImg'), { onSwipe: (d) => this.swipePlate(d) });
     $('viewHud').addEventListener('pointerdown', (e) => { e.stopPropagation(); const h = $('viewHud'); clearTimeout(this._hud); if (h.classList.contains('open')) { h.innerHTML = ''; h.classList.remove('open'); } else h.classList.add('open'); });

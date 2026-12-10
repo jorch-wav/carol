@@ -1,6 +1,6 @@
 // MIDI in and out.
 // In: any keyboard / controller (device + channel filter in Settings), velocity curve, pitch bend,
-//   MIDI learn (any CC -> any knob), MIDI clock (the tempo can follow it).
+//   MIDI learn (any CC -> any control: bird, MORPH, SCENE, FX, the XY pad; by ID, see params.js), MIDI clock.
 //   Hardware: Korg nanoKEY (K1-K8 = CC 20-27, XY = CC 19) and the Pi's own controls, which
 //   AudioView's CarolMode sends as CCs on channel 16 (same scheme as Chimera):
 //   CC 20-23 quad knobs (relative, 64 ± d) · 24 main encoder (relative) · 25 encoder click
@@ -92,7 +92,7 @@ export class Midi {
     const key = `cc:${ch}:${cc}`;
     if (app.learning && app.learnTarget) { app.bindCC(key, app.learnTarget); return; }
     const target = this.s.learn[key];
-    if (target) { app.ccToKnob(target, v / 127); return; }
+    if (target) { app.ccToParam(target, v / 127); return; }
     if (cc === 64) { app.sustain(v >= 64); return; }
     if (cc >= 20 && cc <= 27) app.korgKnob(cc - 20, v / 127);
     else if (cc === 19 || cc === 1) app.expression(v / 127);
