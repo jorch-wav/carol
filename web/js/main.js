@@ -481,7 +481,7 @@ class App {
     const counts = groups.map((g) => g.reduce((a, b) => a + b, 0));
     const setRows = (rows) => secs.forEach((s) => s.querySelectorAll('.kgrp').forEach((g) => { g.style.gridTemplateRows = `repeat(${Math.min(rows, g.children.length)}, auto)`; }));
     const clamp = (v) => Math.max(40, Math.min(120, Math.floor(v)));
-    const panel = !document.documentElement.classList.contains('pi') && !document.body.classList.contains('kstrip') && innerWidth > 900;
+    const panel = !document.documentElement.classList.contains('pi') && !document.body.classList.contains('kstrip') && (innerWidth > 900 || (innerWidth > 700 && innerHeight > 900));   // + iPads held upright
     if (!panel && document.body.classList.contains('kjust')) {
       document.body.classList.remove('kjust'); work.style.gridTemplateRows = '';
       secs.forEach((s) => { s.style.flex = ''; s.classList.remove('line-end', 'line-last'); s.querySelectorAll('.kgrp').forEach((g) => { g.style.flexGrow = ''; }); });
@@ -586,7 +586,8 @@ class App {
     if (!hidden && !this._vwF) this._vwF = best.vw / (port ? WH : total);
     if (port) {
       if (work.style.gridTemplateColumns !== 'minmax(0, 1fr)') work.style.gridTemplateColumns = 'minmax(0, 1fr)';
-      const r = `${Math.round(best.vw)}px minmax(0, 1fr)`; if (work.style.gridTemplateRows !== r) work.style.gridTemplateRows = r;
+      const r = `${Math.round(best.vw)}px minmax(0, 1fr)`;   // important: beats the <=900 px stacked rows
+      if (work.style.gridTemplateRows !== r || !work.style.getPropertyPriority('grid-template-rows')) work.style.setProperty('grid-template-rows', r, 'important');
     } else {
       if (work.style.gridTemplateRows) work.style.gridTemplateRows = '';
       if (!hidden) { const c = `${Math.round(best.vw)}px 1fr`; if (work.style.gridTemplateColumns !== c) work.style.gridTemplateColumns = c; }
