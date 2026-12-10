@@ -997,3 +997,22 @@ body.kjust .kgrp.odd2 > .kn:last-child { grid-row: span 2; align-self: center; }
 .kn-menu p { margin: 2px 0 0; color: var(--dim); font-size: 12px; line-height: 1.35; }
 html.pi .kn-menu { min-width: 300px; max-width: 420px; } html.pi .kn-menu b { font-size: 18px; } html.pi .kn-menu small, html.pi .kn-menu p { font-size: 16px; }
 html.pi .kn-menu button { min-height: 64px; font-size: 18px; }
+/* INFO under the bird: the bird's overview, scrolling inside the panel */
+#viewUnder > .vu-info { position: absolute; top: 34px; left: 0; right: 0; bottom: 0; display: none; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  touch-action: pan-y; padding: 12px 14px 16px; box-sizing: border-box; color: var(--label); }
+#viewUnder > .vu-info.on { display: block; }
+.vu-info h3 { margin: 0; font: 700 15px/1.2 var(--font); letter-spacing: 1.5px; color: var(--amber-2); text-transform: uppercase; }
+.vu-info .vi-sci { margin: 3px 0 10px; color: var(--dim); font-size: 13px; }
+.vu-info .vi-row { margin: 0 0 5px; font-size: 13px; line-height: 1.35; }
+.vu-info .vi-row span { display: inline-block; min-width: 64px; margin-right: 6px; font: 700 10px/1 var(--font); letter-spacing: 1.5px; color: var(--amber); }
+.vu-info .vi-row em { font-style: normal; font: 700 10px/1 var(--font); letter-spacing: 1px; color: #141312; background: var(--amber); border-radius: 3px; padding: 2px 5px; margin-right: 4px; }
+.vu-info .vi-over { margin: 12px 0 10px; font-family: "CarolText", serif; font-size: 15px; line-height: 1.5; color: var(--label); }
+.vu-info details { border-top: 1px solid var(--line); }
+.vu-info summary { list-style: none; cursor: pointer; padding: 10px 0; font: 700 11px/1 var(--font); letter-spacing: 1.8px; color: var(--dim); }
+.vu-info summary::-webkit-details-marker { display: none; }
+.vu-info summary::after { content: '+'; float: right; color: var(--amber); font-size: 14px; }
+.vu-info details[open] summary::after { content: '−'; }
+.vu-info details p { margin: 0 0 12px; font-family: "CarolText", serif; font-size: 14px; line-height: 1.5; }
+.vu-info .vi-learn { margin-top: 12px; }
+.vu-pick button { letter-spacing: .9px; font-size: 10.5px; }
+.vu-pick button[data-u="off"] { flex-basis: 32px; }
