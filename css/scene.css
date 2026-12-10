@@ -337,3 +337,92 @@ html.pi .sc-lfo canvas { width: 116px; height: 50px; }
 html.pi .sc-layer { gap: 8px 10px; padding-left: 8px; padding-right: 8px; }
 html.pi .sc-layer .sc-lsw .sc-seg button { padding: 0 7px; font-size: 13px; }
 html.pi .sc-lfo { padding-left: 8px; }
+
+/* ---------------------------------------------------------------- iPad / Mac front panel
+   MAIN + ROOM on top, BIRDS fill the middle, AMBIENCE + FX underneath; every box is filled edge to edge. */
+@media (min-width: 1000px) {
+  html:not(.pi) .scene { --knob: 62px; }
+  html:not(.pi) .sc-body { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr) auto auto auto; gap: 10px; }
+  html:not(.pi) .sc-body > .sc-mod { grid-column: 1 / -1; min-width: 0; }
+  html:not(.pi) .sc-main { grid-row: 1; grid-column: 1 / span 15 !important; }
+  html:not(.pi) .sc-roommod { grid-row: 1; grid-column: 16 / -1 !important; }
+  html:not(.pi) .sc-body:not(:has(.sc-roommod)) .sc-main { grid-column: 1 / -1 !important; }
+  html:not(.pi) .sc-birdsmod { grid-row: 2; flex: none; }
+  html:not(.pi) .sc-birdsmod .sc-birds { grid-auto-rows: minmax(64px, 1fr); }
+  html:not(.pi) .sc-birdsmod .sc-bird img { min-height: min(calc(100% - 10px), 110px); }
+  html:not(.pi) .sc-bird { font-size: 15px; }
+  html:not(.pi) .sc-ambmod { grid-row: 3; grid-column: 1 / span 11 !important; }
+  html:not(.pi) .sc-fxmod { grid-row: 3; grid-column: 12 / -1 !important; }
+  html:not(.pi) .sc-body:not(:has(.sc-fxmod)) .sc-ambmod, html:not(.pi) .sc-body:not(:has(.sc-ambmod)) .sc-fxmod { grid-column: 1 / -1 !important; }
+  html:not(.pi) .sc-voicemod { grid-row: 4; }
+  html:not(.pi) .sc-lab { grid-row: 5; }
+  /* boxes share their module's width; knobs spread evenly inside them */
+  html:not(.pi) .sc-mod { display: flex; flex-direction: column; }
+  html:not(.pi) .sc-main { flex-direction: row; gap: 10px; padding: 8px 10px 10px; }
+  html:not(.pi) .sc-grouprow { flex-wrap: nowrap; gap: 10px; flex: 1; align-items: stretch; }
+  html:not(.pi) .sc-grouprow > .sc-kgroup, html:not(.pi) .sc-main > .sc-kgroup { flex: 1 1 auto; min-width: 0; margin-top: 8px; justify-content: space-evenly; align-items: center; flex-wrap: nowrap; padding: 14px 6px 4px; gap: 6px; }
+  html:not(.pi) .sc-kgroup .sc-knobs, html:not(.pi) .sc-kgroup .sc-ambknobs, html:not(.pi) .sc-kgroup .sc-fxknobs { flex: 1 1 auto; justify-content: space-evenly; flex-wrap: nowrap; gap: 0; }
+  html:not(.pi) .sc-flock .sc-knobs { flex: 1 1 auto; }
+  html:not(.pi) .sc-spacegrp { flex: 1.3 1 auto; }
+  /* MOVEMENT: the button over its four LEDs, so POSITION stays narrow */
+  html:not(.pi) .sc-placegrp { flex-direction: column; align-items: stretch; gap: 4px; }
+  html:not(.pi) .sc-placegrp .sc-place { min-height: 40px; }
+  /* ROOM: the five places as a block of LED buttons beside the ECHO knobs */
+  html:not(.pi) .sc-rooms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: center; gap: 6px; flex: 1.2 1 0; }
+  html:not(.pi) .sc-rooms .sc-roomb { min-height: 38px; padding: 0 10px; justify-content: flex-start; }
+  html:not(.pi) .sc-rooms > span { grid-column: 1 / -1; }
+  html:not(.pi) .sc-mod h4 { margin-bottom: 4px; }
+}
+@media (min-width: 1000px) {
+  html:not(.pi) .scene { --knob: clamp(46px, calc((100vw - 500px) / 13), 62px); }
+}
+/* narrower iPads: AMBIENCE and FX each get their own row */
+@media (min-width: 1000px) and (max-width: 1299px) {
+  html:not(.pi) .sc-body { grid-template-rows: auto minmax(0, 1fr) auto auto auto auto; }
+  html:not(.pi) .sc-ambmod { grid-row: 3; grid-column: 1 / -1 !important; }
+  html:not(.pi) .sc-fxmod { grid-row: 4; grid-column: 1 / -1 !important; }
+  html:not(.pi) .sc-voicemod { grid-row: 5; }
+  html:not(.pi) .sc-lab { grid-row: 6; }
+}
+
+/* ---------------------------------------------------------------- EXPERIMENTAL + XY pad */
+.sc-labbody { display: flex; flex-direction: column; gap: 10px; }
+.sc-labl { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.sc-toneecho { align-items: center; }
+.sc-xy { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.sc-xyhead { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.sc-xyhead > span { font: 700 10px/1 var(--font); letter-spacing: 2px; color: var(--amber); margin-right: 6px; }
+.sc-xyhead button { min-height: 36px; padding: 0 10px; border-radius: 5px; border: 1px solid var(--line); background: #1f1d1a; color: var(--dim); font: 700 12px/1 var(--font); letter-spacing: 1px; }
+.sc-xyhead button.on { border-color: var(--amber); color: var(--amber-2); background: #3d2b10; }
+.sc-xyhead .sc-xyhold { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.sc-xyhold.on > .led { background: #ffb347; box-shadow: 0 0 6px 1px rgba(255,170,60,.7); }
+.sc-xypad { position: relative; flex: 1 1 auto; min-height: 240px; border-radius: 8px; border: 1px solid #000; background: radial-gradient(ellipse at 50% 40%, #1c150b, #0e0b06);
+  box-shadow: inset 0 2px 10px rgba(0,0,0,.9), 0 1px 0 rgba(255,255,255,.05); touch-action: none; cursor: crosshair; }
+.sc-xypad canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+@media (min-width: 1000px) {
+  html:not(.pi) .sc-lab.has-xy .sc-labbody { display: grid; grid-template-columns: minmax(0, 1fr) clamp(260px, 29%, 420px); gap: 12px; align-items: stretch; }
+  html:not(.pi) .sc-lab .sc-labrow { flex-wrap: nowrap; gap: 10px; align-items: stretch; }
+  html:not(.pi) .sc-lab .sc-labrow > .sc-kgroup { flex: 1 1 auto; min-width: 0; justify-content: space-evenly; align-items: center; flex-wrap: nowrap; padding: 14px 6px 4px; gap: 6px; }
+  html:not(.pi) .sc-lab .sc-labknobs, html:not(.pi) .sc-lab .sc-octknobs, html:not(.pi) .sc-lab .sc-keyknobs, html:not(.pi) .sc-lab .sc-grainknobs, html:not(.pi) .sc-lab .sc-toneknobs { flex-wrap: nowrap; gap: 0; justify-content: space-evenly; }
+  html:not(.pi) .sc-lab .sc-grainknobs { flex: 1 1 auto; }
+  html:not(.pi) .sc-lab .sc-freezesw .sc-sw { min-height: 38px; }
+  html:not(.pi) .sc-toneecho .sc-throw { padding: 0 12px; }
+}
+/* BIRD VOICE folds open under the bird tiles, like SYNTH under AMBIENCE */
+.sc-voicesub { flex: none; }
+.sc-sub.folded > .sc-grouprow { display: none; }
+.sc-voicesub .sc-grouprow { flex: none !important; }
+/* NEW / SAVE: quiet text buttons in the BIRDS header; ADD A BIRD: a dashed tile after the birds */
+.sc-quiet { display: flex; gap: 4px; }
+.sc-quiet button { display: flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 10px; border: 1px solid transparent; border-radius: 5px; background: none;
+  color: var(--faint); font: 700 11px/1 var(--font); letter-spacing: 1.5px; }
+.sc-quiet button .ic { width: 13px; height: 13px; }
+.sc-quiet button:hover, .sc-quiet button:active { color: var(--amber-2); border-color: var(--line); }
+.sc-birdsmod > .sc-modhead { margin-bottom: 8px; }
+.sc-addtile { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; border-radius: 6px; border: 1px dashed #4a4238; background: none;
+  color: var(--faint); font: 700 12px/1 var(--font); letter-spacing: 1.5px; }
+.sc-addtile .ic { width: 16px; height: 16px; }
+.sc-addtile:active { border-color: var(--amber); color: var(--amber-2); }
+html.pi .sc-quiet button { min-height: 56px; font-size: 15px; padding: 0 14px; }
+html.pi .sc-quiet button .ic { width: 18px; height: 18px; }
+html.pi .sc-addtile { font-size: 15px; }

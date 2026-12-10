@@ -22,6 +22,7 @@ export class PlayBar {
     document.getElementById('octDown').onclick = () => app.setOctave(app.octave - 1);
     document.getElementById('octUp').onclick = () => app.setOctave(app.octave + 1);
     new ResizeObserver(() => this.tab === 'keys' && this.renderKeys()).observe(this.keysEl);
+    new ResizeObserver(() => this.tab === 'pads' && this.fitPads()).observe(this.padsEl);
     this.setTab('keys');
   }
   toggle() { this.open(!this.el.classList.contains('open')); }
@@ -118,6 +119,14 @@ export class PlayBar {
       el.appendChild(p);
       requestAnimationFrame(() => sparkline(p.querySelector('canvas'), c));
     });
+    this.fitPads();
+  }
+  /** Spread the pads evenly over the rows they need (10 pads = 5 + 5, not 8 + 2). */
+  fitPads() {
+    const el = this.padsEl, n = el.children.length;
+    if (document.documentElement.classList.contains('pi') || innerWidth <= 600 || !n) { el.style.gridTemplateColumns = ''; return; }
+    const most = Math.max(1, Math.floor((el.clientWidth + 8) / 158)), rows = Math.ceil(n / most);
+    el.style.gridTemplateColumns = `repeat(${Math.ceil(n / rows)}, minmax(0, 1fr))`;
   }
   markPad(i, on) { const p = this.padsEl.children[i]; if (p) p.classList.toggle('hit', on); }
 }
