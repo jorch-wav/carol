@@ -6,6 +6,7 @@ import { View2D } from './view2d.js';
 import { blendCalls, shapeCalls, shapeNeutral, MX_NEUTRAL } from './morph.js';
 import { View3D } from './view3d.js';
 import { Sono } from './sono.js';
+const UNDER = ['sono', 'wave', 'motion', 'plate'];   // what can show under the bird
 import { Wave } from './wave.js';
 import { zoomable } from './zoom.js';
 import { PlayBar } from './playbar.js';
@@ -79,7 +80,19 @@ class App {
     this.v3 = new View3D($('view3d'));
     this.sono = new Sono($('sono'));
     // iPad / Mac: a tall bird column gets a live sonogram under the bird (see updateDual)
-    { const c = document.createElement('canvas'); c.id = 'viewSub'; $('view').appendChild(c); this.sonoSub = new Sono(c); }
+    // iPad / Mac: a tall bird column gets a second display under the bird (see updateDual); you pick which, or none
+    {
+      const u = document.createElement('div'); u.id = 'viewUnder';
+      u.innerHTML = '<canvas data-u="sono"></canvas><canvas data-u="wave"></canvas><canvas data-u="motion"></canvas><figure data-u="plate"><img alt=""></figure>'
+        + `<div class="vu-pick">${UNDER.map((k) => `<button data-u="${k}">${k.toUpperCase()}</button>`).join('')}<button data-u="off" title="Hide this panel" aria-label="Hide this panel">${icon('close')}</button></div>`;
+      const b = document.createElement('button'); b.id = 'underBtn'; b.title = 'Second display under the bird'; b.setAttribute('aria-label', b.title); b.innerHTML = icon('split');
+      $('view').append(u, b);
+      const cv = (k) => u.querySelector(`[data-u="${k}"]`);
+      this.under = { sono: new Sono(cv('sono')), wave: new Wave(cv('wave')), motion: new Motion(cv('motion'), this) };
+      this.underPick = ls.get('carol-under', 'sono');
+      u.querySelectorAll('.vu-pick button').forEach((x) => x.onclick = () => this.setUnder(x.dataset.u));
+      b.onclick = () => this.setUnder(this.underPick === 'off' ? ls.get('carol-under-last', 'sono') : 'off');
+    }
     this.wave = new Wave($('wave'));
     this.motion = new Motion($('motion'), this);
     this.playbar = new PlayBar(this);
@@ -249,6 +262,7 @@ class App {
     const b = this.bird, p = this.plateOf(b), list = this.plates(b), i = this.plateIndex(b);
     const th = $('birdThumb'); if (p) { th.src = p.image; th.style.display = ''; } else th.style.display = 'none';
     const pi = $('plateImg'); if (p) pi.src = p.image; else pi.removeAttribute('src');
+    const ui = document.querySelector('#viewUnder img'); if (ui) { if (p) ui.src = p.image; else ui.removeAttribute('src'); }
     $('plateCap').textContent = p ? p.caption : 'No illustration for this bird.';   // full credits: Learn > Sources
   }
   morphLook(now) {
@@ -1097,7 +1111,6 @@ class App {
     $('sono').classList.toggle('on', v === 'sono');
     $('wave').classList.toggle('on', v === 'wave');
     $('motion').classList.toggle('on', v === 'motion');
-    this.audio.scopeOn(v === 'wave');
     $('plate').classList.toggle('on', v === 'plate');
     this.resize();
   }
@@ -1131,17 +1144,28 @@ class App {
     this.v2.resize(); this.v3.resize(); this.sono.resize(); this.wave.resize(); this.motion.resize(); this.fitKnobs();
   }
   /** Tall narrow bird view (iPad / Mac landscape, BIRD mode, 2D or 3D): the bird on top, a live sonogram filling the rest. */
+  setUnder(k) {
+    this.underPick = k; ls.set('carol-under', k);
+    if (k !== 'off') ls.set('carol-under-last', k);
+    this.resize();
+  }
   updateDual() {
-    const v = $('view'), w = v.clientWidth, h = v.clientHeight, b = document.body;
-    const on = !document.documentElement.classList.contains('pi') && (this.view === '2d' || this.view === '3d') && !this.viewSize
+    const v = $('view'), w = v.clientWidth, h = v.clientHeight, b = document.body, pick = this.underPick;
+    const tall = !document.documentElement.classList.contains('pi') && (this.view === '2d' || this.view === '3d') && !this.viewSize
       && !b.classList.contains('mode-morph') && !b.classList.contains('scene-full') && w >= 260 && h > w * 1.25;
+    const on = tall && pick !== 'off';
+    v.classList.toggle('tall', tall);
+    $('underBtn').classList.toggle('on', on);
+    document.querySelectorAll('#viewUnder [data-u]').forEach((x) => x.classList.toggle(x.tagName === 'BUTTON' ? 'sel' : 'on', x.dataset.u === pick));
+    const scope = this.view === 'wave' || (on && pick === 'wave');   // the engine sends scope data only while a WAVE display shows
+    if (scope !== this._scope) { this._scope = scope; this.audio.scopeOn(scope); }
     const top = on ? Math.round(Math.min(h * 0.6, w * 0.95)) : 0;
     if (on !== !!this.dual || top !== this._dualTop) {
       this.dual = on; this._dualTop = top;
       v.classList.toggle('dual', on);
       if (on) v.style.setProperty('--view-top', top + 'px'); else v.style.removeProperty('--view-top');
     }
-    if (on) this.sonoSub.resize();   // every time: the column's width can change without its height
+    if (on && this.under[pick]) this.under[pick].resize();   // every time: the column's width can change without its height
   }
   toast(t) {
     const el = $('toast'); el.textContent = t; el.hidden = false;
@@ -1173,7 +1197,12 @@ class App {
       this.model = compute(this.bird.body, this.morphLook(now), this.morphNow() > 0 && this.morphVals ? Object.assign({}, this.values, this.morphVals) : this.values, this.audio.tele, now / 1000, { refHz: cc && cc.ref_hz });
       this.morphKnobs(now);
       if (this.view === '2d') this.v2.draw(this.model); else this.v3.draw(this.model, Math.min(0.1, dt * 2), this.audio.tele);
-      if (this.dual) this.sonoSub.draw(this.audio.analyser, this.audio.tele, dt);
+      if (this.dual) {
+        const u = this.under[this.underPick];
+        if (this.underPick === 'sono') u.draw(this.audio.analyser, this.audio.tele, dt);
+        else if (this.underPick === 'wave') u.draw(this.audio.scope, this.audio.tele, { closure: this.values.closure });
+        else if (this.underPick === 'motion') u.draw(this.audio.tele);
+      }
       this.frames = (this.frames || 0) + 1;
     };
     requestAnimationFrame(frame);

@@ -970,7 +970,21 @@ body.kjust .kgrp.odd2 > .kn:last-child { grid-row: span 2; align-self: center; }
   html:not(.pi) .mo-xknobs { --knob: 50px; }
   html:not(.pi) .mo-pane-fx { --knob: 44px; }
 }
-/* tall bird column (iPad / Mac landscape): bird on top, a live sonogram underneath (main.js updateDual) */
-.view > #viewSub { display: none; }
+/* tall bird column (iPad / Mac landscape): bird on top, a second display you pick underneath (main.js updateDual) */
+#viewUnder { display: none; position: absolute; left: 0; right: 0; bottom: 0; top: var(--view-top); border-top: 1px solid var(--line); background: #141312; }
 .view.dual > #view2d, .view.dual > #view3d { height: var(--view-top); bottom: auto; }
-.view.dual > #viewSub { display: block; top: var(--view-top); height: calc(100% - var(--view-top)); bottom: auto; border-top: 1px solid var(--line); }
+.view.dual > #viewUnder { display: block; }
+#viewUnder > canvas { height: 100%; }
+#viewUnder > figure { position: absolute; inset: 0; margin: 0; display: none; background: var(--paper); }
+#viewUnder > figure.on { display: flex; }
+#viewUnder > figure img { flex: 1; min-width: 0; min-height: 0; width: 100%; object-fit: contain; }
+.vu-pick { position: absolute; top: 8px; right: 8px; z-index: 3; display: flex; border: 1px solid #45403a; border-radius: 4px; overflow: hidden; background: rgba(20,19,18,.85); }
+.vu-pick button { border: 0; border-right: 1px solid #45403a; background: transparent; color: var(--dim); font: 700 11px/1 var(--font); letter-spacing: 1.2px; padding: 0 9px; min-height: 30px; }
+.vu-pick button:last-child { border-right: 0; padding: 0 7px; }
+.vu-pick button .ic { width: 15px; height: 15px; }
+.vu-pick button.sel { background: #3d2b10; color: var(--amber-2); }
+#underBtn { display: none; position: absolute; top: 8px; right: 166px; z-index: 5; width: 44px; height: 44px; border-radius: 6px; border: 1px solid #5a554e;
+  background: rgba(20,19,18,.75); color: var(--label); }
+#underBtn .ic { width: 20px; height: 20px; }
+#underBtn.on { border-color: var(--amber); color: var(--amber-2); }
+.view.tall > #underBtn { display: block; }
